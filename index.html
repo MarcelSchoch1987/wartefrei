@@ -55,6 +55,11 @@ body.xmas .hat{display:block}
 body.xmas .xbadge{display:block}
 .xtog{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);font-size:14px;min-height:40px}
 #start .xtog{position:absolute;top:56px;right:max(5vw,16px)}
+/* Deko darf keine Klicks abfangen; der Knopf liegt immer obenauf */
+.garland,.moon,.land{pointer-events:none}
+.xtog{position:relative;z-index:5}
+/* Auf dem Handy: Knopf nicht über den Text legen, sondern klein oben rechts in die eigene Zeile */
+@media (max-width:600px){#start .xtog{position:relative;top:auto;right:auto;align-self:flex-end;margin:0 0 18px;font-size:13px;min-height:36px;padding:0 12px}}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;display:none}
 body.xmas #snow{display:block}
 </style>
@@ -67,7 +72,8 @@ body.xmas .land{display:block}
 body.xmas .landwrap{display:block}
 .moon{display:none;position:absolute;top:120px;right:12%;width:120px;height:120px;border-radius:50%;background:#fff6cf;box-shadow:0 0 60px 20px rgba(255,246,207,.25)}
 body.xmas .moon{display:block}
-body.xmas @media (max-width:600px){.moon{width:64px;height:64px;top:104px;right:18px}}
+/* Auf dem Handy: kleiner Mond unten über den Hügeln, damit er keinen Text verdeckt */
+@media (max-width:600px){.moon{width:46px;height:46px;top:auto;bottom:128px;right:22px;box-shadow:0 0 30px 8px rgba(255,246,207,.25)}}
 </style>
 <canvas id="snow" aria-hidden="true"></canvas>
 
@@ -185,7 +191,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
 <main>
 <section aria-label="Praxis-Ansicht">
   <div class="bar"><h2 id="pname">Praxis am Markt</h2>
-    <div class="tools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="pauseB" type="button">Pause</button><button id="undo" type="button">Rückgängig</button><button id="reset" type="button">Beispiel neu laden</button></div></div>
+    <div class="tools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="pauseB" type="button">Pause</button><button id="undo" type="button">Rückgängig</button><button id="poOn" type="button">Nur Handy zeigen</button><button id="reset" type="button">Beispiel neu laden</button></div></div>
   <form id="pauseF" class="pbox" hidden><label for="pauseUntil">Pause bis</label><input type="time" id="pauseUntil" required><button type="submit" class="pri">Pause starten</button><button type="button" id="pauseX">Abbrechen</button><span id="pauseErr"></span></form>
   <div id="pauseOn" class="pbox on" hidden><div><b id="pauseTxt">Pause</b><span>Alle Wartenden wurden informiert. Neue Nummern per QR-Code sind gesperrt.</span></div><button type="button" id="pauseEnd">Pause beenden</button></div>
   <details class="cfg" id="cfg"><summary>Einstellungen</summary><h3>Einstellungen</h3>
@@ -257,6 +263,7 @@ body[data-v=patient] #start,body[data-v=patient] header,body[data-v=patient] mai
 body[data-v=patient] main{display:block;padding:12px}body[data-v=patient] aside{position:static;max-width:420px;margin:auto}
 #unlock{margin-top:12px;width:100%}</style>
 <aside aria-label="Handy-Ansicht">
+  <div class="pobar"><button type="button" id="poNext">Nächster bitte</button><button type="button" id="poBack">Alles zeigen</button></div>
   <label class="pick">So sieht es auf dem Handy aus für<select id="view"></select></label>
   <div class="phone"><div class="scr">
     <div class="sbar"><span id="clock">9:41</span><span>5G</span></div>
@@ -266,6 +273,16 @@ body[data-v=patient] main{display:block;padding:12px}body[data-v=patient] aside{
   </div></div>
 </aside>
 </main>
+<style>
+/* „Nur Handy zeigen“: zum Vorführen nur das Handy groß in der Mitte */
+.pobar{display:none;gap:10px;margin-bottom:14px}
+.pobar button{flex:1;min-height:48px;font-size:16px}
+#poNext{background:var(--coral);color:#fff;border:0}
+body.ponly main{grid-template-columns:minmax(0,1fr)}
+body.ponly main>section,body.ponly .tvband{display:none}
+body.ponly aside{position:static;justify-self:center;width:100%;max-width:420px;margin:0 auto}
+body.ponly .pobar{display:flex}
+</style>
 
 <style>
 .tvband{background:light-dark(#eef0f6,#0a0e1b);padding:36px max(4vw,16px) 56px}
@@ -311,7 +328,8 @@ const KINDS={
   werkstatt:{label:'Autowerkstatt',name:'Autowerkstatt am Ring',dest:'zur Annahme',now:'Jetzt an der Annahme',here:'warten im Kundenraum',at:'in der Werkstatt',org:'Die Werkstatt',sit:'Bitte warte im Kundenraum.'},
   imbiss:{label:'Imbiss oder Döner (Abholung)',name:'Döner-Imbiss',dest:'zur Ausgabe – deine Bestellung ist fertig',now:'Jetzt an der Ausgabe',here:'warten im Laden',at:'an der Theke',org:'Der Imbiss',sit:'Bitte warte kurz an der Theke.'},
   restaurant:{label:'Restaurant (Warteliste für Tische)',name:'Trattoria am Platz',dest:'zum Empfang – dein Tisch ist bereit',now:'Jetzt am Tisch',here:'warten am Eingang',at:'am Eingang',org:'Das Restaurant',sit:'Bitte warte kurz am Eingang.'},
-  service:{label:'Kundenservice (Handyladen, Bank, Post)',name:'Kundenservice',dest:'zu Beratungsplatz 2',now:'Jetzt in der Beratung',here:'warten vor Ort',at:'im Geschäft',org:'Das Geschäft',sit:'Bitte warte im Wartebereich.'}};
+  service:{label:'Kundenservice (Handyladen, Bank, Post)',name:'Kundenservice',dest:'zu Beratungsplatz 2',now:'Jetzt in der Beratung',here:'warten vor Ort',at:'im Geschäft',org:'Das Geschäft',sit:'Bitte warte im Wartebereich.'},
+  sonstige:{label:'Sonstige',name:'Meine Warteschlange',dest:'nach vorne – du bist dran',now:'Jetzt dran',here:'warten vor Ort',at:'vor Ort',org:'Der Betreiber',sit:'Bitte warte kurz vor Ort.'}};
 const K=()=>KINDS[S.cfg.kind]||KINDS.arzt;
 const isAmt=()=>S.cfg.kind==='amt';
 const nDesks=()=>Math.max(1,Math.min(20,S.cfg.desks||3));
@@ -660,6 +678,11 @@ function patStart(){
   fetch(NT+TOPIC+'/json?poll=1&since=12h').then(r=>r.text()).then(t=>{const ls=t.trim().split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(x){return null}}).filter(j=>j&&j.event==='message'&&j.message);if(ls.length){try{apply(JSON.parse(ls[ls.length-1].message))}catch(x){}}}).catch(()=>{$('#app').innerHTML='<div class="tk"><div class="ahead">Keine Verbindung</div><small>Bitte Seite neu laden.</small></div>'});
   setInterval(tick,1000);
 }
+// Umschalter „Nur Handy zeigen“ / „Alles zeigen“
+const setPonly=on=>{document.body.classList.toggle('ponly',on);scrollTo(0,0);(on?$('#poBack'):$('#poOn')).focus()};
+$('#poOn').addEventListener('click',()=>setPonly(true));
+$('#poBack').addEventListener('click',()=>setPonly(false));
+$('#poNext').addEventListener('click',()=>$('#next').click());
 const h=window.claude?.hot;
 if(PAT)patStart();
 else{if(h&&h.ready)h.ready(d=>{start(d);praxisLive()});else{start(h?.data??{});praxisLive()}}
