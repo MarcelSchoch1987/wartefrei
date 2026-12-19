@@ -417,6 +417,7 @@ function sendAct(o){fetch(NT+TOPIC+'-a',{method:'POST',body:JSON.stringify(o)}).
 function listen(topic,fn){try{const es=new EventSource(NT+topic+'/sse');es.onmessage=e=>{try{const j=JSON.parse(e.data);if(j.event==='message'&&j.message)fn(JSON.parse(j.message))}catch(x){}};return es}catch(e){}}
 function praxisLive(){
   listen(TOPIC+'-a',o=>{
+    if(o.a==='hello'){pub();return}
     if(o.a==='join'){if(S.cfg.qr===false||paused())return;
       const cur=qrSlot(S.t),ok=[qrCodeOf(cur),qrCodeOf(cur-1)].includes(+o.q);if(!ok||S.list.some(p=>p.cid===o.cid))return;
       snap();const p=addPerson('per QR-Code');p.cid=String(o.cid).slice(0,20);check();render();return}
@@ -424,7 +425,7 @@ function praxisLive(){
     if(o.a==='leave'){snap();S.list.splice(i,1);check();render()}
     else if(o.a==='here'||o.a==='more')act(o.a,+o.id);
   });
-  setTimeout(pub,1500);setInterval(()=>{lastPub=''},60000);
+  setTimeout(pub,1500);setInterval(pub,20000);
 }
 function qrSvgOf(text,el){if(!window.qrcode){el.innerHTML='';return false}const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();
   let c='';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c+=`<rect x="${k}" y="${r}" width="1.02" height="1.02" fill="#111"/>`;
@@ -646,8 +647,11 @@ function patStart(){
     const me=S.list.find(p=>p.id===S.view),stat=me?me.status:(called().some(c=>c.id===S.view)?'dran':'');
     if(stat!==lastStat){if(lastStat&&(stat==='notified'||stat==='dran')){pushMsg(stat==='dran'?'Du bist dran!':'Du bist gleich dran! Bitte komm in den nächsten '+S.cfg.come+' Minuten.');const g=S.cfg.gong;S.cfg.gong=true;gong();S.cfg.gong=g;try{navigator.vibrate&&navigator.vibrate([400,150,400,150,400])}catch(e){}}lastStat=stat}
     renderPhone()};
-  fetch(NT+TOPIC+'/json?poll=1&since=latest').then(r=>r.text()).then(t=>{const ls=t.trim().split('\n').filter(Boolean);if(ls.length)apply(JSON.parse(JSON.parse(ls[ls.length-1]).message))}).catch(()=>{$('#app').innerHTML='<div class="tk"><div class="ahead">Keine Verbindung</div><small>Bitte Seite neu laden.</small></div>'});
-  listen(TOPIC,o=>{confirmLeave=0;apply(o)});setInterval(tick,1000);
+  listen(TOPIC,o=>{confirmLeave=0;apply(o)});
+  const hello=()=>{if(!snapS)sendAct({a:'hello'})};setTimeout(hello,1200);setTimeout(hello,5000);
+  setTimeout(()=>{if(!snapS)$('#app').innerHTML='<div class="tk"><small>Noch keine Verbindung</small><div class="ahead">Ist die Seite am Tresen geöffnet?</div><small>Es geht automatisch weiter, sobald sie da ist.</small></div>'},9000);
+  fetch(NT+TOPIC+'/json?poll=1&since=10m').then(r=>r.text()).then(t=>{const ls=t.trim().split('\n').filter(Boolean);if(ls.length)apply(JSON.parse(JSON.parse(ls[ls.length-1]).message))}).catch(()=>{$('#app').innerHTML='<div class="tk"><div class="ahead">Keine Verbindung</div><small>Bitte Seite neu laden.</small></div>'});
+  setInterval(tick,1000);
 }
 const h=window.claude?.hot;
 if(PAT)patStart();
