@@ -61,6 +61,7 @@ body[data-v=app]:not(.pv) main>aside{display:none}
 .xbtn:hover{background:var(--coral);color:#fff}
 .xbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .xbtn[hidden]{display:none}
+.add .addt[hidden]{display:none}
 #desks .xbtn{background:rgba(18,21,28,.08);color:var(--mut);font-size:15px}
 #desks .xbtn:hover{background:var(--coral);color:#fff}
 </style>
@@ -561,6 +562,7 @@ function renderPhone(){
 function render(){
   if(PAT)return renderPhone();
   const k=document.activeElement?.dataset?.k;
+  {const a=document.querySelector('#addF .addt');if(a){a.hidden=isAmt();if(isAmt()&&addM)setAddM(0)}}  // „Fertig in“ nicht bei Ämtern
   renderPraxis();renderQr();renderPhone();renderTv();
   if(k){const e=document.querySelector(`[data-k="${k}"]`);if(e)e.focus()}
   save();maybePub();
@@ -597,7 +599,9 @@ function start(d){
 
 $('#q').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)act(b.dataset.a,+b.dataset.id)});
 function callNext(desk){
-  const p=S.list.shift();S.served.push(mins(S.t-p.joined));
+  // Wer eine Fertig-Zeit hat, die noch nicht erreicht ist, wird übersprungen
+  let k=S.list.findIndex(q=>!(q.ready&&q.status==='wait'&&S.t<q.ready));if(k<0)k=0;
+  const p=S.list.splice(k,1)[0];S.served.push(mins(S.t-p.joined));
   const c={id:p.id,no:p.no,name:p.name};if(desk){c.desk=desk;c.dest='zu Schalter '+desk;(S.desks=S.desks||{})[desk]=c}
   S.cur=c;(S.calls=S.calls||[]).push({no:p.no,t:S.t,desk:desk||undefined});gong();
 }
@@ -621,6 +625,8 @@ $('#addF').addEventListener('submit',e=>{e.preventDefault();const n=$('#addName'
   if(addM){p.ready=S.t+addM*MIN;S.list.pop();
     const exp=(q,i)=>q.ready??S.t+i*S.cfg.avg*MIN;
     let at=S.list.findIndex((q,i)=>exp(q,i)>p.ready);if(at<0)at=S.list.length;S.list.splice(at,0,p)}
+  else{ // ohne feste Zeit: vor alle, die erst später fertig sind
+    S.list.pop();let at=S.list.findIndex((q,i)=>q.ready&&q.status==='wait'&&q.ready>S.t+i*S.cfg.avg*MIN);if(at<0)at=S.list.length;S.list.splice(at,0,p)}
   if(x.checked){p.nophone=true;p.status='here'}else S.view=p.id;n.value='';x.checked=false;setAddM(0);check();render()});
 $('#view').addEventListener('change',e=>{S.view=+e.target.value;render()});
 function showPQ(p){$('#pqH').textContent='Handy-QR für '+p.no;$('#pqT').textContent=p.name+' scannt diesen Code und sieht dann seinen Platz live auf dem eigenen Handy.';
