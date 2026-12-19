@@ -44,6 +44,17 @@ body:not([data-v=start]) .scr>.garland,body:not([data-v=start]) .landwrap,#xmasB
 #start .sub{font-size:clamp(24px,3.2vw,36px);font-weight:700;margin:6px 0 0;color:#fff}
 #start .sub+.slo{margin-top:6px}
 </style>
+<style>
+/* Handy-Vorschau nur bei eingeschaltetem Schalter */
+body[data-v=app]:not(.pv) main{grid-template-columns:minmax(0,1fr)}
+body[data-v=app]:not(.pv) main>aside{display:none}
+#pvSw{display:inline-flex;align-items:center;gap:8px;margin-left:14px;background:none;border:0;color:#fff;font-size:13px;font-weight:600;padding:4px 0;min-height:0;cursor:pointer;vertical-align:middle}
+#pvSw .trk{position:relative;width:34px;height:20px;border-radius:99px;background:rgba(255,255,255,.3);transition:background .2s}
+#pvSw .knb{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#pvSw[aria-checked=true] .trk{background:var(--coral)}
+#pvSw[aria-checked=true] .knb{transform:translateX(14px)}
+#pvSw:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:6px}
+</style>
 </head>
 <body data-v="start">
 <style>
@@ -126,7 +137,7 @@ header small{opacity:.85}
 </style>
 <header><div>
   <div style="display:block;margin:0"><h1><svg class="hat" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 44 C14 20 30 6 50 8 C44 18 46 30 54 42 Z" fill="#e23b3b"/><path d="M50 8 C44 18 46 30 54 42 L48 43 C42 30 42 18 50 8Z" fill="#b82626"/><rect x="2" y="40" width="58" height="13" rx="6.5" fill="#fff"/><circle cx="52" cy="8" r="7" fill="#fff"/></svg>Waitimo</h1><p>Virtuelle Warteschlange: Wer sich einreiht, kann die Wartezeit draußen nutzen und wird benachrichtigt, wenn er gleich dran ist.</p></div>
-  <small>Prototyp · <a href="#" id="home">Zur Startseite</a><button type="button" class="xtog" id="xmasB2" hidden style="min-height:32px;padding:0 10px">Weihnachtsdeko: an</button></small>
+  <small>Prototyp · <a href="#" id="home">Zur Startseite</a><button type="button" id="pvSw" role="switch" aria-checked="false"><span class="trk"><span class="knb"></span></span>Handy-Vorschau</button><button type="button" class="xtog" id="xmasB2" hidden style="min-height:32px;padding:0 10px">Weihnachtsdeko: an</button></small>
 </div><div class="garland"></div></header>
 
 <style>
@@ -216,7 +227,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
 <main>
 <section aria-label="Praxis-Ansicht">
   <div class="bar"><h2 id="pname">Praxis am Markt</h2>
-    <div class="tools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="pauseB" type="button">Pause</button><button id="undo" type="button">Rückgängig</button><button id="poOn" type="button">Nur Handy zeigen</button><button id="reset" type="button">Beispiel neu laden</button></div></div>
+    <div class="tools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="pauseB" type="button">Pause</button><button id="undo" type="button">Rückgängig</button><button id="reset" type="button">Beispiel neu laden</button></div></div>
   <form id="pauseF" class="pbox" hidden><label for="pauseUntil">Pause bis</label><input type="time" id="pauseUntil" required><button type="submit" class="pri">Pause starten</button><button type="button" id="pauseX">Abbrechen</button><span id="pauseErr"></span></form>
   <div id="pauseOn" class="pbox on" hidden><div><b id="pauseTxt">Pause</b><span>Alle Wartenden wurden informiert. Neue Nummern per QR-Code sind gesperrt.</span></div><button type="button" id="pauseEnd">Pause beenden</button></div>
   <details class="cfg" id="cfg"><summary>Einstellungen</summary><h3>Einstellungen</h3>
@@ -288,7 +299,6 @@ body[data-v=patient] #start,body[data-v=patient] header,body[data-v=patient] mai
 body[data-v=patient] main{display:block;padding:12px}body[data-v=patient] aside{position:static;max-width:420px;margin:auto}
 #unlock{margin-top:12px;width:100%}</style>
 <aside aria-label="Handy-Ansicht">
-  <div class="pobar"><button type="button" id="poNext">Nächster bitte</button><button type="button" id="poBack">Alles zeigen</button></div>
   <label class="pick">So sieht es auf dem Handy aus für<select id="view"></select></label>
   <div class="phone"><div class="scr">
     <div class="sbar"><span id="clock">9:41</span><span>5G</span></div>
@@ -298,17 +308,6 @@ body[data-v=patient] main{display:block;padding:12px}body[data-v=patient] aside{
   </div></div>
 </aside>
 </main>
-<style>
-/* „Nur Handy zeigen“: zum Vorführen nur das Handy groß in der Mitte */
-.pobar{display:none;gap:10px;margin-bottom:14px}
-.pobar button{flex:1;min-height:48px;font-size:16px}
-#poNext{background:var(--coral);color:#fff;border:0}
-body.ponly main{grid-template-columns:minmax(0,1fr)}
-body.ponly main>section,body.ponly .tvband{display:none}
-body.ponly aside{position:static;justify-self:center;width:100%;max-width:420px;margin:0 auto}
-body.ponly .pobar{display:flex}
-</style>
-
 <style>
 .tvband{background:light-dark(#eef0f6,#0a0e1b);padding:36px max(4vw,16px) 56px}
 .tvin{max-width:1240px;margin:auto}
@@ -703,11 +702,10 @@ function patStart(){
   fetch(NT+TOPIC+'/json?poll=1&since=12h').then(r=>r.text()).then(t=>{const ls=t.trim().split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(x){return null}}).filter(j=>j&&j.event==='message'&&j.message);if(ls.length){try{apply(JSON.parse(ls[ls.length-1].message))}catch(x){}}}).catch(()=>{$('#app').innerHTML='<div class="tk"><div class="ahead">Keine Verbindung</div><small>Bitte Seite neu laden.</small></div>'});
   setInterval(tick,1000);
 }
-// Umschalter „Nur Handy zeigen“ / „Alles zeigen“
-const setPonly=on=>{document.body.classList.toggle('ponly',on);scrollTo(0,0);(on?$('#poBack'):$('#poOn')).focus()};
-$('#poOn').addEventListener('click',()=>setPonly(true));
-$('#poBack').addEventListener('click',()=>setPonly(false));
-$('#poNext').addEventListener('click',()=>$('#next').click());
+// Kleiner Schalter: Handy-Vorschau neben dem Büro ein-/ausblenden
+const setPv=on=>{document.body.classList.toggle('pv',on);$('#pvSw').setAttribute('aria-checked',on);try{localStorage.setItem('wf-pv',on?'1':'0')}catch(e){}};
+$('#pvSw').addEventListener('click',()=>setPv(!document.body.classList.contains('pv')));
+{let v=false;try{v=localStorage.getItem('wf-pv')==='1'}catch(e){}setPv(v)}
 const h=window.claude?.hot;
 if(PAT)patStart();
 else{if(h&&h.ready)h.ready(d=>{start(d);praxisLive()});else{start(h?.data??{});praxisLive()}}
