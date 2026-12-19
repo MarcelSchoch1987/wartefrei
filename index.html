@@ -272,7 +272,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
 <main>
 <section aria-label="Praxis-Ansicht">
   <div class="bar"><h2 id="pname">Praxis am Markt</h2>
-    <div class="tools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="pauseB" type="button">Pause</button><button id="undo" type="button">Rückgängig</button><button id="reset" type="button">Beispiel neu laden</button></div></div>
+    <div class="tools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="pauseB" type="button">Pause</button><button id="undo" type="button">Rückgängig</button></div></div>
   <form id="pauseF" class="pbox" hidden><label for="pauseUntil">Pause bis</label><input type="time" id="pauseUntil" required><button type="submit" class="pri">Pause starten</button><button type="button" id="pauseX">Abbrechen</button><span id="pauseErr"></span></form>
   <div id="pauseOn" class="pbox on" hidden><div><b id="pauseTxt">Pause</b><span>Alle Wartenden wurden informiert. Neue Nummern per QR-Code sind gesperrt.</span></div><button type="button" id="pauseEnd">Pause beenden</button></div>
   <details class="cfg" id="cfg"><summary>Einstellungen</summary><h3>Einstellungen</h3>
@@ -302,7 +302,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
     <div><h3>QR-Code am Tresen</h3><p id="qrTxt"></p><div class="seg qseg" role="group" aria-label="Wie oft wechselt der Code"><span>Code wechselt</span><div id="qrMode"><button type="button" data-q="2m">alle 2 Min.</button><button type="button" data-q="day">täglich</button><button type="button" data-q="fix">nie</button></div></div><span id="qrCode"></span>
     <button type="button" id="qrTog" aria-pressed="true">Nummer ziehen per QR: an</button></div></div>
   <p id="liveWarn" role="status" hidden style="margin-top:12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Die Handys bekommen gerade keine Updates: Das kostenlose Tageslimit für Nachrichten ist erreicht. Ab morgen geht es automatisch wieder.</p>
-  <p class="note">Mit Beispieldaten gefüllt. Personen, die zu spät kommen: Mit Handy verfällt die Nummer nach Ablauf der Zeit automatisch; Leute mit Zettel kann die Praxis mit den Pfeilen verschieben, verlängern oder entfernen.</p>
+  <p class="note">Personen, die zu spät kommen: Mit Handy verfällt die Nummer nach Ablauf der Zeit automatisch; Leute mit Zettel kann die Praxis mit den Pfeilen verschieben, verlängern oder entfernen.</p>
 </section>
 
 <style>
@@ -388,7 +388,7 @@ body[data-v=patient] main{display:block;padding:12px}body[data-v=patient] aside{
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MIN=60000, KEY='gleich-dran-v1';
+const MIN=60000, KEY='waitimo-v2';
 let S=null, undo=[], pushT=null, lastPush=null, editId=null;
 
 const KINDS={
@@ -405,18 +405,10 @@ const isAmt=()=>S.cfg.kind==='amt';
 const nDesks=()=>Math.max(1,Math.min(20,S.cfg.desks||3));
 const called=()=>[S.cur,...Object.values(S.desks||{})].filter(Boolean);
 const dest=()=>S.cfg.dest||K().dest;
-function sample(t){return{
-  seq:18,nextId:8,t,speed:1,view:4,
+function sample(t){return{ // Start: leere Liste, Einstellungen wie gewohnt
+  seq:0,nextId:1,t,speed:1,view:0,
   cfg:{name:'Praxis am Markt',pre:'A',come:10,avg:8,ahead:1},
-  cur:{id:6,no:'A-012',name:'K. Weber'},
-  served:[24,31,18,27],calls:[{no:'A-009'},{no:'A-010'},{no:'A-011'},{no:'A-012'}],
-  list:[
-    {id:1,no:'A-013',name:'M. Yilmaz',joined:t-38*MIN,status:'here'},
-    {id:2,no:'A-014',name:'S. Becker',joined:t-31*MIN,status:'notified',notifiedAt:t-4*MIN},
-    {id:3,no:'A-015',name:'J. Nowak',joined:t-22*MIN,status:'wait',ext:1},
-    {id:4,no:'A-016',name:'L. Hoffmann',joined:t-15*MIN,status:'wait'},
-    {id:5,no:'A-017',name:'T. Schulz',joined:t-6*MIN,status:'wait'},
-    {id:7,no:'A-018',name:'H. Krause',joined:t-3*MIN,status:'here',nophone:true}]}}
+  cur:null,served:[],calls:[],list:[]}}
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));return d&&d.list?d:null}catch(e){return null}}
@@ -432,7 +424,7 @@ function check(){
   if(paused())return;
   S.list.forEach((p,i)=>{
     if(p.nophone)return;
-    if(p.status==='wait'&&(p.ready?S.t>=p.ready-(p.rk==='ext'?S.cfg.ahead*S.cfg.avg*MIN:0):i<=S.cfg.ahead)){p.status='notified';p.notifiedAt=S.t;p.extra=0;if(find(S.view)<0&&!(S.timedOut||[]).includes(S.view))S.view=p.id;if(p.id===S.view)showPush(p)}
+    if(p.status==='wait'&&(p.ready?S.t>=p.ready-S.cfg.come*MIN:i<=S.cfg.ahead)){p.status='notified';p.notifiedAt=S.t;p.extra=0;if(find(S.view)<0&&!(S.timedOut||[]).includes(S.view))S.view=p.id;if(p.id===S.view)showPush(p)}
     if(p.status==='notified'&&S.t>dl(p))p.status='late';
   });
   // Wer mit Handy zu spät ist, verliert seine Nummer und muss sich neu anmelden
@@ -652,10 +644,12 @@ function act(a,id){
 
 function start(d){
   S=d&&d.list?d:(load()||sample(Date.now()));
+  S.speed=1;S.t=Date.now();   // beim Öffnen immer mit der echten Uhrzeit weitermachen
   window.claude?.hot?.snapshot?.(()=>S);
   const c=S.cfg;$('#cName').value=c.name;setCome();$('#cAhead').value=c.ahead;$('#cAvg').value=c.avg;$('#cSpeed').value=S.speed;$('#cPre').value=c.pre??'A';$('#cKind').value=c.kind||'arzt';$('#cDesks').value=c.desks||3;$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;
   check();render();
-  setInterval(()=>{S.t+=1000*S.speed;check();render()},1000);
+  let lastReal=Date.now();
+  setInterval(()=>{const n=Date.now();S.t+=(n-lastReal)*S.speed;lastReal=n;if(S.speed===1&&S.t<n)S.t=n;check();render()},1000);
 }
 
 $('#q').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)act(b.dataset.a,+b.dataset.id)});
@@ -677,8 +671,7 @@ $('#next').addEventListener('click',()=>{
   check();render();
 });
 $('#undo').addEventListener('click',()=>{if(!undo.length)return;const t=S.t,v=S.view;S=JSON.parse(undo.pop());S.t=t;S.view=v;check();render()});
-$('#reset').addEventListener('click',()=>{snap();const u=undo;S=sample(Date.now());undo=u;
-  const c=S.cfg;$('#cName').value=c.name;setCome();$('#cAhead').value=c.ahead;$('#cAvg').value=c.avg;$('#cSpeed').value=S.speed;$('#cPre').value=c.pre??'A';$('#cKind').value=c.kind||'arzt';$('#cDesks').value=c.desks||3;$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;check();render()});
+
 let addM=0;
 const setAddM=m=>{addM=m;document.querySelectorAll('.addt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m))};
 document.querySelector('.addt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAddM(+b.dataset.m)});
