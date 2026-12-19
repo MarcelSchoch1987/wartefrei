@@ -55,6 +55,15 @@ body[data-v=app]:not(.pv) main>aside{display:none}
 #pvSw[aria-checked=true] .knb{transform:translateX(14px)}
 #pvSw:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:6px}
 </style>
+<style>
+/* kleines X zum Entfernen der aufgerufenen Person */
+.xbtn{display:inline-flex;align-items:center;justify-content:center;vertical-align:super;margin-left:6px;width:22px;height:22px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(18,21,28,.08);color:var(--mut);font-size:15px;font-weight:700;line-height:1;cursor:pointer}
+.xbtn:hover{background:var(--coral);color:#fff}
+.xbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.xbtn[hidden]{display:none}
+#desks .xbtn{background:rgba(18,21,28,.08);color:var(--mut);font-size:15px}
+#desks .xbtn:hover{background:var(--coral);color:#fff}
+</style>
 </head>
 <body data-v="start">
 <style>
@@ -250,7 +259,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
     <div><b id="sHere">0</b><span id="lHere">sitzen im Wartezimmer</span></div>
     <div><b id="sAvg">–</b><span>Ø Wartezeit heute</span></div>
   </div>
-  <div class="now"><div><span id="lNow">Jetzt im Behandlungszimmer</span><strong id="cur">–</strong></div><button id="next" type="button">Nächster bitte</button></div>
+  <div class="now"><div><span id="lNow">Jetzt im Behandlungszimmer</span><strong id="cur">–</strong><button type="button" id="curX" class="xbtn" aria-label="Fertig: aus dem Behandlungszimmer entfernen" title="Fertig – entfernen" hidden>×</button></div><button id="next" type="button">Nächster bitte</button></div>
   <div id="desks" aria-label="Schalter"></div>
   <ol id="q"></ol>
   <div class="qr"><svg id="qrSvg" viewBox="0 0 25 25" aria-label="QR-Code am Tresen" role="img"></svg>
@@ -428,8 +437,8 @@ function renderPraxis(){
   $('#sHere').textContent=S.list.filter(p=>p.status==='here').length;
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
   document.body.classList.toggle('amt',isAmt());$('#cDestL').hidden=isAmt();$('#cDesksL').hidden=!isAmt();
-  if(isAmt()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d];return `<div><span>Schalter ${d}</span><strong>${c?esc(c.no)+' · '+esc(c.name):'frei'}</strong><button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button></div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
-  $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';
+  if(isAmt()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d];return `<div><span>Schalter ${d}</span><strong>${c?esc(c.no)+' · '+esc(c.name)+`<button type="button" class="xbtn" data-x="${d}" aria-label="Schalter ${d} freigeben" title="Fertig – Schalter freigeben">×</button>`:'frei'}</strong><button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button></div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
+  $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';$('#curX').hidden=!S.cur;$('#curX').setAttribute('aria-label','Fertig: '+(S.cur?S.cur.no+' ':'')+'entfernen');
   $('#next').disabled=!S.list.length||paused();
   const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);$('#pauseB').textContent=pz?'Pause läuft':'Pause';if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
   $('#undo').disabled=!undo.length;
@@ -592,6 +601,9 @@ function callNext(desk){
   const c={id:p.id,no:p.no,name:p.name};if(desk){c.desk=desk;c.dest='zu Schalter '+desk;(S.desks=S.desks||{})[desk]=c}
   S.cur=c;(S.calls=S.calls||[]).push({no:p.no,t:S.t,desk:desk||undefined});gong();
 }
+// Kleines X: aufgerufene Person ist fertig und wird entfernt
+$('#curX').addEventListener('click',()=>{if(!S.cur)return;snap();const c=S.cur;if(c.desk&&S.desks&&S.desks[c.desk]&&S.desks[c.desk].id===c.id)delete S.desks[c.desk];S.cur=null;render();$('#next').focus()});
+$('#desks').addEventListener('click',e=>{const x=e.target.closest('button[data-x]');if(x){const d=+x.dataset.x,c=(S.desks||{})[d];if(!c)return;snap();delete S.desks[d];if(S.cur&&S.cur.id===c.id){const r=Object.values(S.desks);S.cur=r.length?r[r.length-1]:null}render();const n=document.querySelector(`[data-k="desk-${d}"]`);if(n)n.focus();return}});
 $('#desks').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b||!S.list.length||paused())return;snap();callNext(+b.dataset.d);check();render()});
 $('#cDesks').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>0&&v<=20){S.cfg.desks=v;render()}else e.target.value=nDesks()});
 $('#next').addEventListener('click',()=>{
