@@ -214,6 +214,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
   <div class="qr"><svg id="qrSvg" viewBox="0 0 25 25" aria-label="QR-Code am Tresen" role="img"></svg>
     <div><h3>QR-Code am Tresen</h3><p id="qrTxt"></p><div class="seg qseg" role="group" aria-label="Wie oft wechselt der Code"><span>Code wechselt</span><div id="qrMode"><button type="button" data-q="2m">alle 2 Min.</button><button type="button" data-q="day">täglich</button><button type="button" data-q="fix">nie</button></div></div><span id="qrCode"></span>
     <button type="button" id="qrTog" aria-pressed="true">Nummer ziehen per QR: an</button></div></div>
+  <p id="liveWarn" role="status" hidden style="margin-top:12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Die Handys bekommen gerade keine Updates: Das kostenlose Tageslimit für Nachrichten ist erreicht. Ab morgen geht es automatisch wieder.</p>
   <p class="note">Mit Beispieldaten gefüllt. Personen, die zu spät kommen: Die Praxis oder das Geschäft entscheidet, ob sie weiter hinten eingereiht oder entfernt werden.</p>
 </section>
 
@@ -412,12 +413,15 @@ function compact(){const c=S.cfg;return{v:1,n:c.name,k:c.kind,d:c.dest,c:c.come,
   l:S.list.slice(0,40).map(p=>({i:p.id,n:p.no,s:ST[p.status],j:p.joined,na:p.notifiedAt||0,x:p.extra||0,r:p.ready||0,m:p.more?1:0,dl:p.delay||0,h:p.nophone?1:0,c:p.cid||''}))}}
 let lastPub='',pubT=null;
 function maybePub(){if(PAT)return;const k=JSON.stringify(compact());if(k===lastPub)return;lastPub=k;clearTimeout(pubT);pubT=setTimeout(pub,700)}
-function pub(){const o=compact();o.t=S.t;o.sa=Date.now();fetch(NT+TOPIC,{method:'POST',body:JSON.stringify(o)}).catch(()=>{})}
+// Sparsam senden: ntfy.sh erlaubt kostenlos nur rund 250 Nachrichten pro Tag und Internetanschluss.
+let pubLast=0,limitHit=false;
+function pub(){const o=compact();o.t=S.t;o.sa=Date.now();pubLast=Date.now();
+  fetch(NT+TOPIC,{method:'POST',body:JSON.stringify(o)}).then(r=>{const hit=r.status===429;if(hit!==limitHit){limitHit=hit;const w=$('#liveWarn');if(w)w.hidden=!hit}}).catch(()=>{})}
 function sendAct(o){fetch(NT+TOPIC+'-a',{method:'POST',body:JSON.stringify(o)}).catch(()=>{})}
 function listen(topic,fn){try{const es=new EventSource(NT+topic+'/sse');es.onmessage=e=>{try{const j=JSON.parse(e.data);if(j.event==='message'&&j.message)fn(JSON.parse(j.message))}catch(x){}};return es}catch(e){}}
 function praxisLive(){
   listen(TOPIC+'-a',o=>{
-    if(o.a==='hello'){pub();return}
+    if(o.a==='hello'){if(Date.now()-pubLast>15000)pub();return}
     if(o.a==='join'){if(S.cfg.qr===false||paused())return;
       const cur=qrSlot(S.t),ok=[qrCodeOf(cur),qrCodeOf(cur-1)].includes(+o.q);if(!ok||S.list.some(p=>p.cid===o.cid))return;
       snap();const p=addPerson('per QR-Code');p.cid=String(o.cid).slice(0,20);check();render();return}
@@ -425,7 +429,10 @@ function praxisLive(){
     if(o.a==='leave'){snap();S.list.splice(i,1);check();render()}
     else if(o.a==='here'||o.a==='more')act(o.a,+o.id);
   });
-  setTimeout(pub,1500);setInterval(pub,20000);
+  // Statt alle 20 Sekunden nur noch: beim Start, bei jeder Änderung und höchstens alle 30 Minuten zur Sicherheit.
+  // Ist das Limit erreicht, alle 5 Minuten ein neuer Versuch.
+  setTimeout(pub,1500);
+  setInterval(()=>{const age=Date.now()-pubLast;if(age>30*MIN||(limitHit&&age>5*MIN))pub()},MIN);
 }
 function qrSvgOf(text,el){if(!window.qrcode){el.innerHTML='';return false}const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();
   let c='';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c+=`<rect x="${k}" y="${r}" width="1.02" height="1.02" fill="#111"/>`;
@@ -650,7 +657,7 @@ function patStart(){
   listen(TOPIC,o=>{confirmLeave=0;apply(o)});
   const hello=()=>{if(!snapS)sendAct({a:'hello'})};setTimeout(hello,1200);setTimeout(hello,5000);
   setTimeout(()=>{if(!snapS)$('#app').innerHTML='<div class="tk"><small>Noch keine Verbindung</small><div class="ahead">Ist die Seite am Tresen geöffnet?</div><small>Es geht automatisch weiter, sobald sie da ist.</small></div>'},9000);
-  fetch(NT+TOPIC+'/json?poll=1&since=10m').then(r=>r.text()).then(t=>{const ls=t.trim().split('\n').filter(Boolean);if(ls.length)apply(JSON.parse(JSON.parse(ls[ls.length-1]).message))}).catch(()=>{$('#app').innerHTML='<div class="tk"><div class="ahead">Keine Verbindung</div><small>Bitte Seite neu laden.</small></div>'});
+  fetch(NT+TOPIC+'/json?poll=1&since=12h').then(r=>r.text()).then(t=>{const ls=t.trim().split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(x){return null}}).filter(j=>j&&j.event==='message'&&j.message);if(ls.length){try{apply(JSON.parse(ls[ls.length-1].message))}catch(x){}}}).catch(()=>{$('#app').innerHTML='<div class="tk"><div class="ahead">Keine Verbindung</div><small>Bitte Seite neu laden.</small></div>'});
   setInterval(tick,1000);
 }
 const h=window.claude?.hot;
