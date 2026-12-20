@@ -132,6 +132,7 @@ body[data-v=patient] .impopen{color:var(--mut);opacity:1}
 .pinf{margin:14px auto 0;max-width:320px;text-align:center}.pinf label{display:block;font-weight:700;margin-bottom:8px}
 .pinrow{display:flex;gap:8px;justify-content:center}.pinrow input{width:120px;min-height:52px;font-size:26px;letter-spacing:10px;text-align:center;border:1px solid #c5cdd8;border-radius:12px}
 .pinrow button{min-height:52px;padding:0 20px;border:0;border-radius:12px;background:#fff;color:#1a2b6b;font:inherit;font-weight:700;cursor:pointer}
+.pinf .pinrem{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;font-weight:600;font-size:15px;cursor:pointer}.pinrem input{width:20px;height:20px;accent-color:#fff}
 #pinErr{display:block;min-height:20px;margin-top:8px;color:#ffd166;font-weight:700}
 #go{background:var(--coral);color:#fff;border:0;font-size:20px;min-height:60px;padding:0 34px;border-radius:16px}
 body[data-v=start] header,body[data-v=start] main,body[data-v=start] .tvband,body[data-v=start] .landwrap{display:none!important}
@@ -185,7 +186,7 @@ body.xmas .moon{display:block}
   </ol>
   <div class="for"><em>Für:</em><span>Arztpraxen</span><span>Ämter</span><span>Friseure</span><span>Werkstätten</span><span>Imbisse</span><span>Restaurants</span><span>Kundenservice</span></div>
   <button type="button" id="go">Jetzt ausprobieren</button>
-  <form id="pinF" class="pinf" hidden autocomplete="off"><label for="pinIn">Bitte geben Sie die PIN ein</label><div class="pinrow"><input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-describedby="pinErr"><button type="submit">Weiter</button></div><small id="pinErr" role="alert"></small></form>
+  <form id="pinF" class="pinf" hidden autocomplete="off"><label for="pinIn">Bitte geben Sie die PIN ein</label><div class="pinrow"><input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-describedby="pinErr"><button type="submit">Weiter</button></div><label class="pinrem"><input type="checkbox" id="pinRem"> Auf diesem Gerät merken</label><small id="pinErr" role="alert"></small></form>
   <div class="vid"><h2>So funktioniert Waitimo – in einer Minute</h2>
     <video controls playsinline preload="metadata" src="waitimo-video.mp4#t=2.5" aria-label="Erklärvideo zu Waitimo"></video></div>
   <p class="implink"><button type="button" class="impopen">Impressum</button></p>
@@ -312,7 +313,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
       <label>Durchschnittliche Dauer pro Person (Min.)<input id="cAvg" type="number" min="1" max="120" inputmode="numeric"></label>
       <label>Uhr<select id="cSpeed"><option value="1">Echtzeit</option><option value="60">Zeitraffer: 1 Sekunde = 1 Minute</option></select></label>
     </div>
-  <p style="margin:16px 0 10px;padding-top:14px;border-top:1px solid #e3e8ef"><strong style="display:block;font-size:15px;margin-bottom:8px">Technik</strong><button type="button" id="netTest" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Verbindung testen</button></p>
+  <p style="margin:16px 0 10px;padding-top:14px;border-top:1px solid #e3e8ef"><strong style="display:block;font-size:15px;margin-bottom:8px">Technik</strong><button type="button" id="netTest" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Verbindung testen</button> <button type="button" id="pinForget" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">PIN auf diesem Gerät vergessen</button></p>
   <pre id="netOut" hidden style="white-space:pre-wrap;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f1f4f8;font:14px/1.5 system-ui"></pre>
   </details>
   <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true">sofort</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button></form>
@@ -796,10 +797,12 @@ document.querySelectorAll('.impopen').forEach(b=>b.addEventListener('click',()=>
 // PIN vor dem Praxis-Bereich: Wer sie einmal richtig eingibt, muss sie auf diesem Gerät nicht noch einmal eingeben.
 const PIN_HASH='6754557ee763b82712830a54a5d67abcad7454251b1160112bbbeb40861b8918';
 const pinHash=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('waitimo:'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
-const pinOk=()=>{try{return localStorage.getItem('wf-pin')===PIN_HASH}catch(e){return false}};
+let pinSession=false; // gilt nur, solange die Seite offen ist
+const pinOk=()=>{if(pinSession)return true;try{return localStorage.getItem('wf-pin')===PIN_HASH}catch(e){return false}};
 $('#go').addEventListener('click',()=>{if(pinOk()){show('app');return}const f=$('#pinF');f.hidden=false;$('#pinErr').textContent='';$('#pinIn').value='';$('#pinIn').focus()});
+$('#pinForget').addEventListener('click',e=>{try{localStorage.removeItem('wf-pin')}catch(x){}pinSession=false;e.target.textContent='PIN vergessen ✓';show('start')});
 $('#pinF').addEventListener('submit',async e=>{e.preventDefault();const v=$('#pinIn').value.trim();
-  if(await pinHash(v)===PIN_HASH){try{localStorage.setItem('wf-pin',PIN_HASH)}catch(x){}$('#pinF').hidden=true;show('app')}
+  if(await pinHash(v)===PIN_HASH){pinSession=true;if($('#pinRem').checked){try{localStorage.setItem('wf-pin',PIN_HASH)}catch(x){}}$('#pinF').hidden=true;show('app')}
   else{$('#pinErr').textContent='Die PIN stimmt nicht.';$('#pinIn').value='';$('#pinIn').focus()}});
 $('#home').addEventListener('click',e=>{e.preventDefault();show('start')});
 $('#gear').addEventListener('click',()=>{const d=$('#cfg');d.open=!d.open;$('#gear').setAttribute('aria-expanded',d.open);if(d.open)$('#cKind').focus()});
