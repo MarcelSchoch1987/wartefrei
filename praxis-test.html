@@ -309,7 +309,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
       <label>Art der Einrichtung<select id="cKind"></select></label>
       <label>Name der Praxis / des Amts / des Ladens<input id="cName"></label>
       <label id="cDestL">Wohin wird man aufgerufen, z. B. „zu Beratungsplatz 2“<input id="cDest" autocomplete="off"></label>
-      <label id="cDesksL">Anzahl der Schalter (0 = ohne Schalter)<input id="cDesks" type="number" min="0" max="20" inputmode="numeric"></label>
+      <label id="cDesksL"><span id="cDesksT">Anzahl der Schalter (0 = ohne Schalter)</span><input id="cDesks" type="number" min="0" max="20" inputmode="numeric"></label>
       <label>Buchstabe vor der Nummer (leer = keiner)<input id="cPre" maxlength="3" autocomplete="off"></label>
       <label>Nächste Nummer, die vergeben wird<input id="cSeq" type="number" min="1" max="9999" inputmode="numeric"></label>
       <div class="seg" role="group" aria-labelledby="comeL"><span id="comeL">Zeit zum Kommen nach Benachrichtigung</span><div id="cCome"><button type="button" data-m="2" aria-pressed="false">2 Min.</button><button type="button" data-m="5" aria-pressed="false">5 Min.</button><button type="button" data-m="10" aria-pressed="false">10 Min.</button><button type="button" data-m="15" aria-pressed="false">15 Min.</button><button type="button" data-m="20" aria-pressed="false">20 Min.</button><button type="button" data-m="30" aria-pressed="false">30 Min.</button></div></div>
@@ -453,12 +453,14 @@ const KINDS={
   service:{icon:'📞',label:'Kundenservice (Handyladen, Bank, Post)',name:'Kundenservice',dest:'zu Beratungsplatz 2',now:'Jetzt in der Beratung',here:'warten vor Ort',at:'im Geschäft',org:'Das Geschäft',sit:'Bitte warten Sie im Wartebereich.'},
   sonstige:{icon:'📍',label:'Sonstige',name:'Meine Warteschlange',dest:'nach vorne – Sie sind dran',now:'Jetzt dran',here:'warten vor Ort',at:'vor Ort',org:'Der Betreiber',sit:'Bitte warten Sie kurz vor Ort.'}};
 const K=()=>{const k=KINDS[S.cfg.kind]||KINDS.arzt;return S.cfg.kind==='amt'&&(S.cfg.desks??3)===0?{...k,now:'Jetzt aufgerufen',dest:'zur Anmeldung'}:k};
-const isAmt=()=>S.cfg.kind==='amt';
-const nDesks=()=>Math.max(0,Math.min(20,S.cfg.desks??3));
+const isAmt=()=>S.cfg.kind==='amt'||S.cfg.kind==='werkstatt'; // Betriebe mit mehreren Plätzen: Schalter (Amt) bzw. Bühnen (Werkstatt)
+const DW=()=>S.cfg.kind==='werkstatt'?'Bühne':'Schalter';
+const DWto=()=>S.cfg.kind==='werkstatt'?'zur Bühne':'zu Schalter';
+const nDesks=()=>Math.max(0,Math.min(20,S.cfg.desks??(S.cfg.kind==='werkstatt'?2:3)));
 const deskMode=()=>isAmt()&&nDesks()>0;   // Amt mit 0 Schaltern = normale Anmeldung wie in der Praxis
 const called=()=>[S.cur,...Object.values(S.desks||{})].filter(Boolean);
 // Geschätzte Minuten, bis Platz i dran ist: Leute davor × Dauer (verteilt auf Schalter) + Restzeit der Person, die gerade dran ist
-const slots=()=>S.cfg.kind==='amt'&&(S.cfg.desks??3)>0?(S.cfg.desks??3):1;
+const slots=()=>deskMode()?nDesks():1;
 // Geschätzter Zeitpunkt (ms), zu dem Person i dran ist – fest verankert, damit die Uhrzeiten nicht hin- und herspringen.
 function estAt(i){const A=S.cfg.avg*MIN,sl=slots(),gastro=['imbiss','restaurant'].includes(S.cfg.kind);
   let f;
@@ -547,8 +549,8 @@ function renderPraxis(){
   $('#sHere').textContent=S.list.filter(p=>p.status==='here').length;
   {const dy=new Date(S.t).toDateString();if(S.day!==dy){if(S.day){if(S.list.length)stAdd('x',S.list.length,Date.parse(S.day)+12*3600e3);S.list.forEach(p=>{if(p.pin)try{fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{})}catch(e){}});S.list=[];S.cur=null;S.desks={};S.calls=[];S.served=[];S.seq=0;S.pause=null}S.day=dy;save()}} // neuer Tag (0 Uhr): Liste leeren, Ø-Wartezeit von vorne, Nummern wieder ab 1
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
-  document.body.classList.toggle('amt',deskMode());$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt();
-  if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d];return `<div><span>Schalter ${d}</span>${c?`<p class="nmrow"><strong>${esc(c.no)} · ${esc(c.name)}</strong><button type="button" class="xbtn" data-x="${d}" aria-label="Schalter ${d} freigeben" title="Fertig – Schalter freigeben">×</button></p>`:'<strong>frei</strong>'}<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button></div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
+  document.body.classList.toggle('amt',deskMode());$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt();$('#cDesksT').textContent=S.cfg.kind==='werkstatt'?'Anzahl der Bühnen (0 = ohne Bühnen)':'Anzahl der Schalter (0 = ohne Schalter)';if(document.activeElement!==$('#cDesks'))$('#cDesks').value=nDesks();
+  if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d];return `<div><span>${DW()} ${d}</span>${c?`<p class="nmrow"><strong>${esc(c.no)} · ${esc(c.name)}</strong><button type="button" class="xbtn" data-x="${d}" aria-label="${DW()} ${d} freigeben" title="Fertig – ${DW()} freigeben">×</button></p>`:'<strong>frei</strong>'}<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button></div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
   $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';$('#curX').hidden=!S.cur;$('#curX').setAttribute('aria-label','Fertig: '+(S.cur?S.cur.no+' ':'')+'entfernen');
   $('#next').disabled=!S.list.length||paused();
   const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);$('#pauseB').textContent=pz?'Pause läuft':'Pause';if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
@@ -680,7 +682,7 @@ function gong(){
 function renderTv(){
   const calls=S.calls||[],cur=S.cur;
   const next=S.list.slice(0,3).map(p=>`<li>${esc(p.no)}</li>`).join('')||'<li class="old">–</li>';
-  const old=calls.slice(0,-1).slice(-3).reverse().map(c=>`<li class="old">${esc(c.no)}${c.desk?' · Schalter '+c.desk:''}</li>`).join('')||'<li class="old">–</li>';
+  const old=calls.slice(0,-1).slice(-3).reverse().map(c=>`<li class="old">${esc(c.no)}${c.desk?' · '+DW()+' '+c.desk:''}</li>`).join('')||'<li class="old">–</li>';
   $('#tv').innerHTML=`<div class="main">${paused()?`<div class="lab">Kurze Pause</div><div class="num" style="font-size:clamp(40px,8vw,110px)">bis ${hhmm(S.pause.until)}</div><div class="room">Ihre Nummer bleibt reserviert</div>`:cur?`<div class="lab">Bitte jetzt</div><div class="num">${esc(cur.no)}</div><div class="room">${esc(cur.dest||dest())}</div>`:'<div class="lab">Willkommen</div><div class="room">Sie werden gleich aufgerufen</div>'}</div>
     <div class="side"><div><h4>Als Nächstes</h4><ul>${next}</ul></div><div><h4>Zuvor aufgerufen</h4><ul>${old}</ul></div><div class="clk">${esc(S.cfg.name)} · ${hhmm(S.t)}</div></div>`;
   const key=cur?cur.id+cur.no:null;
@@ -736,7 +738,7 @@ const needName=()=>{const n=pNameVal.trim();if(n.length<2){const er=$('#pnErr');
 function render(){
   if(PAT)return renderPhone();
   const k=document.activeElement?.dataset?.k;
-  {const a=document.querySelector('#addF .addt');if(a){a.hidden=isAmt();if(isAmt()&&addM)setAddM(0)}}  // „Fertig in“ nicht bei Ämtern
+  {const am=S.cfg.kind==='amt',a=document.querySelector('#addF .addt');if(a){a.hidden=am;if(am&&addM)setAddM(0)}}  // „Fertig in“ nicht bei Ämtern
   renderPraxis();renderQr();renderPhone();renderTv();
   if(k){const e=document.querySelector(`[data-k="${k}"]`);if(e)e.focus()}
   save();maybePub();
@@ -780,7 +782,7 @@ function start(d){
   S=d&&d.list?d:(load()||sample(Date.now()));
   S.speed=1;S.t=Date.now();   // beim Öffnen immer mit der echten Uhrzeit weitermachen
   window.claude?.hot?.snapshot?.(()=>S);
-  const c=S.cfg;$('#cLunchFrom').value=c.lunchFrom||'12:00';$('#cLunchTo').value=c.lunchTo||'14:00';$('#cName').value=c.name;setCome();$('#cAhead').value=String(c.buf??2);$('#cAvg').value=c.avg;$('#cSpeed').value=S.speed;$('#cPre').value=c.pre??'A';$('#cKind').value=c.kind||'arzt';$('#cDesks').value=c.desks??3;$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;
+  const c=S.cfg;$('#cLunchFrom').value=c.lunchFrom||'12:00';$('#cLunchTo').value=c.lunchTo||'14:00';$('#cName').value=c.name;setCome();$('#cAhead').value=String(c.buf??2);$('#cAvg').value=c.avg;$('#cSpeed').value=S.speed;$('#cPre').value=c.pre??'A';$('#cKind').value=c.kind||'arzt';$('#cDesks').value=nDesks();$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;
   check();render();
   let lastReal=Date.now();
   setInterval(()=>{const n=Date.now();S.t+=(n-lastReal)*S.speed;lastReal=n;if(S.speed===1&&S.t<n)S.t=n;check();render()},1000);
@@ -797,7 +799,7 @@ function callNext(desk){
   // Wer eine Fertig-Zeit hat, die noch nicht erreicht ist, wird übersprungen
   let k=S.list.findIndex(q=>!(q.ready&&q.status==='wait'&&S.t<q.ready));if(k<0)k=0;
   const p=S.list.splice(k,1)[0];S.served.push(mins(S.t-p.joined));stAdd('s',mins(S.t-p.joined));
-  const c={id:p.id,no:p.no,name:p.name,t:S.t};if(desk){c.desk=desk;c.dest='zu Schalter '+desk;(S.desks=S.desks||{})[desk]=c}
+  const c={id:p.id,no:p.no,name:p.name,t:S.t};if(desk){c.desk=desk;c.dest=DWto()+' '+desk;(S.desks=S.desks||{})[desk]=c}
   S.cur=c;(S.calls=S.calls||[]).push({no:p.no,t:S.t,desk:desk||undefined});gong();
 }
 // Kleines X: aufgerufene Person ist fertig und wird entfernt
