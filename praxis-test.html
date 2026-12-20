@@ -301,7 +301,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
 <main>
 <section aria-label="Praxis-Ansicht">
   <div class="bar"><h2 id="pname">Praxis am Markt</h2>
-    <div class="tools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="pauseB" type="button">Pause</button><button id="undo" type="button">Rückgängig</button><button type="button" id="liveDot" class="ldot" title="Live-Verbindung wird aufgebaut …" aria-label="Live-Verbindung wird aufgebaut …"></button></div></div>
+    <div class="tools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="pauseB" type="button">Pause</button><button id="statB" type="button">📊 Statistik</button><button id="undo" type="button">Rückgängig</button><button type="button" id="liveDot" class="ldot" title="Live-Verbindung wird aufgebaut …" aria-label="Live-Verbindung wird aufgebaut …"></button></div></div>
   <form id="pauseF" class="pbox" hidden><button type="button" id="pauseLunch" class="pri lunchb">Feste Pause</button><span class="lunchor">oder</span><label for="pauseUntil">Pause bis</label><input type="time" id="pauseUntil" required><button type="submit" class="pri">Pause starten</button><button type="button" id="pauseX">Abbrechen</button><span id="pauseErr"></span></form>
   <div id="pauseOn" class="pbox on" hidden><div><b id="pauseTxt">Pause</b><span>Alle Wartenden wurden informiert. Neue Nummern per QR-Code sind gesperrt.</span></div><button type="button" id="pauseEnd">Pause beenden</button></div>
   <details class="cfg" id="cfg"><summary>Einstellungen</summary><h3>Einstellungen</h3>
@@ -424,6 +424,11 @@ body[data-v=patient] main{display:block;padding:12px}body[data-v=patient] aside{
 <small id="pinErr" role="alert"></small>
 <label class="pinrem"><input type="checkbox" id="pinRem"> Auf diesem Gerät merken</label>
 <div class="pinbtns"><button type="button" id="pinX">Abbrechen</button><button type="submit" class="ok">Weiter</button></div></form></dialog>
+<dialog id="stD" aria-labelledby="stH"><div class="sthd"><h2 id="stH">📊 Statistik</h2><button type="button" class="stx" id="stX" aria-label="Schließen">✕</button></div>
+<label class="stsel">Zeitraum <select id="stSel"></select></label>
+<div id="stBody"></div>
+<p class="stnote">Gezählt wird nur auf diesem Gerät. Daten der letzten 120 Tage.</p>
+<div class="stbtns"><button type="button" id="stDemo">Beispieldaten laden</button><button type="button" id="stClr">Statistik löschen</button></div></dialog>
 <dialog id="imp" aria-labelledby="impH"><h2 id="impH">Impressum</h2>
 <p><strong>Angaben gemäß § 5 DDG</strong></p>
 <p>Marcel Schoch<br>Schindeliweg 6<br>88214 Ravensburg</p>
@@ -497,7 +502,7 @@ function check(){
   });
   // Wer mit Handy zu spät ist, verliert seine Nummer und muss sich neu anmelden
   const gone=S.list.filter(p=>p.status==='late'&&!p.nophone);
-  if(gone.length){S.list=S.list.filter(p=>!gone.includes(p));S.timedOut=[...(S.timedOut||[]),...gone.map(p=>p.id)].slice(-30)}
+  if(gone.length){S.list=S.list.filter(p=>!gone.includes(p));if(!PAT)gone.forEach(g=>stAdd('x',1,Math.min(S.t,dl(g))));S.timedOut=[...(S.timedOut||[]),...gone.map(p=>p.id)].slice(-30)}
 }
 const paused=()=>S.pause&&S.t<S.pause.until;
 const pauseRem=()=>paused()?Math.ceil((S.pause.until-S.t)/MIN):0;
@@ -540,7 +545,7 @@ function renderPraxis(){
   $('#pname').textContent=S.cfg.name;$('#pname').dataset.icon=K().icon||'';$('#lHere').textContent=K().here;$('#lNow').textContent=K().now;
   $('#sWait').textContent=S.list.length;
   $('#sHere').textContent=S.list.filter(p=>p.status==='here').length;
-  {const dy=new Date(S.t).toDateString();if(S.day!==dy){if(S.day){S.list.forEach(p=>{if(p.pin)try{fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{})}catch(e){}});S.list=[];S.cur=null;S.desks={};S.calls=[];S.served=[];S.seq=0;S.pause=null}S.day=dy;save()}} // neuer Tag (0 Uhr): Liste leeren, Ø-Wartezeit von vorne, Nummern wieder ab 1
+  {const dy=new Date(S.t).toDateString();if(S.day!==dy){if(S.day){if(S.list.length)stAdd('x',S.list.length,Date.parse(S.day)+12*3600e3);S.list.forEach(p=>{if(p.pin)try{fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{})}catch(e){}});S.list=[];S.cur=null;S.desks={};S.calls=[];S.served=[];S.seq=0;S.pause=null}S.day=dy;save()}} // neuer Tag (0 Uhr): Liste leeren, Ø-Wartezeit von vorne, Nummern wieder ab 1
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
   document.body.classList.toggle('amt',deskMode());$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt();
   if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d];return `<div><span>Schalter ${d}</span>${c?`<p class="nmrow"><strong>${esc(c.no)} · ${esc(c.name)}</strong><button type="button" class="xbtn" data-x="${d}" aria-label="Schalter ${d} freigeben" title="Fertig – Schalter freigeben">×</button></p>`:'<strong>frei</strong>'}<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button></div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
@@ -621,7 +626,7 @@ function praxisLive(){
       const jq=String(o.q||''),ok=!!jq&&(jq===S.cfg.jc||(jq===S.cfg.jp&&S.t<(S.cfg.jpx||0)));if(!ok||!o.cid||S.list.some(p=>p.cid===o.cid)||called().some(c=>c&&c.cid===o.cid))return; // ein Handy = eine Nummer, auch während es gerade dran ist
       snap();const nm=String(o.nm||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,40);const p=addPerson(nm||'per QR-Code');p.cid=String(o.cid).slice(0,20);if(jq===S.cfg.jp)S.cfg.jp=null;if(JMODE()==='5m'&&jq===S.cfg.jc)newJ('use');check();render();return}
     const i=S.list.findIndex(p=>p.id===+o.id);if(i<0)return;
-    if(o.a==='leave'){snap();S.list.splice(i,1);check();render()}
+    if(o.a==='leave'){snap();S.list.splice(i,1);stAdd('x');check();render()}
     else if(o.a==='here'||o.a==='more'||o.a==='less')act(o.a,+o.id);
   };
   listen(TOPIC+'/a',(path,d)=>{if(d==null)return;
@@ -739,7 +744,7 @@ function render(){
 
 function addPerson(name){
   S.seq++;const pre=S.cfg.pre??'A';const p={id:S.nextId++,no:(pre?pre+'-':'')+String(S.seq).padStart(3,'0'),name:name.trim()||'Ohne Namen',joined:S.t,status:'wait'};
-  S.list.push(p);return p;
+  S.list.push(p);stAdd('j');return p;
 }
 
 function act(a,id){if(a==='print'){printTicket(id);return}
@@ -749,7 +754,7 @@ function act(a,id){if(a==='print'){printTicket(id);return}
   snap();
   if(a==='here'){p.status='here';p.more=false}
   else if(a==='notify'){p.status='notified';p.notifiedAt=S.t;p.extra=0;S.view=p.id;showPush(p)}
-  else if(a==='remove'){dropPin(p);S.list.splice(i,1)}
+  else if(a==='remove'){dropPin(p);S.list.splice(i,1);stAdd('x')}
   else if(a==='up'&&i>0){S.list.splice(i,1);S.list.splice(i-1,0,p)}
   else if(a==='down'){S.list.splice(i,1);S.list.splice(i+1,0,p)}
   else if(a==='back'){S.list.splice(i,1);p.status=p.nophone?'here':'wait';p.extra=0;delete p.ready;p.more=false;delete p.notifiedAt;S.list.splice(Math.min(S.list.length,i+3),0,p)}
@@ -791,7 +796,7 @@ $('#q').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');
 function callNext(desk){
   // Wer eine Fertig-Zeit hat, die noch nicht erreicht ist, wird übersprungen
   let k=S.list.findIndex(q=>!(q.ready&&q.status==='wait'&&S.t<q.ready));if(k<0)k=0;
-  const p=S.list.splice(k,1)[0];S.served.push(mins(S.t-p.joined));
+  const p=S.list.splice(k,1)[0];S.served.push(mins(S.t-p.joined));stAdd('s',mins(S.t-p.joined));
   const c={id:p.id,no:p.no,name:p.name,t:S.t};if(desk){c.desk=desk;c.dest='zu Schalter '+desk;(S.desks=S.desks||{})[desk]=c}
   S.cur=c;(S.calls=S.calls||[]).push({no:p.no,t:S.t,desk:desk||undefined});gong();
 }
@@ -879,6 +884,57 @@ const pinHash=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEnc
 let pinSession=false; // gilt nur, solange die Seite offen ist
 const pinOk=()=>{if(pinSession)return true;try{return localStorage.getItem('wf-pin')===PIN_HASH}catch(e){return false}};
 $('#pmini').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+// ---- Statistik: Kunden je Stunde, bedient, abgebrochen, Wartezeiten – je Tag, nur auf diesem Gerät ----
+function stKey(){return 'wf-stats-'+TOPIC}
+function dKey(t){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function stLoad(){try{return JSON.parse(localStorage.getItem(stKey()))||{}}catch(e){return{}}}
+function stSave(st){const ks=Object.keys(st).sort();while(ks.length>120)delete st[ks.shift()];try{localStorage.setItem(stKey(),JSON.stringify(st))}catch(e){}}
+function stAdd(kind,n,t){if(typeof PAT!=='undefined'&&PAT)return;t=t||S.t;const st=stLoad(),k=dKey(t),h=new Date(t).getHours();
+  const x=st[k]||(st[k]={j:Array(24).fill(0),s:Array(24).fill(0),x:0,ws:0,wn:0,wm:0});
+  if(kind==='j')x.j[h]++;else if(kind==='s'){x.s[h]++;x.ws+=n||0;x.wn++;x.wm=Math.max(x.wm,n||0)}else x.x+=n||1;stSave(st)}
+const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const dLabel=k=>{const d=new Date(k+'T12:00');return WD[d.getDay()].slice(0,2)+', '+d.toLocaleDateString('de-DE')};
+function stOpts(){const st=stLoad(),ks=Object.keys(st).sort().reverse();const sel=$('#stSel'),cur=sel.value;
+  let h='<option value="r7">Letzte 7 Tage</option><option value="r30">Letzte 30 Tage</option><optgroup label="Nach Wochentag (Durchschnitt)">';
+  [1,2,3,4,5,6,0].forEach(w=>h+=`<option value="w${w}">Alle ${WD[w]}e</option>`);h+='</optgroup>';
+  if(ks.length){h+='<optgroup label="Einzelner Tag">';ks.forEach(k=>h+=`<option value="d${k}">${dLabel(k)}</option>`);h+='</optgroup>'}
+  sel.innerHTML=h.replace('Alle Mittwoche','Alle Mittwoche');sel.value=cur&&[...sel.options].some(o=>o.value===cur)?cur:(ks.length?'d'+ks[0]:'r7')}
+function stRender(){const st=stLoad(),v=$('#stSel').value,today=dKey(S.t);let days=[];
+  if(v[0]==='d')days=[v.slice(1)];
+  else if(v[0]==='r'){const n=+v.slice(1);for(let i=0;i<n;i++)days.push(dKey(S.t-i*864e5))}
+  else{const w=+v.slice(1);days=Object.keys(st).filter(k=>new Date(k+'T12:00').getDay()===w)}
+  const have=days.filter(k=>st[k]);const avg=v[0]==='w'&&have.length>1;const div=avg?have.length:1;
+  const j=Array(24).fill(0),sv=Array(24).fill(0);let x=0,ws=0,wn=0,wm=0;
+  have.forEach(k=>{const d=st[k];d.j.forEach((c,h)=>j[h]+=c);d.s.forEach((c,h)=>sv[h]+=c);x+=d.x;ws+=d.ws;wn+=d.wn;wm=Math.max(wm,d.wm)});
+  const tot=j.reduce((a,b)=>a+b,0);const r=n=>avg?Math.round(n/div*10)/10:n;
+  if(!tot){$('#stBody').innerHTML='<p class="stempty">Für diesen Zeitraum gibt es noch keine Daten. Die Statistik füllt sich von selbst, sobald Kunden eingereiht werden.</p>';return}
+  let first=j.findIndex(c=>c>0),last=23-[...j].reverse().findIndex(c=>c>0);first=Math.min(first,8);last=Math.max(last,17);
+  const mx=Math.max(...j.slice(first,last+1));const peak=j.indexOf(Math.max(...j));
+  let bars='';for(let h=first;h<=last;h++){const c=j[h],pc=mx?Math.round(c/mx*100):0;bars+=`<div class="stb${h===peak?' pk':''}" title="${h}–${h+1} Uhr: ${r(c)} Kunden"><span class="stv">${c?r(c):''}</span><i style="height:${Math.max(pc,c?3:0)}%"></i><span class="sth">${h}</span></div>`}
+  let wk='';if(v[0]==='r'||v==='r30'){const per=[0,0,0,0,0,0,0],cnt=[0,0,0,0,0,0,0];have.forEach(k=>{const w=new Date(k+'T12:00').getDay();per[w]+=st[k].j.reduce((a,b)=>a+b,0);cnt[w]++});
+    const vals=[1,2,3,4,5,6,0].map(w=>cnt[w]?Math.round(per[w]/cnt[w]):0),m2=Math.max(...vals,1);
+    wk='<h3>Nach Wochentag <small>(Ø Kunden pro Tag)</small></h3><div class="stchart wk">'+[1,2,3,4,5,6,0].map((w,i)=>`<div class="stb"><span class="stv">${vals[i]||''}</span><i style="height:${Math.round(vals[i]/m2*100)}%"></i><span class="sth">${WD[w].slice(0,2)}</span></div>`).join('')+'</div>'}
+  const title=v[0]==='d'?(v.slice(1)===today?'Heute':dLabel(v.slice(1))):v[0]==='r'?`Letzte ${v.slice(1)} Tage (${have.length} mit Daten)`:`Durchschnitt aller ${WD[+v.slice(1)]}e (${have.length})`;
+  $('#stBody').innerHTML=`<p class="stti">${title}</p><div class="sttiles">
+    <div><b>${r(tot)}</b><span>Kunden${avg?' Ø pro Tag':''}</span></div>
+    <div><b>${r(sv.reduce((a,b)=>a+b,0))}</b><span>bedient</span></div>
+    <div><b>${r(x)}</b><span>abgebrochen / nicht gekommen</span></div>
+    <div><b>${wn?Math.round(ws/wn)+' Min.':'–'}</b><span>Ø Wartezeit</span></div></div>
+    <h3>Kunden nach Uhrzeit${avg?' <small>(Ø pro Tag)</small>':''}</h3><div class="stchart">${bars}</div>${wk}`}
+$('#statB').addEventListener('click',()=>{stOpts();stRender();$('#stD').showModal()});
+$('#stX').addEventListener('click',()=>$('#stD').close());
+$('#stD').addEventListener('click',e=>{if(e.target.id==='stD')$('#stD').close()});
+$('#stSel').addEventListener('change',stRender);
+$('#stClr').addEventListener('click',()=>{if(!confirmClr){confirmClr=1;$('#stClr').textContent='Wirklich löschen? Nochmal tippen';return}confirmClr=0;$('#stClr').textContent='Statistik löschen';try{localStorage.removeItem(stKey())}catch(e){}stOpts();stRender()});
+let confirmClr=0;
+$('#stDemo').addEventListener('click',()=>{const st=stLoad(),kind=S.cfg.kind;const open=kind==='imbiss'||kind==='restaurant'?[11,22]:[8,18];
+  for(let i=1;i<=28;i++){const t=S.t-i*864e5,w=new Date(t).getDay();if(w===0)continue;const k=dKey(t);const x={j:Array(24).fill(0),s:Array(24).fill(0),x:0,ws:0,wn:0,wm:0};
+    const base=(w===1?1.5:w===6?.6:1)*(kind==='imbiss'?9:7);
+    for(let h=open[0];h<open[1];h++){const curve=kind==='imbiss'||kind==='restaurant'?(h>=12&&h<14?2.2:h>=18&&h<20?1.8:h>=21?.4:.8):(h<11?1.9:h<13?1.3:h>=16?.5:.8);
+      const n=Math.max(0,Math.round(base*curve*(.7+Math.random()*.6)));x.j[h]=n;const sv=Math.max(0,n-Math.round(Math.random()*n*.12));x.s[h]=sv;x.x+=n-sv;
+      for(let q=0;q<sv;q++){const wt=Math.round(5+Math.random()*curve*14);x.ws+=wt;x.wn++;x.wm=Math.max(x.wm,wt)}}
+    st[k]=x}
+  stSave(st);stOpts();$('#stSel').value='r30';stRender()});
 $('#go').addEventListener('click',()=>{if(pinOk()){show('app');return}$('#pinErr').textContent='';$('#pinIn').value='';$('#pinRem').checked=false;$('#pinD').showModal();$('#pinIn').focus()});
 $('#pinX').addEventListener('click',()=>$('#pinD').close());
 $('#pinForget').addEventListener('click',e=>{try{localStorage.removeItem('wf-pin')}catch(x){}pinSession=false;e.target.textContent='PIN vergessen ✓';show('start')});
@@ -1058,6 +1114,32 @@ header>div{max-width:1600px}
 @media(min-width:1640px){body[data-v=app].amt.pv main>section[aria-label="Praxis-Ansicht"]{grid-template-areas:"bar bar" "pf pf" "po po" "cfg cfg" "warn warn" "quota quota" "add now" "q now" "q stats" "q qr" "q note" "q ."}}
 </style><div id="ticket" aria-hidden="true"></div>
 <style id="ticketCss">
+#stD{max-width:760px;width:calc(100% - 24px);max-height:calc(100% - 24px);border:0;border-radius:20px;padding:20px 22px;color:#1a2233;line-height:1.4}
+#stD::backdrop{background:rgba(10,20,50,.55)}
+#stD .sthd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#stD h2{margin:0;font-size:24px}
+#stD .stx{border:0;background:#eef1f8;border-radius:50%;width:36px;height:36px;min-height:0;font-size:16px;cursor:pointer;color:#1a2233}
+#stD .stsel{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;margin-bottom:14px}
+#stD select{flex:1;max-width:320px;font:inherit;font-weight:600;padding:8px 10px;border:1.5px solid #cfd5e6;border-radius:10px;background:#fff;color:#1a2233}
+#stD .stti{margin:0 0 8px;font-weight:800;font-size:16px}
+#stD .sttiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+#stD .sttiles div{background:#f3f5fb;border-radius:12px;padding:10px 12px}
+#stD .sttiles b{display:block;font-size:22px;font-weight:800;color:#2a45f5;line-height:1.15}
+#stD .sttiles span{font-size:12.5px;color:#5a6678;font-weight:600}
+#stD h3{font-size:15px;margin:6px 0 8px}#stD h3 small{font-weight:600;color:#5a6678}
+#stD .stchart{display:flex;align-items:flex-end;gap:4px;height:170px;padding:0 2px 0;border-bottom:1.5px solid #dde2ef;margin-bottom:26px}
+#stD .stb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative;min-width:0}
+#stD .stb i{display:block;width:100%;max-width:38px;background:#9fb0ff;border-radius:6px 6px 0 0}
+#stD .stb.pk i{background:#2a45f5}
+#stD .stv{font-size:11px;font-weight:700;color:#5a6678;margin-bottom:3px;white-space:nowrap}
+#stD .sth{position:absolute;bottom:-20px;font-size:11.5px;color:#5a6678;font-weight:600}
+#stD .wk{height:120px}
+#stD .stempty{background:#f3f5fb;border-radius:12px;padding:16px;color:#5a6678}
+#stD .stnote{font-size:12.5px;color:#5a6678;margin:4px 0 10px}
+#stD .stbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#stD .stbtns button{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid #cfd5e6;background:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:#1a2233}
+@media(max-width:560px){#stD .sttiles{grid-template-columns:repeat(2,minmax(0,1fr))}#stD{padding:16px}#stD .stv{font-size:9.5px}#stD .sth{font-size:10px}#stD .stchart{gap:2px}}
+
 .pstat{display:none!important}
 #start h1{position:relative;--fs:clamp(48px,9vw,96px);font-size:var(--fs)}
 #start h1 .wt{display:inline;white-space:nowrap}
