@@ -524,7 +524,12 @@ function pub(){const o=compact();o.t=S.t;o.sa=Date.now();pubLast=Date.now();
     if(r.ok)setLive(true,'Live-Verbindung aktiv: Die Handys bekommen Updates. (Zuletzt gesendet '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr)');
     else if(r.status===429)setLive(false,'Die Handys bekommen gerade keine Updates: Das kostenlose Limit für Nachrichten ist erreicht. Wann es wieder frei ist, steht darunter.');
     else setLive(false,'Die Handys bekommen gerade keine Updates (Fehler '+r.status+'). Neuer Versuch in ein paar Minuten.')})
-  .catch(()=>{limitHit=true;setLive(false,'Die Handys bekommen gerade keine Updates: Der Live-Dienst ist nicht erreichbar (vermutlich Tageslimit oder keine Internetverbindung). Neuer Versuch in ein paar Minuten.')})}
+  .catch(()=>{ // Antwort blockiert: trotzdem ohne Antwort senden und danach prüfen, ob die Liste angekommen ist
+    fetch(NT+TOPIC,{method:'POST',body:JSON.stringify(o),mode:'no-cors'}).catch(()=>{}).then(()=>new Promise(r=>setTimeout(r,1500)))
+    .then(()=>fetch(NT+TOPIC+'/json?poll=1&since=2m')).then(r=>r.text()).then(t=>{
+      if(t.includes(String(o.sa))){limitHit=false;setLive(true,'Live-Verbindung aktiv: Die Handys bekommen Updates. (Zuletzt gesendet '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr)')}
+      else throw 0})
+    .catch(()=>{limitHit=true;setLive(false,'Die Handys bekommen gerade keine Updates: Der Live-Dienst nimmt gerade keine Nachrichten an. Neuer Versuch in ein paar Minuten.')})})}
 // Freie Nachrichten abfragen: ntfy.sh meldet für diesen Internetanschluss, wie viele noch übrig sind
 let quotaT=null;
 function quota(){clearTimeout(quotaT);quotaT=setTimeout(()=>{fetch(NT+'v1/account').then(r=>r.json()).then(j=>{const st=j.stats||{},lim=j.limits||{};
@@ -541,10 +546,12 @@ async function netTest(){const out=$('#netOut');out.hidden=false;const L=[];cons
   await step('Testnachricht senden',async()=>{const r=await fetch(NT+'waitimo-test-'+Math.random().toString(36).slice(2,8),{method:'POST',body:'test'});return r.ok?'ok':'✗ Status '+r.status});
   const body=JSON.stringify(Object.assign(compact(),{t:S.t,sa:Date.now()}));
   await step('Liste an die Handys senden ('+body.length+' Zeichen)',async()=>{const r=await fetch(NT+TOPIC,{method:'POST',body});if(r.ok){limitHit=false;setLive(true,'Live-Verbindung aktiv: Die Handys bekommen Updates.')}return r.ok?'ok':'✗ Status '+r.status});
+  await step('Senden ohne Antwort-Prüfung',async()=>{const id='nc'+Date.now();await fetch(NT+TOPIC,{method:'POST',body:JSON.stringify(Object.assign(compact(),{t:S.t,sa:Date.now(),x_:id})),mode:'no-cors'});await new Promise(r=>setTimeout(r,1500));const t=await (await fetch(NT+TOPIC+'/json?poll=1&since=2m')).text();if(t.includes(id)){limitHit=false;setLive(true,'Live-Verbindung aktiv: Die Handys bekommen Updates.');return 'ok, ist angekommen'}return '✗ nicht angekommen'});
   await step('Handy-Sicht (Liste abrufen)',async()=>{const r=await fetch(NT+TOPIC+'/json?poll=1&since=12h');const t=await r.text();return r.ok?(t.trim()?t.trim().split('\n').length+' Nachricht(en) gefunden':'✗ keine Nachricht gefunden'):'✗ Status '+r.status})}
 function sendAct(o){fetch(NT+TOPIC+'-a',{method:'POST',body:JSON.stringify(o)}).catch(()=>{})}
 function listen(topic,fn){try{const es=new EventSource(NT+topic+'/sse');es.onmessage=e=>{try{const j=JSON.parse(e.data);if(j.event==='message'&&j.message)fn(JSON.parse(j.message))}catch(x){}};return es}catch(e){}}
 function praxisLive(){
+  listen(TOPIC,()=>{});
   {const b=$('#netTest');if(b)b.onclick=netTest}
   listen(TOPIC+'-a',o=>{
     if(o.a==='hello'){if(Date.now()-pubLast>15000)pub();return}
