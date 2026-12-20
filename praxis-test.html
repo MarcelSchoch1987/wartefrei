@@ -253,6 +253,7 @@ ol#q{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 #q .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;margin-left:6px;background:var(--soft);color:var(--mut)}
 #q .tag.here{background:light-dark(#dff5ea,#123326);color:var(--ok)}
 #q .tag.notified{background:light-dark(#ffe7e1,#3a1d17);color:var(--coral)}
+#q .tag.time{background:light-dark(#e8ecff,#1f2756);color:var(--blue)}
 #q .tag.late{background:var(--coral);color:#fff}
 #q .tag.more{background:light-dark(#fff2c2,#3a3210);color:light-dark(#7a5a00,#f1d46a)}
 #q .acts{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
@@ -312,7 +313,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
       <label>Buchstabe vor der Nummer (leer = keiner)<input id="cPre" maxlength="3" autocomplete="off"></label>
       <label>Nächste Nummer, die vergeben wird<input id="cSeq" type="number" min="1" max="9999" inputmode="numeric"></label>
       <div class="seg" role="group" aria-labelledby="comeL"><span id="comeL">Zeit zum Kommen nach Benachrichtigung</span><div id="cCome"><button type="button" data-m="5" aria-pressed="false">5 Min.</button><button type="button" data-m="10" aria-pressed="false">10 Min.</button><button type="button" data-m="15" aria-pressed="false">15 Min.</button><button type="button" data-m="20" aria-pressed="false">20 Min.</button><button type="button" data-m="30" aria-pressed="false">30 Min.</button></div></div>
-      <label>Benachrichtigen, wenn noch so viele davor sind<select id="cAhead"><option value="0">0 (sofort dran)</option><option value="1">1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option></select></label>
+      <label>Nachricht etwas früher schicken (Puffer)<select id="cAhead"><option value="0">kein Puffer</option><option value="2">2 Min. früher</option><option value="5">5 Min. früher</option><option value="10">10 Min. früher</option></select></label>
       <label>Feste Pause (z. B. Mittag) von<input id="cLunchFrom" type="time"></label>
       <label>Feste Pause bis<input id="cLunchTo" type="time"></label>
       <label>Durchschnittliche Dauer pro Person (Min.)<input id="cAvg" type="number" min="1" max="120" inputmode="numeric"></label>
@@ -451,6 +452,13 @@ const isAmt=()=>S.cfg.kind==='amt';
 const nDesks=()=>Math.max(0,Math.min(20,S.cfg.desks??3));
 const deskMode=()=>isAmt()&&nDesks()>0;   // Amt mit 0 Schaltern = normale Anmeldung wie in der Praxis
 const called=()=>[S.cur,...Object.values(S.desks||{})].filter(Boolean);
+// Geschätzte Minuten, bis Platz i dran ist: Leute davor × Dauer (verteilt auf Schalter) + Restzeit der Person, die gerade dran ist
+const slots=()=>S.cfg.kind==='amt'&&(S.cfg.desks??3)>0?(S.cfg.desks??3):1;
+function estMin(i){const A=S.cfg.avg,sl=slots(),act=called();let rem=0;
+  if(act.length>=sl)rem=Math.min(...act.map(c=>c.t?Math.max(0,A-(S.t-c.t)/MIN):A));
+  return Math.max(0,Math.ceil(i*A/sl+rem))}
+// Wer schon vor Ort wartet (Zettel oder „ist da“), darf nie von später Kommenden überholt werden
+const minPos=()=>{let k=0;S.list.forEach((q,j)=>{if(q.nophone||q.status==='here')k=j+1});return k};
 const dest=()=>S.cfg.dest||K().dest;
 function sample(t){return{ // Start: leere Liste, Einstellungen wie gewohnt
   seq:0,nextId:1,t,speed:1,view:0,
@@ -471,7 +479,7 @@ function check(){
   if(paused())return;
   S.list.forEach((p,i)=>{
     if(p.nophone)return;
-    if(p.status==='wait'&&(p.ready?S.t>=p.ready-S.cfg.come*MIN:i<=S.cfg.ahead)){p.status='notified';p.notifiedAt=S.t;p.extra=0;if(find(S.view)<0&&!(S.timedOut||[]).includes(S.view))S.view=p.id;if(p.id===S.view)showPush(p)}
+    if(p.status==='wait'&&(estMin(i)<=S.cfg.come+(S.cfg.buf??2)&&(!p.ready||S.t>=p.ready-S.cfg.come*MIN))){p.status='notified';p.notifiedAt=S.t;p.extra=0;if(find(S.view)<0&&!(S.timedOut||[]).includes(S.view))S.view=p.id;if(p.id===S.view)showPush(p)}
     if(p.status==='notified'&&S.t>dl(p))p.status='late';
   });
   // Wer mit Handy zu spät ist, verliert seine Nummer und muss sich neu anmelden
@@ -496,7 +504,8 @@ function qrMarkup(text){if(qrCache[text])return qrCache[text];if(!window.qrcode)
 function row(p,i){
   const n=S.list.length;
   let tag=`<span class="tag ${p.status}">${LBL[p.status]}${p.status==='notified'?' · noch '+mmss(dl(p)-S.t):''}</span>`;
-  if(p.ready&&p.status==='wait'&&p.rk!=='ext')tag+=`<span class="tag">${hhmm(p.ready)} Uhr</span>`;
+  if(p.status==='wait'||p.status==='here'){const at=Math.max(S.t+estMin(i)*MIN+pauseRem()*MIN,p.ready&&p.status==='wait'?p.ready:0);tag+=`<span class="tag time">dran ca. ${hhmm(at)} Uhr</span>`}
+  else if(p.status==='notified'||p.status==='late')tag+=`<span class="tag time">dran ca. ${hhmm(Math.max(dl(p),S.t+estMin(i)*MIN))} Uhr</span>`;
   if(p.nophone)tag+='<span class="tag">ohne Handy · Zettel</span>';
   if(p.ext)tag+=`<span class="tag more">verlängert ${p.ext}×</span>`;
   if(p.more&&p.status!=='here')tag+='<span class="tag more">bittet um mehr Zeit</span>';
@@ -544,7 +553,7 @@ const qrCodeOf=sl=>1000+sl*7919%9000;
 const ST={wait:'w',notified:'n',here:'h',late:'l'},TS={w:'wait',n:'notified',h:'here',l:'late'};
 function compact(){const c=S.cfg;return{v:1,n:c.name,k:c.kind,d:c.dest,c:c.come,a:c.avg,q:c.qr,sp:S.speed,p:S.pause?S.pause.until:0,
   to:(S.timedOut||[]).slice(-30),
-  cur:called().map(x=>({i:x.id,n:x.no,d:x.dest||''})),
+  cur:called().map(x=>({i:x.id,n:x.no,d:x.dest||'',t:x.t||0})),
   l:S.list.slice(0,40).map(p=>({i:p.id,n:p.no,s:ST[p.status],j:p.joined,na:p.notifiedAt||0,x:p.extra||0,r:p.ready||0,m:p.more?1:0,e:p.ext||0,k:p.rk==='ext'?1:0,dl:p.delay||0,h:p.nophone?1:0,c:p.cid||''}))}}
 let lastPub='',pubT=null;
 function maybePub(){if(PAT)return;const k=JSON.stringify(compact());if(k===lastPub)return;lastPub=k;clearTimeout(pubT);pubT=setTimeout(pub,700)}
@@ -668,7 +677,7 @@ function renderPhone(){
       :`<div class="tk"><small>Noch keine Wartenummer</small><div class="ahead" style="margin:6px 0">Ihre Nummer bekommen Sie am Tresen</div><small>Sobald die Praxis Sie eingetragen hat, sehen Sie hier Ihren Platz.</small></div>`;
   }else{
     const dots=Array.from({length:Math.min(i,10)},()=>'<i></i>').join('')+'<i class="me"></i>';
-    let tk=`<div class="tk"><small>Ihre Nummer</small><div class="big">${esc(p.no)}</div><div class="ahead">${i===0?'Sie sind als Nächstes dran':'Noch '+i+(i===1?' Person':' Personen')+' vor Ihnen'}</div><div class="dots" aria-hidden="true">${dots}</div><small>${p.ready&&p.status==='wait'&&p.rk==='ext'?'ca. '+Math.max(1,Math.ceil((p.ready-S.t)/MIN)+pauseRem())+' Min. Wartezeit':p.ready&&p.status==='wait'?'dran ca. um '+hhmm(p.ready)+' (noch '+Math.max(1,Math.ceil((p.ready-S.t)/MIN))+' Min.)':i===0&&!(p.status==='notified'&&p.extra)?'gleich geht es los':'ca. '+(i*S.cfg.avg+pauseRem()+(p.status==='notified'?(p.extra||0):0))+' Min. Wartezeit'}</small></div>`;
+    let tk=`<div class="tk"><small>Ihre Nummer</small><div class="big">${esc(p.no)}</div><div class="ahead">${i===0?'Sie sind als Nächstes dran':'Noch '+i+(i===1?' Person':' Personen')+' vor Ihnen'}</div><div class="dots" aria-hidden="true">${dots}</div><small>${p.ready&&p.status==='wait'&&p.rk==='ext'?'ca. '+Math.max(1,Math.ceil((p.ready-S.t)/MIN)+pauseRem())+' Min. Wartezeit':p.ready&&p.status==='wait'?'dran ca. um '+hhmm(p.ready)+' (noch '+Math.max(1,Math.ceil((p.ready-S.t)/MIN))+' Min.)':i===0&&!(p.status==='notified'&&p.extra)?'gleich geht es los':'ca. '+Math.max(1,estMin(i)+pauseRem()+(p.status==='notified'?(p.extra||0):0))+' Min. Wartezeit'}</small></div>`;
     if(paused())tk=`<div class="alert" style="background:#ffb020;color:#1a1300"><h3>Kurze Pause</h3><div>Es geht um ${hhmm(S.pause.until)} Uhr weiter. Ihre Nummer bleibt reserviert.</div></div>`+tk;
     if(p.delay&&p.status==='wait')tk+=`<p class="tip" style="color:var(--coral);font-weight:600">Es dauert leider ${p.delay} Minuten länger.</p>`;
     if(p.status==='notified'){
@@ -724,7 +733,7 @@ function act(a,id){
     p.ext=(p.ext||0)+1;p.more=false;S.list.splice(i,1);
     if(p.status==='notified'){p.extra=(p.extra||0)+10;S.list.splice(Math.min(S.list.length,i+Math.max(1,Math.ceil(10/S.cfg.avg))),0,p)}
     else{if(p.ready)p.ready+=10*MIN;else{p.ready=S.t+(i*S.cfg.avg+10)*MIN;p.rk='ext'}
-      const exp=(q,j)=>q.ready??S.t+j*S.cfg.avg*MIN;let at=S.list.findIndex((q,j)=>exp(q,j)>p.ready);if(at<0)at=S.list.length;S.list.splice(at,0,p)}}
+      const exp=(q,j)=>q.ready??S.t+j*S.cfg.avg*MIN;let at=S.list.findIndex((q,j)=>exp(q,j)>p.ready);if(at<0)at=S.list.length;at=Math.max(at,minPos());S.list.splice(at,0,p)}}
   else if(a==='less'){ // Verlängerung zurücknehmen: jederzeit, genau an den alten Platz
     if(!(p.ext>0)||!['wait','notified'].includes(p.status)||!(p.hist&&p.hist.length)){render();return}
     const o=p.hist.pop();p.ext--;
@@ -738,7 +747,7 @@ function start(d){
   S=d&&d.list?d:(load()||sample(Date.now()));
   S.speed=1;S.t=Date.now();   // beim Öffnen immer mit der echten Uhrzeit weitermachen
   window.claude?.hot?.snapshot?.(()=>S);
-  const c=S.cfg;$('#cLunchFrom').value=c.lunchFrom||'12:00';$('#cLunchTo').value=c.lunchTo||'14:00';$('#cName').value=c.name;setCome();$('#cAhead').value=c.ahead;$('#cAvg').value=c.avg;$('#cSpeed').value=S.speed;$('#cPre').value=c.pre??'A';$('#cKind').value=c.kind||'arzt';$('#cDesks').value=c.desks??3;$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;
+  const c=S.cfg;$('#cLunchFrom').value=c.lunchFrom||'12:00';$('#cLunchTo').value=c.lunchTo||'14:00';$('#cName').value=c.name;setCome();$('#cAhead').value=String(c.buf??2);$('#cAvg').value=c.avg;$('#cSpeed').value=S.speed;$('#cPre').value=c.pre??'A';$('#cKind').value=c.kind||'arzt';$('#cDesks').value=c.desks??3;$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;
   check();render();
   let lastReal=Date.now();
   setInterval(()=>{const n=Date.now();S.t+=(n-lastReal)*S.speed;lastReal=n;if(S.speed===1&&S.t<n)S.t=n;check();render()},1000);
@@ -749,7 +758,7 @@ function callNext(desk){
   // Wer eine Fertig-Zeit hat, die noch nicht erreicht ist, wird übersprungen
   let k=S.list.findIndex(q=>!(q.ready&&q.status==='wait'&&S.t<q.ready));if(k<0)k=0;
   const p=S.list.splice(k,1)[0];S.served.push(mins(S.t-p.joined));
-  const c={id:p.id,no:p.no,name:p.name};if(desk){c.desk=desk;c.dest='zu Schalter '+desk;(S.desks=S.desks||{})[desk]=c}
+  const c={id:p.id,no:p.no,name:p.name,t:S.t};if(desk){c.desk=desk;c.dest='zu Schalter '+desk;(S.desks=S.desks||{})[desk]=c}
   S.cur=c;(S.calls=S.calls||[]).push({no:p.no,t:S.t,desk:desk||undefined});gong();
 }
 // Kleines X: aufgerufene Person ist fertig und wird entfernt
@@ -770,7 +779,7 @@ document.querySelector('.addt').addEventListener('click',e=>{const b=e.target.cl
 $('#addF').addEventListener('submit',e=>{e.preventDefault();const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(n.value);   // ohne Namen erlaubt: dann nur Nummer
   if(addM){p.ready=S.t+addM*MIN;S.list.pop();
     const exp=(q,i)=>q.ready??S.t+i*S.cfg.avg*MIN;
-    let at=S.list.findIndex((q,i)=>exp(q,i)>p.ready);if(at<0)at=S.list.length;S.list.splice(at,0,p)}
+    let at=S.list.findIndex((q,i)=>exp(q,i)>p.ready);if(at<0)at=S.list.length;at=Math.max(at,minPos());S.list.splice(at,0,p)}
   else{ // ohne feste Zeit: vor alle, die erst später fertig sind
     S.list.pop();let at=S.list.findIndex((q,i)=>q.ready&&q.status==='wait'&&q.ready>S.t+i*S.cfg.avg*MIN);if(at<0)at=S.list.length;S.list.splice(at,0,p)}
   if(x.checked){p.nophone=true;p.status='here'}else S.view=p.id;n.value='';x.checked=false;setAddM(0);check();render()});
@@ -857,7 +866,7 @@ $('#q').addEventListener('keydown',e=>{if(e.target.id!=='noIn')return;if(e.key==
 $('#q').addEventListener('focusout',e=>{if(e.target.id==='noIn')setTimeout(()=>{if(document.activeElement?.id!=='noIn')endEd(true,true)},0)});
 function setCome(){document.querySelectorAll('#cCome button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.cfg.come))}
 $('#cCome').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cfg.come=+b.dataset.m;setCome();check();render()});
-$('#cAhead').addEventListener('change',e=>{S.cfg.ahead=+e.target.value;check();render()});
+$('#cAhead').addEventListener('change',e=>{S.cfg.buf=+e.target.value;check();render()});
 $('#cAvg').addEventListener('input',e=>{const v=+e.target.value;if(v>0){S.cfg.avg=v;render()}});
 $('#cSpeed').addEventListener('change',e=>{S.speed=+e.target.value;render()});
 
@@ -873,7 +882,7 @@ function patStart(){
   const apply=o=>{if(!o||o.v!==1)return;snapS=o;
     S.cfg={name:o.n,kind:o.k,dest:o.d,come:o.c,avg:o.a,qr:o.q,ahead:1};S.timedOut=o.to||[];S.speed=o.sp||1;S.pause=o.p?{until:o.p}:null;
     S.list=o.l.map(x=>({id:x.i,no:x.n,name:'',status:TS[x.s],joined:x.j,notifiedAt:x.na||undefined,extra:x.x,ready:x.r||undefined,more:!!x.m,ext:x.e||0,rk:x.k?'ext':undefined,delay:x.dl,nophone:!!x.h,cid:x.c}));
-    const cc=o.cur.map(x=>({id:x.i,no:x.n,name:'',dest:x.d}));S.cur=cc[0]||null;S.desks={};cc.slice(1).forEach((x,k)=>S.desks[k+1]=x);
+    const cc=o.cur.map(x=>({id:x.i,no:x.n,name:'',dest:x.d,t:x.t||undefined}));S.cur=cc[0]||null;S.desks={};cc.slice(1).forEach((x,k)=>S.desks[k+1]=x);
     if(myCid){const me=S.list.find(p=>p.cid===myCid);if(me){S.view=me.id;try{localStorage.setItem('wf-id-'+TOPIC,me.id)}catch(e){}}}
     if(S.view&&!HP.get('id')){}tick()};
   const tick=()=>{if(!snapS)return;S.t=snapS.t+(Date.now()-snapS.sa)*(snapS.sp||1);
