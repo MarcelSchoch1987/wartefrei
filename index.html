@@ -540,6 +540,7 @@ function renderPraxis(){
   $('#pname').textContent=S.cfg.name;$('#lHere').textContent=K().here;$('#lNow').textContent=K().now;
   $('#sWait').textContent=S.list.length;
   $('#sHere').textContent=S.list.filter(p=>p.status==='here').length;
+  {const dy=new Date(S.t).toDateString();if(S.day!==dy){if(S.day){S.list.forEach(p=>{if(p.pin)try{fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{})}catch(e){}});S.list=[];S.cur=null;S.desks={};S.calls=[];S.served=[];S.seq=0;S.pause=null}S.day=dy;save()}} // neuer Tag (0 Uhr): Liste leeren, Ø-Wartezeit von vorne, Nummern wieder ab 1
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
   document.body.classList.toggle('amt',deskMode());$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt();
   if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d];return `<div><span>Schalter ${d}</span>${c?`<p class="nmrow"><strong>${esc(c.no)} · ${esc(c.name)}</strong><button type="button" class="xbtn" data-x="${d}" aria-label="Schalter ${d} freigeben" title="Fertig – Schalter freigeben">×</button></p>`:'<strong>frei</strong>'}<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button></div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
