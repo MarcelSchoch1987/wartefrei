@@ -370,7 +370,7 @@ aside{position:sticky;top:16px}
 .app input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);width:100%}
 .tip{font-size:14px;color:var(--mut);text-align:center}
 </style>
-<div id="pq" class="pq" hidden><div class="pqin" role="dialog" aria-modal="true" aria-labelledby="pqH"><h3 id="pqH">Handy-QR</h3><p id="pqT"></p><svg id="pqS" viewBox="0 0 10 10" aria-label="QR-Code"></svg><button type="button" id="pqX">Schließen</button></div></div>
+<div id="pq" class="pq" hidden><div class="pqin" role="dialog" aria-modal="true" aria-labelledby="pqH"><h3 id="pqH">Handy-QR</h3><p id="pqT"></p><svg id="pqS" viewBox="0 0 10 10" aria-label="QR-Code"></svg><div class="pqcode" id="pqC" hidden><span>Kein QR-Scanner? Einfach auf <b>waitimo.de/code</b> diesen Code eingeben:</span><strong id="pqCode"></strong></div><button type="button" id="pqX">Schließen</button></div></div>
 <style>.pq{position:fixed;inset:0;background:rgba(10,14,30,.6);display:flex;align-items:center;justify-content:center;z-index:80;padding:16px}.pq[hidden]{display:none}
 .pqin{background:var(--card);border-radius:22px;padding:22px;max-width:360px;width:100%;display:grid;gap:10px;text-align:center}.pqin h3{font-size:24px;font-weight:800}.pqin p{margin:0;color:var(--mut)}
 .pqin svg{width:100%;max-width:260px;margin:auto;background:#fff;border-radius:12px}
@@ -461,7 +461,9 @@ function estMin(i){const A=S.cfg.avg,sl=slots();
   let st=S.t;for(let k=0;k<=i&&k<S.list.length;k++){const q=S.list[k];
     const av=(q.status==='notified'||q.status==='late')?dl(q):(q.status==='wait'&&q.ready?q.ready:S.t);
     f.sort((a,b)=>a-b);st=Math.max(f[0],av);f[0]=st+A*MIN}
-  return Math.max(0,Math.ceil((st-S.t)/MIN))}
+  // Imbiss/Restaurant: Kunde ist erst dran, wenn seine Bestellung fertig ist (Zubereitungszeit einrechnen)
+  const prep=['imbiss','restaurant'].includes(S.cfg.kind)?A:0;
+  return Math.max(0,Math.ceil((st-S.t)/MIN+prep))}
 // Wer schon vor Ort wartet (Zettel oder „ist da“), darf nie von später Kommenden überholt werden
 const minPos=()=>{let k=0;S.list.forEach((q,j)=>{if(q.nophone||q.status==='here')k=j+1});return k};
 const dest=()=>S.cfg.dest||K().dest;
@@ -728,7 +730,7 @@ function act(a,id){if(a==='print'){printTicket(id);return}
   snap();
   if(a==='here'){p.status='here';p.more=false}
   else if(a==='notify'){p.status='notified';p.notifiedAt=S.t;p.extra=0;S.view=p.id;showPush(p)}
-  else if(a==='remove'){S.list.splice(i,1)}
+  else if(a==='remove'){dropPin(p);S.list.splice(i,1)}
   else if(a==='up'&&i>0){S.list.splice(i,1);S.list.splice(i-1,0,p)}
   else if(a==='down'){S.list.splice(i,1);S.list.splice(i+1,0,p)}
   else if(a==='back'){S.list.splice(i,1);p.status=p.nophone?'here':'wait';p.extra=0;delete p.ready;p.more=false;delete p.notifiedAt;S.list.splice(Math.min(S.list.length,i+3),0,p)}
@@ -798,7 +800,15 @@ $('#addF').addEventListener('submit',e=>{e.preventDefault();const n=$('#addName'
   if(x.checked){p.nophone=true;p.status='here'}else S.view=p.id;n.value='';x.checked=false;setAddM(0);check();render()});
 $('#view').addEventListener('change',e=>{S.view=+e.target.value;render()});
 function showPQ(p){$('#pqH').textContent='Handy-QR für '+p.no;$('#pqT').textContent=p.name+' scannt diesen Code und sieht dann seinen Platz live auf dem eigenen Handy.';
-  if(!qrSvgOf(BASE+'#h='+TOPIC+'&id='+p.id,$('#pqS')))$('#pqT').textContent='QR-Code konnte hier nicht erzeugt werden.';$('#pq').hidden=false;$('#pqX').focus()}
+  if(!qrSvgOf(BASE+'#h='+TOPIC+'&id='+p.id,$('#pqS')))$('#pqT').textContent='QR-Code konnte hier nicht erzeugt werden.';$('#pq').hidden=false;$('#pqX').focus();
+  $('#pqC').hidden=false;$('#pqCode').textContent='…';ensurePin(p).then(c=>{if(c)$('#pqCode').textContent=c.slice(0,3)+' '+c.slice(3);else $('#pqC').hidden=true})}
+// Kunden-Code: 6 Ziffern, verweisen 12 Std. lang auf die Handy-Ansicht dieser Person
+async function ensurePin(p){if(p.pin&&p.pinx>Date.now())return p.pin;
+  for(let k=0;k<6;k++){const c=String(Math.floor(100000+Math.random()*900000));
+    try{const v=await(await fetch(DB+'wartefrei-p'+c+'/s.json')).json();if(v){let o=null;try{o=JSON.parse(v)}catch(e){}if(o&&o.x>Date.now())continue}
+      const x=Date.now()+12*3600e3;const w=await putJ('wartefrei-p'+c+'/s',JSON.stringify({h:TOPIC,id:p.id,x}));if(!w.ok)return null;
+      p.pin=c;p.pinx=x;save();return c}catch(e){return null}}return null}
+const dropPin=p=>{if(p&&p.pin){fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{});delete p.pin}};
 $('#pqX').addEventListener('click',()=>{$('#pq').hidden=true});$('#pq').addEventListener('click',e=>{if(e.target.id==='pq')$('#pq').hidden=true});
 $('#app').addEventListener('click',e=>{
   const b=e.target.closest('button[data-p]');if(!b)return;const a=b.dataset.p;
@@ -919,6 +929,16 @@ else{if(h&&h.ready)h.ready(d=>{start(d);praxisLive()});else{start(h?.data??{});p
 </script>
 <style>.pstat{position:absolute;top:106px;right:max(5vw,16px);z-index:3;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;background:#d62839;color:#fff;border-radius:14px;padding:8px 14px;box-shadow:0 8px 20px -8px rgba(0,0,0,.45);max-width:260px}.pstat b{font-size:14px;font-weight:800}.pstat small{grid-column:2;font-size:12px;opacity:.92;line-height:1.3}.pdot{grid-row:1/span 2;width:10px;height:10px;border-radius:50%;background:#fff;animation:pdotP 2.4s ease-in-out infinite}@keyframes pdotP{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.65);opacity:1}50%{box-shadow:0 0 0 7px rgba(255,255,255,0);opacity:.55}}@media(prefers-reduced-motion:reduce){.pdot{animation:none;box-shadow:0 0 0 4px rgba(255,255,255,.3)}}@media(max-width:700px){.pstat{position:static;margin:12px 0 0 auto;width:max-content}}</style><div id="ticket" aria-hidden="true"></div>
 <style id="ticketCss">
+.codein{margin:20px auto 4px;max-width:440px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:14px 16px 10px;text-align:left}
+.codein label{display:block;font-weight:800;font-size:16px;margin-bottom:8px}
+.codein div{display:flex;gap:8px}
+.codein input{flex:1;min-width:0;font:inherit;font-size:24px;font-weight:800;letter-spacing:.12em;text-align:center;padding:10px 12px;border-radius:12px;border:0;background:#fff;color:#12151c}
+.codein button{font:inherit;font-weight:800;font-size:17px;padding:0 20px;border-radius:12px;border:0;background:#fff;color:var(--blue);cursor:pointer}
+.codein p{min-height:1.2em;margin:6px 0 0;font-size:14px;font-weight:600}
+.pqcode{display:grid;gap:4px;background:light-dark(#f1f3fa,#1b2133);border-radius:14px;padding:12px}
+.pqcode span{font-size:14px;color:var(--mut)}
+.pqcode strong{font-size:34px;font-weight:900;letter-spacing:.08em;color:var(--blue)}
+
 .xbtn{position:relative;font-size:0!important}
 .xbtn::before,.xbtn::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;border-radius:1px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
 .xbtn::after{transform:translate(-50%,-50%) rotate(-45deg)}
