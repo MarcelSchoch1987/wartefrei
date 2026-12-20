@@ -334,7 +334,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
   <div id="desks" aria-label="Schalter"></div>
   <ol id="q"></ol>
   <div class="qr"><svg id="qrSvg" viewBox="0 0 25 25" aria-label="QR-Code am Tresen" role="img"></svg>
-    <div><h3>QR-Code am Tresen</h3><p id="qrTxt"></p><div class="seg qseg" role="group" aria-label="Wie oft wechselt der Code"><span>Code wechselt</span><div id="qrMode"><button type="button" data-q="2m">alle 2 Min.</button><button type="button" data-q="day">täglich</button><button type="button" data-q="fix">nie</button></div></div><span id="qrCode"></span>
+    <div><h3>QR-Code am Tresen</h3><p id="qrTxt"></p><div class="seg qseg" role="group" aria-label="Wie oft wechselt der Code"><span>Code wechselt</span><div id="qrMode"><button type="button" data-q="5m">alle 5 Min.</button><button type="button" data-q="day">täglich</button><button type="button" data-q="fix">nie</button></div></div><span id="qrCode"></span>
     <button type="button" id="qrTog" aria-pressed="true">Nummer ziehen per QR: an</button></div></div>
   <p class="note">Personen, die zu spät kommen: Mit Handy verfällt die Nummer nach Ablauf der Zeit automatisch; Leute mit Zettel kann die Praxis mit den Pfeilen verschieben, verlängern oder entfernen.</p>
 </section>
@@ -457,7 +457,8 @@ const slots=()=>S.cfg.kind==='amt'&&(S.cfg.desks??3)>0?(S.cfg.desks??3):1;
 function estMin(i){const A=S.cfg.avg,sl=slots();
   // Ablauf durchrechnen: jeder Schalter wird frei, wenn der aktuelle Kunde fertig ist (frei = jetzt);
   // jede Person der Reihe nach an den nächsten freien Schalter, aber nicht bevor sie da sein kann.
-  const f=called().map(c=>S.t+(c.t?Math.max(0,A-(S.t-c.t)/MIN):A)*MIN);while(f.length<sl)f.push(S.t);f.sort((a,b)=>a-b);f.length=sl;
+  const f=called().map(c=>{if(c&&!c.t)c.t=S.t; // ohne Startzeit (z. B. aus älterer Version): ab jetzt zählen, damit die Zeiten nicht wandern
+    return S.t+Math.max(0,A-(S.t-c.t)/MIN)*MIN});while(f.length<sl)f.push(S.t);f.sort((a,b)=>a-b);f.length=sl;
   let st=S.t;for(let k=0;k<=i&&k<S.list.length;k++){const q=S.list[k];
     const av=(q.status==='notified'||q.status==='late')?dl(q):(q.status==='wait'&&q.ready?q.ready:S.t);
     f.sort((a,b)=>a-b);st=Math.max(f[0],av);f[0]=st+A*MIN}
@@ -611,8 +612,8 @@ function praxisLive(){
   const onAct=o=>{if(!o||Date.now()-(o.ts||0)>120000)return;
     if(o.a==='hello'){if(Date.now()-pubLast>15000)pub();return}
     if(o.a==='join'){if(S.cfg.qr===false||paused())return;
-      const cur=qrSlot(S.t),ok=[qrCodeOf(cur),qrCodeOf(cur-1)].includes(+o.q);if(!ok||!o.cid||S.list.some(p=>p.cid===o.cid)||called().some(c=>c&&c.cid===o.cid))return; // ein Handy = eine Nummer, auch während es gerade dran ist
-      snap();const nm=String(o.nm||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,40);const p=addPerson(nm||'per QR-Code');p.cid=String(o.cid).slice(0,20);check();render();return}
+      const jq=String(o.q||''),ok=!!jq&&(jq===S.cfg.jc||(jq===S.cfg.jp&&S.t<(S.cfg.jpx||0)));if(!ok||!o.cid||S.list.some(p=>p.cid===o.cid)||called().some(c=>c&&c.cid===o.cid))return; // ein Handy = eine Nummer, auch während es gerade dran ist
+      snap();const nm=String(o.nm||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,40);const p=addPerson(nm||'per QR-Code');p.cid=String(o.cid).slice(0,20);if(jq===S.cfg.jp)S.cfg.jp=null;if(JMODE()==='5m'&&jq===S.cfg.jc)newJ('use');check();render();return}
     const i=S.list.findIndex(p=>p.id===+o.id);if(i<0)return;
     if(o.a==='leave'){snap();S.list.splice(i,1);check();render()}
     else if(o.a==='here'||o.a==='more'||o.a==='less')act(o.a,+o.id);
@@ -630,16 +631,28 @@ function qrSvgOf(text,el){if(!window.qrcode){el.innerHTML='';return false}const 
   let c='';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c+=`<rect x="${k}" y="${r}" width="1.02" height="1.02" fill="#111"/>`;
   el.setAttribute('viewBox',`-2 -2 ${n+4} ${n+4}`);el.innerHTML=c;return true}
 let qrKey=null;
+// Tresen-Code: 6 zufällige Ziffern. Modus „5 Min.“: wechselt alle 5 Minuten und nach jeder gezogenen Nummer.
+const JMODE=()=>{const m=S.cfg.qrMode||'5m';return m==='2m'?'5m':m};
+function jEnd(m){const d=new Date(S.t);if(m==='day'){d.setHours(24,0,0,0);return +d}if(m==='fix')return S.t+365*864e5;return S.t+5*60000}
+let jBusy=false;
+async function newJ(why){if(jBusy)return;jBusy=true;const m=JMODE(),old=S.cfg.jc,end=jEnd(m);let c=null;
+  for(let k=0;k<6&&!c;k++){const t=String(Math.floor(100000+Math.random()*900000));
+    try{const v=await(await fetch(DB+'wartefrei-p'+t+'/s.json')).json();if(v){let o=null;try{o=JSON.parse(v)}catch(e){}if(o&&o.x>Date.now())continue}
+      await putJ('wartefrei-p'+t+'/s',JSON.stringify({h:TOPIC,q:t,x:Date.now()+(end-S.t)+60000}))}catch(e){}
+    c=t}
+  if(old&&old!==c){if(why==='time'&&m==='5m'){S.cfg.jp=old;S.cfg.jpx=S.t+60000}else{S.cfg.jp=null;fetch(DB+'wartefrei-p'+old+'.json',{method:'DELETE'}).catch(()=>{})}}
+  S.cfg.jc=c;S.cfg.jx=end;S.cfg.jm=m;save();jBusy=false;render()}
 function renderQr(){
-  const on=S.cfg.qr!==false,mode=S.cfg.qrMode||'2m',d=new Date(S.t);
-  const slot=mode==='fix'?7:mode==='day'?d.getFullYear()*400+d.getMonth()*32+d.getDate():Math.floor(S.t/120000);
+  const on=S.cfg.qr!==false,mode=JMODE();
+  if(on&&(!S.cfg.jc||S.cfg.jm!==mode||S.t>=(S.cfg.jx||0)))newJ('time');
+  const code=S.cfg.jc||'',slot=+code||7;
   document.querySelectorAll('#qrMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===mode));
-  $('#qrTxt').textContent={'2m':'Wer ihn vor Ort scannt, bekommt eine Nummer. Er wechselt alle 2 Minuten, damit niemand von zu Hause aus eine Nummer zieht. Dafür braucht es einen Bildschirm am Tresen.','day':'Jeden Morgen gibt es einen neuen Code zum Ausdrucken. Wer ihn fotografiert, kann sich höchstens am selben Tag von unterwegs eine Nummer holen.','fix':'Der Code bleibt immer gleich: einmal ausdrucken, laminieren, aufhängen. Wer ein Foto davon hat, kann sich allerdings jederzeit von überall eine Nummer holen.'}[mode];
+  $('#qrTxt').textContent={'5m':'Wer ihn vor Ort scannt, bekommt eine Nummer. Er wechselt alle 5 Minuten und nach jeder gezogenen Nummer, damit niemand von zu Hause aus eine Nummer zieht. Dafür braucht es einen Bildschirm am Tresen.','day':'Jeden Morgen gibt es einen neuen Code zum Ausdrucken. Wer ihn fotografiert, kann sich höchstens am selben Tag von unterwegs eine Nummer holen.','fix':'Der Code bleibt immer gleich: einmal ausdrucken, laminieren, aufhängen. Wer ein Foto davon hat, kann sich allerdings jederzeit von überall eine Nummer holen.'}[mode];
   $('.qr').classList.toggle('off',!on);
   $('#qrTog').textContent='Nummer ziehen per QR: '+(on?'an':'aus');$('#qrTog').setAttribute('aria-pressed',on);
-  $('#qrCode').textContent=on?'Code '+(1000+slot*7919%9000)+' · '+(mode==='2m'?'neuer Code in '+mmss(120000-(S.t%120000)):mode==='day'?'gilt heute bis Mitternacht':'fester Code'):'Ausgeschaltet: Nummern gibt es nur am Tresen.';
-  if(qrKey===slot)return;qrKey=slot;
-  if(qrSvgOf(BASE+'#h='+TOPIC+'&q='+qrCodeOf(slot),$('#qrSvg')))return;
+  $('#qrCode').innerHTML=on?(code?'Ohne Scanner: auf <b>waitimo.de/code</b> den Code <b class="jc">'+code.slice(0,3)+' '+code.slice(3)+'</b> eingeben':'Code wird erstellt …')+'<br>'+(mode==='5m'?'Neuer Code in '+mmss(Math.max(0,(S.cfg.jx||S.t)-S.t))+' oder nach jeder Nummer':mode==='day'?'Gilt heute bis Mitternacht':'Fester Code'):'Ausgeschaltet: Nummern gibt es nur am Tresen.';
+  if(!code||qrKey===code)return;qrKey=code;
+  if(qrSvgOf(BASE+'#h='+TOPIC+'&q='+code,$('#qrSvg')))return;
   let x=slot*2654435761%4294967296||1;const r=()=>(x=x*1103515245+12345&2147483647)/2147483647;
   const fin=(a,b)=>`<rect x="${a}" y="${b}" width="7" height="7" fill="#111"/><rect x="${a+1}" y="${b+1}" width="5" height="5" fill="#fff"/><rect x="${a+2}" y="${b+2}" width="3" height="3" fill="#111"/>`;
   let c='';for(let yy=0;yy<25;yy++)for(let xx=0;xx<25;xx++){const inF=(xx<8&&yy<8)||(xx>16&&yy<8)||(xx<8&&yy>16);if(!inF&&r()>.52)c+=`<rect x="${xx}" y="${yy}" width="1" height="1" fill="#111"/>`}
@@ -812,7 +825,8 @@ const dropPin=p=>{if(p&&p.pin){fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DEL
 $('#pqX').addEventListener('click',()=>{$('#pq').hidden=true});$('#pq').addEventListener('click',e=>{if(e.target.id==='pq')$('#pq').hidden=true});
 $('#app').addEventListener('click',e=>{
   const b=e.target.closest('button[data-p]');if(!b)return;const a=b.dataset.p;
-  if(PAT){if(a==='scan'){const nm=needName();if(!nm)return;myCid=myCid||Math.random().toString(36).slice(2,10);try{localStorage.setItem('wf-cid-'+TOPIC,myCid)}catch(x){}sendAct({a:'join',cid:myCid,q:HP.get('q'),nm});b.disabled=true;b.textContent='Nummer wird geholt …';return}
+  if(PAT){if(a==='scan'){const nm=needName();if(!nm)return;myCid=myCid||Math.random().toString(36).slice(2,10);try{localStorage.setItem('wf-cid-'+TOPIC,myCid)}catch(x){}sendAct({a:'join',cid:myCid,q:HP.get('q'),nm});b.disabled=true;b.textContent='Nummer wird geholt …';
+      setTimeout(()=>{if(S.view)return;const bb=document.querySelector('button[data-p=scan]'),er=$('#pnErr');if(bb){bb.disabled=false;bb.textContent='Nummer ziehen'}if(er){er.textContent='Das hat nicht geklappt. Der Code ist vielleicht schon abgelaufen. Bitte scannen Sie den QR-Code am Tresen neu oder geben Sie den neuen Code auf waitimo.de/code ein.';er.hidden=false}},12000);return}
     if(a==='leave'){if(!confirmLeave){confirmLeave=1;b.textContent='Wirklich freigeben? Nochmal tippen';return}sendAct({a:'leave',id:S.view});try{localStorage.removeItem('wf-id-'+TOPIC);localStorage.removeItem('wf-cid-'+TOPIC)}catch(x){}myCid='';S.view=0;renderPhone();return}
     sendAct({a,id:S.view});b.disabled=true;return}
   if(a==='scan'){const nm=needName();if(!nm)return;snap();const p=addPerson(nm);pNameVal='';S.view=p.id;check();render();return}
@@ -929,6 +943,7 @@ else{if(h&&h.ready)h.ready(d=>{start(d);praxisLive()});else{start(h?.data??{});p
 </script>
 <style>.pstat{position:absolute;top:106px;right:max(5vw,16px);z-index:3;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;background:#d62839;color:#fff;border-radius:14px;padding:8px 14px;box-shadow:0 8px 20px -8px rgba(0,0,0,.45);max-width:260px}.pstat b{font-size:14px;font-weight:800}.pstat small{grid-column:2;font-size:12px;opacity:.92;line-height:1.3}.pdot{grid-row:1/span 2;width:10px;height:10px;border-radius:50%;background:#fff;animation:pdotP 2.4s ease-in-out infinite}@keyframes pdotP{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.65);opacity:1}50%{box-shadow:0 0 0 7px rgba(255,255,255,0);opacity:.55}}@media(prefers-reduced-motion:reduce){.pdot{animation:none;box-shadow:0 0 0 4px rgba(255,255,255,.3)}}@media(max-width:700px){.pstat{position:static;margin:12px 0 0 auto;width:max-content}}</style><div id="ticket" aria-hidden="true"></div>
 <style id="ticketCss">
+#qrCode .jc{font-size:1.25em;letter-spacing:.06em;color:var(--blue);white-space:nowrap}
 .codebtn{position:absolute;top:56px;right:max(5vw,16px);z-index:5;display:inline-flex;align-items:center;gap:6px;background:var(--coral);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:10px 18px;border-radius:99px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
 .codebtn:hover{filter:brightness(1.07)}
 .codebtn:focus-visible{outline:3px solid #fff;outline-offset:2px}

@@ -45,8 +45,8 @@ document.getElementById('f').addEventListener('submit',async e=>{e.preventDefaul
   if(code.length!==6){err.textContent='Bitte alle 6 Ziffern eingeben.';c.focus();return}
   btn.disabled=true;btn.textContent='Wird gesucht …';err.textContent='';
   try{const v=await(await fetch(DB+'wartefrei-p'+code+'/s.json')).json();let o=null;try{o=v&&JSON.parse(v)}catch(x){}
-    if(!o||!/^wartefrei-[a-z0-9]{4,12}$/.test(o.h)||!(o.id>0)||!(o.x>Date.now())){err.textContent='Dieser Code ist nicht gültig. Bitte fragen Sie vor Ort nach.';btn.disabled=false;btn.textContent='Weiter';c.select();return}
-    location.href=new URL('./#h='+o.h+'&id='+o.id,location.href).href}
+    if(!o||!/^wartefrei-[a-z0-9]{4,12}$/.test(o.h)||!(o.id>0||/^\d{6}$/.test(o.q))||!(o.x>Date.now())){err.textContent='Dieser Code ist nicht gültig. Bitte fragen Sie vor Ort nach.';btn.disabled=false;btn.textContent='Weiter';c.select();return}
+    location.href=new URL('./#h='+o.h+(o.id>0?'&id='+o.id:'&q='+o.q),location.href).href}
   catch(x){err.textContent='Keine Verbindung. Bitte versuchen Sie es gleich noch einmal.';btn.disabled=false;btn.textContent='Weiter'}});
 </script>
 </body>
