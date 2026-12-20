@@ -123,6 +123,16 @@ body[data-v=patient] .pabout a{color:var(--mut)}
 #start .for{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:34px}
 #start .for span{background:#fff;color:var(--blue);border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
 #start .for em{font-style:normal;opacity:.85;margin-right:4px}
+.implink{text-align:center;margin:28px 0 0}.impopen{background:none;border:0;padding:6px 4px;font:inherit;font-size:14px;color:inherit;opacity:.8;text-decoration:underline;cursor:pointer}
+body[data-v=patient] .impopen{color:var(--mut);opacity:1}
+#imp{max-width:420px;width:calc(100% - 32px);border:0;border-radius:18px;padding:24px;color:#1a2233;line-height:1.5}
+#imp::backdrop{background:rgba(10,20,50,.55)}#imp h2{margin:0 0 12px;font-size:24px}#imp p{margin:0 0 12px}#imp a{color:#2a45f5}
+#imp .impnote{font-size:13px;color:#5a6678}#imp form{text-align:right;margin:0}
+#imp form button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#2a45f5;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.pinf{margin:14px auto 0;max-width:320px;text-align:center}.pinf label{display:block;font-weight:700;margin-bottom:8px}
+.pinrow{display:flex;gap:8px;justify-content:center}.pinrow input{width:120px;min-height:52px;font-size:26px;letter-spacing:10px;text-align:center;border:1px solid #c5cdd8;border-radius:12px}
+.pinrow button{min-height:52px;padding:0 20px;border:0;border-radius:12px;background:#fff;color:#1a2b6b;font:inherit;font-weight:700;cursor:pointer}
+#pinErr{display:block;min-height:20px;margin-top:8px;color:#ffd166;font-weight:700}
 #go{background:var(--coral);color:#fff;border:0;font-size:20px;min-height:60px;padding:0 34px;border-radius:16px}
 body[data-v=start] header,body[data-v=start] main,body[data-v=start] .tvband,body[data-v=start] .landwrap{display:none!important}
 body[data-v=app] #start{display:none}
@@ -175,8 +185,10 @@ body.xmas .moon{display:block}
   </ol>
   <div class="for"><em>Für:</em><span>Arztpraxen</span><span>Ämter</span><span>Friseure</span><span>Werkstätten</span><span>Imbisse</span><span>Restaurants</span><span>Kundenservice</span></div>
   <button type="button" id="go">Jetzt ausprobieren</button>
+  <form id="pinF" class="pinf" hidden autocomplete="off"><label for="pinIn">Bitte geben Sie die PIN ein</label><div class="pinrow"><input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-describedby="pinErr"><button type="submit">Weiter</button></div><small id="pinErr" role="alert"></small></form>
   <div class="vid"><h2>So funktioniert Waitimo – in einer Minute</h2>
     <video controls playsinline preload="metadata" src="waitimo-video.mp4#t=2.5" aria-label="Erklärvideo zu Waitimo"></video></div>
+  <p class="implink"><button type="button" class="impopen">Impressum</button></p>
 </div></section>
 
 
@@ -368,7 +380,7 @@ body[data-v=patient] main{display:block;padding:12px}body[data-v=patient] aside{
   </div></div>
 </aside>
 </main>
-<p class="pabout"><a href="./" target="_blank" rel="noopener">Was ist Waitimo? Zur Startseite</a></p>
+<p class="pabout"><a href="./" target="_blank" rel="noopener">Was ist Waitimo? Zur Startseite</a> · <button type="button" class="impopen">Impressum</button></p>
 <style>
 .tvband{background:light-dark(#eef0f6,#0a0e1b);padding:36px max(4vw,16px) 56px}
 .tvin{max-width:1240px;margin:auto}
@@ -780,7 +792,15 @@ addEventListener('resize',()=>{if(xm)sizeSnow()});
 $('#xmasB').addEventListener('click',()=>setXmas(!xm));$('#xmasB2').addEventListener('click',()=>setXmas(!xm));
 setXmas(xm);
 const show=v=>{document.body.dataset.v=v;scrollTo(0,0)};
-$('#go').addEventListener('click',()=>show('app'));
+document.querySelectorAll('.impopen').forEach(b=>b.addEventListener('click',()=>$('#imp').showModal()));
+// PIN vor dem Praxis-Bereich: Wer sie einmal richtig eingibt, muss sie auf diesem Gerät nicht noch einmal eingeben.
+const PIN_HASH='6754557ee763b82712830a54a5d67abcad7454251b1160112bbbeb40861b8918';
+const pinHash=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('waitimo:'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const pinOk=()=>{try{return localStorage.getItem('wf-pin')===PIN_HASH}catch(e){return false}};
+$('#go').addEventListener('click',()=>{if(pinOk()){show('app');return}const f=$('#pinF');f.hidden=false;$('#pinErr').textContent='';$('#pinIn').value='';$('#pinIn').focus()});
+$('#pinF').addEventListener('submit',async e=>{e.preventDefault();const v=$('#pinIn').value.trim();
+  if(await pinHash(v)===PIN_HASH){try{localStorage.setItem('wf-pin',PIN_HASH)}catch(x){}$('#pinF').hidden=true;show('app')}
+  else{$('#pinErr').textContent='Die PIN stimmt nicht.';$('#pinIn').value='';$('#pinIn').focus()}});
 $('#home').addEventListener('click',e=>{e.preventDefault();show('start')});
 $('#gear').addEventListener('click',()=>{const d=$('#cfg');d.open=!d.open;$('#gear').setAttribute('aria-expanded',d.open);if(d.open)$('#cKind').focus()});
 $('#cKind').innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');
@@ -844,5 +864,12 @@ if(PAT)patStart();
 else{if(h&&h.ready)h.ready(d=>{start(d);praxisLive()});else{start(h?.data??{});praxisLive()}}
 }
 </script>
+<dialog id="imp" aria-labelledby="impH"><h2 id="impH">Impressum</h2>
+<p><strong>Angaben gemäß § 5 DDG</strong></p>
+<p>Marcel Schoch<br>Schindeliweg 6<br>88214 Ravensburg</p>
+<p><strong>Kontakt</strong><br>E-Mail: <a href="mailto:MSchoch@web.de">MSchoch@web.de</a></p>
+<p><strong>Verantwortlich für den Inhalt</strong><br>Marcel Schoch, Anschrift wie oben</p>
+<p class="impnote">Waitimo ist derzeit ein Prototyp in der Erprobung.</p>
+<form method="dialog"><button type="submit">Schließen</button></form></dialog>
 </body>
 </html>
