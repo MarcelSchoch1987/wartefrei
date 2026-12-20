@@ -298,7 +298,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
     </div>
   </details>
   <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true">sofort</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button></form>
-  <p id="liveWarn" role="status" hidden style="margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Die Handys bekommen gerade keine Updates: Das kostenlose Tageslimit für Nachrichten ist erreicht. Ab morgen geht es automatisch wieder.</p>
+  <p id="liveWarn" role="status" hidden style="margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Die Handys bekommen gerade keine Updates.</p>
   <p id="quota" hidden style="margin:-6px 0 12px;font-size:14px;font-weight:600;color:#3d4a5c"></p>
   <p style="margin:-4px 0 12px"><button type="button" id="netTest" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Verbindung testen</button></p>
   <pre id="netOut" hidden style="white-space:pre-wrap;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f1f4f8;font:14px/1.5 system-ui"></pre>
@@ -497,8 +497,8 @@ function renderPraxis(){
   v.value=String(S.view||0);if(v.value!==String(S.view||0)&&!(S.timedOut||[]).includes(S.view)){S.view=0;v.value='0'}
 }
 
-// ===== Live-Verbindung über ntfy.sh =====
-const NT='https://ntfy.sh/';
+// ===== Live-Verbindung über Firebase Realtime Database =====
+const DB='https://waitimo-2466d-default-rtdb.europe-west1.firebasedatabase.app/q/';
 const HP=new URLSearchParams(location.hash.startsWith('#h=')?location.hash.slice(1):'');
 const PAT=HP.get('h');                       // Thema, wenn diese Seite als Handy-Ansicht geöffnet wurde
 let TOPIC=PAT;
@@ -513,47 +513,39 @@ function compact(){const c=S.cfg;return{v:1,n:c.name,k:c.kind,d:c.dest,c:c.come,
   l:S.list.slice(0,40).map(p=>({i:p.id,n:p.no,s:ST[p.status],j:p.joined,na:p.notifiedAt||0,x:p.extra||0,r:p.ready||0,m:p.more?1:0,e:p.ext||0,k:p.rk==='ext'?1:0,dl:p.delay||0,h:p.nophone?1:0,c:p.cid||''}))}}
 let lastPub='',pubT=null;
 function maybePub(){if(PAT)return;const k=JSON.stringify(compact());if(k===lastPub)return;lastPub=k;clearTimeout(pubT);pubT=setTimeout(pub,700)}
-// Sparsam senden: ntfy.sh erlaubt kostenlos nur rund 250 Nachrichten pro Tag und Internetanschluss.
+// Liste speichern: Die Praxis schreibt die aktuelle Liste nach q/<Thema>/s, die Handys lesen dort live mit.
 let pubLast=0,limitHit=false;
+const putJ=(path,val)=>fetch(DB+path+'.json',{method:'PUT',body:JSON.stringify(val)});
 // Sichtbare Anzeige, ob die Handys Updates bekommen
 function setLive(ok,msg){const w=$('#liveWarn');if(!w)return;w.hidden=false;w.textContent=msg;
-  w.style.background=ok?'#d1f2dc':'#fff3cd';w.style.color=ok?'#0f5132':'#664d03';quota()}
+  w.style.background=ok?'#d1f2dc':'#fff3cd';w.style.color=ok?'#0f5132':'#664d03'}
 function pub(){const o=compact();o.t=S.t;o.sa=Date.now();pubLast=Date.now();
-  fetch(NT+TOPIC,{method:'POST',body:JSON.stringify(o)}).then(r=>{
+  putJ(TOPIC+'/s',JSON.stringify(o)).then(r=>{
     limitHit=!r.ok;
     if(r.ok)setLive(true,'Live-Verbindung aktiv: Die Handys bekommen Updates. (Zuletzt gesendet '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr)');
-    else if(r.status===429)setLive(false,'Die Handys bekommen gerade keine Updates: Das kostenlose Limit für Nachrichten ist erreicht. Wann es wieder frei ist, steht darunter.');
-    else setLive(false,'Die Handys bekommen gerade keine Updates (Fehler '+r.status+'). Neuer Versuch in ein paar Minuten.')})
-  .catch(()=>{ // Antwort blockiert: trotzdem ohne Antwort senden und danach prüfen, ob die Liste angekommen ist
-    fetch(NT+TOPIC,{method:'POST',body:JSON.stringify(o),mode:'no-cors'}).catch(()=>{}).then(()=>new Promise(r=>setTimeout(r,1500)))
-    .then(()=>fetch(NT+TOPIC+'/json?poll=1&since=2m')).then(r=>r.text()).then(t=>{
-      if(t.includes(String(o.sa))){limitHit=false;setLive(true,'Live-Verbindung aktiv: Die Handys bekommen Updates. (Zuletzt gesendet '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr)')}
-      else throw 0})
-    .catch(()=>{limitHit=true;setLive(false,'Die Handys bekommen gerade keine Updates: Der Live-Dienst nimmt gerade keine Nachrichten an. Neuer Versuch in ein paar Minuten.')})})}
-// Freie Nachrichten abfragen: ntfy.sh meldet für diesen Internetanschluss, wie viele noch übrig sind
-let quotaT=null;
-function quota(){clearTimeout(quotaT);quotaT=setTimeout(()=>{fetch(NT+'v1/account').then(r=>r.json()).then(j=>{const st=j.stats||{},lim=j.limits||{};
-  const total=lim.messages,left=st.messages_remaining,reset=st.reset_at||j.reset_at;if(left==null||!total)return;
-  const el=$('#quota');el.hidden=false;
-  const at=reset?new Date(reset*1000).toLocaleString('de-DE',{weekday:'short',hour:'2-digit',minute:'2-digit'})+' Uhr':'';
-  el.textContent='Nachrichten frei: '+left+' von '+total+(at&&left<total?' · wieder alle frei ab '+at:'');
-  el.style.color=left<30?'#b02a37':'#3d4a5c'}).catch(()=>{})},2500)}
+    else setLive(false,'Die Handys bekommen gerade keine Updates (Fehler '+r.status+'). Neuer Versuch in einer Minute.')})
+  .catch(()=>{limitHit=true;setLive(false,'Die Handys bekommen gerade keine Updates: keine Internetverbindung. Neuer Versuch in einer Minute.')})}
+function quota(){}
 // Verbindungstest: zeigt Schritt für Schritt, was klappt und was nicht
 async function netTest(){const out=$('#netOut');out.hidden=false;const L=[];const show=()=>out.textContent=L.join('\n');
   const step=async(name,fn)=>{L.push('… '+name);show();let r;try{r=await fn()}catch(e){r='✗ '+(e&&e.name||'Fehler')+': '+(e&&e.message||e)}L[L.length-1]=(String(r).startsWith('✗')?'':'✓ ')+name+': '+r;show()};
   L.push('Seite: '+location.protocol+'//'+location.host+'  ·  Browser online: '+(navigator.onLine?'ja':'nein'));show();
-  await step('Dienst erreichbar (lesen)',async()=>{const r=await fetch(NT+'v1/health');return r.ok?'ok':'✗ Status '+r.status});
-  await step('Testnachricht senden',async()=>{const r=await fetch(NT+'waitimo-test-'+Math.random().toString(36).slice(2,8),{method:'POST',body:'test'});return r.ok?'ok':'✗ Status '+r.status});
+  await step('Dienst erreichbar (lesen)',async()=>{const r=await fetch(DB+TOPIC+'/s.json');return r.ok?'ok':'✗ Status '+r.status});
+  await step('Testnachricht senden',async()=>{const r=await putJ(TOPIC+'/t','test '+Date.now());return r.ok?'ok':'✗ Status '+r.status});
   const body=JSON.stringify(Object.assign(compact(),{t:S.t,sa:Date.now()}));
-  await step('Liste an die Handys senden ('+body.length+' Zeichen)',async()=>{const r=await fetch(NT+TOPIC,{method:'POST',body});if(r.ok){limitHit=false;setLive(true,'Live-Verbindung aktiv: Die Handys bekommen Updates.')}return r.ok?'ok':'✗ Status '+r.status});
-  await step('Senden ohne Antwort-Prüfung',async()=>{const id='nc'+Date.now();await fetch(NT+TOPIC,{method:'POST',body:JSON.stringify(Object.assign(compact(),{t:S.t,sa:Date.now(),x_:id})),mode:'no-cors'});await new Promise(r=>setTimeout(r,1500));const t=await (await fetch(NT+TOPIC+'/json?poll=1&since=2m')).text();if(t.includes(id)){limitHit=false;setLive(true,'Live-Verbindung aktiv: Die Handys bekommen Updates.');return 'ok, ist angekommen'}return '✗ nicht angekommen'});
-  await step('Handy-Sicht (Liste abrufen)',async()=>{const r=await fetch(NT+TOPIC+'/json?poll=1&since=12h');const t=await r.text();return r.ok?(t.trim()?t.trim().split('\n').length+' Nachricht(en) gefunden':'✗ keine Nachricht gefunden'):'✗ Status '+r.status})}
-function sendAct(o){fetch(NT+TOPIC+'-a',{method:'POST',body:JSON.stringify(o)}).catch(()=>{})}
-function listen(topic,fn){try{const es=new EventSource(NT+topic+'/sse');es.onmessage=e=>{try{const j=JSON.parse(e.data);if(j.event==='message'&&j.message)fn(JSON.parse(j.message))}catch(x){}};return es}catch(e){}}
+  await step('Liste an die Handys senden ('+body.length+' Zeichen)',async()=>{const r=await putJ(TOPIC+'/s',body);if(r.ok){limitHit=false;setLive(true,'Live-Verbindung aktiv: Die Handys bekommen Updates.')}return r.ok?'ok':'✗ Status '+r.status});
+  await step('Handy-Sicht (Liste abrufen)',async()=>{const r=await fetch(DB+TOPIC+'/s.json');const t=await r.json();return r.ok?(typeof t==='string'&&t.includes('"v":1')?'ok, Liste ist da':'✗ keine Liste gefunden'):'✗ Status '+r.status})}
+// Handy → Praxis: kurze Meldungen (Nummer ziehen, bin da, verlängern …) unter q/<Thema>/a
+function sendAct(o){o.ts=Date.now();fetch(DB+TOPIC+'/a.json',{method:'POST',body:JSON.stringify(JSON.stringify(o))}).catch(()=>{})}
+// Live mithören: Firebase schickt bei jeder Änderung sofort ein Ereignis (Server-Sent Events)
+function listen(path,fn){try{const es=new EventSource(DB+path+'.json');
+  const h=e=>{try{const j=JSON.parse(e.data);fn(j.path,j.data)}catch(x){}};
+  es.addEventListener('put',h);es.addEventListener('patch',h);return es}catch(e){}}
+function listenState(topic,fn){return listen(topic+'/s',(path,d)=>{if(path==='/'&&typeof d==='string'){try{fn(JSON.parse(d))}catch(x){}}})}
 function praxisLive(){
-  listen(TOPIC,()=>{});
   {const b=$('#netTest');if(b)b.onclick=netTest}
-  listen(TOPIC+'-a',o=>{
+  fetch(DB+TOPIC+'/a.json',{method:'DELETE'}).catch(()=>{}); // alte Meldungen aufräumen
+  const onAct=o=>{if(!o||Date.now()-(o.ts||0)>120000)return;
     if(o.a==='hello'){if(Date.now()-pubLast>15000)pub();return}
     if(o.a==='join'){if(S.cfg.qr===false||paused())return;
       const cur=qrSlot(S.t),ok=[qrCodeOf(cur),qrCodeOf(cur-1)].includes(+o.q);if(!ok||!o.cid||S.list.some(p=>p.cid===o.cid)||called().some(c=>c&&c.cid===o.cid))return; // ein Handy = eine Nummer, auch während es gerade dran ist
@@ -561,12 +553,15 @@ function praxisLive(){
     const i=S.list.findIndex(p=>p.id===+o.id);if(i<0)return;
     if(o.a==='leave'){snap();S.list.splice(i,1);check();render()}
     else if(o.a==='here'||o.a==='more'||o.a==='less')act(o.a,+o.id);
-  });
+  };
+  listen(TOPIC+'/a',(path,d)=>{if(d==null)return;
+    if(path==='/'){if(typeof d==='object')Object.values(d).forEach(v=>{try{onAct(JSON.parse(v))}catch(x){}});return}
+    try{onAct(JSON.parse(d))}catch(x){}
+    fetch(DB+TOPIC+'/a'+path+'.json',{method:'DELETE'}).catch(()=>{})});
   // Statt alle 20 Sekunden nur noch: beim Start, bei jeder Änderung und höchstens alle 30 Minuten zur Sicherheit.
-  // Ist das Limit erreicht, alle 5 Minuten ein neuer Versuch.
+  // Hat das Senden nicht geklappt, jede Minute ein neuer Versuch.
   setTimeout(pub,1500);
-  setInterval(()=>{const age=Date.now()-pubLast;if(age>30*MIN||(limitHit&&age>5*MIN))pub()},MIN);
-  setInterval(quota,10*MIN);
+  setInterval(()=>{const age=Date.now()-pubLast;if(age>30*MIN||(limitHit&&age>MIN-1000))pub()},MIN);
 }
 function qrSvgOf(text,el){if(!window.qrcode){el.innerHTML='';return false}const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();
   let c='';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c+=`<rect x="${k}" y="${r}" width="1.02" height="1.02" fill="#111"/>`;
@@ -818,10 +813,10 @@ function patStart(){
     const me=S.list.find(p=>p.id===S.view),stat=me?me.status:(called().some(c=>c.id===S.view)?'dran':'');
     if(stat!==lastStat){if(lastStat&&(stat==='notified'||stat==='dran')){pushMsg(stat==='dran'?'Sie sind dran!':'Sie sind gleich dran! Bitte kommen Sie in den nächsten '+S.cfg.come+' Minuten.');const g=S.cfg.gong;S.cfg.gong=true;gong();S.cfg.gong=g;try{navigator.vibrate&&navigator.vibrate([400,150,400,150,400])}catch(e){}}lastStat=stat}
     renderPhone()};
-  listen(TOPIC,o=>{confirmLeave=0;apply(o)});
+  const es=listenState(TOPIC,o=>{confirmLeave=0;apply(o)});
   const hello=()=>{if(!snapS)sendAct({a:'hello'})};setTimeout(hello,1200);setTimeout(hello,5000);
   setTimeout(()=>{if(!snapS)$('#app').innerHTML='<div class="tk"><small>Noch keine Verbindung</small><div class="ahead">Ist die Seite am Tresen geöffnet?</div><small>Es geht automatisch weiter, sobald sie da ist.</small></div>'},9000);
-  fetch(NT+TOPIC+'/json?poll=1&since=12h').then(r=>r.text()).then(t=>{const ls=t.trim().split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(x){return null}}).filter(j=>j&&j.event==='message'&&j.message);if(ls.length){try{apply(JSON.parse(ls[ls.length-1].message))}catch(x){}}}).catch(()=>{$('#app').innerHTML='<div class="tk"><div class="ahead">Keine Verbindung</div><small>Bitte Seite neu laden.</small></div>'});
+  if(es)es.onerror=()=>{if(!snapS&&es.readyState===2)$('#app').innerHTML='<div class="tk"><div class="ahead">Keine Verbindung</div><small>Bitte Seite neu laden.</small></div>'};
   setInterval(tick,1000);
 }
 // Kleiner Schalter: Handy-Vorschau neben dem Büro ein-/ausblenden
