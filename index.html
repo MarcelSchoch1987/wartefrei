@@ -197,6 +197,10 @@ main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 48px;display:grid;g
 @media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
 .bar h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.ldot{width:44px;min-width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.ldot::before{content:"";width:14px;height:14px;border-radius:50%;background:#9aa5b4;box-shadow:0 0 0 3px #fff}
+.ldot.on::before{background:#1e9e52}.ldot.off::before{background:#d63340;animation:ldp 1.2s ease-in-out infinite}
+@keyframes ldp{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.ldot.off::before{animation:none}}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
 .stats div{background:var(--card);padding:12px 14px}
@@ -280,7 +284,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
 <main>
 <section aria-label="Praxis-Ansicht">
   <div class="bar"><h2 id="pname">Praxis am Markt</h2>
-    <div class="tools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="pauseB" type="button">Pause</button><button id="undo" type="button">Rückgängig</button></div></div>
+    <div class="tools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="pauseB" type="button">Pause</button><button id="undo" type="button">Rückgängig</button><button type="button" id="liveDot" class="ldot" title="Live-Verbindung wird aufgebaut …" aria-label="Live-Verbindung wird aufgebaut …"></button></div></div>
   <form id="pauseF" class="pbox" hidden><label for="pauseUntil">Pause bis</label><input type="time" id="pauseUntil" required><button type="submit" class="pri">Pause starten</button><button type="button" id="pauseX">Abbrechen</button><span id="pauseErr"></span></form>
   <div id="pauseOn" class="pbox on" hidden><div><b id="pauseTxt">Pause</b><span>Alle Wartenden wurden informiert. Neue Nummern per QR-Code sind gesperrt.</span></div><button type="button" id="pauseEnd">Pause beenden</button></div>
   <details class="cfg" id="cfg"><summary>Einstellungen</summary><h3>Einstellungen</h3>
@@ -296,12 +300,12 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
       <label>Durchschnittliche Dauer pro Person (Min.)<input id="cAvg" type="number" min="1" max="120" inputmode="numeric"></label>
       <label>Uhr<select id="cSpeed"><option value="1">Echtzeit</option><option value="60">Zeitraffer: 1 Sekunde = 1 Minute</option></select></label>
     </div>
+  <p style="margin:16px 0 10px;padding-top:14px;border-top:1px solid #e3e8ef"><strong style="display:block;font-size:15px;margin-bottom:8px">Technik</strong><button type="button" id="netTest" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Verbindung testen</button></p>
+  <pre id="netOut" hidden style="white-space:pre-wrap;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f1f4f8;font:14px/1.5 system-ui"></pre>
   </details>
   <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true">sofort</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button></form>
-  <p id="liveWarn" role="status" hidden style="margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Die Handys bekommen gerade keine Updates.</p>
+  <p id="liveWarn" role="status" hidden style="margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Live-Verbindung inaktiv.</p>
   <p id="quota" hidden style="margin:-6px 0 12px;font-size:14px;font-weight:600;color:#3d4a5c"></p>
-  <p style="margin:-4px 0 12px"><button type="button" id="netTest" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Verbindung testen</button></p>
-  <pre id="netOut" hidden style="white-space:pre-wrap;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f1f4f8;font:14px/1.5 system-ui"></pre>
   <div class="stats">
     <div><b id="sWait">0</b><span>in der Schlange</span></div>
     <div><b id="sHere">0</b><span id="lHere">sitzen im Wartezimmer</span></div>
@@ -406,7 +410,7 @@ const KINDS={
   arzt:{label:'Arztpraxis',name:'Praxis am Markt',dest:'ins Behandlungszimmer',now:'Jetzt im Behandlungszimmer',here:'sitzen im Wartezimmer',at:'in der Praxis',org:'Die Praxis',sit:'Bitte nehmen Sie im Wartezimmer Platz.'},
   amt:{label:'Amt oder Behörde',name:'Bürgerbüro',dest:'zu Schalter 3',now:'Jetzt am Schalter',here:'warten vor Ort',at:'im Amt',org:'Das Amt',sit:'Bitte warten Sie im Wartebereich.'},
   friseur:{label:'Friseur oder Barbershop',name:'Friseur am Eck',dest:'in den Salon – Sie sind dran',now:'Jetzt dran',here:'warten im Salon',at:'im Salon',org:'Der Salon',sit:'Bitte nehmen Sie kurz Platz.'},
-  werkstatt:{label:'Autowerkstatt',name:'Autowerkstatt am Ring',dest:'zur Annahme',now:'Jetzt an der Annahme',here:'warten im Kundenraum',at:'in der Werkstatt',org:'Die Werkstatt',sit:'Bitte warten Sie im Kundenraum.'},
+  werkstatt:{label:'Autowerkstatt',name:'Autowerkstatt am Ring',dest:'zur Anmeldung',now:'Jetzt an der Anmeldung',here:'warten an der Anmeldung',at:'in der Werkstatt',org:'Die Werkstatt',sit:'Bitte warten Sie an der Anmeldung.'},
   imbiss:{label:'Imbiss oder Döner (Abholung)',name:'Döner-Imbiss',dest:'zur Ausgabe – Ihre Bestellung ist fertig',now:'Jetzt an der Ausgabe',here:'warten im Laden',at:'an der Theke',org:'Der Imbiss',sit:'Bitte warten Sie kurz an der Theke.'},
   restaurant:{label:'Restaurant (Warteliste für Tische)',name:'Trattoria am Platz',dest:'zum Empfang – Ihr Tisch ist bereit',now:'Jetzt am Tisch',here:'warten am Eingang',at:'am Eingang',org:'Das Restaurant',sit:'Bitte warten Sie kurz am Eingang.'},
   service:{label:'Kundenservice (Handyladen, Bank, Post)',name:'Kundenservice',dest:'zu Beratungsplatz 2',now:'Jetzt in der Beratung',here:'warten vor Ort',at:'im Geschäft',org:'Das Geschäft',sit:'Bitte warten Sie im Wartebereich.'},
@@ -517,24 +521,36 @@ function maybePub(){if(PAT)return;const k=JSON.stringify(compact());if(k===lastP
 let pubLast=0,limitHit=false;
 const putJ=(path,val)=>fetch(DB+path+'.json',{method:'PUT',body:JSON.stringify(val)});
 // Sichtbare Anzeige, ob die Handys Updates bekommen
-function setLive(ok,msg){const w=$('#liveWarn');if(!w)return;w.hidden=false;w.textContent=msg;
-  w.style.background=ok?'#d1f2dc':'#fff3cd';w.style.color=ok?'#0f5132':'#664d03'}
+// Anzeige der Live-Verbindung: Punkt oben rechts (grün/rot). Grünes Feld nur kurz beim Start, rotes/gelbes Feld bleibt bei Störung.
+let liveOk=null,liveT=null,liveMsg='';
+function showLive(){const w=$('#liveWarn');if(!w)return;clearTimeout(liveT);w.hidden=false;w.textContent=liveMsg;
+  w.style.background=liveOk?'#d1f2dc':'#f8d7da';w.style.color=liveOk?'#0f5132':'#842029';
+  if(liveOk)liveT=setTimeout(()=>{w.hidden=true},5000)}
+function setLive(ok,msg){const d=$('#liveDot');if(!ok)msg=msg.replace(/^Keine Live-Verbindung/,'Live-Verbindung inaktiv');liveMsg=msg;
+  if(d){d.classList.toggle('on',ok);d.classList.toggle('off',!ok);const t=ok?'Live-Verbindung aktiv':msg;d.title=t;d.setAttribute('aria-label',t)}
+  const changed=ok!==liveOk;liveOk=ok;
+  if(!ok||changed)showLive()} // grün nur beim Wechsel (Start oder nach einer Störung), rot immer
+{const d=$('#liveDot');if(d)d.addEventListener('click',()=>{if(liveOk!==null)showLive()})}
 function pub(){const o=compact();o.t=S.t;o.sa=Date.now();pubLast=Date.now();
   putJ(TOPIC+'/s',JSON.stringify(o)).then(r=>{
     limitHit=!r.ok;
-    if(r.ok)setLive(true,'Live-Verbindung aktiv: Die Handys bekommen Updates. (Zuletzt gesendet '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr)');
-    else setLive(false,'Die Handys bekommen gerade keine Updates (Fehler '+r.status+'). Neuer Versuch in einer Minute.')})
-  .catch(()=>{limitHit=true;setLive(false,'Die Handys bekommen gerade keine Updates: keine Internetverbindung. Neuer Versuch in einer Minute.')})}
+    if(r.ok)setLive(true,'Live-Verbindung aktiv');
+    else setLive(false,'Keine Live-Verbindung (Fehler '+r.status+'). Neuer Versuch in einer Minute.')})
+  .catch(()=>{limitHit=true;setLive(false,'Keine Live-Verbindung: kein Internet. Neuer Versuch in einer Minute.')})}
 function quota(){}
 // Verbindungstest: zeigt Schritt für Schritt, was klappt und was nicht
-async function netTest(){const out=$('#netOut');out.hidden=false;const L=[];const show=()=>out.textContent=L.join('\n');
+let netT=null;
+async function netTest(){const out=$('#netOut');clearTimeout(netT);if(!out.hidden){out.hidden=true;return} // zweiter Klick schließt das Feld
+  out.hidden=false;const L=[];const show=()=>out.textContent=L.join('\n');
   const step=async(name,fn)=>{L.push('… '+name);show();let r;try{r=await fn()}catch(e){r='✗ '+(e&&e.name||'Fehler')+': '+(e&&e.message||e)}L[L.length-1]=(String(r).startsWith('✗')?'':'✓ ')+name+': '+r;show()};
   L.push('Seite: '+location.protocol+'//'+location.host+'  ·  Browser online: '+(navigator.onLine?'ja':'nein'));show();
   await step('Dienst erreichbar (lesen)',async()=>{const r=await fetch(DB+TOPIC+'/s.json');return r.ok?'ok':'✗ Status '+r.status});
   await step('Testnachricht senden',async()=>{const r=await putJ(TOPIC+'/t','test '+Date.now());return r.ok?'ok':'✗ Status '+r.status});
   const body=JSON.stringify(Object.assign(compact(),{t:S.t,sa:Date.now()}));
-  await step('Liste an die Handys senden ('+body.length+' Zeichen)',async()=>{const r=await putJ(TOPIC+'/s',body);if(r.ok){limitHit=false;setLive(true,'Live-Verbindung aktiv: Die Handys bekommen Updates.')}return r.ok?'ok':'✗ Status '+r.status});
-  await step('Handy-Sicht (Liste abrufen)',async()=>{const r=await fetch(DB+TOPIC+'/s.json');const t=await r.json();return r.ok?(typeof t==='string'&&t.includes('"v":1')?'ok, Liste ist da':'✗ keine Liste gefunden'):'✗ Status '+r.status})}
+  await step('Liste an die Handys senden ('+body.length+' Zeichen)',async()=>{const r=await putJ(TOPIC+'/s',body);if(r.ok){limitHit=false;setLive(true,'Live-Verbindung aktiv')}return r.ok?'ok':'✗ Status '+r.status});
+  await step('Handy-Sicht (Liste abrufen)',async()=>{const r=await fetch(DB+TOPIC+'/s.json');const t=await r.json();return r.ok?(typeof t==='string'&&t.includes('"v":1')?'ok, Liste ist da':'✗ keine Liste gefunden'):'✗ Status '+r.status})
+  // Alles gut? Dann schließt sich das Feld nach 10 Sekunden von selbst.
+  if(!L.some(x=>x.includes('✗')))netT=setTimeout(()=>{out.hidden=true},10000)}
 // Handy → Praxis: kurze Meldungen (Nummer ziehen, bin da, verlängern …) unter q/<Thema>/a
 function sendAct(o){o.ts=Date.now();fetch(DB+TOPIC+'/a.json',{method:'POST',body:JSON.stringify(JSON.stringify(o))}).catch(()=>{})}
 // Live mithören: Firebase schickt bei jeder Änderung sofort ein Ereignis (Server-Sent Events)
