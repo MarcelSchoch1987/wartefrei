@@ -99,6 +99,14 @@ body[data-v=patient] .push:not(.on){visibility:hidden}
 body[data-v=patient] .pabout{display:block;text-align:center;margin:8px 0 28px;font-size:14px}
 body[data-v=patient] .pabout a{color:var(--mut)}
 </style>
+<style>
+/* kleiner QR-Code in jeder Zeile */
+#q li{grid-template-columns:96px minmax(0,1fr) auto}
+
+#q .qrmini{grid-column:3;grid-row:1/span 2;width:92px;height:92px;min-height:0;padding:4px;background:#fff;border:1px solid var(--line);border-radius:10px;cursor:zoom-in;align-self:center}
+#q .qrmini svg{width:100%;height:100%;display:block}
+@media (max-width:600px){#q .qrmini{width:76px;height:76px}}
+</style>
 </head>
 <body data-v="start">
 <style>
@@ -280,7 +288,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
       <label>Art der Einrichtung<select id="cKind"></select></label>
       <label>Name der Praxis / des Amts / des Ladens<input id="cName"></label>
       <label id="cDestL">Wohin wird man aufgerufen, z. B. „zu Beratungsplatz 2“<input id="cDest" autocomplete="off"></label>
-      <label id="cDesksL">Anzahl der Schalter<input id="cDesks" type="number" min="1" max="20" inputmode="numeric"></label>
+      <label id="cDesksL">Anzahl der Schalter (0 = ohne Schalter)<input id="cDesks" type="number" min="0" max="20" inputmode="numeric"></label>
       <label>Buchstabe vor der Nummer (leer = keiner)<input id="cPre" maxlength="3" autocomplete="off"></label>
       <label>Nächste Nummer, die vergeben wird<input id="cSeq" type="number" min="1" max="9999" inputmode="numeric"></label>
       <div class="seg" role="group" aria-labelledby="comeL"><span id="comeL">Zeit zum Kommen nach Benachrichtigung</span><div id="cCome"><button type="button" data-m="5" aria-pressed="false">5 Min.</button><button type="button" data-m="10" aria-pressed="false">10 Min.</button><button type="button" data-m="15" aria-pressed="false">15 Min.</button><button type="button" data-m="20" aria-pressed="false">20 Min.</button><button type="button" data-m="30" aria-pressed="false">30 Min.</button></div></div>
@@ -289,7 +297,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
       <label>Uhr<select id="cSpeed"><option value="1">Echtzeit</option><option value="60">Zeitraffer: 1 Sekunde = 1 Minute</option></select></label>
     </div>
   </details>
-  <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name oder Kürzel, z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true">sofort</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button></form>
+  <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true">sofort</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button></form>
   <div class="stats">
     <div><b id="sWait">0</b><span>in der Schlange</span></div>
     <div><b id="sHere">0</b><span id="lHere">sitzen im Wartezimmer</span></div>
@@ -400,9 +408,10 @@ const KINDS={
   restaurant:{label:'Restaurant (Warteliste für Tische)',name:'Trattoria am Platz',dest:'zum Empfang – Ihr Tisch ist bereit',now:'Jetzt am Tisch',here:'warten am Eingang',at:'am Eingang',org:'Das Restaurant',sit:'Bitte warten Sie kurz am Eingang.'},
   service:{label:'Kundenservice (Handyladen, Bank, Post)',name:'Kundenservice',dest:'zu Beratungsplatz 2',now:'Jetzt in der Beratung',here:'warten vor Ort',at:'im Geschäft',org:'Das Geschäft',sit:'Bitte warten Sie im Wartebereich.'},
   sonstige:{label:'Sonstige',name:'Meine Warteschlange',dest:'nach vorne – Sie sind dran',now:'Jetzt dran',here:'warten vor Ort',at:'vor Ort',org:'Der Betreiber',sit:'Bitte warten Sie kurz vor Ort.'}};
-const K=()=>KINDS[S.cfg.kind]||KINDS.arzt;
+const K=()=>{const k=KINDS[S.cfg.kind]||KINDS.arzt;return S.cfg.kind==='amt'&&(S.cfg.desks??3)===0?{...k,now:'Jetzt aufgerufen',dest:'zur Anmeldung'}:k};
 const isAmt=()=>S.cfg.kind==='amt';
-const nDesks=()=>Math.max(1,Math.min(20,S.cfg.desks||3));
+const nDesks=()=>Math.max(0,Math.min(20,S.cfg.desks??3));
+const deskMode=()=>isAmt()&&nDesks()>0;   // Amt mit 0 Schaltern = normale Anmeldung wie in der Praxis
 const called=()=>[S.cur,...Object.values(S.desks||{})].filter(Boolean);
 const dest=()=>S.cfg.dest||K().dest;
 function sample(t){return{ // Start: leere Liste, Einstellungen wie gewohnt
@@ -441,6 +450,11 @@ function showPush(p){
 }
 
 const LBL={wait:'wartet',notified:'benachrichtigt',here:'ist da',late:'zu spät'};
+const qrCache={};
+function qrMarkup(text){if(qrCache[text])return qrCache[text];if(!window.qrcode)return '<span>QR</span>';
+  const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let d='';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))d+=`M${k} ${r}h1v1h-1z`;
+  return qrCache[text]=`<svg viewBox="-1 -1 ${n+2} ${n+2}" aria-hidden="true"><path d="${d}" fill="#111"/></svg>`}
 function row(p,i){
   const n=S.list.length;
   let tag=`<span class="tag ${p.status}">${LBL[p.status]}${p.status==='notified'?' · noch '+mmss(dl(p)-S.t):''}</span>`;
@@ -459,8 +473,7 @@ function row(p,i){
     if(i<n-1)acts+=b('down','↓','Einen Platz runter');
     acts+=b('remove','Entfernen');
   }
-  if(!p.nophone)acts+=b('qr','Handy-QR','QR-Code für das Handy dieser Person');
-  return `<li class="${p.status}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>seit ${mins(S.t-p.joined)} Min.</small></div><div class="who"><b>${esc(p.name)}</b>${tag}</div><div class="acts">${acts}</div></li>`;
+  return `<li class="${p.status}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>seit ${mins(S.t-p.joined)} Min.</small></div><div class="who"><b>${esc(p.name)}</b>${tag}</div><div class="acts">${acts}</div>${p.nophone?'':`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
 }
 
 function renderPraxis(){
@@ -468,8 +481,8 @@ function renderPraxis(){
   $('#sWait').textContent=S.list.length;
   $('#sHere').textContent=S.list.filter(p=>p.status==='here').length;
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
-  document.body.classList.toggle('amt',isAmt());$('#cDestL').hidden=isAmt();$('#cDesksL').hidden=!isAmt();
-  if(isAmt()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d];return `<div><span>Schalter ${d}</span>${c?`<p class="nmrow"><strong>${esc(c.no)} · ${esc(c.name)}</strong><button type="button" class="xbtn" data-x="${d}" aria-label="Schalter ${d} freigeben" title="Fertig – Schalter freigeben">×</button></p>`:'<strong>frei</strong>'}<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button></div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
+  document.body.classList.toggle('amt',deskMode());$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt();
+  if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d];return `<div><span>Schalter ${d}</span>${c?`<p class="nmrow"><strong>${esc(c.no)} · ${esc(c.name)}</strong><button type="button" class="xbtn" data-x="${d}" aria-label="Schalter ${d} freigeben" title="Fertig – Schalter freigeben">×</button></p>`:'<strong>frei</strong>'}<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button></div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
   $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';$('#curX').hidden=!S.cur;$('#curX').setAttribute('aria-label','Fertig: '+(S.cur?S.cur.no+' ':'')+'entfernen');
   $('#next').disabled=!S.list.length||paused();
   const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);$('#pauseB').textContent=pz?'Pause läuft':'Pause';if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
@@ -507,7 +520,7 @@ function praxisLive(){
   listen(TOPIC+'-a',o=>{
     if(o.a==='hello'){if(Date.now()-pubLast>15000)pub();return}
     if(o.a==='join'){if(S.cfg.qr===false||paused())return;
-      const cur=qrSlot(S.t),ok=[qrCodeOf(cur),qrCodeOf(cur-1)].includes(+o.q);if(!ok||S.list.some(p=>p.cid===o.cid))return;
+      const cur=qrSlot(S.t),ok=[qrCodeOf(cur),qrCodeOf(cur-1)].includes(+o.q);if(!ok||!o.cid||S.list.some(p=>p.cid===o.cid)||called().some(c=>c&&c.cid===o.cid))return; // ein Handy = eine Nummer, auch während es gerade dran ist
       snap();const nm=String(o.nm||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,40);const p=addPerson(nm||'per QR-Code');p.cid=String(o.cid).slice(0,20);check();render();return}
     const i=S.list.findIndex(p=>p.id===+o.id);if(i<0)return;
     if(o.a==='leave'){snap();S.list.splice(i,1);check();render()}
@@ -646,7 +659,7 @@ function start(d){
   S=d&&d.list?d:(load()||sample(Date.now()));
   S.speed=1;S.t=Date.now();   // beim Öffnen immer mit der echten Uhrzeit weitermachen
   window.claude?.hot?.snapshot?.(()=>S);
-  const c=S.cfg;$('#cName').value=c.name;setCome();$('#cAhead').value=c.ahead;$('#cAvg').value=c.avg;$('#cSpeed').value=S.speed;$('#cPre').value=c.pre??'A';$('#cKind').value=c.kind||'arzt';$('#cDesks').value=c.desks||3;$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;
+  const c=S.cfg;$('#cName').value=c.name;setCome();$('#cAhead').value=c.ahead;$('#cAvg').value=c.avg;$('#cSpeed').value=S.speed;$('#cPre').value=c.pre??'A';$('#cKind').value=c.kind||'arzt';$('#cDesks').value=c.desks??3;$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;
   check();render();
   let lastReal=Date.now();
   setInterval(()=>{const n=Date.now();S.t+=(n-lastReal)*S.speed;lastReal=n;if(S.speed===1&&S.t<n)S.t=n;check();render()},1000);
@@ -664,7 +677,7 @@ function callNext(desk){
 $('#curX').addEventListener('click',()=>{if(!S.cur)return;snap();const c=S.cur;if(c.desk&&S.desks&&S.desks[c.desk]&&S.desks[c.desk].id===c.id)delete S.desks[c.desk];S.cur=null;render();$('#next').focus()});
 $('#desks').addEventListener('click',e=>{const x=e.target.closest('button[data-x]');if(x){const d=+x.dataset.x,c=(S.desks||{})[d];if(!c)return;snap();delete S.desks[d];if(S.cur&&S.cur.id===c.id){const r=Object.values(S.desks);S.cur=r.length?r[r.length-1]:null}render();const n=document.querySelector(`[data-k="desk-${d}"]`);if(n)n.focus();return}});
 $('#desks').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b||!S.list.length||paused())return;snap();callNext(+b.dataset.d);check();render()});
-$('#cDesks').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>0&&v<=20){S.cfg.desks=v;render()}else e.target.value=nDesks()});
+$('#cDesks').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(e.target.value!==''&&v>=0&&v<=20){S.cfg.desks=v;if(v===0)S.desks={};render()}else e.target.value=nDesks()});
 $('#next').addEventListener('click',()=>{
   if(!S.list.length||paused())return;snap();
   callNext(0);
@@ -675,7 +688,7 @@ $('#undo').addEventListener('click',()=>{if(!undo.length)return;const t=S.t,v=S.
 let addM=0;
 const setAddM=m=>{addM=m;document.querySelectorAll('.addt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m))};
 document.querySelector('.addt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAddM(+b.dataset.m)});
-$('#addF').addEventListener('submit',e=>{e.preventDefault();const n=$('#addName'),x=$('#addNo');if(!n.value.trim())return n.focus();snap();const p=addPerson(n.value);
+$('#addF').addEventListener('submit',e=>{e.preventDefault();const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(n.value);   // ohne Namen erlaubt: dann nur Nummer
   if(addM){p.ready=S.t+addM*MIN;S.list.pop();
     const exp=(q,i)=>q.ready??S.t+i*S.cfg.avg*MIN;
     let at=S.list.findIndex((q,i)=>exp(q,i)>p.ready);if(at<0)at=S.list.length;S.list.splice(at,0,p)}
