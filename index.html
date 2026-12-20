@@ -298,6 +298,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
     </div>
   </details>
   <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true">sofort</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button></form>
+  <p id="liveWarn" role="status" hidden style="margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Die Handys bekommen gerade keine Updates: Das kostenlose Tageslimit für Nachrichten ist erreicht. Ab morgen geht es automatisch wieder.</p>
   <div class="stats">
     <div><b id="sWait">0</b><span>in der Schlange</span></div>
     <div><b id="sHere">0</b><span id="lHere">sitzen im Wartezimmer</span></div>
@@ -309,7 +310,6 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
   <div class="qr"><svg id="qrSvg" viewBox="0 0 25 25" aria-label="QR-Code am Tresen" role="img"></svg>
     <div><h3>QR-Code am Tresen</h3><p id="qrTxt"></p><div class="seg qseg" role="group" aria-label="Wie oft wechselt der Code"><span>Code wechselt</span><div id="qrMode"><button type="button" data-q="2m">alle 2 Min.</button><button type="button" data-q="day">täglich</button><button type="button" data-q="fix">nie</button></div></div><span id="qrCode"></span>
     <button type="button" id="qrTog" aria-pressed="true">Nummer ziehen per QR: an</button></div></div>
-  <p id="liveWarn" role="status" hidden style="margin-top:12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Die Handys bekommen gerade keine Updates: Das kostenlose Tageslimit für Nachrichten ist erreicht. Ab morgen geht es automatisch wieder.</p>
   <p class="note">Personen, die zu spät kommen: Mit Handy verfällt die Nummer nach Ablauf der Zeit automatisch; Leute mit Zettel kann die Praxis mit den Pfeilen verschieben, verlängern oder entfernen.</p>
 </section>
 
@@ -512,8 +512,16 @@ let lastPub='',pubT=null;
 function maybePub(){if(PAT)return;const k=JSON.stringify(compact());if(k===lastPub)return;lastPub=k;clearTimeout(pubT);pubT=setTimeout(pub,700)}
 // Sparsam senden: ntfy.sh erlaubt kostenlos nur rund 250 Nachrichten pro Tag und Internetanschluss.
 let pubLast=0,limitHit=false;
+// Sichtbare Anzeige, ob die Handys Updates bekommen
+function setLive(ok,msg){const w=$('#liveWarn');if(!w)return;w.hidden=false;w.textContent=msg;
+  w.style.background=ok?'#d1f2dc':'#fff3cd';w.style.color=ok?'#0f5132':'#664d03'}
 function pub(){const o=compact();o.t=S.t;o.sa=Date.now();pubLast=Date.now();
-  fetch(NT+TOPIC,{method:'POST',body:JSON.stringify(o)}).then(r=>{const hit=r.status===429;if(hit!==limitHit){limitHit=hit;const w=$('#liveWarn');if(w)w.hidden=!hit}}).catch(()=>{})}
+  fetch(NT+TOPIC,{method:'POST',body:JSON.stringify(o)}).then(r=>{
+    limitHit=!r.ok;
+    if(r.ok)setLive(true,'Live-Verbindung aktiv: Die Handys bekommen Updates. (Zuletzt gesendet '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr)');
+    else if(r.status===429)setLive(false,'Die Handys bekommen gerade keine Updates: Das kostenlose Tageslimit für Nachrichten ist erreicht. Ab morgen geht es automatisch wieder.');
+    else setLive(false,'Die Handys bekommen gerade keine Updates (Fehler '+r.status+'). Neuer Versuch in ein paar Minuten.')})
+  .catch(()=>{limitHit=true;setLive(false,'Die Handys bekommen gerade keine Updates: Der Live-Dienst ist nicht erreichbar (vermutlich Tageslimit oder keine Internetverbindung). Neuer Versuch in ein paar Minuten.')})}
 function sendAct(o){fetch(NT+TOPIC+'-a',{method:'POST',body:JSON.stringify(o)}).catch(()=>{})}
 function listen(topic,fn){try{const es=new EventSource(NT+topic+'/sse');es.onmessage=e=>{try{const j=JSON.parse(e.data);if(j.event==='message'&&j.message)fn(JSON.parse(j.message))}catch(x){}};return es}catch(e){}}
 function praxisLive(){
