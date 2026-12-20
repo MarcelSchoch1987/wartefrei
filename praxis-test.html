@@ -312,7 +312,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
       <label id="cDesksL">Anzahl der Schalter (0 = ohne Schalter)<input id="cDesks" type="number" min="0" max="20" inputmode="numeric"></label>
       <label>Buchstabe vor der Nummer (leer = keiner)<input id="cPre" maxlength="3" autocomplete="off"></label>
       <label>Nächste Nummer, die vergeben wird<input id="cSeq" type="number" min="1" max="9999" inputmode="numeric"></label>
-      <div class="seg" role="group" aria-labelledby="comeL"><span id="comeL">Zeit zum Kommen nach Benachrichtigung</span><div id="cCome"><button type="button" data-m="5" aria-pressed="false">5 Min.</button><button type="button" data-m="10" aria-pressed="false">10 Min.</button><button type="button" data-m="15" aria-pressed="false">15 Min.</button><button type="button" data-m="20" aria-pressed="false">20 Min.</button><button type="button" data-m="30" aria-pressed="false">30 Min.</button></div></div>
+      <div class="seg" role="group" aria-labelledby="comeL"><span id="comeL">Zeit zum Kommen nach Benachrichtigung</span><div id="cCome"><button type="button" data-m="2" aria-pressed="false">2 Min.</button><button type="button" data-m="5" aria-pressed="false">5 Min.</button><button type="button" data-m="10" aria-pressed="false">10 Min.</button><button type="button" data-m="15" aria-pressed="false">15 Min.</button><button type="button" data-m="20" aria-pressed="false">20 Min.</button><button type="button" data-m="30" aria-pressed="false">30 Min.</button></div></div>
       <label>Nachricht etwas früher schicken (Puffer)<select id="cAhead"><option value="0">kein Puffer</option><option value="2">2 Min. früher</option><option value="5">5 Min. früher</option><option value="10">10 Min. früher</option></select></label>
       <label>Feste Pause (z. B. Mittag) von<input id="cLunchFrom" type="time"></label>
       <label>Feste Pause bis<input id="cLunchTo" type="time"></label>
@@ -454,9 +454,14 @@ const deskMode=()=>isAmt()&&nDesks()>0;   // Amt mit 0 Schaltern = normale Anmel
 const called=()=>[S.cur,...Object.values(S.desks||{})].filter(Boolean);
 // Geschätzte Minuten, bis Platz i dran ist: Leute davor × Dauer (verteilt auf Schalter) + Restzeit der Person, die gerade dran ist
 const slots=()=>S.cfg.kind==='amt'&&(S.cfg.desks??3)>0?(S.cfg.desks??3):1;
-function estMin(i){const A=S.cfg.avg,sl=slots(),act=called();let rem=0;
-  if(act.length>=sl)rem=Math.min(...act.map(c=>c.t?Math.max(0,A-(S.t-c.t)/MIN):A));
-  return Math.max(0,Math.ceil(i*A/sl+rem))}
+function estMin(i){const A=S.cfg.avg,sl=slots();
+  // Ablauf durchrechnen: jeder Schalter wird frei, wenn der aktuelle Kunde fertig ist (frei = jetzt);
+  // jede Person der Reihe nach an den nächsten freien Schalter, aber nicht bevor sie da sein kann.
+  const f=called().map(c=>S.t+(c.t?Math.max(0,A-(S.t-c.t)/MIN):A)*MIN);while(f.length<sl)f.push(S.t);f.sort((a,b)=>a-b);f.length=sl;
+  let st=S.t;for(let k=0;k<=i&&k<S.list.length;k++){const q=S.list[k];
+    const av=(q.status==='notified'||q.status==='late')?dl(q):(q.status==='wait'&&q.ready?q.ready:S.t);
+    f.sort((a,b)=>a-b);st=Math.max(f[0],av);f[0]=st+A*MIN}
+  return Math.max(0,Math.ceil((st-S.t)/MIN))}
 // Wer schon vor Ort wartet (Zettel oder „ist da“), darf nie von später Kommenden überholt werden
 const minPos=()=>{let k=0;S.list.forEach((q,j)=>{if(q.nophone||q.status==='here')k=j+1});return k};
 const dest=()=>S.cfg.dest||K().dest;
@@ -506,7 +511,7 @@ function row(p,i){
   let tag=`<span class="tag ${p.status}">${LBL[p.status]}${p.status==='notified'?' · noch '+mmss(dl(p)-S.t):''}</span>`;
   if(p.status==='wait'||p.status==='here'){const at=Math.max(S.t+estMin(i)*MIN+pauseRem()*MIN,p.ready&&p.status==='wait'?p.ready:0);tag+=`<span class="tag time">dran ca. ${hhmm(at)} Uhr</span>`}
   else if(p.status==='notified'||p.status==='late')tag+=`<span class="tag time">dran ca. ${hhmm(Math.max(dl(p),S.t+estMin(i)*MIN))} Uhr</span>`;
-  if(p.nophone)tag+='<span class="tag">ohne Handy · Zettel</span>';
+  if(p.nophone)tag+='<span class="tag">ohne Handy</span>';
   if(p.ext)tag+=`<span class="tag more">verlängert ${p.ext}×</span>`;
   if(p.more&&p.status!=='here')tag+='<span class="tag more">bittet um mehr Zeit</span>';
   const b=(a,t,l)=>`<button type="button" data-a="${a}" data-id="${p.id}" data-k="${a}-${p.id}"${l?` title="${l}" aria-label="${l}"`:''}>${t}</button>`;
@@ -516,12 +521,11 @@ function row(p,i){
     if(p.status!=='here')acts+=b('here','Ist da');
     if(p.status==='notified'||p.status==='wait')acts+=b('plus','+10 Min.');
     if(p.status==='wait'&&!p.nophone)acts+=b('notify','Jetzt benachrichtigen');
-    if(p.nophone)acts+=b('print','🖨️ Zettel','Wartezettel drucken');
     if(i>0)acts+=b('up','↑','Einen Platz hoch');
     if(i<n-1)acts+=b('down','↓','Einen Platz runter');
     acts+=b('remove','Entfernen');
   }
-  return `<li class="${p.status}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>seit ${mins(S.t-p.joined)} Min.</small></div><div class="who"><b>${esc(p.name)}</b>${tag}</div><div class="acts">${acts}</div>${p.nophone?'':`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
+  return `<li class="${p.status}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>seit ${mins(S.t-p.joined)} Min.</small></div><div class="who"><b>${esc(p.name)}</b>${tag}</div><div class="acts">${acts}</div>${p.nophone?`<button type="button" class="qrmini prmini" data-a="print" data-id="${p.id}" data-k="print-${p.id}" title="Wartezettel drucken" aria-label="Wartezettel für ${esc(p.no)} drucken"><span class="pri" aria-hidden="true">🖨️</span><span class="prt">Zettel<br>drucken</span></button>`:`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
 }
 
 function renderPraxis(){
@@ -740,7 +744,9 @@ function act(a,id){if(a==='print'){printTicket(id);return}
     const o=p.hist.pop();p.ext--;
     if(p.status==='notified')p.extra=Math.max(0,(p.extra||0)-10);else{p.ready=o.ready??undefined;p.rk=o.rk??undefined;if(p.ready==null){delete p.ready;delete p.rk}}
     S.list.splice(i,1);S.list.splice(Math.min(o.i,S.list.length),0,p)}
-  else if(a==='plus'){if(p.status==='wait'){p.ready=(p.ready||S.t+i*S.cfg.avg*MIN)+10*MIN;p.delay=(p.delay||0)+10}else{p.extra=(p.extra||0)+10;if(p.status==='late')p.status='notified';p.more=false}}
+  else if(a==='plus'){if(p.status==='wait'){p.ready=(p.ready||S.t+i*S.cfg.avg*MIN)+10*MIN;p.delay=(p.delay||0)+10;
+    // nach hinten sortieren: wer vorher fertig/dran wäre, rutscht vor (nie nach vorne verschieben)
+    S.list.splice(i,1);const exp=(q,j)=>q.ready??S.t+j*S.cfg.avg*MIN;let at=S.list.findIndex((q,j)=>j>=i&&exp(q,j)>p.ready);if(at<0)at=S.list.length;S.list.splice(Math.max(at,i),0,p)}else{p.extra=(p.extra||0)+10;if(p.status==='late')p.status='notified';p.more=false}}
   check();render();
 }
 
@@ -988,11 +994,11 @@ main{max-width:1600px}
 header>div{max-width:1600px}
 @media(min-width:1180px){
  body[data-v=app]:not(.pv) main>section[aria-label="Praxis-Ansicht"]{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:28px;align-items:start;
-  grid-template-areas:"bar bar" "pf pf" "po po" "cfg cfg" "warn warn" "quota quota" "add now" "q stats" "q desks" "q qr" "q note" "q ."}
+  grid-template-areas:"bar bar" "pf pf" "po po" "cfg cfg" "warn warn" "quota quota" "add now" "q stats" "q qr" "q note" "q ."}
 }
 @media(min-width:1640px){
  body[data-v=app].pv main>section[aria-label="Praxis-Ansicht"]{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:28px;align-items:start;
-  grid-template-areas:"bar bar" "pf pf" "po po" "cfg cfg" "warn warn" "quota quota" "add now" "q stats" "q desks" "q qr" "q note" "q ."}
+  grid-template-areas:"bar bar" "pf pf" "po po" "cfg cfg" "warn warn" "quota quota" "add now" "q stats" "q qr" "q note" "q ."}
 }
 @media(min-width:1180px){
  main>section[aria-label="Praxis-Ansicht"]>.bar{grid-area:bar}
@@ -1001,10 +1007,10 @@ header>div{max-width:1600px}
  main>section[aria-label="Praxis-Ansicht"]>details.cfg{grid-area:cfg}
  main>section[aria-label="Praxis-Ansicht"]>#liveWarn{grid-area:warn}
  main>section[aria-label="Praxis-Ansicht"]>#quota{grid-area:quota}
- main>section[aria-label="Praxis-Ansicht"]>form.add{grid-area:add;align-self:stretch}
+ main>section[aria-label="Praxis-Ansicht"]>form.add{grid-area:add;align-self:stretch;align-content:start}
  main>section[aria-label="Praxis-Ansicht"]>.now{grid-area:now;align-self:stretch;flex-direction:column;align-items:stretch;justify-content:center}
  main>section[aria-label="Praxis-Ansicht"]>.stats{grid-area:stats}
- main>section[aria-label="Praxis-Ansicht"]>#desks{grid-area:desks}
+ main>section[aria-label="Praxis-Ansicht"]>#desks{grid-area:now;align-self:start}
  main>section[aria-label="Praxis-Ansicht"]>ol#q{grid-area:q}
  main>section[aria-label="Praxis-Ansicht"]>.qr{grid-area:qr;grid-template-columns:120px minmax(0,1fr)}
  main>section[aria-label="Praxis-Ansicht"]>.qr svg#qrSvg{width:112px;height:112px}
@@ -1015,10 +1021,24 @@ header>div{max-width:1600px}
  main>section[aria-label="Praxis-Ansicht"] .stats b{font-size:26px}
  main>section[aria-label="Praxis-Ansicht"] .stats span{font-size:12.5px;line-height:1.3;display:block}
 }
+
+@media(min-width:1180px){body[data-v=app].amt:not(.pv) main>section[aria-label="Praxis-Ansicht"]{grid-template-areas:"bar bar" "pf pf" "po po" "cfg cfg" "warn warn" "quota quota" "add now" "q now" "q stats" "q qr" "q note" "q ."}
+ body.amt main>section[aria-label="Praxis-Ansicht"]>form.add{align-self:start}}
+@media(min-width:1640px){body[data-v=app].amt.pv main>section[aria-label="Praxis-Ansicht"]{grid-template-areas:"bar bar" "pf pf" "po po" "cfg cfg" "warn warn" "quota quota" "add now" "q now" "q stats" "q qr" "q note" "q ."}}
 </style><div id="ticket" aria-hidden="true"></div>
 <style id="ticketCss">
+.xbtn{position:relative;font-size:0!important}
+.xbtn::before,.xbtn::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;border-radius:1px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.xbtn::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.nmrow{align-items:center!important}.nmrow .xbtn{margin:0!important}
+#cCome{display:flex!important;flex-wrap:nowrap!important}#cCome button{flex:1 1 0;min-width:0;white-space:nowrap}
+@media(max-width:600px){#cCome button{padding-left:2px!important;padding-right:2px!important;font-size:12px!important}}
 #ticket{display:none}
-#q .acts button[data-a=print]{background:light-dark(#fff,#1b2133);border:1.5px solid var(--blue);color:var(--blue)}
+#q .qrmini.prmini{cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--blue);}
+#q .qrmini.prmini:hover{background:light-dark(#eef2ff,#232c4d)}
+#q .qrmini.prmini{container-type:size;gap:3%;padding:4px!important}
+#q .prmini .pri{font-size:36cqw;line-height:1}
+#q .prmini .prt{font-size:17cqw;font-weight:800;line-height:1.1;text-align:center}
 @media print{
  @page{size:80mm auto;margin:4mm}
  body.printing>*:not(#ticket){display:none!important}
