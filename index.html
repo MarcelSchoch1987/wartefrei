@@ -300,6 +300,8 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
   <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true">sofort</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button></form>
   <p id="liveWarn" role="status" hidden style="margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Die Handys bekommen gerade keine Updates: Das kostenlose Tageslimit für Nachrichten ist erreicht. Ab morgen geht es automatisch wieder.</p>
   <p id="quota" hidden style="margin:-6px 0 12px;font-size:14px;font-weight:600;color:#3d4a5c"></p>
+  <p style="margin:-4px 0 12px"><button type="button" id="netTest" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Verbindung testen</button></p>
+  <pre id="netOut" hidden style="white-space:pre-wrap;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f1f4f8;font:14px/1.5 system-ui"></pre>
   <div class="stats">
     <div><b id="sWait">0</b><span>in der Schlange</span></div>
     <div><b id="sHere">0</b><span id="lHere">sitzen im Wartezimmer</span></div>
@@ -531,9 +533,19 @@ function quota(){clearTimeout(quotaT);quotaT=setTimeout(()=>{fetch(NT+'v1/accoun
   const at=reset?new Date(reset*1000).toLocaleString('de-DE',{weekday:'short',hour:'2-digit',minute:'2-digit'})+' Uhr':'';
   el.textContent='Nachrichten frei: '+left+' von '+total+(at&&left<total?' · wieder alle frei ab '+at:'');
   el.style.color=left<30?'#b02a37':'#3d4a5c'}).catch(()=>{})},2500)}
+// Verbindungstest: zeigt Schritt für Schritt, was klappt und was nicht
+async function netTest(){const out=$('#netOut');out.hidden=false;const L=[];const show=()=>out.textContent=L.join('\n');
+  const step=async(name,fn)=>{L.push('… '+name);show();let r;try{r=await fn()}catch(e){r='✗ '+(e&&e.name||'Fehler')+': '+(e&&e.message||e)}L[L.length-1]=(String(r).startsWith('✗')?'':'✓ ')+name+': '+r;show()};
+  L.push('Seite: '+location.protocol+'//'+location.host+'  ·  Browser online: '+(navigator.onLine?'ja':'nein'));show();
+  await step('Dienst erreichbar (lesen)',async()=>{const r=await fetch(NT+'v1/health');return r.ok?'ok':'✗ Status '+r.status});
+  await step('Testnachricht senden',async()=>{const r=await fetch(NT+'waitimo-test-'+Math.random().toString(36).slice(2,8),{method:'POST',body:'test'});return r.ok?'ok':'✗ Status '+r.status});
+  const body=JSON.stringify(Object.assign(compact(),{t:S.t,sa:Date.now()}));
+  await step('Liste an die Handys senden ('+body.length+' Zeichen)',async()=>{const r=await fetch(NT+TOPIC,{method:'POST',body});if(r.ok){limitHit=false;setLive(true,'Live-Verbindung aktiv: Die Handys bekommen Updates.')}return r.ok?'ok':'✗ Status '+r.status});
+  await step('Handy-Sicht (Liste abrufen)',async()=>{const r=await fetch(NT+TOPIC+'/json?poll=1&since=12h');const t=await r.text();return r.ok?(t.trim()?t.trim().split('\n').length+' Nachricht(en) gefunden':'✗ keine Nachricht gefunden'):'✗ Status '+r.status})}
 function sendAct(o){fetch(NT+TOPIC+'-a',{method:'POST',body:JSON.stringify(o)}).catch(()=>{})}
 function listen(topic,fn){try{const es=new EventSource(NT+topic+'/sse');es.onmessage=e=>{try{const j=JSON.parse(e.data);if(j.event==='message'&&j.message)fn(JSON.parse(j.message))}catch(x){}};return es}catch(e){}}
 function praxisLive(){
+  {const b=$('#netTest');if(b)b.onclick=netTest}
   listen(TOPIC+'-a',o=>{
     if(o.a==='hello'){if(Date.now()-pubLast>15000)pub();return}
     if(o.a==='join'){if(S.cfg.qr===false||paused())return;
