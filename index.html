@@ -454,17 +454,22 @@ const deskMode=()=>isAmt()&&nDesks()>0;   // Amt mit 0 Schaltern = normale Anmel
 const called=()=>[S.cur,...Object.values(S.desks||{})].filter(Boolean);
 // Geschätzte Minuten, bis Platz i dran ist: Leute davor × Dauer (verteilt auf Schalter) + Restzeit der Person, die gerade dran ist
 const slots=()=>S.cfg.kind==='amt'&&(S.cfg.desks??3)>0?(S.cfg.desks??3):1;
-function estMin(i){const A=S.cfg.avg,sl=slots();
-  // Ablauf durchrechnen: jeder Schalter wird frei, wenn der aktuelle Kunde fertig ist (frei = jetzt);
-  // jede Person der Reihe nach an den nächsten freien Schalter, aber nicht bevor sie da sein kann.
-  const f=called().map(c=>{if(c&&!c.t)c.t=S.t; // ohne Startzeit (z. B. aus älterer Version): ab jetzt zählen, damit die Zeiten nicht wandern
-    return S.t+Math.max(0,A-(S.t-c.t)/MIN)*MIN});while(f.length<sl)f.push(S.t);f.sort((a,b)=>a-b);f.length=sl;
+// Geschätzter Zeitpunkt (ms), zu dem Person i dran ist – fest verankert, damit die Uhrzeiten nicht hin- und herspringen.
+function estAt(i){const A=S.cfg.avg*MIN,sl=slots(),gastro=['imbiss','restaurant'].includes(S.cfg.kind);
+  let f;
+  if(gastro){ // Imbiss/Restaurant: Ausgabe = Essen fertig. Die Küche ist frei, seit der letzte Kunde in die Ausgabe kam.
+    const last=Math.max(0,...called().map(c=>c&&c.t||0));f=Array(sl).fill(last)}
+  else{ // jeder Platz wird frei, wenn der aktuelle Kunde fertig ist (frei = jetzt)
+    f=called().map(c=>{if(c&&!c.t)c.t=S.t; // ohne Startzeit (z. B. aus älterer Version): ab jetzt zählen
+      return S.t+Math.max(0,A-(S.t-c.t))});while(f.length<sl)f.push(S.t);f.sort((a,b)=>a-b);f.length=sl}
   let st=S.t;for(let k=0;k<=i&&k<S.list.length;k++){const q=S.list[k];
-    const av=(q.status==='notified'||q.status==='late')?dl(q):(q.status==='wait'&&q.ready?q.ready:S.t);
-    f.sort((a,b)=>a-b);st=Math.max(f[0],av);f[0]=st+A*MIN}
-  // Imbiss/Restaurant: Kunde ist erst dran, wenn seine Bestellung fertig ist (Zubereitungszeit einrechnen)
-  const prep=['imbiss','restaurant'].includes(S.cfg.kind)?A:0;
-  return Math.max(0,Math.ceil((st-S.t)/MIN+prep))}
+    const av=gastro?Math.max(q.joined||0,q.status==='wait'&&q.ready?q.ready-A:0)
+      :(q.status==='notified'||q.status==='late')?dl(q):(q.status==='wait'&&q.ready?q.ready:S.t);
+    f.sort((a,b)=>a-b);st=Math.max(f[0],av);f[0]=st+A}
+  // Imbiss: dran, wenn das Essen fertig ist (frühestens jetzt); sonst: wenn der Platz frei ist
+  return gastro?Math.max(S.t,st+A):Math.max(S.t,st)}
+function estMin(i){return Math.max(0,Math.ceil((estAt(i)-S.t)/MIN-1e-9))}
+const rMin=t=>Math.round(t/MIN)*MIN;
 // Wer schon vor Ort wartet (Zettel oder „ist da“), darf nie von später Kommenden überholt werden
 const minPos=()=>{let k=0;S.list.forEach((q,j)=>{if(q.nophone||q.status==='here')k=j+1});return k};
 const dest=()=>S.cfg.dest||K().dest;
@@ -512,8 +517,8 @@ function qrMarkup(text){if(qrCache[text])return qrCache[text];if(!window.qrcode)
 function row(p,i){
   const n=S.list.length;
   let tag=`<span class="tag ${p.status}">${LBL[p.status]}${p.status==='notified'?' · noch '+mmss(dl(p)-S.t):''}</span>`;
-  if(p.status==='wait'||p.status==='here'){const at=Math.max(S.t+estMin(i)*MIN+pauseRem()*MIN,p.ready&&p.status==='wait'?p.ready:0);tag+=`<span class="tag time">dran ca. ${hhmm(at)} Uhr</span>`}
-  else if(p.status==='notified'||p.status==='late')tag+=`<span class="tag time">dran ca. ${hhmm(Math.max(dl(p),S.t+estMin(i)*MIN))} Uhr</span>`;
+  if(p.status==='wait'||p.status==='here'){const at=rMin(Math.max(estAt(i)+pauseRem()*MIN,p.ready&&p.status==='wait'?p.ready:0));tag+=`<span class="tag time">dran ca. ${hhmm(at)} Uhr</span>`}
+  else if(p.status==='notified'||p.status==='late')tag+=`<span class="tag time">dran ca. ${hhmm(rMin(Math.max(dl(p),estAt(i))))} Uhr</span>`;
   if(p.nophone)tag+='<span class="tag">ohne Handy</span>';
   if(p.ext)tag+=`<span class="tag more">verlängert ${p.ext}×</span>`;
   if(p.more&&p.status!=='here')tag+='<span class="tag more">bittet um mehr Zeit</span>';
@@ -777,7 +782,7 @@ function start(d){
 
 // Wartezettel für Leute ohne Handy (Bon-Format 80 mm)
 function printTicket(id){const i=S.list.findIndex(q=>q.id===id);if(i<0)return;const p=S.list[i];
-  const at=Math.max(S.t+estMin(i)*MIN+pauseRem()*MIN,p.ready?p.ready:0);
+  const at=rMin(Math.max(estAt(i)+pauseRem()*MIN,p.ready?p.ready:0));
   const d=new Date(S.t);const dat=d.toLocaleDateString('de-DE')+' · '+hhmm(S.t)+' Uhr';
   $('#ticket').innerHTML=`<div class="tk-org">${esc(S.cfg.name)}</div><div class="tk-l">Ihre Nummer</div><div class="tk-no">${esc(p.no)}</div>${p.name?`<div class="tk-n">${esc(p.name)}</div>`:''}<div class="tk-row"><span>Vor Ihnen</span><b>${i} ${i===1?'Person':'Personen'}</b></div><div class="tk-row"><span>Voraussichtlich dran</span><b>ca. ${hhmm(at)} Uhr</b></div><div class="tk-h">Bitte bleiben Sie in der Nähe und achten Sie auf den Aufruf Ihrer Nummer.</div><div class="tk-f">${dat} · Waitimo</div>`;
   document.body.classList.add('printing');setTimeout(()=>{window.print();document.body.classList.remove('printing')},50)}
