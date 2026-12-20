@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waitimo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2224%22%20fill%3D%22%232a45f5%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2235%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22/%3E%3Cline%20x1%3D%2250.0%22%20y1%3D%2227.0%22%20x2%3D%2250.0%22%20y2%3D%2221.0%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2263.0%22%20y1%3D%2227.5%22%20x2%3D%2264.5%22%20y2%3D%2224.9%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2272.5%22%20y1%3D%2237.0%22%20x2%3D%2275.1%22%20y2%3D%2235.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2273.0%22%20y1%3D%2250.0%22%20x2%3D%2279.0%22%20y2%3D%2250.0%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2272.5%22%20y1%3D%2263.0%22%20x2%3D%2275.1%22%20y2%3D%2264.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2263.0%22%20y1%3D%2272.5%22%20x2%3D%2264.5%22%20y2%3D%2275.1%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2250.0%22%20y1%3D%2273.0%22%20x2%3D%2250.0%22%20y2%3D%2279.0%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2237.0%22%20y1%3D%2272.5%22%20x2%3D%2235.5%22%20y2%3D%2275.1%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2227.5%22%20y1%3D%2263.0%22%20x2%3D%2224.9%22%20y2%3D%2264.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2227.0%22%20y1%3D%2250.0%22%20x2%3D%2221.0%22%20y2%3D%2250.0%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2227.5%22%20y1%3D%2237.0%22%20x2%3D%2224.9%22%20y2%3D%2235.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Cline%20x1%3D%2237.0%22%20y1%3D%2227.5%22%20x2%3D%2235.5%22%20y2%3D%2224.9%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M35%2042L41%2060L50%2048L59%2060L65%2042%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="Startseite und Prototyp einer App für eine virtuelle Warteschlange für Ämter, Friseure, Arztpraxen, Werkstätten, Imbisse und mehr. Nummern vergibt die Praxis am Tresen, auch an Menschen ohne Handy, oder über einen QR-Code, der nur vor Ort funktioniert. Ein Wartezimmer-Bildschirm zeigt die aufgerufene Nummer groß an, mit Gong. Ein Pause-Knopf informiert alle Wartenden über eine Pause. Eine abschaltbare Weihnachtsdeko mit Schnee, Lichterkette und Mütze. Links steuert die Praxis am Tresen die Schlange: Personen einreihen, aufrufen, als anwesend markieren, verschieben, entfernen und Wartenummern direkt in der Liste ändern. Rechts zeigt ein Handy, was die wartende Person sieht: ihre Nummer, wie viele vor ihr sind und eine Benachrichtigung mit Countdown, wenn sie gleich dran ist. Ähnlich einem Wartenummern-System oder Ticket-Ziehen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1120);--ink:light-dark(#12151c,#eef0f6);--mut:light-dark(#5a6070,#a2a8b8);--line:light-dark(#e2e4ea,#262c3e);--card:light-dark(#ffffff,#151a2c);--soft:light-dark(#f2f4ff,#1b2140);--blue:light-dark(#2a45f5,#6e84ff);--coral:#ff5a3c;--ok:light-dark(#0f7a52,#4fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+[hidden]{display:none!important}
+button:disabled{opacity:.45;cursor:not-allowed}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Weihnachtsdeko nur auf der Startseite, nicht in Praxis- und Handy-Ansicht */
+body:not([data-v=start]) #snow,body:not([data-v=start]) header .garland,body:not([data-v=start]) .hat,
+body:not([data-v=start]) .scr>.garland,body:not([data-v=start]) .landwrap,#xmasB2{display:none!important}
+</style>
+<style>
+/* Einreihen: oben, groß und gut sichtbar */
+.add{background:var(--soft);border-radius:18px;padding:16px 18px;margin-bottom:16px;gap:10px}
+.add .addh{width:100%;font-size:19px;font-weight:800;margin:0 0 2px}
+.add input{min-height:54px;font-size:18px}
+.add .nph{min-height:54px;background:var(--card)}
+.add button[type=submit]{background:var(--blue);color:#fff;min-height:54px;font-size:17px;padding:0 26px}
+</style>
+<style>
+/* Erklärvideo auf der Startseite */
+#start .vid{margin-top:44px;max-width:860px}
+#start .vid h2{font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:0 0 14px}
+#start .vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:20px;background:#1e33c9;box-shadow:0 24px 60px -24px rgba(0,0,30,.6)}
+</style>
+<style>
+#start .sub{font-size:clamp(24px,3.2vw,36px);font-weight:700;margin:6px 0 0;color:#fff}
+#start .sub+.slo{margin-top:6px}
+</style>
+<style>
+/* Handy-Vorschau nur bei eingeschaltetem Schalter */
+body[data-v=app]:not(.pv) main{grid-template-columns:minmax(0,1fr)}
+body[data-v=app]:not(.pv) main>aside{display:none}
+#pvSw{display:inline-flex;align-items:center;gap:8px;margin-left:14px;background:none;border:0;color:#fff;font-size:13px;font-weight:600;padding:4px 0;min-height:0;cursor:pointer;vertical-align:middle}
+#pvSw .trk{position:relative;width:34px;height:20px;border-radius:99px;background:rgba(255,255,255,.3);transition:background .2s}
+#pvSw .knb{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#pvSw[aria-checked=true] .trk{background:var(--coral)}
+#pvSw[aria-checked=true] .knb{transform:translateX(14px)}
+#pvSw:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:6px}
+</style>
+<style>
+/* kleines X zum Entfernen der aufgerufenen Person */
+.xbtn{display:inline-flex;align-items:center;justify-content:center;vertical-align:super;margin-left:6px;width:22px;height:22px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(18,21,28,.08);color:var(--mut);font-size:15px;font-weight:700;line-height:1;cursor:pointer}
+.xbtn:hover{background:var(--coral);color:#fff}
+.xbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.xbtn[hidden]{display:none}
+.add .addt[hidden]{display:none}
+.nmrow{display:flex;align-items:flex-start;gap:8px;margin:0}
+.nmrow .xbtn{flex:none;margin:3px 0 0;vertical-align:baseline}
+#desks .nmrow{justify-content:space-between}
+#desks .nmrow strong{min-width:0;overflow-wrap:anywhere}
+#desks .xbtn{background:rgba(18,21,28,.08);color:var(--mut);font-size:15px}
+#desks .xbtn:hover{background:var(--coral);color:#fff}
+</style>
+<style>
+/* Logo neben dem Namen; auf blauem Grund mit hellem Rand */
+h1:has(.lg){display:flex;align-items:center;gap:.28em}
+h1 .lg{width:1em;height:1em;flex:none;border-radius:.24em;box-shadow:0 0 0 .04em rgba(255,255,255,.55)}
+h1 .hat{z-index:1}
+</style>
+<style>
+/* Markenzeile nur in der Patienten-Ansicht */
+.pbrand{display:none}
+body[data-v=patient] .pbrand{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 12px 2px;font-weight:800;font-size:18px;color:var(--ink)}
+.pbrand svg{width:26px;height:26px;border-radius:7px;flex:none}
+/* Auf dem echten Handy keinen gezeichneten Handyrahmen */
+body[data-v=patient] .phone{background:none;padding:0;box-shadow:none;border-radius:0}
+body[data-v=patient] .scr{border-radius:20px;min-height:0;background:transparent}
+body[data-v=patient] .sbar,body[data-v=patient] .notch{display:none}
+body[data-v=patient] .push:not(.on){visibility:hidden}
+</style>
+<style>
+/* Namensfeld beim Nummer-Ziehen */
+.pname{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink);margin:4px 0 10px;text-align:left}
+.pname input{min-height:48px;font-size:17px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.pname input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.pnerr{color:#b3261e;font-size:13.5px;margin:-4px 0 10px;text-align:left}
+</style>
+<style>
+.pabout{display:none}
+body[data-v=patient] .pabout{display:block;text-align:center;margin:8px 0 28px;font-size:14px}
+body[data-v=patient] .pabout a{color:var(--mut)}
+</style>
+<style>
+/* kleiner QR-Code in jeder Zeile */
+#q li{grid-template-columns:96px minmax(0,1fr) auto}
+
+#q .qrmini{grid-column:3;grid-row:1/span 2;width:92px;height:92px;min-height:0;padding:4px;background:#fff;border:1px solid var(--line);border-radius:10px;cursor:zoom-in;align-self:center}
+#q .qrmini svg{width:100%;height:100%;display:block}
+@media (max-width:600px){#q .qrmini{width:76px;height:76px}}
+</style>
+</head>
+<body data-v="start">
+<style>
+#start{min-height:100vh;background:var(--blue);color:#fff;padding:clamp(28px,6vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
+#start .in{max-width:1100px;margin:auto;width:100%}
+#start h1{font-size:clamp(48px,9vw,96px);font-weight:800;letter-spacing:-.02em}
+#start .slo{font-size:clamp(19px,2.4vw,26px);font-weight:600;margin:10px 0 0;color:#ffd6cc}
+#start .lead{font-size:clamp(18px,2.2vw,22px);max-width:40ch;margin:18px 0 34px;line-height:1.45}
+#start ol{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+#start li{background:rgba(255,255,255,.12);border-radius:22px;padding:20px}
+#start li svg{width:54px;height:54px;display:block;margin-bottom:12px}
+#start li b{display:block;font-size:20px;margin-bottom:4px}
+#start li span{opacity:.9}
+#start .for{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:34px}
+#start .for span{background:#fff;color:var(--blue);border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
+#start .for em{font-style:normal;opacity:.85;margin-right:4px}
+.implink{text-align:center;margin:28px 0 0}.impopen{background:none;border:0;padding:6px 4px;font:inherit;font-size:14px;color:inherit;opacity:.8;text-decoration:underline;cursor:pointer}
+body[data-v=patient] .impopen{color:var(--mut);opacity:1}
+#imp{max-width:420px;width:calc(100% - 32px);border:0;border-radius:18px;padding:24px;color:#1a2233;line-height:1.5}
+#imp::backdrop{background:rgba(10,20,50,.55)}#imp h2{margin:0 0 12px;font-size:24px}#imp p{margin:0 0 12px}#imp a{color:#2a45f5}
+#imp .impnote{font-size:13px;color:#5a6678}#imp form{text-align:right;margin:0}
+#imp form button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#2a45f5;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#pinD{max-width:340px;width:calc(100% - 32px);border:0;border-radius:18px;padding:24px;color:#1a2233;text-align:center}
+#pinD::backdrop{background:rgba(10,20,50,.55)}#pinD h2{margin:0 0 4px;font-size:22px}.pinsub{margin:0 0 16px;color:#5a6678;font-size:14px}
+#pinIn{width:150px;min-height:56px;font-size:28px;letter-spacing:12px;text-align:center;border:2px solid #c5cdd8;border-radius:12px;background:#fff;color:#111;caret-color:#111;-webkit-text-fill-color:#111}
+#pinIn:focus{outline:none;border-color:#2a45f5}
+#pinErr{display:block;min-height:22px;margin:6px 0 2px;color:#b02a37;font-weight:700;font-size:14px}
+.pinrem{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;cursor:pointer}.pinrem input{width:20px;height:20px;accent-color:#2a45f5}
+.pinbtns{display:flex;gap:10px;margin-top:18px}.pinbtns button{flex:1;min-height:48px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;border:1px solid #c5cdd8;background:#fff;color:#1a2233}
+.pinbtns .ok{background:#2a45f5;border-color:#2a45f5;color:#fff}
+#go{background:var(--coral);color:#fff;border:0;font-size:20px;min-height:60px;padding:0 34px;border-radius:16px}
+body[data-v=start] header,body[data-v=start] main,body[data-v=start] .tvband,body[data-v=start] .landwrap{display:none!important}
+body[data-v=app] #start{display:none}
+header a{color:#fff;font-weight:600}
+</style>
+<style>
+.garland{display:none;height:44px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2244%22%20viewBox%3D%220%200%20120%2044%22%3E%3Cpath%20d%3D%22M0%206%20Q30%2030%2060%206%20T120%206%22%20fill%3D%22none%22%20stroke%3D%22%231f5130%22%20stroke-width%3D%222.5%22/%3E%3Cg%20transform%3D%22translate%2815%2013%29%22%3E%3Crect%20x%3D%22-3%22%20y%3D%220%22%20width%3D%226%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%233a3a3a%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%2212%22%20rx%3D%226%22%20ry%3D%228.5%22%20fill%3D%22%23e23b3b%22/%3E%3Cellipse%20cx%3D%22-2%22%20cy%3D%229%22%20rx%3D%221.8%22%20ry%3D%223%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2845%2013%29%22%3E%3Crect%20x%3D%22-3%22%20y%3D%220%22%20width%3D%226%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%233a3a3a%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%2212%22%20rx%3D%226%22%20ry%3D%228.5%22%20fill%3D%22%23ffcc33%22/%3E%3Cellipse%20cx%3D%22-2%22%20cy%3D%229%22%20rx%3D%221.8%22%20ry%3D%223%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2875%2013%29%22%3E%3Crect%20x%3D%22-3%22%20y%3D%220%22%20width%3D%226%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%233a3a3a%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%2212%22%20rx%3D%226%22%20ry%3D%228.5%22%20fill%3D%22%232fbf5b%22/%3E%3Cellipse%20cx%3D%22-2%22%20cy%3D%229%22%20rx%3D%221.8%22%20ry%3D%223%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28105%2013%29%22%3E%3Crect%20x%3D%22-3%22%20y%3D%220%22%20width%3D%226%22%20height%3D%225%22%20rx%3D%221%22%20fill%3D%22%233a3a3a%22/%3E%3Cellipse%20cx%3D%220%22%20cy%3D%2212%22%20rx%3D%226%22%20ry%3D%228.5%22%20fill%3D%22%234fa3ff%22/%3E%3Cellipse%20cx%3D%22-2%22%20cy%3D%229%22%20rx%3D%221.8%22%20ry%3D%223%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%3C/g%3E%3C/svg%3E") repeat-x;background-size:120px 44px;pointer-events:none}
+body.xmas .garland{display:block}
+#start{position:relative}#start>.garland{position:absolute;top:0;left:0;right:0}
+header{position:relative}header>.garland{position:absolute;left:0;right:0;bottom:-30px;z-index:2}
+.scr>.garland{position:absolute;top:30px;left:0;right:0;height:34px;background-size:92px 34px;z-index:1}
+h1{position:relative}
+.hat{display:none;position:absolute;width:.62em;left:-.2em;top:-.36em;transform:rotate(-20deg)}
+body.xmas .hat{display:block}
+.xbadge{display:none;background:#fff;color:#c62828;border-radius:99px;padding:4px 14px;font-weight:800;font-size:15px;margin-bottom:34px;width:max-content}
+body.xmas .xbadge{display:block}
+.xtog{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);font-size:14px;min-height:40px}
+#start .xtog{position:absolute;top:56px;right:max(5vw,16px)}
+/* Deko darf keine Klicks abfangen; der Knopf liegt immer obenauf */
+.garland,.moon,.land{pointer-events:none}
+.xtog{position:relative;z-index:5}
+/* Auf dem Handy: Knopf nicht über den Text legen, sondern klein oben rechts in die eigene Zeile */
+@media (max-width:600px){#start .xtog{position:relative;top:auto;right:auto;align-self:flex-end;margin:0 0 18px;font-size:13px;min-height:36px;padding:0 12px}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;display:none}
+body.xmas #snow{display:block}
+</style>
+<style>
+body.xmas #start{padding-bottom:210px;padding-top:56px}
+.land{display:none;position:absolute;left:0;right:0;bottom:0;width:100%;height:200px;pointer-events:none}
+body.xmas .land{display:block}
+#start .in{position:relative;z-index:1}
+.landwrap{display:none;position:relative;height:200px;background:var(--blue)}
+body.xmas .landwrap{display:block}
+.moon{display:none;position:absolute;top:120px;right:12%;width:120px;height:120px;border-radius:50%;background:#fff6cf;box-shadow:0 0 60px 20px rgba(255,246,207,.25)}
+body.xmas .moon{display:block}
+/* Auf dem Handy: kleiner Mond unten über den Hügeln, damit er keinen Text verdeckt */
+@media (max-width:600px){.moon{width:46px;height:46px;top:auto;bottom:128px;right:22px;box-shadow:0 0 30px 8px rgba(255,246,207,.25)}}
+</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<section id="start" aria-label="Startseite"><div class="moon"></div><div class="garland"></div><svg class="land" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 120 Q150 85 300 112 T600 105 T900 110 T1200 100 V200 H0Z" fill="#b9c9fb"/><g transform="translate(20 115) scale(0.9516492929427551)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(82 123) scale(0.9980291213053405)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(144 114) scale(0.8450501220916029)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(206 112) scale(1.0007955072425374)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(268 116) scale(1.2002261757479042)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(330 124) scale(0.829423528246314)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(392 120) scale(1.068340004087407)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(454 116) scale(1.189872775124999)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(516 113) scale(0.9308597893059269)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(578 112) scale(1.2144600243892096)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(640 124) scale(0.9301270753161901)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(702 116) scale(0.8967178090096201)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(764 116) scale(0.9448203460386977)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(826 123) scale(1.2804614814171507)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(888 117) scale(0.8433591263174609)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(950 121) scale(0.9687012377072179)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(1012 118) scale(1.0529768878552077)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(1074 114) scale(0.9236611100792433)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(1136 116) scale(0.8446731036326952)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(1198 120) scale(1.220231339708886)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><path d="M0 150 Q200 120 420 146 T820 138 T1200 140 V200 H0Z" fill="#dfe8ff"/><g transform="translate(-15 150) scale(1.645322173648812)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(108 150) scale(1.52294416375004)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(204 150) scale(1.608826452934181)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(316 150) scale(1.217075103881714)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(418 150) scale(1.4593474833139937)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(523 150) scale(1.3708234362065224)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(622 150) scale(1.2830669578596434)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(746 150) scale(1.578434509232216)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(827 150) scale(1.1277931994021078)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(950 150) scale(1.6984831897039705)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(1051 150) scale(1.4207730769276532)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(1155 150) scale(1.5205272317357805)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><path d="M0 172 Q260 150 560 170 T1200 165 V200 H0Z" fill="#fff"/></svg><div class="pstat" role="note"><span class="pdot"></span><b>Status: Prototyp</b><small>Demo – noch nicht im Echtbetrieb</small></div><button type="button" class="xtog" id="xmasB">Weihnachtsdeko: an</button><div class="in">
+  <div class="xbadge">Frohe Weihnachten!</div>
+  <h1><svg class="hat" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 44 C14 20 30 6 50 8 C44 18 46 30 54 42 Z" fill="#e23b3b"/><path d="M50 8 C44 18 46 30 54 42 L48 43 C42 30 42 18 50 8Z" fill="#b82626"/><rect x="2" y="40" width="58" height="13" rx="6.5" fill="#fff"/><circle cx="52" cy="8" r="7" fill="#fff"/></svg><svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2a45f5"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-width="5"/><line x1="50.0" y1="27.0" x2="50.0" y2="21.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="63.0" y1="27.5" x2="64.5" y2="24.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="72.5" y1="37.0" x2="75.1" y2="35.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="73.0" y1="50.0" x2="79.0" y2="50.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="72.5" y1="63.0" x2="75.1" y2="64.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="63.0" y1="72.5" x2="64.5" y2="75.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="50.0" y1="73.0" x2="50.0" y2="79.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="37.0" y1="72.5" x2="35.5" y2="75.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="27.5" y1="63.0" x2="24.9" y2="64.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="27.0" y1="50.0" x2="21.0" y2="50.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="27.5" y1="37.0" x2="24.9" y2="35.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="37.0" y1="27.5" x2="35.5" y2="24.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M35 42L41 60L50 48L59 60L65 42" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Waitimo</h1>
+  <p class="sub">Ihre virtuelle Warteschlange.</p>
+  <p class="lead">Ob Amt, Friseur, Arztpraxis, Werkstatt oder Imbiss: Nie wieder lange vor Ort warten. Nutzen Sie die Wartezeit für Ihre Erledigungen, und erhalten Sie eine Nachricht aufs Handy, kurz bevor Sie dran sind.</p>
+  <ol>
+    <li><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M11 14H43A5 5 0 0 1 48 19V22A5 5 0 0 0 48 32V35A5 5 0 0 1 43 40H11A5 5 0 0 1 6 35V32A5 5 0 0 0 6 22V19A5 5 0 0 1 11 14Z" fill="#fff"/><text x="27" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="var(--blue)" font-family="Plus Jakarta Sans,sans-serif">A-13</text></svg><b>Nummer bekommen</b><span>Am Tresen oder per QR-Code vor Ort.</span></li>
+    <li><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M12 20h26v14a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10z" fill="#fff"/><path d="M38 23h3a5 5 0 0 1 0 10h-3" fill="none" stroke="#fff" stroke-width="4"/><path d="M19 8c-3 4 3 5 0 9M27 8c-3 4 3 5 0 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg><b>Zeit nutzen</b><span>Einkaufen, Kaffee trinken, spazieren gehen. Niemand muss vor Ort warten.</span></li>
+    <li><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="15" y="4" width="24" height="46" rx="6" fill="#fff"/><rect x="18" y="10" width="18" height="10" rx="3" fill="var(--coral)"/><circle cx="27" cy="42" r="3" fill="var(--blue)"/><path d="M42 12a9 9 0 0 1 0 14M46 8a15 15 0 0 1 0 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><b>Nachricht kommt</b><span>„Sie sind gleich dran!“ – mit Countdown, damit Sie rechtzeitig da sind.</span></li>
+  </ol>
+  <div class="for"><em>Für:</em><span>🏛️ Ämter</span><span>✂️ Friseure</span><span>🏥 Arztpraxen</span><span>🔧 Werkstätten</span><span>🍔 Imbisse</span><span>🍽️ Restaurants</span><span>📞 Kundenservice</span><span>➕ und viele mehr</span></div>
+  <button type="button" id="go">Jetzt ausprobieren</button>
+  <div class="vid"><h2>So funktioniert Waitimo</h2>
+    <video controls playsinline preload="metadata" src="waitimo-video.mp4#t=2.5" aria-label="Erklärvideo zu Waitimo"></video></div>
+  <p class="implink"><button type="button" class="impopen">Impressum</button></p>
+</div></section>
+
+
+<style>
+header{background:var(--blue);color:#fff;padding:28px max(4vw,16px) 30px}
+header div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+header h1{font-size:clamp(34px,5vw,50px);font-weight:800}
+header p{margin:6px 0 0;opacity:.9;max-width:60ch}
+header small{opacity:.85}
+</style>
+<header><div>
+  <div style="display:block;margin:0"><h1><svg class="hat" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 44 C14 20 30 6 50 8 C44 18 46 30 54 42 Z" fill="#e23b3b"/><path d="M50 8 C44 18 46 30 54 42 L48 43 C42 30 42 18 50 8Z" fill="#b82626"/><rect x="2" y="40" width="58" height="13" rx="6.5" fill="#fff"/><circle cx="52" cy="8" r="7" fill="#fff"/></svg><svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2a45f5"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-width="5"/><line x1="50.0" y1="27.0" x2="50.0" y2="21.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="63.0" y1="27.5" x2="64.5" y2="24.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="72.5" y1="37.0" x2="75.1" y2="35.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="73.0" y1="50.0" x2="79.0" y2="50.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="72.5" y1="63.0" x2="75.1" y2="64.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="63.0" y1="72.5" x2="64.5" y2="75.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="50.0" y1="73.0" x2="50.0" y2="79.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="37.0" y1="72.5" x2="35.5" y2="75.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="27.5" y1="63.0" x2="24.9" y2="64.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="27.0" y1="50.0" x2="21.0" y2="50.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="27.5" y1="37.0" x2="24.9" y2="35.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="37.0" y1="27.5" x2="35.5" y2="24.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M35 42L41 60L50 48L59 60L65 42" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Waitimo</h1><p>Virtuelle Warteschlange: Wer sich einreiht, kann die Wartezeit draußen nutzen und wird benachrichtigt, wenn er gleich dran ist.</p></div>
+  <small>Prototyp · <a href="#" id="home">Zur Startseite</a><button type="button" id="pvSw" role="switch" aria-checked="false"><span class="trk"><span class="knb"></span></span>Handy-Vorschau</button><button type="button" class="xtog" id="xmasB2" hidden style="min-height:32px;padding:0 10px">Weihnachtsdeko: an</button></small>
+</div><div class="garland"></div></header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:32px;align-items:start}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.bar h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.ldot{width:44px;min-width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.ldot::before{content:"";width:14px;height:14px;border-radius:50%;background:#9aa5b4;box-shadow:0 0 0 3px #fff}
+.ldot.on::before{background:#1e9e52}.ldot.off::before{background:#d63340;animation:ldp 1.2s ease-in-out infinite}
+@keyframes ldp{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.ldot.off::before{animation:none}}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.stats div{background:var(--card);padding:12px 14px}
+.stats b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.stats span{color:var(--mut);font-size:14px}
+.now{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+#desks{display:none;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+#desks div{background:var(--soft);border-radius:18px;padding:14px;display:grid;gap:8px}
+#desks span{color:var(--mut);font-size:14px}
+#desks strong{font-size:20px}
+#desks button{background:var(--blue);color:#fff;border:0}
+body.amt #desks{display:grid}body.amt .now{display:none}
+.now span{color:var(--mut);font-size:14px;display:block}
+.now strong{font-size:22px}
+#next{background:var(--blue);color:#fff;border:0;font-size:18px;padding:0 24px;min-height:52px}
+form.add{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+form.add input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card)}
+form.add .addt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;order:3}
+form.add .addt span{font-size:14px;color:var(--mut);font-weight:600;margin-right:4px}
+form.add .addt button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:14px}
+form.add .addt button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+form.add .nph{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer}
+form.add .nph input{flex:none;min-height:0;padding:0;width:20px;height:20px;accent-color:var(--blue)}
+form.add button{background:var(--ink);color:var(--bg);border:0}
+ol#q{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#q li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;padding:12px 4px;border-bottom:1px solid var(--line);align-items:center}
+#q .no{font-weight:800;font-size:18px}
+#q .nob{all:unset;cursor:text;font-weight:800;font-size:18px;border-radius:8px;padding:2px 4px;margin:-2px -4px;border:1px dashed transparent}
+#q .nob:hover{border-color:var(--mut)}
+#q .nob:focus-visible{outline:3px solid var(--blue)}
+#q .noin{width:100%;min-height:40px;border:2px solid var(--blue);border-radius:8px;padding:0 6px;font-weight:800;font-size:18px;background:var(--card)}
+#q .noerr{color:var(--coral)!important;font-weight:600}
+#q .no small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+#q .who b{font-weight:600}
+#q .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;margin-left:6px;background:var(--soft);color:var(--mut)}
+#q .tag.here{background:light-dark(#dff5ea,#123326);color:var(--ok)}
+#q .tag.notified{background:light-dark(#ffe7e1,#3a1d17);color:var(--coral)}
+#q .tag.late{background:var(--coral);color:#fff}
+#q .tag.more{background:light-dark(#fff2c2,#3a3210);color:light-dark(#7a5a00,#f1d46a)}
+#q .acts{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
+#q .acts button{min-height:40px;font-size:14px;padding:0 10px}
+#q .acts button[data-a=up],#q .acts button[data-a=down]{font-size:20px;font-weight:800;min-width:44px;padding:0}
+#q .acts button[data-a=notify]{background:#16a34a;color:#fff;border-color:#16a34a}
+#q .acts button[data-a=plus]{background:var(--coral);color:#fff;border-color:var(--coral)}
+#q li.late{background:light-dark(#fff5f2,#22141a)}
+.empty{color:var(--mut);padding:20px 4px}
+.qr{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;align-items:center;margin-top:20px;background:var(--soft);border-radius:18px;padding:16px}
+.qr svg{width:140px;height:140px;background:#fff;border-radius:10px;padding:6px}
+.qr.off svg{opacity:.2}
+.qr h3{font-size:20px;font-weight:800;margin-bottom:4px}
+.qr p{margin:0 0 6px;color:var(--mut);font-size:14px}
+.qr .qseg{margin:4px 0 10px}
+.qr .qseg div{grid-template-columns:repeat(3,minmax(0,1fr))}
+.qr .qseg span{font-weight:400;margin:0}
+.qr span{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+@media(max-width:480px){.qr{grid-template-columns:minmax(0,1fr)}}
+.pbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.pbox input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card)}
+.pbox .pri{background:var(--blue);color:#fff;border:0}
+.pbox #pauseErr{color:var(--coral);font-size:14px}
+.pbox.on{background:#ffb020;color:#1a1300;justify-content:space-between}
+.pbox.on b{display:block;font-size:22px}
+.pbox.on button{background:#1a1300;color:#fff;border:0}
+#pauseB[aria-pressed=true]{background:#ffb020;color:#1a1300;border-color:#ffb020}
+details.cfg{margin:0 0 16px;background:var(--soft);border:0;border:1px solid var(--line);border-radius:16px;padding:4px 16px}
+details.cfg:not([open]){display:none}
+details.cfg h3{font-size:20px;font-weight:800;padding-top:14px}
+#gear[aria-expanded=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+details.cfg summary{display:none!important;cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:6px 0 14px}
+.seg{display:grid;gap:4px;font-size:14px;color:var(--mut);grid-column:1/-1}
+.seg div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{color:var(--ink);white-space:nowrap;padding:0 4px;font-size:15px;border:0;border-radius:0;border-left:1px solid var(--line);background:transparent}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+.grid select,.grid input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+</style>
+<div class="pbrand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2a45f5"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-width="5"/><line x1="50.0" y1="27.0" x2="50.0" y2="21.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="63.0" y1="27.5" x2="64.5" y2="24.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="72.5" y1="37.0" x2="75.1" y2="35.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="73.0" y1="50.0" x2="79.0" y2="50.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="72.5" y1="63.0" x2="75.1" y2="64.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="63.0" y1="72.5" x2="64.5" y2="75.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="50.0" y1="73.0" x2="50.0" y2="79.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="37.0" y1="72.5" x2="35.5" y2="75.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="27.5" y1="63.0" x2="24.9" y2="64.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="27.0" y1="50.0" x2="21.0" y2="50.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="27.5" y1="37.0" x2="24.9" y2="35.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="37.0" y1="27.5" x2="35.5" y2="24.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M35 42L41 60L50 48L59 60L65 42" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Waitimo</span></div>
+<main>
+<section aria-label="Praxis-Ansicht">
+  <div class="bar"><h2 id="pname">Praxis am Markt</h2>
+    <div class="tools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="pauseB" type="button">Pause</button><button id="undo" type="button">Rückgängig</button><button type="button" id="liveDot" class="ldot" title="Live-Verbindung wird aufgebaut …" aria-label="Live-Verbindung wird aufgebaut …"></button></div></div>
+  <form id="pauseF" class="pbox" hidden><label for="pauseUntil">Pause bis</label><input type="time" id="pauseUntil" required><button type="submit" class="pri">Pause starten</button><button type="button" id="pauseX">Abbrechen</button><span id="pauseErr"></span></form>
+  <div id="pauseOn" class="pbox on" hidden><div><b id="pauseTxt">Pause</b><span>Alle Wartenden wurden informiert. Neue Nummern per QR-Code sind gesperrt.</span></div><button type="button" id="pauseEnd">Pause beenden</button></div>
+  <details class="cfg" id="cfg"><summary>Einstellungen</summary><h3>Einstellungen</h3>
+    <div class="grid">
+      <label>Art der Einrichtung<select id="cKind"></select></label>
+      <label>Name der Praxis / des Amts / des Ladens<input id="cName"></label>
+      <label id="cDestL">Wohin wird man aufgerufen, z. B. „zu Beratungsplatz 2“<input id="cDest" autocomplete="off"></label>
+      <label id="cDesksL">Anzahl der Schalter (0 = ohne Schalter)<input id="cDesks" type="number" min="0" max="20" inputmode="numeric"></label>
+      <label>Buchstabe vor der Nummer (leer = keiner)<input id="cPre" maxlength="3" autocomplete="off"></label>
+      <label>Nächste Nummer, die vergeben wird<input id="cSeq" type="number" min="1" max="9999" inputmode="numeric"></label>
+      <div class="seg" role="group" aria-labelledby="comeL"><span id="comeL">Zeit zum Kommen nach Benachrichtigung</span><div id="cCome"><button type="button" data-m="5" aria-pressed="false">5 Min.</button><button type="button" data-m="10" aria-pressed="false">10 Min.</button><button type="button" data-m="15" aria-pressed="false">15 Min.</button><button type="button" data-m="20" aria-pressed="false">20 Min.</button><button type="button" data-m="30" aria-pressed="false">30 Min.</button></div></div>
+      <label>Benachrichtigen, wenn noch so viele davor sind<select id="cAhead"><option value="0">0 (sofort dran)</option><option value="1">1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option></select></label>
+      <label>Durchschnittliche Dauer pro Person (Min.)<input id="cAvg" type="number" min="1" max="120" inputmode="numeric"></label>
+      <label>Uhr<select id="cSpeed"><option value="1">Echtzeit</option><option value="60">Zeitraffer: 1 Sekunde = 1 Minute</option></select></label>
+    </div>
+  <p style="margin:16px 0 10px;padding-top:14px;border-top:1px solid #e3e8ef"><strong style="display:block;font-size:15px;margin-bottom:8px">Technik</strong><button type="button" id="netTest" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Verbindung testen</button> <button type="button" id="pinForget" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">PIN auf diesem Gerät vergessen</button></p>
+  <pre id="netOut" hidden style="white-space:pre-wrap;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f1f4f8;font:14px/1.5 system-ui"></pre>
+  </details>
+  <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true">sofort</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button></form>
+  <p id="liveWarn" role="status" hidden style="margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Live-Verbindung inaktiv.</p>
+  <p id="quota" hidden style="margin:-6px 0 12px;font-size:14px;font-weight:600;color:#3d4a5c"></p>
+  <div class="stats">
+    <div><b id="sWait">0</b><span>in der Schlange</span></div>
+    <div><b id="sHere">0</b><span id="lHere">sitzen im Wartezimmer</span></div>
+    <div><b id="sAvg">–</b><span>Ø Wartezeit heute</span></div>
+  </div>
+  <div class="now"><div><span id="lNow">Jetzt im Behandlungszimmer</span><p class="nmrow"><strong id="cur">–</strong><button type="button" id="curX" class="xbtn" aria-label="Fertig: aus dem Behandlungszimmer entfernen" title="Fertig – entfernen" hidden>×</button></p></div><button id="next" type="button">Nächster bitte</button></div>
+  <div id="desks" aria-label="Schalter"></div>
+  <ol id="q"></ol>
+  <div class="qr"><svg id="qrSvg" viewBox="0 0 25 25" aria-label="QR-Code am Tresen" role="img"></svg>
+    <div><h3>QR-Code am Tresen</h3><p id="qrTxt"></p><div class="seg qseg" role="group" aria-label="Wie oft wechselt der Code"><span>Code wechselt</span><div id="qrMode"><button type="button" data-q="2m">alle 2 Min.</button><button type="button" data-q="day">täglich</button><button type="button" data-q="fix">nie</button></div></div><span id="qrCode"></span>
+    <button type="button" id="qrTog" aria-pressed="true">Nummer ziehen per QR: an</button></div></div>
+  <p class="note">Personen, die zu spät kommen: Mit Handy verfällt die Nummer nach Ablauf der Zeit automatisch; Leute mit Zettel kann die Praxis mit den Pfeilen verschieben, verlängern oder entfernen.</p>
+</section>
+
+<style>
+aside{position:sticky;top:16px}
+@media(max-width:960px){aside{position:static;justify-self:center;width:100%;max-width:370px}}
+.pick{display:grid;gap:4px;font-size:14px;color:var(--mut);margin-bottom:12px}
+.pick select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card)}
+.phone{background:#0b0d14;border-radius:44px;padding:12px;box-shadow:0 24px 50px -20px rgba(20,30,90,.45)}
+.scr{background:light-dark(#f6f7fb,#10142a);border-radius:34px;min-height:600px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:12px 24px 6px;font-size:13px;font-weight:600}
+.notch{width:96px;height:24px;background:#0b0d14;border-radius:14px;margin:-2px auto 0}
+.push{position:absolute;left:10px;right:10px;top:10px;background:light-dark(rgba(255,255,255,.97),rgba(40,44,64,.97));border-radius:18px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px;transform:translateY(-140%);transition:transform .35s}
+.push.on{transform:none}
+.push b{display:block}
+.app{padding:14px 18px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.app .org{font-size:14px;color:var(--mut);font-weight:600}
+.tk{background:var(--card);border-radius:22px;padding:18px;text-align:center;border:1px solid var(--line)}
+.tk small{color:var(--mut);font-size:14px}
+.tk .big{font-size:52px;font-weight:800;line-height:1;margin:4px 0;color:var(--blue)}
+.ahead{font-size:22px;font-weight:800}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.me{background:var(--blue);width:18px;height:18px;margin-top:-2px}
+.alert{background:var(--coral);color:#fff;border-radius:22px;padding:18px;text-align:center}
+.alert h3{font-size:26px;font-weight:800}
+.alert .cd{font-size:46px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.okbox{background:light-dark(#dff5ea,#123326);color:var(--ok);border-radius:22px;padding:16px;text-align:center;font-weight:600}
+.app button{width:100%}
+.app .pri{background:var(--blue);color:#fff;border:0}
+.app .ghost{background:transparent;color:var(--mut);border:0}
+.app input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);width:100%}
+.tip{font-size:14px;color:var(--mut);text-align:center}
+</style>
+<div id="pq" class="pq" hidden><div class="pqin" role="dialog" aria-modal="true" aria-labelledby="pqH"><h3 id="pqH">Handy-QR</h3><p id="pqT"></p><svg id="pqS" viewBox="0 0 10 10" aria-label="QR-Code"></svg><button type="button" id="pqX">Schließen</button></div></div>
+<style>.pq{position:fixed;inset:0;background:rgba(10,14,30,.6);display:flex;align-items:center;justify-content:center;z-index:80;padding:16px}.pq[hidden]{display:none}
+.pqin{background:var(--card);border-radius:22px;padding:22px;max-width:360px;width:100%;display:grid;gap:10px;text-align:center}.pqin h3{font-size:24px;font-weight:800}.pqin p{margin:0;color:var(--mut)}
+.pqin svg{width:100%;max-width:260px;margin:auto;background:#fff;border-radius:12px}
+body[data-v=patient] #start,body[data-v=patient] header,body[data-v=patient] main>section,body[data-v=patient] .tvband,body[data-v=patient] .landwrap,body[data-v=patient] .pick{display:none!important}
+body[data-v=patient] main{display:block;padding:12px}body[data-v=patient] aside{position:static;max-width:420px;margin:auto}
+#unlock{margin-top:12px;width:100%}</style>
+<aside aria-label="Handy-Ansicht">
+  <label class="pick">So sieht es auf dem Handy aus für<select id="view"></select></label>
+  <div class="phone"><div class="scr">
+    <div class="sbar"><span id="clock">9:41</span><span>5G</span></div>
+    <div class="notch"></div>
+    <div class="push" id="push" role="status"><b>Waitimo</b><span id="pushT"></span></div>
+    <div class="app" id="app"></div>
+  </div></div>
+</aside>
+</main>
+<p class="pabout"><a href="./" target="_blank" rel="noopener">Was ist Waitimo? Zur Startseite</a> · <button type="button" class="impopen">Impressum</button></p>
+<style>
+.tvband{background:light-dark(#eef0f6,#0a0e1b);padding:36px max(4vw,16px) 56px}
+.tvin{max-width:1240px;margin:auto}
+.tvhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.tvhead h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.tvhead p{margin:6px 0 0;color:var(--mut)}
+.tv{background:#0b0d14;border-radius:22px;padding:14px 14px 22px;max-width:980px;margin:auto;box-shadow:0 30px 60px -30px rgba(10,20,80,.6);position:relative}
+.tv::after{content:"";position:absolute;left:50%;bottom:-26px;width:160px;height:26px;transform:translateX(-50%);background:linear-gradient(#1a1d28,#0b0d14);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+#tv{background:#0e1c66;color:#fff;border-radius:10px;aspect-ratio:16/9;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);overflow:hidden;font-size:clamp(12px,1.6vw,18px)}
+#tv .main{padding:5% 6%;display:flex;flex-direction:column;justify-content:center;gap:2%;transition:background .4s}
+#tv.flash .main{background:var(--coral)}
+#tv .lab{font-size:1.2em;opacity:.85}
+#tv .num{font-size:clamp(48px,11vw,150px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#tv .room{font-size:1.5em;font-weight:600}
+#tv .side{background:#0a1550;padding:6% 7%;display:flex;flex-direction:column;gap:6%}
+#tv .side h4{margin:0 0 .4em;font-size:1em;opacity:.7;font-weight:600}
+#tv .side ul{list-style:none;margin:0;padding:0;font-size:1.7em;font-weight:800;line-height:1.35}
+#tv .side .old{opacity:.55;font-size:1.3em}
+#tv .clk{margin-top:auto;opacity:.7}
+@keyframes blink{50%{opacity:.35}}
+#tv.flash .num{animation:blink .8s 3}
+</style>
+<section class="tvband" aria-label="Bildschirm vor Ort"><div class="tvin">
+  <div class="tvhead"><div><h2>Bildschirm vor Ort</h2><p>Läuft auf einem Fernseher im Wartebereich, damit auch Leute ohne Handy ihre Nummer sehen. Gezeigt werden nur Nummern, keine Namen.</p></div>
+  <button type="button" id="gong" aria-pressed="true">Gong beim Aufrufen: an</button></div>
+  <div class="tv"><div id="tv" aria-live="polite"></div></div>
+</div></section>
+
+<div class="landwrap" aria-hidden="true"><svg class="land" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 120 Q150 85 300 112 T600 105 T900 110 T1200 100 V200 H0Z" fill="#b9c9fb"/><g transform="translate(20 115) scale(0.9516492929427551)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(82 123) scale(0.9980291213053405)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(144 114) scale(0.8450501220916029)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(206 112) scale(1.0007955072425374)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(268 116) scale(1.2002261757479042)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(330 124) scale(0.829423528246314)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(392 120) scale(1.068340004087407)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(454 116) scale(1.189872775124999)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(516 113) scale(0.9308597893059269)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(578 112) scale(1.2144600243892096)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(640 124) scale(0.9301270753161901)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(702 116) scale(0.8967178090096201)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(764 116) scale(0.9448203460386977)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(826 123) scale(1.2804614814171507)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(888 117) scale(0.8433591263174609)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(950 121) scale(0.9687012377072179)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(1012 118) scale(1.0529768878552077)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(1074 114) scale(0.9236611100792433)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(1136 116) scale(0.8446731036326952)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><g transform="translate(1198 120) scale(1.220231339708886)"><rect x="-3" y="-8" width="6" height="10" fill="#5a74c9"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#5a74c9"/></g><path d="M0 150 Q200 120 420 146 T820 138 T1200 140 V200 H0Z" fill="#dfe8ff"/><g transform="translate(-15 150) scale(1.645322173648812)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(108 150) scale(1.52294416375004)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(204 150) scale(1.608826452934181)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(316 150) scale(1.217075103881714)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(418 150) scale(1.4593474833139937)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(523 150) scale(1.3708234362065224)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(622 150) scale(1.2830669578596434)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(746 150) scale(1.578434509232216)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(827 150) scale(1.1277931994021078)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(950 150) scale(1.6984831897039705)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(1051 150) scale(1.4207730769276532)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><g transform="translate(1155 150) scale(1.5205272317357805)"><rect x="-3" y="-8" width="6" height="10" fill="#1b2a6b"/><path d="M0 -70 L16 -44 L8 -44 L22 -24 L12 -24 L28 -6 L-28 -6 L-12 -24 L-22 -24 L-8 -44 L-16 -44 Z" fill="#1b2a6b"/><path d="M0 -70 L8 -57 L3 -55 L0 -58 L-3 -55 L-8 -57 Z M-22 -24 L-14 -26 L-10 -23 L-4 -25 L-12 -24 Z M22 -24 L14 -26 L10 -23 L4 -25 L12 -24 Z" fill="#fff"/></g><path d="M0 172 Q260 150 560 170 T1200 165 V200 H0Z" fill="#fff"/></svg></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<dialog id="pinD" aria-labelledby="pinH"><form id="pinF" autocomplete="off"><h2 id="pinH">Zugangs-PIN eingeben</h2>
+<p class="pinsub">Der Praxis-Bereich ist geschützt.</p>
+<input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Zugangs-PIN" aria-describedby="pinErr">
+<small id="pinErr" role="alert"></small>
+<label class="pinrem"><input type="checkbox" id="pinRem"> Auf diesem Gerät merken</label>
+<div class="pinbtns"><button type="button" id="pinX">Abbrechen</button><button type="submit" class="ok">Weiter</button></div></form></dialog>
+<dialog id="imp" aria-labelledby="impH"><h2 id="impH">Impressum</h2>
+<p><strong>Angaben gemäß § 5 DDG</strong></p>
+<p>Marcel Schoch<br>Schindeliweg 6<br>88214 Ravensburg</p>
+<p><strong>Kontakt</strong><br>E-Mail: <a href="mailto:MSchoch@web.de">MSchoch@web.de</a></p>
+<p><strong>Verantwortlich für den Inhalt</strong><br>Marcel Schoch, Anschrift wie oben</p>
+<p class="impnote">Waitimo ist derzeit ein Prototyp in der Erprobung.</p>
+<form method="dialog"><button type="submit">Schließen</button></form></dialog>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MIN=60000, KEY='waitimo-v2';
+let S=null, undo=[], pushT=null, lastPush=null, editId=null;
+
+const KINDS={
+  amt:{icon:'🏛️',label:'Amt oder Behörde',name:'Bürgerbüro',dest:'zu Schalter 3',now:'Jetzt am Schalter',here:'warten vor Ort',at:'im Amt',org:'Das Amt',sit:'Bitte warten Sie im Wartebereich.'},
+  friseur:{icon:'✂️',label:'Friseur oder Barbershop',name:'Friseur am Eck',dest:'in den Salon – Sie sind dran',now:'Jetzt dran',here:'warten im Salon',at:'im Salon',org:'Der Salon',sit:'Bitte nehmen Sie kurz Platz.'},
+  arzt:{icon:'🏥',label:'Arztpraxis',name:'Praxis am Markt',dest:'ins Behandlungszimmer',now:'Jetzt im Behandlungszimmer',here:'sitzen im Wartezimmer',at:'in der Praxis',org:'Die Praxis',sit:'Bitte nehmen Sie im Wartezimmer Platz.'},
+  werkstatt:{icon:'🔧',label:'Werkstatt',name:'Autowerkstatt am Ring',dest:'zur Anmeldung',now:'Jetzt an der Anmeldung',here:'warten an der Anmeldung',at:'in der Werkstatt',org:'Die Werkstatt',sit:'Bitte warten Sie an der Anmeldung.'},
+  imbiss:{icon:'🍔',label:'Imbiss',name:'Döner-Imbiss',dest:'zur Ausgabe – Ihre Bestellung ist fertig',now:'Jetzt an der Ausgabe',here:'warten im Laden',at:'an der Theke',org:'Der Imbiss',sit:'Bitte warten Sie kurz an der Theke.'},
+  restaurant:{icon:'🍽️',label:'Restaurant / Gastro',name:'Trattoria am Platz',dest:'zum Empfang – Ihr Tisch ist bereit',now:'Jetzt am Tisch',here:'warten am Eingang',at:'am Eingang',org:'Das Restaurant',sit:'Bitte warten Sie kurz am Eingang.'},
+  service:{icon:'📞',label:'Kundenservice (Handyladen, Bank, Post)',name:'Kundenservice',dest:'zu Beratungsplatz 2',now:'Jetzt in der Beratung',here:'warten vor Ort',at:'im Geschäft',org:'Das Geschäft',sit:'Bitte warten Sie im Wartebereich.'},
+  sonstige:{icon:'📍',label:'Sonstige',name:'Meine Warteschlange',dest:'nach vorne – Sie sind dran',now:'Jetzt dran',here:'warten vor Ort',at:'vor Ort',org:'Der Betreiber',sit:'Bitte warten Sie kurz vor Ort.'}};
+const K=()=>{const k=KINDS[S.cfg.kind]||KINDS.arzt;return S.cfg.kind==='amt'&&(S.cfg.desks??3)===0?{...k,now:'Jetzt aufgerufen',dest:'zur Anmeldung'}:k};
+const isAmt=()=>S.cfg.kind==='amt';
+const nDesks=()=>Math.max(0,Math.min(20,S.cfg.desks??3));
+const deskMode=()=>isAmt()&&nDesks()>0;   // Amt mit 0 Schaltern = normale Anmeldung wie in der Praxis
+const called=()=>[S.cur,...Object.values(S.desks||{})].filter(Boolean);
+const dest=()=>S.cfg.dest||K().dest;
+function sample(t){return{ // Start: leere Liste, Einstellungen wie gewohnt
+  seq:0,nextId:1,t,speed:1,view:0,
+  cfg:{name:'Praxis am Markt',pre:'A',come:10,avg:8,ahead:1},
+  cur:null,served:[],calls:[],list:[]}}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));return d&&d.list?d:null}catch(e){return null}}
+function snap(){undo.push(JSON.stringify(S));if(undo.length>30)undo.shift()}
+const dl=p=>p.notifiedAt+(S.cfg.come+(p.extra||0))*MIN;
+const find=id=>S.list.findIndex(p=>p.id===id);
+const mins=ms=>Math.max(0,Math.round(ms/MIN));
+const mmss=ms=>{ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const hhmm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+
+function check(){
+  if(S.pause&&S.t>=S.pause.until){S.pause=null;if(find(S.view)>=0)pushMsg('Die Pause ist vorbei, es geht weiter.')}
+  if(paused())return;
+  S.list.forEach((p,i)=>{
+    if(p.nophone)return;
+    if(p.status==='wait'&&(p.ready?S.t>=p.ready-S.cfg.come*MIN:i<=S.cfg.ahead)){p.status='notified';p.notifiedAt=S.t;p.extra=0;if(find(S.view)<0&&!(S.timedOut||[]).includes(S.view))S.view=p.id;if(p.id===S.view)showPush(p)}
+    if(p.status==='notified'&&S.t>dl(p))p.status='late';
+  });
+  // Wer mit Handy zu spät ist, verliert seine Nummer und muss sich neu anmelden
+  const gone=S.list.filter(p=>p.status==='late'&&!p.nophone);
+  if(gone.length){S.list=S.list.filter(p=>!gone.includes(p));S.timedOut=[...(S.timedOut||[]),...gone.map(p=>p.id)].slice(-30)}
+}
+const paused=()=>S.pause&&S.t<S.pause.until;
+const pauseRem=()=>paused()?Math.ceil((S.pause.until-S.t)/MIN):0;
+function pushMsg(t){$('#pushT').textContent=t;$('#push').classList.add('on');clearTimeout(pushT);pushT=setTimeout(()=>$('#push').classList.remove('on'),5000)}
+function showPush(p){
+  if(lastPush===p.id+'-'+p.notifiedAt)return;lastPush=p.id+'-'+p.notifiedAt;
+  $('#pushT').textContent='Sie sind gleich dran! Bitte kommen Sie in den nächsten '+S.cfg.come+' Minuten.';
+  $('#push').classList.add('on');clearTimeout(pushT);pushT=setTimeout(()=>$('#push').classList.remove('on'),5000);
+}
+
+const LBL={wait:'wartet',notified:'benachrichtigt',here:'ist da',late:'zu spät'};
+const qrCache={};
+function qrMarkup(text){if(qrCache[text])return qrCache[text];if(!window.qrcode)return '<span>QR</span>';
+  const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let d='';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))d+=`M${k} ${r}h1v1h-1z`;
+  return qrCache[text]=`<svg viewBox="-1 -1 ${n+2} ${n+2}" aria-hidden="true"><path d="${d}" fill="#111"/></svg>`}
+function row(p,i){
+  const n=S.list.length;
+  let tag=`<span class="tag ${p.status}">${LBL[p.status]}${p.status==='notified'?' · noch '+mmss(dl(p)-S.t):''}</span>`;
+  if(p.ready&&p.status==='wait'&&p.rk!=='ext')tag+=`<span class="tag">${hhmm(p.ready)} Uhr</span>`;
+  if(p.nophone)tag+='<span class="tag">ohne Handy · Zettel</span>';
+  if(p.ext)tag+=`<span class="tag more">verlängert ${p.ext}×</span>`;
+  if(p.more&&p.status!=='here')tag+='<span class="tag more">bittet um mehr Zeit</span>';
+  const b=(a,t,l)=>`<button type="button" data-a="${a}" data-id="${p.id}" data-k="${a}-${p.id}"${l?` title="${l}" aria-label="${l}"`:''}>${t}</button>`;
+  let acts='';
+  if(p.status==='late')acts=b('plus','+10 Min.')+b('remove','Entfernen');
+  else{
+    if(p.status!=='here')acts+=b('here','Ist da');
+    if(p.status==='notified'||p.status==='wait')acts+=b('plus','+10 Min.');
+    if(p.status==='wait'&&!p.nophone)acts+=b('notify','Jetzt benachrichtigen');
+    if(i>0)acts+=b('up','↑','Einen Platz hoch');
+    if(i<n-1)acts+=b('down','↓','Einen Platz runter');
+    acts+=b('remove','Entfernen');
+  }
+  return `<li class="${p.status}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>seit ${mins(S.t-p.joined)} Min.</small></div><div class="who"><b>${esc(p.name)}</b>${tag}</div><div class="acts">${acts}</div>${p.nophone?'':`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
+}
+
+function renderPraxis(){
+  $('#pname').textContent=S.cfg.name;$('#lHere').textContent=K().here;$('#lNow').textContent=K().now;
+  $('#sWait').textContent=S.list.length;
+  $('#sHere').textContent=S.list.filter(p=>p.status==='here').length;
+  $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
+  document.body.classList.toggle('amt',deskMode());$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt();
+  if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d];return `<div><span>Schalter ${d}</span>${c?`<p class="nmrow"><strong>${esc(c.no)} · ${esc(c.name)}</strong><button type="button" class="xbtn" data-x="${d}" aria-label="Schalter ${d} freigeben" title="Fertig – Schalter freigeben">×</button></p>`:'<strong>frei</strong>'}<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button></div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
+  $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';$('#curX').hidden=!S.cur;$('#curX').setAttribute('aria-label','Fertig: '+(S.cur?S.cur.no+' ':'')+'entfernen');
+  $('#next').disabled=!S.list.length||paused();
+  const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);$('#pauseB').textContent=pz?'Pause läuft':'Pause';if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
+  $('#undo').disabled=!undo.length;
+  if(document.activeElement?.id!=='cSeq')$('#cSeq').value=S.seq+1;
+  if(!(editId!==null&&$('#noIn')))$('#q').innerHTML=S.list.length?S.list.map(row).join(''):'<li class="empty" style="display:block">Die Schlange ist leer.</li>';
+  const opts=S.list.filter(p=>!p.nophone).map(p=>`<option value="${p.id}">${esc(p.no)} · ${esc(p.name)}</option>`).join('')+[...new Map(called().map(c=>[c.id,c])).values()].map(c=>`<option value="${c.id}">${esc(c.no)} · ${esc(c.name)} (aufgerufen)</option>`).join('')+'<option value="0">Jemand ohne Nummer</option>';
+  const v=$('#view');if(v.dataset.o!==opts){v.innerHTML=opts;v.dataset.o=opts}
+  v.value=String(S.view||0);if(v.value!==String(S.view||0)&&!(S.timedOut||[]).includes(S.view)){S.view=0;v.value='0'}
+}
+
+// ===== Live-Verbindung über Firebase Realtime Database =====
+const DB='https://waitimo-2466d-default-rtdb.europe-west1.firebasedatabase.app/q/';
+const HP=new URLSearchParams(location.hash.startsWith('#h=')?location.hash.slice(1):'');
+const PAT=HP.get('h');                       // Thema, wenn diese Seite als Handy-Ansicht geöffnet wurde
+let TOPIC=PAT;
+if(!PAT){try{TOPIC=localStorage.getItem('wartefrei-topic')}catch(e){}if(!TOPIC){TOPIC='wartefrei-'+Math.random().toString(36).slice(2,12);try{localStorage.setItem('wartefrei-topic',TOPIC)}catch(e){}}}
+const BASE=location.href.split('#')[0];
+const qrSlot=t=>{const m=S.cfg.qrMode||'2m',d=new Date(t);return m==='fix'?7:m==='day'?d.getFullYear()*400+d.getMonth()*32+d.getDate():Math.floor(t/120000)};
+const qrCodeOf=sl=>1000+sl*7919%9000;
+const ST={wait:'w',notified:'n',here:'h',late:'l'},TS={w:'wait',n:'notified',h:'here',l:'late'};
+function compact(){const c=S.cfg;return{v:1,n:c.name,k:c.kind,d:c.dest,c:c.come,a:c.avg,q:c.qr,sp:S.speed,p:S.pause?S.pause.until:0,
+  to:(S.timedOut||[]).slice(-30),
+  cur:called().map(x=>({i:x.id,n:x.no,d:x.dest||''})),
+  l:S.list.slice(0,40).map(p=>({i:p.id,n:p.no,s:ST[p.status],j:p.joined,na:p.notifiedAt||0,x:p.extra||0,r:p.ready||0,m:p.more?1:0,e:p.ext||0,k:p.rk==='ext'?1:0,dl:p.delay||0,h:p.nophone?1:0,c:p.cid||''}))}}
+let lastPub='',pubT=null;
+function maybePub(){if(PAT)return;const k=JSON.stringify(compact());if(k===lastPub)return;lastPub=k;clearTimeout(pubT);pubT=setTimeout(pub,700)}
+// Liste speichern: Die Praxis schreibt die aktuelle Liste nach q/<Thema>/s, die Handys lesen dort live mit.
+let pubLast=0,limitHit=false;
+const putJ=(path,val)=>fetch(DB+path+'.json',{method:'PUT',body:JSON.stringify(val)});
+// Sichtbare Anzeige, ob die Handys Updates bekommen
+// Anzeige der Live-Verbindung: Punkt oben rechts (grün/rot). Grünes Feld nur kurz beim Start, rotes/gelbes Feld bleibt bei Störung.
+let liveOk=null,liveT=null,liveMsg='';
+function showLive(){const w=$('#liveWarn');if(!w)return;clearTimeout(liveT);w.hidden=false;w.textContent=liveMsg;
+  w.style.background=liveOk?'#d1f2dc':'#f8d7da';w.style.color=liveOk?'#0f5132':'#842029';
+  if(liveOk)liveT=setTimeout(()=>{w.hidden=true},5000)}
+function setLive(ok,msg){const d=$('#liveDot');if(!ok)msg=msg.replace(/^Keine Live-Verbindung/,'Live-Verbindung inaktiv');liveMsg=msg;
+  if(d){d.classList.toggle('on',ok);d.classList.toggle('off',!ok);const t=ok?'Live-Verbindung aktiv':msg;d.title=t;d.setAttribute('aria-label',t)}
+  const changed=ok!==liveOk;liveOk=ok;
+  if(!ok||changed)showLive()} // grün nur beim Wechsel (Start oder nach einer Störung), rot immer
+{const d=$('#liveDot');if(d)d.addEventListener('click',()=>{if(liveOk!==null)showLive()})}
+function pub(){const o=compact();o.t=S.t;o.sa=Date.now();pubLast=Date.now();
+  putJ(TOPIC+'/s',JSON.stringify(o)).then(r=>{
+    limitHit=!r.ok;
+    if(r.ok)setLive(true,'Live-Verbindung aktiv');
+    else setLive(false,'Keine Live-Verbindung (Fehler '+r.status+'). Neuer Versuch in einer Minute.')})
+  .catch(()=>{limitHit=true;setLive(false,'Keine Live-Verbindung: kein Internet. Neuer Versuch in einer Minute.')})}
+function quota(){}
+// Verbindungstest: zeigt Schritt für Schritt, was klappt und was nicht
+let netT=null;
+async function netTest(){const out=$('#netOut');clearTimeout(netT);if(!out.hidden){out.hidden=true;return} // zweiter Klick schließt das Feld
+  out.hidden=false;const L=[];const show=()=>out.textContent=L.join('\n');
+  const step=async(name,fn)=>{L.push('… '+name);show();let r;try{r=await fn()}catch(e){r='✗ '+(e&&e.name||'Fehler')+': '+(e&&e.message||e)}L[L.length-1]=(String(r).startsWith('✗')?'':'✓ ')+name+': '+r;show()};
+  L.push('Seite: '+location.protocol+'//'+location.host+'  ·  Browser online: '+(navigator.onLine?'ja':'nein'));show();
+  await step('Dienst erreichbar (lesen)',async()=>{const r=await fetch(DB+TOPIC+'/s.json');return r.ok?'ok':'✗ Status '+r.status});
+  await step('Testnachricht senden',async()=>{const r=await putJ(TOPIC+'/t','test '+Date.now());return r.ok?'ok':'✗ Status '+r.status});
+  const body=JSON.stringify(Object.assign(compact(),{t:S.t,sa:Date.now()}));
+  await step('Liste an die Handys senden ('+body.length+' Zeichen)',async()=>{const r=await putJ(TOPIC+'/s',body);if(r.ok){limitHit=false;setLive(true,'Live-Verbindung aktiv')}return r.ok?'ok':'✗ Status '+r.status});
+  await step('Handy-Sicht (Liste abrufen)',async()=>{const r=await fetch(DB+TOPIC+'/s.json');const t=await r.json();return r.ok?(typeof t==='string'&&t.includes('"v":1')?'ok, Liste ist da':'✗ keine Liste gefunden'):'✗ Status '+r.status})
+  // Alles gut? Dann schließt sich das Feld nach 10 Sekunden von selbst.
+  if(!L.some(x=>x.includes('✗')))netT=setTimeout(()=>{out.hidden=true},10000)}
+// Handy → Praxis: kurze Meldungen (Nummer ziehen, bin da, verlängern …) unter q/<Thema>/a
+function sendAct(o){o.ts=Date.now();fetch(DB+TOPIC+'/a.json',{method:'POST',body:JSON.stringify(JSON.stringify(o))}).catch(()=>{})}
+// Live mithören: Firebase schickt bei jeder Änderung sofort ein Ereignis (Server-Sent Events)
+function listen(path,fn){try{const es=new EventSource(DB+path+'.json');
+  const h=e=>{try{const j=JSON.parse(e.data);fn(j.path,j.data)}catch(x){}};
+  es.addEventListener('put',h);es.addEventListener('patch',h);return es}catch(e){}}
+function listenState(topic,fn){return listen(topic+'/s',(path,d)=>{if(path==='/'&&typeof d==='string'){try{fn(JSON.parse(d))}catch(x){}}})}
+function praxisLive(){
+  {const b=$('#netTest');if(b)b.onclick=netTest}
+  fetch(DB+TOPIC+'/a.json',{method:'DELETE'}).catch(()=>{}); // alte Meldungen aufräumen
+  const onAct=o=>{if(!o||Date.now()-(o.ts||0)>120000)return;
+    if(o.a==='hello'){if(Date.now()-pubLast>15000)pub();return}
+    if(o.a==='join'){if(S.cfg.qr===false||paused())return;
+      const cur=qrSlot(S.t),ok=[qrCodeOf(cur),qrCodeOf(cur-1)].includes(+o.q);if(!ok||!o.cid||S.list.some(p=>p.cid===o.cid)||called().some(c=>c&&c.cid===o.cid))return; // ein Handy = eine Nummer, auch während es gerade dran ist
+      snap();const nm=String(o.nm||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,40);const p=addPerson(nm||'per QR-Code');p.cid=String(o.cid).slice(0,20);check();render();return}
+    const i=S.list.findIndex(p=>p.id===+o.id);if(i<0)return;
+    if(o.a==='leave'){snap();S.list.splice(i,1);check();render()}
+    else if(o.a==='here'||o.a==='more'||o.a==='less')act(o.a,+o.id);
+  };
+  listen(TOPIC+'/a',(path,d)=>{if(d==null)return;
+    if(path==='/'){if(typeof d==='object')Object.values(d).forEach(v=>{try{onAct(JSON.parse(v))}catch(x){}});return}
+    try{onAct(JSON.parse(d))}catch(x){}
+    fetch(DB+TOPIC+'/a'+path+'.json',{method:'DELETE'}).catch(()=>{})});
+  // Statt alle 20 Sekunden nur noch: beim Start, bei jeder Änderung und höchstens alle 30 Minuten zur Sicherheit.
+  // Hat das Senden nicht geklappt, jede Minute ein neuer Versuch.
+  setTimeout(pub,1500);
+  setInterval(()=>{const age=Date.now()-pubLast;if(age>30*MIN||(limitHit&&age>MIN-1000))pub()},MIN);
+}
+function qrSvgOf(text,el){if(!window.qrcode){el.innerHTML='';return false}const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();
+  let c='';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c+=`<rect x="${k}" y="${r}" width="1.02" height="1.02" fill="#111"/>`;
+  el.setAttribute('viewBox',`-2 -2 ${n+4} ${n+4}`);el.innerHTML=c;return true}
+let qrKey=null;
+function renderQr(){
+  const on=S.cfg.qr!==false,mode=S.cfg.qrMode||'2m',d=new Date(S.t);
+  const slot=mode==='fix'?7:mode==='day'?d.getFullYear()*400+d.getMonth()*32+d.getDate():Math.floor(S.t/120000);
+  document.querySelectorAll('#qrMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===mode));
+  $('#qrTxt').textContent={'2m':'Wer ihn vor Ort scannt, bekommt eine Nummer. Er wechselt alle 2 Minuten, damit niemand von zu Hause aus eine Nummer zieht. Dafür braucht es einen Bildschirm am Tresen.','day':'Jeden Morgen gibt es einen neuen Code zum Ausdrucken. Wer ihn fotografiert, kann sich höchstens am selben Tag von unterwegs eine Nummer holen.','fix':'Der Code bleibt immer gleich: einmal ausdrucken, laminieren, aufhängen. Wer ein Foto davon hat, kann sich allerdings jederzeit von überall eine Nummer holen.'}[mode];
+  $('.qr').classList.toggle('off',!on);
+  $('#qrTog').textContent='Nummer ziehen per QR: '+(on?'an':'aus');$('#qrTog').setAttribute('aria-pressed',on);
+  $('#qrCode').textContent=on?'Code '+(1000+slot*7919%9000)+' · '+(mode==='2m'?'neuer Code in '+mmss(120000-(S.t%120000)):mode==='day'?'gilt heute bis Mitternacht':'fester Code'):'Ausgeschaltet: Nummern gibt es nur am Tresen.';
+  if(qrKey===slot)return;qrKey=slot;
+  if(qrSvgOf(BASE+'#h='+TOPIC+'&q='+qrCodeOf(slot),$('#qrSvg')))return;
+  let x=slot*2654435761%4294967296||1;const r=()=>(x=x*1103515245+12345&2147483647)/2147483647;
+  const fin=(a,b)=>`<rect x="${a}" y="${b}" width="7" height="7" fill="#111"/><rect x="${a+1}" y="${b+1}" width="5" height="5" fill="#fff"/><rect x="${a+2}" y="${b+2}" width="3" height="3" fill="#111"/>`;
+  let c='';for(let yy=0;yy<25;yy++)for(let xx=0;xx<25;xx++){const inF=(xx<8&&yy<8)||(xx>16&&yy<8)||(xx<8&&yy>16);if(!inF&&r()>.52)c+=`<rect x="${xx}" y="${yy}" width="1" height="1" fill="#111"/>`}
+  $('#qrSvg').innerHTML=c+fin(0,0)+fin(18,0)+fin(0,18);
+}
+let lastCall=null,flashT=null,ac=null;
+function gong(){
+  if(S.cfg.gong===false)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const n=ac.currentTime;
+    [[659,0],[523,.5]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,n+d);g.gain.exponentialRampToValueAtTime(.3,n+d+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d+1.3);
+      o.connect(g);g.connect(ac.destination);o.start(n+d);o.stop(n+d+1.4)})}catch(e){}
+}
+function renderTv(){
+  const calls=S.calls||[],cur=S.cur;
+  const next=S.list.slice(0,3).map(p=>`<li>${esc(p.no)}</li>`).join('')||'<li class="old">–</li>';
+  const old=calls.slice(0,-1).slice(-3).reverse().map(c=>`<li class="old">${esc(c.no)}${c.desk?' · Schalter '+c.desk:''}</li>`).join('')||'<li class="old">–</li>';
+  $('#tv').innerHTML=`<div class="main">${paused()?`<div class="lab">Kurze Pause</div><div class="num" style="font-size:clamp(40px,8vw,110px)">bis ${hhmm(S.pause.until)}</div><div class="room">Ihre Nummer bleibt reserviert</div>`:cur?`<div class="lab">Bitte jetzt</div><div class="num">${esc(cur.no)}</div><div class="room">${esc(cur.dest||dest())}</div>`:'<div class="lab">Willkommen</div><div class="room">Sie werden gleich aufgerufen</div>'}</div>
+    <div class="side"><div><h4>Als Nächstes</h4><ul>${next}</ul></div><div><h4>Zuvor aufgerufen</h4><ul>${old}</ul></div><div class="clk">${esc(S.cfg.name)} · ${hhmm(S.t)}</div></div>`;
+  const key=cur?cur.id+cur.no:null;
+  if(lastCall!==null&&key!==lastCall&&cur){$('#tv').classList.add('flash');clearTimeout(flashT);flashT=setTimeout(()=>$('#tv').classList.remove('flash'),3500)}
+  lastCall=key;
+  $('#gong').textContent='Gong beim Aufrufen: '+(S.cfg.gong===false?'aus':'an');$('#gong').setAttribute('aria-pressed',S.cfg.gong!==false);
+}
+const moreBtn=p=>((p.ext||0)<3?`<button type="button" data-p="more" data-k="p-more">Ich brauche 10 Min. mehr (noch ${3-(p.ext||0)}×)</button>`:'<p class="tip">Sie haben schon dreimal verlängert. Kommen Sie nicht rechtzeitig, verfällt Ihre Nummer.</p>')
+  +(p.ext>0?`<button type="button" data-p="less" data-k="p-less">Doch früher da: 10 Min. zurücknehmen</button>`:'');
+function renderPhone(){
+  $('#clock').textContent=hhmm(S.t);
+  const org=`<div class="org">${esc(S.cfg.name)}</div>`;
+  const i=find(S.view),p=S.list[i];
+  let h='';
+  const me=called().find(c=>c.id===S.view);
+  if(!p&&!me&&(S.timedOut||[]).includes(S.view)){
+    h=`<div class="alert"><h3>Ihre Nummer ist verfallen</h3><div>Sie sind nicht rechtzeitig gekommen. Bitte melden Sie sich neu an: QR-Code scannen oder am Tresen fragen.</div></div>`;
+  }else if(me&&!p){
+    h=`<div class="okbox" style="padding:28px 16px"><div style="font-size:26px;font-weight:800">Sie sind dran</div>Bitte jetzt ${esc(me.dest||dest())}.</div>`;
+  }else if(!p){
+    h=paused()?`<div class="tk"><small>Gerade Pause</small><div class="ahead" style="margin:6px 0">Nummern gibt es wieder ab ${hhmm(S.pause.until)} Uhr</div></div>`:S.cfg.qr!==false?`<div class="tk"><small>Noch keine Wartenummer</small><div class="ahead" style="margin:6px 0">Scannen Sie den QR-Code am Tresen</div><small>Sie finden ihn am Tresen oder am Eingang.</small></div>
+      ${(!PAT||HP.get('q'))?`<label class="pname" for="pName">Ihr Name<input id="pName" data-k="p-name" autocomplete="name" maxlength="40" placeholder="Vor- und Nachname"></label><p class="pnerr" id="pnErr" hidden>Bitte geben Sie Ihren Namen ein, damit die Praxis Sie zuordnen kann.</p>`:''}
+      ${!PAT?'<button class="pri" type="button" data-p="scan" data-k="p-scan">QR-Code am Tresen scannen (Simulation)</button>':HP.get('q')?'<button class="pri" type="button" data-p="scan" data-k="p-scan">Nummer ziehen</button>':''}
+      <p class="tip">Oder lassen Sie sich am Tresen eine Nummer geben. Sie erscheint dann hier.</p>`
+      :`<div class="tk"><small>Noch keine Wartenummer</small><div class="ahead" style="margin:6px 0">Ihre Nummer bekommen Sie am Tresen</div><small>Sobald die Praxis Sie eingetragen hat, sehen Sie hier Ihren Platz.</small></div>`;
+  }else{
+    const dots=Array.from({length:Math.min(i,10)},()=>'<i></i>').join('')+'<i class="me"></i>';
+    let tk=`<div class="tk"><small>Ihre Nummer</small><div class="big">${esc(p.no)}</div><div class="ahead">${i===0?'Sie sind als Nächstes dran':'Noch '+i+(i===1?' Person':' Personen')+' vor Ihnen'}</div><div class="dots" aria-hidden="true">${dots}</div><small>${p.ready&&p.status==='wait'&&p.rk==='ext'?'ca. '+Math.max(1,Math.ceil((p.ready-S.t)/MIN)+pauseRem())+' Min. Wartezeit':p.ready&&p.status==='wait'?'dran ca. um '+hhmm(p.ready)+' (noch '+Math.max(1,Math.ceil((p.ready-S.t)/MIN))+' Min.)':i===0&&!(p.status==='notified'&&p.extra)?'gleich geht es los':'ca. '+(i*S.cfg.avg+pauseRem()+(p.status==='notified'?(p.extra||0):0))+' Min. Wartezeit'}</small></div>`;
+    if(paused())tk=`<div class="alert" style="background:#ffb020;color:#1a1300"><h3>Kurze Pause</h3><div>Es geht um ${hhmm(S.pause.until)} Uhr weiter. Ihre Nummer bleibt reserviert.</div></div>`+tk;
+    if(p.delay&&p.status==='wait')tk+=`<p class="tip" style="color:var(--coral);font-weight:600">Es dauert leider ${p.delay} Minuten länger.</p>`;
+    if(p.status==='notified'){
+      h=`<div class="alert"><h3>Sie sind gleich dran!</h3><div>Bitte seien Sie ${K().at} in</div><div class="cd">${mmss(dl(p)-S.t)}</div><div style="font-size:13px;opacity:.9;margin-top:4px">Sonst verfällt Ihre Nummer.</div></div>${tk}
+        <button class="pri" type="button" data-p="here" data-k="p-here">Ich bin da</button>
+        ${moreBtn(p)}`;
+    }else if(p.status==='late'){
+      h=`<div class="alert"><h3>Ihre Zeit ist abgelaufen</h3><div>Bitte melden Sie sich direkt vor Ort.</div></div>${tk}`;
+    }else if(p.status==='here'){
+      h=`<div class="okbox">Sie sind angemeldet. ${K().sit}</div>${tk}`;
+    }else{
+      h=`${tk}<p class="tip">Sie können die Zeit nutzen: einkaufen, Kaffee trinken, Erledigungen in der Nähe. Wir melden uns rechtzeitig.</p>
+        ${moreBtn(p)}`;
+    }
+    h+=`<button class="ghost" type="button" data-p="leave" data-k="p-leave">Platz in der Schlange freigeben</button>`;
+  }
+  const pf=document.activeElement&&document.activeElement.id==='pName';
+  if($('#app').dataset.h!==org+h){$('#app').innerHTML=org+h;$('#app').dataset.h=org+h}
+  const pn=$('#pName');if(pn){if(pn.value!==pNameVal)pn.value=pNameVal;if(pf&&document.activeElement!==pn){pn.focus();pn.setSelectionRange(pn.value.length,pn.value.length)}}
+}
+let pNameVal='';
+document.addEventListener('input',e=>{if(e.target.id==='pName'){pNameVal=e.target.value;const er=$('#pnErr');if(er)er.hidden=true}});
+const needName=()=>{const n=pNameVal.trim();if(n.length<2){const er=$('#pnErr');if(er)er.hidden=false;const pn=$('#pName');if(pn)pn.focus();return ''}return n};
+
+function render(){
+  if(PAT)return renderPhone();
+  const k=document.activeElement?.dataset?.k;
+  {const a=document.querySelector('#addF .addt');if(a){a.hidden=isAmt();if(isAmt()&&addM)setAddM(0)}}  // „Fertig in“ nicht bei Ämtern
+  renderPraxis();renderQr();renderPhone();renderTv();
+  if(k){const e=document.querySelector(`[data-k="${k}"]`);if(e)e.focus()}
+  save();maybePub();
+}
+
+function addPerson(name){
+  S.seq++;const pre=S.cfg.pre??'A';const p={id:S.nextId++,no:(pre?pre+'-':'')+String(S.seq).padStart(3,'0'),name:name.trim()||'Ohne Namen',joined:S.t,status:'wait'};
+  S.list.push(p);return p;
+}
+
+function act(a,id){
+  const i=find(id);if(i<0)return;const p=S.list[i];
+  if(a==='qr'){showPQ(p);return}
+  if(a==='edit'){editId=id;render();const n=$('#noIn');if(n){n.focus();n.select()}return}
+  snap();
+  if(a==='here'){p.status='here';p.more=false}
+  else if(a==='notify'){p.status='notified';p.notifiedAt=S.t;p.extra=0;S.view=p.id;showPush(p)}
+  else if(a==='remove'){S.list.splice(i,1)}
+  else if(a==='up'&&i>0){S.list.splice(i,1);S.list.splice(i-1,0,p)}
+  else if(a==='down'){S.list.splice(i,1);S.list.splice(i+1,0,p)}
+  else if(a==='back'){S.list.splice(i,1);p.status=p.nophone?'here':'wait';p.extra=0;delete p.ready;p.more=false;delete p.notifiedAt;S.list.splice(Math.min(S.list.length,i+3),0,p)}
+  else if(a==='more'){ // „Ich brauche 10 Min. mehr“: höchstens dreimal, rutscht nach hinten
+    if((p.ext||0)>=3){render();return}
+    (p.hist=p.hist||[]).push({i,ready:p.ready??null,rk:p.rk??null,extra:p.extra||0});
+    p.ext=(p.ext||0)+1;p.more=false;S.list.splice(i,1);
+    if(p.status==='notified'){p.extra=(p.extra||0)+10;S.list.splice(Math.min(S.list.length,i+Math.max(1,Math.ceil(10/S.cfg.avg))),0,p)}
+    else{if(p.ready)p.ready+=10*MIN;else{p.ready=S.t+(i*S.cfg.avg+10)*MIN;p.rk='ext'}
+      const exp=(q,j)=>q.ready??S.t+j*S.cfg.avg*MIN;let at=S.list.findIndex((q,j)=>exp(q,j)>p.ready);if(at<0)at=S.list.length;S.list.splice(at,0,p)}}
+  else if(a==='less'){ // Verlängerung zurücknehmen: jederzeit, genau an den alten Platz
+    if(!(p.ext>0)||!['wait','notified'].includes(p.status)||!(p.hist&&p.hist.length)){render();return}
+    const o=p.hist.pop();p.ext--;
+    if(p.status==='notified')p.extra=Math.max(0,(p.extra||0)-10);else{p.ready=o.ready??undefined;p.rk=o.rk??undefined;if(p.ready==null){delete p.ready;delete p.rk}}
+    S.list.splice(i,1);S.list.splice(Math.min(o.i,S.list.length),0,p)}
+  else if(a==='plus'){if(p.status==='wait'){p.ready=(p.ready||S.t+i*S.cfg.avg*MIN)+10*MIN;p.delay=(p.delay||0)+10}else{p.extra=(p.extra||0)+10;if(p.status==='late')p.status='notified';p.more=false}}
+  check();render();
+}
+
+function start(d){
+  S=d&&d.list?d:(load()||sample(Date.now()));
+  S.speed=1;S.t=Date.now();   // beim Öffnen immer mit der echten Uhrzeit weitermachen
+  window.claude?.hot?.snapshot?.(()=>S);
+  const c=S.cfg;$('#cName').value=c.name;setCome();$('#cAhead').value=c.ahead;$('#cAvg').value=c.avg;$('#cSpeed').value=S.speed;$('#cPre').value=c.pre??'A';$('#cKind').value=c.kind||'arzt';$('#cDesks').value=c.desks??3;$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;
+  check();render();
+  let lastReal=Date.now();
+  setInterval(()=>{const n=Date.now();S.t+=(n-lastReal)*S.speed;lastReal=n;if(S.speed===1&&S.t<n)S.t=n;check();render()},1000);
+}
+
+$('#q').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)act(b.dataset.a,+b.dataset.id)});
+function callNext(desk){
+  // Wer eine Fertig-Zeit hat, die noch nicht erreicht ist, wird übersprungen
+  let k=S.list.findIndex(q=>!(q.ready&&q.status==='wait'&&S.t<q.ready));if(k<0)k=0;
+  const p=S.list.splice(k,1)[0];S.served.push(mins(S.t-p.joined));
+  const c={id:p.id,no:p.no,name:p.name};if(desk){c.desk=desk;c.dest='zu Schalter '+desk;(S.desks=S.desks||{})[desk]=c}
+  S.cur=c;(S.calls=S.calls||[]).push({no:p.no,t:S.t,desk:desk||undefined});gong();
+}
+// Kleines X: aufgerufene Person ist fertig und wird entfernt
+$('#curX').addEventListener('click',()=>{if(!S.cur)return;snap();const c=S.cur;if(c.desk&&S.desks&&S.desks[c.desk]&&S.desks[c.desk].id===c.id)delete S.desks[c.desk];S.cur=null;render();$('#next').focus()});
+$('#desks').addEventListener('click',e=>{const x=e.target.closest('button[data-x]');if(x){const d=+x.dataset.x,c=(S.desks||{})[d];if(!c)return;snap();delete S.desks[d];if(S.cur&&S.cur.id===c.id){const r=Object.values(S.desks);S.cur=r.length?r[r.length-1]:null}render();const n=document.querySelector(`[data-k="desk-${d}"]`);if(n)n.focus();return}});
+$('#desks').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b||!S.list.length||paused())return;snap();callNext(+b.dataset.d);check();render()});
+$('#cDesks').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(e.target.value!==''&&v>=0&&v<=20){S.cfg.desks=v;if(v===0)S.desks={};render()}else e.target.value=nDesks()});
+$('#next').addEventListener('click',()=>{
+  if(!S.list.length||paused())return;snap();
+  callNext(0);
+  check();render();
+});
+$('#undo').addEventListener('click',()=>{if(!undo.length)return;const t=S.t,v=S.view;S=JSON.parse(undo.pop());S.t=t;S.view=v;check();render()});
+
+let addM=0;
+const setAddM=m=>{addM=m;document.querySelectorAll('.addt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m))};
+document.querySelector('.addt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAddM(+b.dataset.m)});
+$('#addF').addEventListener('submit',e=>{e.preventDefault();const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(n.value);   // ohne Namen erlaubt: dann nur Nummer
+  if(addM){p.ready=S.t+addM*MIN;S.list.pop();
+    const exp=(q,i)=>q.ready??S.t+i*S.cfg.avg*MIN;
+    let at=S.list.findIndex((q,i)=>exp(q,i)>p.ready);if(at<0)at=S.list.length;S.list.splice(at,0,p)}
+  else{ // ohne feste Zeit: vor alle, die erst später fertig sind
+    S.list.pop();let at=S.list.findIndex((q,i)=>q.ready&&q.status==='wait'&&q.ready>S.t+i*S.cfg.avg*MIN);if(at<0)at=S.list.length;S.list.splice(at,0,p)}
+  if(x.checked){p.nophone=true;p.status='here'}else S.view=p.id;n.value='';x.checked=false;setAddM(0);check();render()});
+$('#view').addEventListener('change',e=>{S.view=+e.target.value;render()});
+function showPQ(p){$('#pqH').textContent='Handy-QR für '+p.no;$('#pqT').textContent=p.name+' scannt diesen Code und sieht dann seinen Platz live auf dem eigenen Handy.';
+  if(!qrSvgOf(BASE+'#h='+TOPIC+'&id='+p.id,$('#pqS')))$('#pqT').textContent='QR-Code konnte hier nicht erzeugt werden.';$('#pq').hidden=false;$('#pqX').focus()}
+$('#pqX').addEventListener('click',()=>{$('#pq').hidden=true});$('#pq').addEventListener('click',e=>{if(e.target.id==='pq')$('#pq').hidden=true});
+$('#app').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-p]');if(!b)return;const a=b.dataset.p;
+  if(PAT){if(a==='scan'){const nm=needName();if(!nm)return;myCid=myCid||Math.random().toString(36).slice(2,10);try{localStorage.setItem('wf-cid-'+TOPIC,myCid)}catch(x){}sendAct({a:'join',cid:myCid,q:HP.get('q'),nm});b.disabled=true;b.textContent='Nummer wird geholt …';return}
+    if(a==='leave'){if(!confirmLeave){confirmLeave=1;b.textContent='Wirklich freigeben? Nochmal tippen';return}sendAct({a:'leave',id:S.view});try{localStorage.removeItem('wf-id-'+TOPIC);localStorage.removeItem('wf-cid-'+TOPIC)}catch(x){}myCid='';S.view=0;renderPhone();return}
+    sendAct({a,id:S.view});b.disabled=true;return}
+  if(a==='scan'){const nm=needName();if(!nm)return;snap();const p=addPerson(nm);pNameVal='';S.view=p.id;check();render();return}
+  if(a==='leave'){const i=find(S.view);if(i>=0){snap();S.list.splice(i,1)}S.view=0;check();render()}
+  else act(a,S.view);
+});
+$('#gong').addEventListener('click',()=>{S.cfg.gong=S.cfg.gong===false;render();if(S.cfg.gong)gong()});
+$('#pauseB').addEventListener('click',()=>{if(paused())return $('#pauseEnd').focus();const f=$('#pauseF');f.hidden=!f.hidden;if(!f.hidden){const d=new Date(S.t+60*MIN);d.setMinutes(d.getMinutes()<30?30:60,0,0);$('#pauseUntil').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');$('#pauseErr').textContent='';$('#pauseUntil').focus()}});
+$('#pauseX').addEventListener('click',()=>{$('#pauseF').hidden=true});
+$('#pauseF').addEventListener('submit',e=>{e.preventDefault();const [h,m]=$('#pauseUntil').value.split(':').map(Number);if(isNaN(h))return;
+  const d=new Date(S.t);d.setHours(h,m,0,0);if(d.getTime()<=S.t){$('#pauseErr').textContent='Bitte eine Uhrzeit in der Zukunft wählen.';return}
+  snap();S.pause={until:d.getTime()};$('#pauseF').hidden=true;if(find(S.view)>=0)pushMsg('Kurze Pause. Es geht um '+hhmm(S.pause.until)+' Uhr weiter, Ihre Nummer bleibt reserviert.');render()});
+$('#pauseEnd').addEventListener('click',()=>{snap();S.pause=null;if(find(S.view)>=0)pushMsg('Die Pause ist vorbei, es geht weiter.');check();render()});
+$('#qrMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cfg.qrMode=b.dataset.q;render()});
+$('#qrTog').addEventListener('click',()=>{S.cfg.qr=S.cfg.qr===false;render()});
+let xm=true;try{xm=localStorage.getItem('wartefrei-xmas')!=='0'}catch(e){}
+const cv=$('#snow'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let fl=[],raf=0;
+function sizeSnow(){const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0);
+  fl=Array.from({length:Math.round(innerWidth/14)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1.5+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6}))}
+function drawSnow(){cx.clearRect(0,0,innerWidth,innerHeight);
+  for(const f of fl){cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fillStyle='rgba(255,255,255,.92)';cx.fill();cx.lineWidth=.8;cx.strokeStyle='rgba(90,110,170,.35)';cx.stroke();
+    if(!still){f.y+=f.s;f.d+=.02;f.x+=Math.sin(f.d)*.4;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}}}
+  if(!still&&xm)raf=requestAnimationFrame(drawSnow)}
+function setXmas(on){xm=on;try{localStorage.setItem('wartefrei-xmas',on?'1':'0')}catch(e){}
+  document.body.classList.toggle('xmas',on);for(const id of ['#xmasB','#xmasB2'])$(id).textContent='Weihnachtsdeko: '+(on?'an':'aus');
+  cancelAnimationFrame(raf);if(on){sizeSnow();drawSnow()}else cx.clearRect(0,0,innerWidth,innerHeight);if(S)render()}
+addEventListener('resize',()=>{if(xm)sizeSnow()});
+$('#xmasB').addEventListener('click',()=>setXmas(!xm));$('#xmasB2').addEventListener('click',()=>setXmas(!xm));
+setXmas(xm);
+const show=v=>{document.body.dataset.v=v;scrollTo(0,0)};
+document.querySelectorAll('.impopen').forEach(b=>b.addEventListener('click',()=>$('#imp').showModal()));
+// PIN vor dem Praxis-Bereich: Wer sie einmal richtig eingibt, muss sie auf diesem Gerät nicht noch einmal eingeben.
+const PIN_HASH='6754557ee763b82712830a54a5d67abcad7454251b1160112bbbeb40861b8918';
+const pinHash=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('waitimo:'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+let pinSession=false; // gilt nur, solange die Seite offen ist
+const pinOk=()=>{if(pinSession)return true;try{return localStorage.getItem('wf-pin')===PIN_HASH}catch(e){return false}};
+$('#go').addEventListener('click',()=>{if(pinOk()){show('app');return}$('#pinErr').textContent='';$('#pinIn').value='';$('#pinRem').checked=false;$('#pinD').showModal();$('#pinIn').focus()});
+$('#pinX').addEventListener('click',()=>$('#pinD').close());
+$('#pinForget').addEventListener('click',e=>{try{localStorage.removeItem('wf-pin')}catch(x){}pinSession=false;e.target.textContent='PIN vergessen ✓';show('start')});
+$('#pinF').addEventListener('submit',async e=>{e.preventDefault();const v=$('#pinIn').value.trim();
+  if(await pinHash(v)===PIN_HASH){pinSession=true;if($('#pinRem').checked){try{localStorage.setItem('wf-pin',PIN_HASH)}catch(x){}}$('#pinD').close();show('app')}
+  else{$('#pinErr').textContent='Die PIN stimmt nicht.';$('#pinIn').value='';$('#pinIn').focus()}});
+$('#home').addEventListener('click',e=>{e.preventDefault();show('start')});
+$('#gear').addEventListener('click',()=>{const d=$('#cfg');d.open=!d.open;$('#gear').setAttribute('aria-expanded',d.open);if(d.open)$('#cKind').focus()});
+$('#cKind').innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v.icon} ${v.label}</option>`).join('');
+$('#cKind').addEventListener('change',e=>{const old=K();S.cfg.kind=e.target.value;const nw=K();
+  if(!S.cfg.name||S.cfg.name===old.name){S.cfg.name=nw.name;$('#cName').value=nw.name}
+  S.cfg.dest='';$('#cDest').value='';$('#cDest').placeholder=nw.dest;render()});
+$('#cDest').addEventListener('input',e=>{S.cfg.dest=e.target.value.trim();render()});
+$('#cName').addEventListener('input',e=>{S.cfg.name=e.target.value||'Meine Praxis';render()});
+$('#cPre').addEventListener('input',e=>{S.cfg.pre=e.target.value.trim().toUpperCase();render()});
+$('#cSeq').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>0){S.seq=v-1;render()}else e.target.value=S.seq+1});
+function endEd(saveIt,blur){
+  const n=$('#noIn');if(editId===null||!n)return;const id=editId,i=find(id);
+  if(saveIt&&i>=0){
+    const v=n.value.trim().toUpperCase();
+    if(v&&v!==S.list[i].no){
+      if(S.list.some(p=>p.id!==id&&p.no.toUpperCase()===v)||called().some(c=>c.no.toUpperCase()===v)){if(!blur){$('#noErr').textContent='schon vergeben';n.focus();return}}else{
+      snap();S.list[i].no=v;}
+    }
+  }
+  editId=null;render();const b=document.querySelector(`[data-k="edit-${id}"]`);if(b)b.focus();
+}
+$('#q').addEventListener('keydown',e=>{if(e.target.id!=='noIn')return;if(e.key==='Enter'){e.preventDefault();endEd(true)}else if(e.key==='Escape'){e.preventDefault();endEd(false)}});
+$('#q').addEventListener('focusout',e=>{if(e.target.id==='noIn')setTimeout(()=>{if(document.activeElement?.id!=='noIn')endEd(true,true)},0)});
+function setCome(){document.querySelectorAll('#cCome button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.cfg.come))}
+$('#cCome').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cfg.come=+b.dataset.m;setCome();check();render()});
+$('#cAhead').addEventListener('change',e=>{S.cfg.ahead=+e.target.value;check();render()});
+$('#cAvg').addEventListener('input',e=>{const v=+e.target.value;if(v>0){S.cfg.avg=v;render()}});
+$('#cSpeed').addEventListener('change',e=>{S.speed=+e.target.value;render()});
+
+let myCid='',confirmLeave=0,snapS=null,lastStat='';
+function patStart(){
+  document.body.dataset.v='patient';
+  try{myCid=localStorage.getItem('wf-cid-'+TOPIC)||''}catch(e){}
+  let myId=+HP.get('id')||0;if(!myId){try{myId=+localStorage.getItem('wf-id-'+TOPIC)||0}catch(e){}}
+  S={cfg:{name:'Waitimo',come:10,avg:8,ahead:1,qr:true},list:[],served:[],calls:[],t:Date.now(),speed:1,view:myId};
+  $('#app').innerHTML='<div class="tk"><small>Verbinde …</small><div class="ahead">Einen Moment bitte</div></div>';
+  const u=document.createElement('button');u.id='unlock';u.type='button';u.textContent='Ton für Benachrichtigung einschalten';
+  u.addEventListener('click',()=>{const g=S.cfg.gong;S.cfg.gong=true;gong();S.cfg.gong=g;try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}u.remove()});$('.phone').after(u);
+  const apply=o=>{if(!o||o.v!==1)return;snapS=o;
+    S.cfg={name:o.n,kind:o.k,dest:o.d,come:o.c,avg:o.a,qr:o.q,ahead:1};S.timedOut=o.to||[];S.speed=o.sp||1;S.pause=o.p?{until:o.p}:null;
+    S.list=o.l.map(x=>({id:x.i,no:x.n,name:'',status:TS[x.s],joined:x.j,notifiedAt:x.na||undefined,extra:x.x,ready:x.r||undefined,more:!!x.m,ext:x.e||0,rk:x.k?'ext':undefined,delay:x.dl,nophone:!!x.h,cid:x.c}));
+    const cc=o.cur.map(x=>({id:x.i,no:x.n,name:'',dest:x.d}));S.cur=cc[0]||null;S.desks={};cc.slice(1).forEach((x,k)=>S.desks[k+1]=x);
+    if(myCid){const me=S.list.find(p=>p.cid===myCid);if(me){S.view=me.id;try{localStorage.setItem('wf-id-'+TOPIC,me.id)}catch(e){}}}
+    if(S.view&&!HP.get('id')){}tick()};
+  const tick=()=>{if(!snapS)return;S.t=snapS.t+(Date.now()-snapS.sa)*(snapS.sp||1);
+    const me=S.list.find(p=>p.id===S.view),stat=me?me.status:(called().some(c=>c.id===S.view)?'dran':'');
+    if(stat!==lastStat){if(lastStat&&(stat==='notified'||stat==='dran')){pushMsg(stat==='dran'?'Sie sind dran!':'Sie sind gleich dran! Bitte kommen Sie in den nächsten '+S.cfg.come+' Minuten.');const g=S.cfg.gong;S.cfg.gong=true;gong();S.cfg.gong=g;try{navigator.vibrate&&navigator.vibrate([400,150,400,150,400])}catch(e){}}lastStat=stat}
+    renderPhone()};
+  const es=listenState(TOPIC,o=>{confirmLeave=0;apply(o)});
+  const hello=()=>{if(!snapS)sendAct({a:'hello'})};setTimeout(hello,1200);setTimeout(hello,5000);
+  setTimeout(()=>{if(!snapS)$('#app').innerHTML='<div class="tk"><small>Noch keine Verbindung</small><div class="ahead">Ist die Seite am Tresen geöffnet?</div><small>Es geht automatisch weiter, sobald sie da ist.</small></div>'},9000);
+  if(es)es.onerror=()=>{if(!snapS&&es.readyState===2)$('#app').innerHTML='<div class="tk"><div class="ahead">Keine Verbindung</div><small>Bitte Seite neu laden.</small></div>'};
+  setInterval(tick,1000);
+}
+// Kleiner Schalter: Handy-Vorschau neben dem Büro ein-/ausblenden
+const setPv=on=>{document.body.classList.toggle('pv',on);$('#pvSw').setAttribute('aria-checked',on);try{localStorage.setItem('wf-pv',on?'1':'0')}catch(e){}};
+$('#pvSw').addEventListener('click',()=>setPv(!document.body.classList.contains('pv')));
+{let v=false;try{v=localStorage.getItem('wf-pv')==='1'}catch(e){}setPv(v)}
+const h=window.claude?.hot;
+if(PAT)patStart();
+else{if(h&&h.ready)h.ready(d=>{start(d);praxisLive()});else{start(h?.data??{});praxisLive()}}
+}
+</script>
+<style id="praxisDesign2">
+/* ===== Testversion: schönere Praxis-Ansicht ===== */
+main{background:transparent}
+body:not([data-v=patient]) main{position:relative}
+body:not([data-v=patient]) main::before{content:"";position:absolute;inset:0 -100vw;background:light-dark(linear-gradient(180deg,#eef2ff 0,#f7f8fc 420px,#f7f8fc 100%),#0d1120);z-index:-1}
+main>section[aria-label="Praxis-Ansicht"]{background:var(--card);border-radius:28px;padding:26px 26px 22px;box-shadow:0 1px 2px rgba(20,30,90,.06),0 20px 50px -24px rgba(20,30,90,.25)}
+.bar{margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.bar h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+.bar h2::before{content:"";width:14px;height:40px;border-radius:7px;background:linear-gradient(180deg,var(--blue),#7b8cff);flex:none}
+.tools button{border-radius:999px;background:light-dark(#f3f5fb,#1b2140);border-color:transparent;font-size:15px}
+.tools button:hover{background:light-dark(#e6eaff,#232a52)}
+/* Einreihen */
+form.add{background:light-dark(linear-gradient(135deg,#f4f6ff,#eef2ff),#1b2140);border:1px solid light-dark(#e1e6ff,#262c3e);border-radius:22px;padding:18px 20px;position:relative}
+form.add .addh{display:flex;align-items:center;gap:10px;font-size:20px}
+form.add .addh::before{content:"+";display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-size:22px;font-weight:700;line-height:1}
+form.add input{border-color:light-dark(#d9def0,#262c3e);border-radius:14px;box-shadow:inset 0 1px 2px rgba(20,30,90,.05)}
+form.add button[type=submit]{border-radius:14px;box-shadow:0 8px 18px -8px var(--blue)}
+form.add .addt button{border-radius:999px}
+form.add .nph{border-radius:14px;background:var(--card)}
+/* Live-Hinweis */
+#liveWarn{border-radius:14px!important}
+/* Kennzahlen als Karten */
+.stats{background:transparent;border:0;gap:12px;border-radius:0;overflow:visible}
+.stats div{border-radius:20px;padding:16px 18px 14px;position:relative;border:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center}
+.stats div::before{grid-row:1/span 2;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px}
+.stats div:nth-child(1)::before{content:"👥";background:light-dark(#e8ecff,#1f2756)}
+.stats div:nth-child(2)::before{content:"🪑";background:light-dark(#dff5ea,#123326)}
+.stats div:nth-child(3)::before{content:"⏱️";background:light-dark(#fff1e6,#3a2414)}
+.stats b{font-size:32px;letter-spacing:-.02em}
+.stats div:nth-child(1) b{color:var(--blue)}
+.stats div:nth-child(2) b{color:light-dark(#15803d,#4ade80)}
+.stats div:nth-child(3) b{color:light-dark(#ea580c,#fb923c)}
+.stats span{font-size:13.5px;font-weight:600}
+@media(max-width:620px){.stats{grid-template-columns:1fr}}
+/* Jetzt dran */
+.now{background:linear-gradient(120deg,#2a45f5 0%,#4a62ff 55%,#6d7dff 100%);color:#fff;border-radius:24px;padding:22px 24px;box-shadow:0 18px 36px -18px rgba(42,69,245,.7);position:relative;overflow:hidden}
+.now::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.now span{color:rgba(255,255,255,.8)!important;font-size:13px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.now strong{font-size:34px!important;letter-spacing:-.01em;color:#fff}
+.now .xbtn{background:rgba(255,255,255,.2);color:#fff}
+#next{background:#fff!important;color:var(--blue)!important;border-radius:16px;font-size:19px!important;min-height:58px!important;padding:0 30px!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);position:relative;z-index:1}
+#next:disabled{opacity:.6}
+#desks div{background:linear-gradient(135deg,#f4f6ff,#eef2ff);border:1px solid #e1e6ff;border-radius:20px}
+/* Warteschlange als Karten */
+ol#q{border-top:0;display:grid;gap:10px;margin-bottom:18px}
+#q li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;border-bottom:1px solid var(--line);box-shadow:0 1px 2px rgba(20,30,90,.04);transition:box-shadow .2s}
+#q li:hover{box-shadow:0 10px 24px -14px rgba(20,30,90,.35)}
+#q .no,#q .nob{font-size:22px!important;color:var(--blue)}
+#q .no small{font-size:12.5px}
+#q .who b{font-size:17px}
+#q .tag{border-radius:999px;padding:3px 10px;font-size:12.5px}
+#q .acts button{border-radius:999px;background:light-dark(#f3f5fb,#1b2140);border-color:transparent}
+#q .acts button[data-a=notify]{background:#16a34a;color:#fff}
+#q .acts button[data-a=plus]{background:var(--coral);color:#fff}
+#q li.empty{display:block;text-align:center;padding:28px 16px;border-style:dashed;box-shadow:none;color:var(--mut)}
+/* QR-Karte */
+.qr{border:2px dashed light-dark(#d5dcf5,#262c3e);background:light-dark(#fbfcff,#151a2c)!important;border-radius:22px!important}
+.qr h3{font-size:20px}
+.qr svg#qrSvg{border-radius:14px;box-shadow:0 8px 20px -12px rgba(20,30,90,.4)}
+.note{background:light-dark(#f6f7fb,#151a2c);border-radius:14px;padding:12px 14px;line-height:1.5}
+/* Leere Schlange freundlicher */
+#q+p,.empty{color:var(--mut)}
+@media(max-width:600px){
+main>section[aria-label="Praxis-Ansicht"]{padding:18px 14px;border-radius:22px}
+#q li{grid-template-columns:auto minmax(0,1fr) auto!important;gap:6px 12px;padding:14px}
+#q .qrmini{grid-column:3!important;grid-row:1!important;width:56px!important;height:56px!important}
+#q .acts{grid-column:1/-1!important}
+#q .acts button{flex:1 1 auto}
+.now strong{font-size:28px!important}
+#next{width:100%}
+}
+</style><style>.pstat{position:absolute;top:106px;right:max(5vw,16px);z-index:3;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;background:#d62839;color:#fff;border-radius:14px;padding:8px 14px;box-shadow:0 8px 20px -8px rgba(0,0,0,.45);max-width:260px}.pstat b{font-size:14px;font-weight:800}.pstat small{grid-column:2;font-size:12px;opacity:.92;line-height:1.3}.pdot{grid-row:1/span 2;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3)}@media(max-width:700px){.pstat{position:static;margin:12px 0 0 auto;width:max-content}}</style></body>
+</html>
