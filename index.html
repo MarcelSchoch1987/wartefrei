@@ -299,6 +299,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
   </details>
   <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true">sofort</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button></form>
   <p id="liveWarn" role="status" hidden style="margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Die Handys bekommen gerade keine Updates: Das kostenlose Tageslimit für Nachrichten ist erreicht. Ab morgen geht es automatisch wieder.</p>
+  <p id="quota" hidden style="margin:-6px 0 12px;font-size:14px;font-weight:600;color:#3d4a5c"></p>
   <div class="stats">
     <div><b id="sWait">0</b><span>in der Schlange</span></div>
     <div><b id="sHere">0</b><span id="lHere">sitzen im Wartezimmer</span></div>
@@ -514,14 +515,22 @@ function maybePub(){if(PAT)return;const k=JSON.stringify(compact());if(k===lastP
 let pubLast=0,limitHit=false;
 // Sichtbare Anzeige, ob die Handys Updates bekommen
 function setLive(ok,msg){const w=$('#liveWarn');if(!w)return;w.hidden=false;w.textContent=msg;
-  w.style.background=ok?'#d1f2dc':'#fff3cd';w.style.color=ok?'#0f5132':'#664d03'}
+  w.style.background=ok?'#d1f2dc':'#fff3cd';w.style.color=ok?'#0f5132':'#664d03';quota()}
 function pub(){const o=compact();o.t=S.t;o.sa=Date.now();pubLast=Date.now();
   fetch(NT+TOPIC,{method:'POST',body:JSON.stringify(o)}).then(r=>{
     limitHit=!r.ok;
     if(r.ok)setLive(true,'Live-Verbindung aktiv: Die Handys bekommen Updates. (Zuletzt gesendet '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr)');
-    else if(r.status===429)setLive(false,'Die Handys bekommen gerade keine Updates: Das kostenlose Tageslimit für Nachrichten ist erreicht. Ab morgen geht es automatisch wieder.');
+    else if(r.status===429)setLive(false,'Die Handys bekommen gerade keine Updates: Das kostenlose Limit für Nachrichten ist erreicht. Wann es wieder frei ist, steht darunter.');
     else setLive(false,'Die Handys bekommen gerade keine Updates (Fehler '+r.status+'). Neuer Versuch in ein paar Minuten.')})
   .catch(()=>{limitHit=true;setLive(false,'Die Handys bekommen gerade keine Updates: Der Live-Dienst ist nicht erreichbar (vermutlich Tageslimit oder keine Internetverbindung). Neuer Versuch in ein paar Minuten.')})}
+// Freie Nachrichten abfragen: ntfy.sh meldet für diesen Internetanschluss, wie viele noch übrig sind
+let quotaT=null;
+function quota(){clearTimeout(quotaT);quotaT=setTimeout(()=>{fetch(NT+'v1/account').then(r=>r.json()).then(j=>{const st=j.stats||{},lim=j.limits||{};
+  const total=lim.messages,left=st.messages_remaining,reset=st.reset_at||j.reset_at;if(left==null||!total)return;
+  const el=$('#quota');el.hidden=false;
+  const at=reset?new Date(reset*1000).toLocaleString('de-DE',{weekday:'short',hour:'2-digit',minute:'2-digit'})+' Uhr':'';
+  el.textContent='Nachrichten frei: '+left+' von '+total+(at&&left<total?' · wieder alle frei ab '+at:'');
+  el.style.color=left<30?'#b02a37':'#3d4a5c'}).catch(()=>{})},2500)}
 function sendAct(o){fetch(NT+TOPIC+'-a',{method:'POST',body:JSON.stringify(o)}).catch(()=>{})}
 function listen(topic,fn){try{const es=new EventSource(NT+topic+'/sse');es.onmessage=e=>{try{const j=JSON.parse(e.data);if(j.event==='message'&&j.message)fn(JSON.parse(j.message))}catch(x){}};return es}catch(e){}}
 function praxisLive(){
@@ -538,6 +547,7 @@ function praxisLive(){
   // Ist das Limit erreicht, alle 5 Minuten ein neuer Versuch.
   setTimeout(pub,1500);
   setInterval(()=>{const age=Date.now()-pubLast;if(age>30*MIN||(limitHit&&age>5*MIN))pub()},MIN);
+  setInterval(quota,10*MIN);
 }
 function qrSvgOf(text,el){if(!window.qrcode){el.innerHTML='';return false}const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();
   let c='';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c+=`<rect x="${k}" y="${r}" width="1.02" height="1.02" fill="#111"/>`;
