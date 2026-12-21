@@ -227,6 +227,16 @@ main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 48px;display:grid;g
 #desks span{color:var(--mut);font-size:14px}
 #desks strong{font-size:20px}
 #desks button{background:var(--blue);color:#fff;border:0}
+#desks .dhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}
+#desks .lsw{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--mut);min-height:36px;padding:0;font-size:13px;font-weight:600;cursor:pointer;box-shadow:none}
+#desks .lsw .trk{position:relative;display:block;width:34px;height:20px;border-radius:99px;background:#9aa5b4;transition:background .2s}
+#desks .lsw .knb{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#desks .lsw[aria-checked=true] .trk{background:#1e9e52}
+#desks .lsw[aria-checked=true] .knb{transform:translateX(14px)}
+#desks .lsw em{font-style:normal}
+#desks .lsw:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+#desks div.lk{background:light-dark(#e6e8ee,#1a1e2b)}
+#desks div.lk strong{color:var(--mut)}
 body.amt #desks{display:grid}body.amt .now{display:none}
 .now span{color:var(--mut);font-size:14px;display:block}
 .now strong{font-size:22px}
@@ -316,7 +326,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
       <label>Nachricht etwas früher schicken (Puffer)<select id="cAhead"><option value="0">kein Puffer</option><option value="2">2 Min. früher</option><option value="5">5 Min. früher</option><option value="10">10 Min. früher</option></select></label>
       <label>Feste Pause (z. B. Mittag) von<input id="cLunchFrom" type="time"></label>
       <label>Feste Pause bis<input id="cLunchTo" type="time"></label>
-      <label>Durchschnittliche Dauer pro Person (Min.)<input id="cAvg" type="number" min="1" max="120" inputmode="numeric"></label>
+      <label><span id="cAvgT">Durchschnittliche Dauer pro Person (Min.)</span><input id="cAvg" type="number" min="0" max="120" inputmode="numeric"></label>
       <label>Uhr<select id="cSpeed"><option value="1">Echtzeit</option><option value="60">Zeitraffer: 1 Sekunde = 1 Minute</option></select></label>
     </div>
   <p style="margin:16px 0 10px;padding-top:14px;border-top:1px solid #e3e8ef"><strong style="display:block;font-size:15px;margin-bottom:8px">Technik</strong><button type="button" id="netTest" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Verbindung testen</button> <button type="button" id="pinForget" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">PIN auf diesem Gerät vergessen</button></p>
@@ -460,14 +470,16 @@ const nDesks=()=>Math.max(0,Math.min(20,S.cfg.desks??(S.cfg.kind==='werkstatt'?2
 const deskMode=()=>isAmt()&&nDesks()>0;   // Amt mit 0 Schaltern = normale Anmeldung wie in der Praxis
 const called=()=>[S.cur,...Object.values(S.desks||{})].filter(Boolean);
 // Geschätzte Minuten, bis Platz i dran ist: Leute davor × Dauer (verteilt auf Schalter) + Restzeit der Person, die gerade dran ist
-const slots=()=>deskMode()?nDesks():1;
+const isLk=d=>!!(S.cfg.locked&&S.cfg.locked[d]);   // gesperrte Schalter/Bühnen (z. B. kein Internet, Bühne kaputt)
+const openDesks=()=>{let n=0;for(let d=1;d<=nDesks();d++)if(!isLk(d))n++;return n};
+const slots=()=>deskMode()?Math.max(1,openDesks()):1;
 // Geschätzter Zeitpunkt (ms), zu dem Person i dran ist – fest verankert, damit die Uhrzeiten nicht hin- und herspringen.
-function estAt(i){const A=S.cfg.avg*MIN,sl=slots(),gastro=['imbiss','restaurant'].includes(S.cfg.kind);
+function estAt(i){const A=S.cfg.avg*MIN,sl=slots(),gastro=S.cfg.kind==='imbiss'; // Restaurant: Gäste warten auf einen Tisch, nicht aufs Essen
   let f;
   if(gastro){ // Imbiss/Restaurant: Ausgabe = Essen fertig. Die Küche ist frei, seit der letzte Kunde in die Ausgabe kam.
     const last=Math.max(0,...called().map(c=>c&&c.t||0));f=Array(sl).fill(last)}
   else{ // jeder Platz wird frei, wenn der aktuelle Kunde fertig ist (frei = jetzt)
-    f=called().map(c=>{if(c&&!c.t)c.t=S.t; // ohne Startzeit (z. B. aus älterer Version): ab jetzt zählen
+    f=[...new Map(called().map(c=>[c.id,c])).values()].filter(c=>!(c.desk&&isLk(c.desk))).map(c=>{if(c&&!c.t)c.t=S.t; // ohne Startzeit (z. B. aus älterer Version): ab jetzt zählen
       return S.t+Math.max(0,A-(S.t-c.t))});while(f.length<sl)f.push(S.t);f.sort((a,b)=>a-b);f.length=sl}
   let st=S.t;for(let k=0;k<=i&&k<S.list.length;k++){const q=S.list[k];
     const av=gastro?Math.max(q.joined||0,q.status==='wait'&&q.ready?q.ready-A:0)
@@ -549,8 +561,8 @@ function renderPraxis(){
   $('#sHere').textContent=S.list.filter(p=>p.status==='here').length;
   {const dy=new Date(S.t).toDateString();if(S.day!==dy){if(S.day){if(S.list.length)stAdd('x',S.list.length,Date.parse(S.day)+12*3600e3);S.list.forEach(p=>{if(p.pin)try{fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{})}catch(e){}});S.list=[];S.cur=null;S.desks={};S.calls=[];S.served=[];S.seq=0;S.pause=null}S.day=dy;save()}} // neuer Tag (0 Uhr): Liste leeren, Ø-Wartezeit von vorne, Nummern wieder ab 1
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
-  document.body.classList.toggle('amt',deskMode());$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt();$('#cDesksT').textContent=S.cfg.kind==='werkstatt'?'Anzahl der Bühnen (0 = ohne Bühnen)':'Anzahl der Schalter (0 = ohne Schalter)';if(document.activeElement!==$('#cDesks'))$('#cDesks').value=nDesks();
-  if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d];return `<div><span>${DW()} ${d}</span>${c?`<p class="nmrow"><strong>${esc(c.no)} · ${esc(c.name)}</strong><button type="button" class="xbtn" data-x="${d}" aria-label="${DW()} ${d} freigeben" title="Fertig – ${DW()} freigeben">×</button></p>`:'<strong>frei</strong>'}<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button></div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
+  document.body.classList.toggle('amt',deskMode());$('#cAvgT').textContent=S.cfg.kind==='restaurant'?'Dauer pro Gast, z. B. fürs Platzieren (Min., 0 = keine)':'Durchschnittliche Dauer pro Person (Min.)';$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt();$('#cDesksT').textContent=S.cfg.kind==='werkstatt'?'Anzahl der Bühnen (0 = ohne Bühnen)':'Anzahl der Schalter (0 = ohne Schalter)';if(document.activeElement!==$('#cDesks'))$('#cDesks').value=nDesks();
+  if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d);return `<div class="${lk?'lk':''}"><p class="dhd"><span>${DW()} ${d}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!lk}" aria-label="${DW()} ${d} ${lk?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${lk?'gesperrt':'offen'}</em></button></p>${c?`<p class="nmrow"><strong>${esc(c.no)} · ${esc(c.name)}</strong><button type="button" class="xbtn" data-x="${d}" aria-label="${DW()} ${d} freigeben" title="Fertig – ${DW()} freigeben">×</button></p>`:lk?'<strong>gesperrt</strong>':'<strong>frei</strong>'}${lk?'':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
   $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';$('#curX').hidden=!S.cur;$('#curX').setAttribute('aria-label','Fertig: '+(S.cur?S.cur.no+' ':'')+'entfernen');
   $('#next').disabled=!S.list.length||paused();
   const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);$('#pauseB').textContent=pz?'Pause läuft':'Pause';if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
@@ -572,9 +584,9 @@ const BASE=location.href.split('#')[0];
 const qrSlot=t=>{const m=S.cfg.qrMode||'2m',d=new Date(t);return m==='fix'?7:m==='day'?d.getFullYear()*400+d.getMonth()*32+d.getDate():Math.floor(t/120000)};
 const qrCodeOf=sl=>1000+sl*7919%9000;
 const ST={wait:'w',notified:'n',here:'h',late:'l'},TS={w:'wait',n:'notified',h:'here',l:'late'};
-function compact(){const c=S.cfg;return{v:1,n:c.name,k:c.kind,d:c.dest,c:c.come,a:c.avg,q:c.qr,sp:S.speed,p:S.pause?S.pause.until:0,
+function compact(){const c=S.cfg;return{v:1,n:c.name,k:c.kind,d:c.dest,c:c.come,a:c.avg,q:c.qr,ds:c.desks,lk:c.locked||{},sp:S.speed,p:S.pause?S.pause.until:0,
   to:(S.timedOut||[]).slice(-30),
-  cur:called().map(x=>({i:x.id,n:x.no,d:x.dest||'',t:x.t||0})),
+  cur:called().map(x=>({i:x.id,n:x.no,d:x.dest||'',t:x.t||0,dk:x.desk||0})),
   l:S.list.slice(0,40).map(p=>({i:p.id,n:p.no,s:ST[p.status],j:p.joined,na:p.notifiedAt||0,x:p.extra||0,r:p.ready||0,m:p.more?1:0,e:p.ext||0,k:p.rk==='ext'?1:0,dl:p.delay||0,h:p.nophone?1:0,c:p.cid||''}))}}
 let lastPub='',pubT=null;
 function maybePub(){if(PAT)return;const k=JSON.stringify(compact());if(k===lastPub)return;lastPub=k;clearTimeout(pubT);pubT=setTimeout(pub,700)}
@@ -764,7 +776,7 @@ function act(a,id){if(a==='print'){printTicket(id);return}
     if((p.ext||0)>=3){render();return}
     (p.hist=p.hist||[]).push({i,ready:p.ready??null,rk:p.rk??null,extra:p.extra||0});
     p.ext=(p.ext||0)+1;p.more=false;S.list.splice(i,1);
-    if(p.status==='notified'){p.extra=(p.extra||0)+10;S.list.splice(Math.min(S.list.length,i+Math.max(1,Math.ceil(10/S.cfg.avg))),0,p)}
+    if(p.status==='notified'){p.extra=(p.extra||0)+10;S.list.splice(Math.min(S.list.length,i+Math.max(1,Math.ceil(10/(S.cfg.avg||1)))),0,p)}
     else{if(p.ready)p.ready+=10*MIN;else{p.ready=S.t+(i*S.cfg.avg+10)*MIN;p.rk='ext'}
       const exp=(q,j)=>q.ready??S.t+j*S.cfg.avg*MIN;let at=S.list.findIndex((q,j)=>exp(q,j)>p.ready);if(at<0)at=S.list.length;at=Math.max(at,minPos());S.list.splice(at,0,p)}}
   else if(a==='less'){ // Verlängerung zurücknehmen: jederzeit, genau an den alten Platz
@@ -805,7 +817,8 @@ function callNext(desk){
 // Kleines X: aufgerufene Person ist fertig und wird entfernt
 $('#curX').addEventListener('click',()=>{if(!S.cur)return;snap();const c=S.cur;if(c.desk&&S.desks&&S.desks[c.desk]&&S.desks[c.desk].id===c.id)delete S.desks[c.desk];S.cur=null;render();$('#next').focus()});
 $('#desks').addEventListener('click',e=>{const x=e.target.closest('button[data-x]');if(x){const d=+x.dataset.x,c=(S.desks||{})[d];if(!c)return;snap();delete S.desks[d];if(S.cur&&S.cur.id===c.id){const r=Object.values(S.desks);S.cur=r.length?r[r.length-1]:null}render();const n=document.querySelector(`[data-k="desk-${d}"]`);if(n)n.focus();return}});
-$('#desks').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b||!S.list.length||paused())return;snap();callNext(+b.dataset.d);check();render()});
+$('#desks').addEventListener('click',e=>{const l=e.target.closest('button[data-lk]');if(!l)return;const d=+l.dataset.lk;snap();S.cfg.locked=S.cfg.locked||{};if(S.cfg.locked[d])delete S.cfg.locked[d];else S.cfg.locked[d]=true;check();render()});
+$('#desks').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b||!S.list.length||paused()||isLk(+b.dataset.d))return;snap();callNext(+b.dataset.d);check();render()});
 $('#cDesks').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(e.target.value!==''&&v>=0&&v<=20){S.cfg.desks=v;if(v===0)S.desks={};render()}else e.target.value=nDesks()});
 $('#next').addEventListener('click',()=>{
   if(!S.list.length||paused())return;snap();
@@ -818,7 +831,7 @@ let addM=0;
 const setAddM=m=>{addM=m;document.querySelectorAll('.addt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m))};
 document.querySelector('.addt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAddM(+b.dataset.m)});
 $('#addF').addEventListener('submit',e=>{e.preventDefault();const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(n.value);   // ohne Namen erlaubt: dann nur Nummer
-  if(addM){p.ready=S.t+addM*MIN;S.list.pop();
+  if(addM){p.ready=Math.floor(S.t/MIN)*MIN+addM*MIN;S.list.pop();
     const exp=(q,i)=>q.ready??S.t+i*S.cfg.avg*MIN;
     let at=S.list.findIndex((q,i)=>exp(q,i)>p.ready);if(at<0)at=S.list.length;at=Math.max(at,minPos());S.list.splice(at,0,p)}
   else{ // ohne feste Zeit: vor alle, die erst später fertig sind
@@ -948,7 +961,8 @@ $('#gear').addEventListener('click',()=>{const d=$('#cfg');d.open=!d.open;$('#ge
 $('#cKind').innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v.icon} ${v.label}</option>`).join('');
 $('#cKind').addEventListener('change',e=>{const old=K();S.cfg.kind=e.target.value;const nw=K();
   if(!S.cfg.name||S.cfg.name===old.name){S.cfg.name=nw.name;$('#cName').value=nw.name}
-  S.cfg.dest='';$('#cDest').value='';$('#cDest').placeholder=nw.dest;render()});
+  S.cfg.dest='';$('#cDest').value='';$('#cDest').placeholder=nw.dest;
+  if(S.cfg.kind==='restaurant')S.cfg.avg=0;else if(!S.cfg.avg)S.cfg.avg=8;$('#cAvg').value=S.cfg.avg;render()});
 $('#cDest').addEventListener('input',e=>{S.cfg.dest=e.target.value.trim();render()});
 $('#cName').addEventListener('input',e=>{S.cfg.name=e.target.value||'Meine Praxis';render()});
 $('#cPre').addEventListener('input',e=>{S.cfg.pre=e.target.value.trim().toUpperCase();render()});
@@ -969,7 +983,7 @@ $('#q').addEventListener('focusout',e=>{if(e.target.id==='noIn')setTimeout(()=>{
 function setCome(){document.querySelectorAll('#cCome button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.cfg.come))}
 $('#cCome').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cfg.come=+b.dataset.m;setCome();check();render()});
 $('#cAhead').addEventListener('change',e=>{S.cfg.buf=+e.target.value;check();render()});
-$('#cAvg').addEventListener('input',e=>{const v=+e.target.value;if(v>0){S.cfg.avg=v;render()}});
+$('#cAvg').addEventListener('input',e=>{const v=+e.target.value;if(e.target.value!==''&&v>=0){S.cfg.avg=v;render()}});
 $('#cSpeed').addEventListener('change',e=>{S.speed=+e.target.value;render()});
 
 let myCid='',confirmLeave=0,snapS=null,lastStat='';
@@ -982,9 +996,9 @@ function patStart(){
   const u=document.createElement('button');u.id='unlock';u.type='button';u.textContent='Ton für Benachrichtigung einschalten';
   u.addEventListener('click',()=>{const g=S.cfg.gong;S.cfg.gong=true;gong();S.cfg.gong=g;try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}u.remove()});$('.phone').after(u);
   const apply=o=>{if(!o||o.v!==1)return;snapS=o;
-    S.cfg={name:o.n,kind:o.k,dest:o.d,come:o.c,avg:o.a,qr:o.q,ahead:1};S.timedOut=o.to||[];S.speed=o.sp||1;S.pause=o.p?{until:o.p}:null;
+    S.cfg={name:o.n,kind:o.k,dest:o.d,come:o.c,avg:o.a,qr:o.q,ahead:1,desks:o.ds,locked:o.lk||{}};S.timedOut=o.to||[];S.speed=o.sp||1;S.pause=o.p?{until:o.p}:null;
     S.list=o.l.map(x=>({id:x.i,no:x.n,name:'',status:TS[x.s],joined:x.j,notifiedAt:x.na||undefined,extra:x.x,ready:x.r||undefined,more:!!x.m,ext:x.e||0,rk:x.k?'ext':undefined,delay:x.dl,nophone:!!x.h,cid:x.c}));
-    const cc=o.cur.map(x=>({id:x.i,no:x.n,name:'',dest:x.d,t:x.t||undefined}));S.cur=cc[0]||null;S.desks={};cc.slice(1).forEach((x,k)=>S.desks[k+1]=x);
+    const cc=o.cur.map(x=>({id:x.i,no:x.n,name:'',dest:x.d,t:x.t||undefined,desk:x.dk||undefined}));S.cur=cc[0]||null;S.desks={};cc.slice(1).forEach((x,k)=>S.desks[k+1]=x);
     if(myCid){const me=S.list.find(p=>p.cid===myCid);if(me){S.view=me.id;try{localStorage.setItem('wf-id-'+TOPIC,me.id)}catch(e){}}}
     if(S.view&&!HP.get('id')){}tick()};
   const tick=()=>{if(!snapS)return;S.t=snapS.t+(Date.now()-snapS.sa)*(snapS.sp||1);
