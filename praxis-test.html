@@ -227,13 +227,15 @@ main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 48px;display:grid;g
 #desks span{color:var(--mut);font-size:14px}
 #desks strong{font-size:20px}
 #desks button{background:var(--blue);color:#fff;border:0}
-#desks .dhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}
+#desks .dhd{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;margin:0;white-space:nowrap}
+#desks .dhd>span{overflow:hidden;text-overflow:ellipsis}
 #desks .lsw{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--mut);min-height:36px;padding:0;font-size:13px;font-weight:600;cursor:pointer;box-shadow:none}
 #desks .lsw .trk{position:relative;display:block;width:34px;height:20px;border-radius:99px;background:#9aa5b4;transition:background .2s}
 #desks .lsw .knb{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 #desks .lsw[aria-checked=true] .trk{background:#1e9e52}
 #desks .lsw[aria-checked=true] .knb{transform:translateX(14px)}
-#desks .lsw em{font-style:normal}
+#desks .lsw{flex:none}
+#desks .lsw em{font-style:normal;display:inline-block;min-width:2.6em;text-align:left}
 #desks .lsw:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
 #desks div.lk{background:light-dark(#e6e8ee,#1a1e2b)}
 #desks div.lk strong{color:var(--mut)}
@@ -562,7 +564,7 @@ function renderPraxis(){
   {const dy=new Date(S.t).toDateString();if(S.day!==dy){if(S.day){if(S.list.length)stAdd('x',S.list.length,Date.parse(S.day)+12*3600e3);S.list.forEach(p=>{if(p.pin)try{fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{})}catch(e){}});S.list=[];S.cur=null;S.desks={};S.calls=[];S.served=[];S.seq=0;S.pause=null}S.day=dy;save()}} // neuer Tag (0 Uhr): Liste leeren, Ø-Wartezeit von vorne, Nummern wieder ab 1
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
   document.body.classList.toggle('amt',deskMode());$('#cAvgT').textContent=S.cfg.kind==='restaurant'?'Dauer pro Gast, z. B. fürs Platzieren (Min., 0 = keine)':'Durchschnittliche Dauer pro Person (Min.)';$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt();$('#cDesksT').textContent=S.cfg.kind==='werkstatt'?'Anzahl der Bühnen (0 = ohne Bühnen)':'Anzahl der Schalter (0 = ohne Schalter)';if(document.activeElement!==$('#cDesks'))$('#cDesks').value=nDesks();
-  if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d);return `<div class="${lk?'lk':''}"><p class="dhd"><span>${DW()} ${d}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!lk}" aria-label="${DW()} ${d} ${lk?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${lk?'gesperrt':'offen'}</em></button></p>${c?`<p class="nmrow"><strong>${esc(c.no)} · ${esc(c.name)}</strong><button type="button" class="xbtn" data-x="${d}" aria-label="${DW()} ${d} freigeben" title="Fertig – ${DW()} freigeben">×</button></p>`:lk?'<strong>gesperrt</strong>':'<strong>frei</strong>'}${lk?'':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
+  if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d);return `<div class="${lk?'lk':''}"><p class="dhd"><span>${DW()} ${d}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!lk}" aria-label="${DW()} ${d} ${lk?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${lk?'zu':'offen'}</em></button></p>${c?`<p class="nmrow"><strong>${esc(c.no)} · ${esc(c.name)}</strong><button type="button" class="xbtn" data-x="${d}" aria-label="${DW()} ${d} freigeben" title="Fertig – ${DW()} freigeben">×</button></p>`:lk?'<strong>gesperrt</strong>':'<strong>frei</strong>'}${lk?'':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
   $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';$('#curX').hidden=!S.cur;$('#curX').setAttribute('aria-label','Fertig: '+(S.cur?S.cur.no+' ':'')+'entfernen');
   $('#next').disabled=!S.list.length||paused();
   const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);$('#pauseB').textContent=pz?'Pause läuft':'Pause';if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
