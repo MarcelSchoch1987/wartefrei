@@ -768,7 +768,7 @@ function pushBox(){if(!PAT||!S.view)return'';
   if(isIOS&&!isStandalone())return`<div class="pushios"><b>${T('iosT')}</b><ol><li>${T('ios1',{icon:'<svg class=\"shic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M8 7l4-4 4 4\" fill=\"none\" stroke=\"#2a7bf5\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7 10H5.5A1.5 1.5 0 0 0 4 11.5v8A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 18.5 10H17\" fill=\"none\" stroke=\"#2a7bf5\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>'})}</li><li>${T('ios2')}</li><li>${T('ios3')}</li></ol></div>`;
   return''}
 // ===== QR-Code direkt in Waitimo scannen (wichtig fürs iPhone: man bleibt in der App vom Home-Bildschirm) =====
-function scanBox(){return`<p class="tip" style="margin-bottom:-4px">${T('newNo')}</p><button type="button" class="pri" data-p="qrscan" data-k="p-qrscan">${T('scanBtn')}</button><a class="codelink" href="code.html">${T('codeBtn')}</a>`}
+function scanBox(){return`<p class="tip" style="margin-bottom:-4px">${T('newNo')}</p><div class="scanrow"><button type="button" class="pri" data-p="qrscan" data-k="p-qrscan">${T('scanBtn')}</button><a class="pri codelink" href="code.html">${T('codeBtn')}</a></div>`}
 let scanStream=null,scanRaf=0;
 function loadJsQR(){return window.jsQR?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function scanClose(){cancelAnimationFrame(scanRaf);if(scanStream)scanStream.getTracks().forEach(t=>t.stop());scanStream=null;const o=$('#scanO');if(o)o.remove()}
@@ -1164,7 +1164,8 @@ else{if(h&&h.ready)h.ready(d=>{start(d);praxisLive()});else{start(h?.data??{});p
 .app .pushios b{display:block;margin-bottom:4px}
 .app .pushios ol{margin:0;padding-left:20px}.app .pushios li{margin:3px 0}
 .app .shic{width:20px;height:20px;vertical-align:-4px;background:#fff;border-radius:5px;padding:1px;box-shadow:0 0 0 1px #c9d3ee}
-.app .codelink{display:block;text-align:center;font-weight:700;color:var(--blue);padding:8px 0}
+.app .scanrow{display:grid;grid-template-columns:1fr;gap:10px}
+.app .scanrow .pri{display:flex;align-items:center;justify-content:center;text-align:center;min-height:58px;border-radius:14px;font-weight:800;font-size:15.5px;line-height:1.2;padding:6px 10px;text-decoration:none;background:var(--blue);color:#fff;border:0}
 #scanO{position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
 #scanO video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #scanO .sframe{position:relative;width:min(70vw,280px);aspect-ratio:1;border:4px solid #fff;border-radius:22px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
