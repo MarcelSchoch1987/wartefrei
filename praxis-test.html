@@ -64,10 +64,13 @@ body[data-v=app]:not(.pv) main>aside{display:none}
 .xbtn[hidden]{display:none}
 .add .addt[hidden]{display:none}
 #addSos{background:#e02424;color:#fff;min-height:54px;font-size:16px;padding:0 18px;border:0}
-#q li.sos{background:light-dark(#ffe9e9,#3a1416);box-shadow:inset 5px 0 0 #e02424;animation:sosP 1.3s ease-in-out infinite}
-@keyframes sosP{0%,100%{background:light-dark(#ffe9e9,#3a1416)}50%{background:light-dark(#ffc4c4,#5c1a1e)}}
+#q li.sos{background:light-dark(#ffe9e9,#3a1416);box-shadow:inset 5px 0 0 #e02424;animation:sosP 3.2s ease-in-out infinite}
+@keyframes sosP{0%,100%{background:light-dark(#ffe9e9,#3a1416)}50%{background:light-dark(#ffd2d2,#4f181c)}}
 #q .tag.sos{background:#e02424;color:#fff;font-weight:800}
 #q button[data-a=sos]{border-color:#e02424;color:#c01818;font-weight:700}
+#q li.sos button,#q li.sos .qrmini{background-color:light-dark(#fff,#1b1f2e)}
+#q li.sos .noin{background:light-dark(#fff,#1b1f2e)}
+#q li.sos button.nob{background-color:transparent}
 #q li.sos button[data-a=sos]{background:#e02424;color:#fff}
 #tv .side li.sos{color:#ff8a8a}
 .sosnote{color:#c01818;font-weight:700}
@@ -213,7 +216,7 @@ header small{opacity:.85}
 </style>
 <header><div>
   <div style="display:block;margin:0"><h1><svg class="hat" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 44 C14 20 30 6 50 8 C44 18 46 30 54 42 Z" fill="#e23b3b"/><path d="M50 8 C44 18 46 30 54 42 L48 43 C42 30 42 18 50 8Z" fill="#b82626"/><rect x="2" y="40" width="58" height="13" rx="6.5" fill="#fff"/><circle cx="52" cy="8" r="7" fill="#fff"/></svg><svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2a45f5"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-width="5"/><line x1="50.0" y1="27.0" x2="50.0" y2="21.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="63.0" y1="27.5" x2="64.5" y2="24.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="72.5" y1="37.0" x2="75.1" y2="35.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="73.0" y1="50.0" x2="79.0" y2="50.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="72.5" y1="63.0" x2="75.1" y2="64.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="63.0" y1="72.5" x2="64.5" y2="75.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="50.0" y1="73.0" x2="50.0" y2="79.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="37.0" y1="72.5" x2="35.5" y2="75.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="27.5" y1="63.0" x2="24.9" y2="64.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="27.0" y1="50.0" x2="21.0" y2="50.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="27.5" y1="37.0" x2="24.9" y2="35.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="37.0" y1="27.5" x2="35.5" y2="24.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M35 42L41 60L50 48L59 60L65 42" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Waitimo</h1><p>Virtuelle Warteschlange: Wer sich einreiht, kann die Wartezeit draußen nutzen und wird benachrichtigt, wenn er gleich dran ist.</p></div>
-  <small>Prototyp · <a href="#" id="home">Zur Startseite</a><button type="button" id="pvSw" role="switch" aria-checked="false"><span class="trk"><span class="knb"></span></span>Handy-Vorschau</button><button type="button" class="xtog" id="xmasB2" hidden style="min-height:32px;padding:0 10px">Weihnachtsdeko: an</button></small>
+  <small><a href="#" id="home">Zur Startseite</a><button type="button" id="pvSw" role="switch" aria-checked="false"><span class="trk"><span class="knb"></span></span>Kundenansicht</button><button type="button" class="xtog" id="xmasB2" hidden style="min-height:32px;padding:0 10px">Weihnachtsdeko: an</button></small>
 </div><div class="garland"></div></header>
 
 <style>
@@ -366,6 +369,11 @@ aside{position:sticky;top:16px}
 @media(max-width:960px){aside{position:static;justify-self:center;width:100%;max-width:370px}}
 .pick{display:grid;gap:4px;font-size:14px;color:var(--mut);margin-bottom:12px}
 .pick select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card)}
+.phfs{display:block;margin:0 auto 10px;min-height:38px;padding:0 14px;font-size:14px}
+.phone:fullscreen{border-radius:0;padding:0;box-shadow:none;background:light-dark(#f6f7fb,#10142a);display:flex;justify-content:center;overflow:auto}
+.phone:fullscreen .scr{width:100%;max-width:560px;border-radius:0;min-height:100%}
+.phone:fullscreen .sbar,.phone:fullscreen .notch{display:none}
+.phone:fullscreen .app{font-size:1.08em}
 .phone{background:#0b0d14;border-radius:44px;padding:12px;box-shadow:0 24px 50px -20px rgba(20,30,90,.45)}
 .scr{background:light-dark(#f6f7fb,#10142a);border-radius:34px;min-height:600px;overflow:hidden;position:relative;display:flex;flex-direction:column}
 .sbar{display:flex;justify-content:space-between;padding:12px 24px 6px;font-size:13px;font-weight:600}
@@ -407,6 +415,7 @@ body[data-v=patient] main{display:block;padding:12px}body[data-v=patient] aside{
 #unlock{margin-top:12px;width:100%}</style>
 <aside aria-label="Handy-Ansicht">
   <label class="pick">So sieht es auf dem Handy aus für<select id="view"></select></label>
+  <button type="button" id="phFs" class="phfs" title="Kundenansicht auf dem ganzen Bildschirm">Kundenansicht im Vollbild</button>
   <div class="phone"><div class="scr">
     <div class="sbar"><span id="clock">9:41</span><span>5G</span></div>
     <div class="notch"></div>
@@ -890,11 +899,12 @@ async function keepAwake(on){try{if(on&&navigator.wakeLock&&!wakeL){wakeL=await 
 function fsToggle(el){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
   const f=el.requestFullscreen||el.webkitRequestFullscreen;if(f)Promise.resolve(f.call(el)).catch(()=>{})}
 const fsOk=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
-$('#fsApp').hidden=$('#tvFs').hidden=!fsOk;
+$('#fsApp').hidden=$('#tvFs').hidden=$('#phFs').hidden=!fsOk;
+$('#phFs').addEventListener('click',()=>fsToggle($('.phone')));
 $('#fsApp').addEventListener('click',()=>fsToggle(document.documentElement));
 $('#tvFs').addEventListener('click',()=>fsToggle($('#tv')));
 $('#tv').addEventListener('dblclick',()=>fsToggle($('#tv')));
-const fsSync=()=>{const fe=document.fullscreenElement||document.webkitFullscreenElement;$('#fsApp').textContent=fe===document.documentElement?'Vollbild beenden':'Vollbild';$('#tvFs').textContent=fe===$('#tv')?'Vollbild beenden':'Fernseher-Vollbild';keepAwake(!!fe)};
+const fsSync=()=>{const fe=document.fullscreenElement||document.webkitFullscreenElement;$('#fsApp').textContent=fe===document.documentElement?'Vollbild beenden':'Vollbild';$('#tvFs').textContent=fe===$('#tv')?'Vollbild beenden':'Fernseher-Vollbild';$('#phFs').textContent=fe===$('.phone')?'Vollbild beenden':'Kundenansicht im Vollbild';keepAwake(!!fe)};
 document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(document.fullscreenElement||document.webkitFullscreenElement))keepAwake(true)});
 $('#addSos').addEventListener('click',()=>{const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(n.value);S.list.pop();p.sos=true;p.status='here';if(x.checked)p.nophone=true;else S.view=p.id;
