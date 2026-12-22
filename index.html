@@ -431,7 +431,7 @@ body[data-v=patient] main{display:block;padding:12px}body[data-v=patient] aside{
 </style>
 <section class="tvband" aria-label="Bildschirm vor Ort"><div class="tvin">
   <div class="tvhead"><div><h2>Bildschirm vor Ort</h2><p>Läuft auf einem Fernseher im Wartebereich, damit auch Leute ohne Handy ihre Nummer sehen. Gezeigt werden nur Nummern, keine Namen.</p></div>
-  <button type="button" id="gong" aria-pressed="true">Gong beim Aufrufen: an</button></div>
+  <span class="tvbtns" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="gong" aria-pressed="true">Gong beim Aufrufen: an</button><button type="button" id="sayB" aria-pressed="true">Ansage: an</button></span></div>
   <div class="tv"><div id="tv" aria-live="polite"></div></div>
 </div></section>
 
@@ -713,6 +713,12 @@ function gong(){
       g.gain.setValueAtTime(.0001,n+d);g.gain.exponentialRampToValueAtTime(.3,n+d+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d+1.3);
       o.connect(g);g.connect(ac.destination);o.start(n+d);o.stop(n+d+1.4)})}catch(e){}
 }
+// Ansage: Der Bildschirm im Wartebereich sagt die Nummer laut an (Sprachausgabe des Browsers, kostenlos)
+function announce(c){if(S.cfg.say===false||!c||!window.speechSynthesis)return;
+  try{const no=String(c.no).replace(/[-_]/g,' ').replace(/\d+/g,d=>String(+d)),where=String(c.dest||dest()).split(/\s+[–-]\s+/)[0];
+    const u=new SpeechSynthesisUtterance('Nummer '+no+', bitte '+where+'.');u.lang='de-DE';u.rate=.92;
+    const v=speechSynthesis.getVoices().find(x=>/^de/i.test(x.lang));if(v)u.voice=v;
+    speechSynthesis.cancel();setTimeout(()=>{speechSynthesis.speak(u);setTimeout(()=>{const w=new SpeechSynthesisUtterance(u.text);w.lang=u.lang;w.rate=u.rate;if(v)w.voice=v;speechSynthesis.speak(w)},400)},S.cfg.gong===false?0:1500)}catch(e){}}
 function renderTv(){
   const calls=S.calls||[],cur=S.cur;
   const next=S.list.slice(0,3).map(p=>`<li>${esc(p.no)}</li>`).join('')||'<li class="old">–</li>';
@@ -723,6 +729,7 @@ function renderTv(){
   if(lastCall!==null&&key!==lastCall&&cur){$('#tv').classList.add('flash');clearTimeout(flashT);flashT=setTimeout(()=>$('#tv').classList.remove('flash'),3500)}
   lastCall=key;
   $('#gong').textContent='Gong beim Aufrufen: '+(S.cfg.gong===false?'aus':'an');$('#gong').setAttribute('aria-pressed',S.cfg.gong!==false);
+  {const b=$('#sayB');if(b){b.textContent='Ansage: '+(S.cfg.say===false?'aus':'an');b.setAttribute('aria-pressed',S.cfg.say!==false);b.hidden=!window.speechSynthesis}}
 }
 const moreBtn=p=>((p.ext||0)<3?`<button type="button" data-p="more" data-k="p-more">${T('more',{n:3-(p.ext||0)})}</button>`:`<p class="tip">${T('maxExt')}</p>`)
   +(p.ext>0?`<button type="button" data-p="less" data-k="p-less">${T('less')}</button>`:'');
@@ -835,7 +842,7 @@ function callNext(desk){
   let k=S.list.findIndex(q=>!(q.ready&&q.status==='wait'&&S.t<q.ready));if(k<0)k=0;
   const p=S.list.splice(k,1)[0];S.served.push(mins(S.t-p.joined));stAdd('s',mins(S.t-p.joined));
   const c={id:p.id,no:p.no,name:p.name,t:S.t};if(desk){c.desk=desk;c.dest=DWto()+' '+desk;(S.desks=S.desks||{})[desk]=c}
-  S.cur=c;(S.calls=S.calls||[]).push({no:p.no,t:S.t,desk:desk||undefined});gong();
+  S.cur=c;(S.calls=S.calls||[]).push({no:p.no,t:S.t,desk:desk||undefined});gong();announce(c);
 }
 // Kleines X: aufgerufene Person ist fertig und wird entfernt
 $('#curX').addEventListener('click',()=>{if(!S.cur)return;snap();const c=S.cur;if(c.desk&&S.desks&&S.desks[c.desk]&&S.desks[c.desk].id===c.id)delete S.desks[c.desk];S.cur=null;render();$('#next').focus()});
@@ -884,6 +891,7 @@ $('#app').addEventListener('click',e=>{
   else act(a,S.view);
 });
 $('#gong').addEventListener('click',()=>{S.cfg.gong=S.cfg.gong===false;render();if(S.cfg.gong)gong()});
+$('#sayB').addEventListener('click',()=>{S.cfg.say=S.cfg.say===false;render();if(S.cfg.say)announce(S.cur||{no:'16',dest:dest()})});
 $('#pauseB').addEventListener('click',()=>{if(paused())return $('#pauseEnd').focus();const f=$('#pauseF');f.hidden=!f.hidden;if(!f.hidden){const d=new Date(S.t+60*MIN);d.setMinutes(d.getMinutes()<30?30:60,0,0);$('#pauseUntil').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');$('#pauseErr').textContent='';lunchBtn();$('#pauseUntil').focus()}});
 $('#pauseX').addEventListener('click',()=>{$('#pauseF').hidden=true});
 // Feste Pause (z. B. Mittag): ein Klick, Pause bis zum hinterlegten Ende
