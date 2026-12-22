@@ -1,0 +1,22 @@
+{
+ "name": "Waitimo",
+ "short_name": "Waitimo",
+ "description": "Virtuelle Warteschlange",
+ "display": "standalone",
+ "background_color": "#2a45f5",
+ "theme_color": "#2a45f5",
+ "lang": "de",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
