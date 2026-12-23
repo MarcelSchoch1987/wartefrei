@@ -57,13 +57,22 @@ ol.q li.cut{border-top:3px solid var(--blue)}
 .addg{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .addg input[type=text]{flex:1 1 140px}
 .addg input[type=number]{width:72px}
+.slotbox{border:1.5px solid light-dark(#ffd7b0,#4a3218);background:light-dark(#fff8f1,#1f1710);border-radius:14px;padding:10px;display:grid;gap:6px}
+.tag.v{background:light-dark(#fff1e2,#3a2410);color:light-dark(#c2410c,#fdba74)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg2 button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+.slots{display:grid;gap:6px}
+.slots button{text-align:left}
+.slots button[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset;font-weight:700}
+.rqr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;border:1.5px dashed light-dark(#c9d1f5,#2d3560);border-radius:14px;padding:10px}
+.rqr svg{width:96px;height:96px;background:#fff;border-radius:8px;padding:4px}
 .qrb{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;border:1.5px dashed light-dark(#c9d1f5,#2d3560);border-radius:18px;padding:14px;margin-top:16px}
 .qrb svg{width:120px;height:120px;background:#fff;border-radius:10px;padding:6px}
 .qrb p{margin:4px 0;color:var(--mut);font-size:14px}
 details.cfg{border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:14px;background:var(--soft)}
 details.cfg summary{cursor:pointer;font-weight:700}
 .cfgrid{display:grid;gap:8px;margin-top:10px}
-.cfrow{display:grid;grid-template-columns:minmax(0,1fr) 90px 90px auto;gap:8px;align-items:center}
+.cfrow{display:grid;grid-template-columns:minmax(0,1fr) 90px 90px 110px auto;gap:8px;align-items:center}
 .cfrow.h{font-size:12px;color:var(--mut);font-weight:700}
 .note{color:var(--mut);font-size:13px;margin:12px 0 0}
 /* Handy */
@@ -110,7 +119,7 @@ body.solo aside .lbl{display:none}
   <details class="cfg" id="cfg"><summary>Einstellungen: Name und Fahrgeschäfte</summary>
    <div class="cfgrid">
     <label>Name des Parks <input id="cName" type="text"></label>
-    <div class="cfrow h"><span>Fahrgeschäft</span><span>Plätze pro Fahrt</span><span>Fahrt dauert (Min.)</span><span></span></div>
+    <div class="cfrow h"><span>Fahrgeschäft</span><span>Plätze pro Fahrt</span><span>Fahrt dauert (Min:Sek)</span><span>Zeitfenster-Plätze je 15 Min.</span><span></span></div>
     <div id="cRides" class="cfgrid"></div>
     <div><button type="button" id="cAdd">+ Fahrgeschäft hinzufügen</button></div>
    </div>
@@ -141,11 +150,14 @@ if(!SOLO){try{TOPIC=localStorage.getItem('waitimo-fp-topic')}catch(e){}
 const BASE=location.href.split('#')[0];
 
 // ---------- Zustand des Parks ----------
+const SLOT=15*MIN,GRACE=10*MIN;
+const capDef=r=>Math.max(1,Math.round(r.seats*15/r.dur*0.4)); // 40 % der Plätze einer Viertelstunde fürs Zeitfenster
 const DEF=()=>({name:'Freizeitpark Sonnental',nextId:1,sel:1,rides:[
  {id:1,name:'Achterbahn',seats:24,dur:3},{id:2,name:'Wildwasserbahn',seats:16,dur:5},
- {id:3,name:'Freefall-Turm',seats:12,dur:2},{id:4,name:'Autoscooter',seats:20,dur:4}].map(r=>({...r,open:true,seq:100,q:[],cur:null}))});
+ {id:3,name:'Freefall-Turm',seats:12,dur:2},{id:4,name:'Autoscooter',seats:20,dur:4}].map(r=>({...r,open:true,seq:100,q:[],res:[],cap:capDef(r),cur:null}))});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.rides)S=DEF();
+S.rides.forEach(r=>{r.res=r.res||[];if(!r.cap)r.cap=capDef(r)});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const rideById=id=>S.rides.find(r=>r.id===id);
 const pre=r=>(r.name.trim()[0]||'X').toUpperCase();
@@ -153,25 +165,36 @@ const pre=r=>(r.name.trim()[0]||'X').toUpperCase();
 function restCur(r,now){return r.cur?Math.max(0,r.dur*MIN-(now-r.cur.t)):0}
 function waitAt(r,j,now){let before=0;for(let k=0;k<j;k++)before+=r.q[k].n;const batch=Math.floor(before/Math.max(1,r.seats));
  return restCur(r,now)+batch*r.dur*MIN}
+// Fahrtdauer als Minuten:Sekunden, z. B. „3:15“ = 3,25 Minuten
+const fmtDur=d=>{const t=Math.round(d*60);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const parseDur=v=>{const m=String(v).trim().replace(',',':').match(/^(\d{1,2})(?::(\d{1,2}))?$/);if(!m)return 0;const t=(+m[1])*60+(+(m[2]||0));return t>=10&&t<=3600?t/60:0};
 const persons=r=>r.q.reduce((a,p)=>a+p.n,0);
 // Wer in der nächsten oder übernächsten Fahrt dran ist, wird benachrichtigt
-function autoNotify(now){S.rides.forEach(r=>{let before=0;r.q.forEach(p=>{const batch=Math.floor(before/Math.max(1,r.seats));if(batch<=1&&p.s==='w'&&p.cid){p.s='n';p.nt=now}before+=p.n})})}
-function inAnyQueue(cid){return cid&&S.rides.some(r=>r.q.some(p=>p.cid===cid))}
-function addGroup(r,name,n,cid){r.seq++;const p={id:S.nextId++,no:pre(r)+'-'+r.seq,na:(name||'').trim().slice(0,30),n:Math.max(1,Math.min(20,n|0||1)),cid:cid||'',j:Date.now(),s:'w'};r.q.push(p);return p}
+function autoNotify(now){S.rides.forEach(r=>{r.res=r.res.filter(p=>now<p.st+SLOT+GRACE);r.res.forEach(p=>{if(p.s==='w'&&now>=p.st){p.s='n';p.nt=now}});let before=0;r.q.forEach(p=>{const batch=Math.floor(before/Math.max(1,r.seats));if(batch<=1&&p.s==='w'&&p.cid){p.s='n';p.nt=now}before+=p.n})})}
+function inAnyQueue(cid){return cid&&S.rides.some(r=>r.q.some(p=>p.cid===cid)||r.res.some(p=>p.cid===cid))}
+const winStart=t=>Math.floor(t/SLOT)*SLOT;
+const resIn=(r,st)=>r.res.filter(p=>p.st===st).reduce((a,p)=>a+p.n,0);
+function windows(r,now){const out=[];let st=winStart(now)+SLOT;for(let k=0;k<8;k++,st+=SLOT)out.push({st,f:Math.max(0,r.cap-resIn(r,st))});return out}
+function addGroup(r,name,n,cid,st){r.seq++;const p={id:S.nextId++,no:pre(r)+'-'+r.seq,na:(name||'').trim().slice(0,30),n:Math.max(1,Math.min(20,n|0||1)),cid:cid||'',j:Date.now(),s:'w'};
+ if(st){p.st=st;r.res.push(p);r.res.sort((a,b)=>a.st-b.st)}else r.q.push(p);return p}
+// Zeitfenster-Gast ist am Eingang: kommt in die Schlange, vor alle normal Wartenden
+function checkIn(r,id){const k=r.res.findIndex(p=>p.id===id);if(k<0)return;const p=r.res.splice(k,1)[0];p.v=1;p.s='n';let at=0;while(at<r.q.length&&r.q[at].v)at++;r.q.splice(at,0,p)}
 function admit(r){const now=Date.now();if(!r.q.length)return;let sum=0,take=0;
  while(take<r.q.length&&(take===0||sum+r.q[take].n<=r.seats)){sum+=r.q[take].n;take++}
  const g=r.q.splice(0,take);r.cur={t:now,l:g.map(p=>({i:p.id,no:p.no,c:p.cid,n:p.n}))}}
 
 // ---------- Aktionen von Handys ----------
 function onAct(o){if(!o||!o.a)return;const now=Date.now();
- if(o.a==='join'){const r=rideById(o.r);if(!r||!r.open||inAnyQueue(o.c))return;addGroup(r,o.na,o.n,o.c)}
- if(o.a==='leave'){S.rides.forEach(r=>{r.q=r.q.filter(p=>p.cid!==o.c)})}
+ if(o.a==='join'){const r=rideById(o.r);if(!r||!r.open||inAnyQueue(o.c))return;
+  if(o.st){const w=windows(r,now).find(x=>x.st===o.st);if(!w||w.f<(o.n|0||1))return;addGroup(r,o.na,o.n,o.c,o.st)}else addGroup(r,o.na,o.n,o.c)}
+ if(o.a==='leave'){S.rides.forEach(r=>{r.q=r.q.filter(p=>p.cid!==o.c);r.res=r.res.filter(p=>p.cid!==o.c)})}
  changed()}
 
 // ---------- Veröffentlichen für die Handys ----------
 function compact(){const now=Date.now();return{v:1,n:S.name,t:now,r:S.rides.map(r=>({i:r.id,na:r.name,o:r.open?1:0,s:r.seats,d:r.dur,
  w:Math.round(waitAt(r,r.q.length,now)/MIN),c:persons(r),
  q:r.q.map((p,j)=>({i:p.id,no:p.no,n:p.n,s:p.s,c:p.cid,w:Math.round(waitAt(r,j,now)/MIN)})),
+ rs:r.res.map(p=>({no:p.no,n:p.n,s:p.s,c:p.cid,st:p.st})),sl:r.open?windows(r,now):[],
  cu:r.cur&&now-r.cur.t<15*MIN?{t:r.cur.t,l:r.cur.l.map(x=>({no:x.no,c:x.c}))}:null}))}}
 let lastPub='',pubT=null,online=null;
 function pub(){const k=JSON.stringify(compact());
@@ -185,67 +208,87 @@ function sendAct(o){o.ts=Date.now();fetch(DB+TOPIC+'/a.json',{method:'POST',body
 function changed(){autoNotify(Date.now());save();renderPark();maybePub();if(!SOLO)renderPhone(compact(),DEMO_CID,demoAct)}
 
 // ---------- Ansicht Park ----------
-function renderTiles(){$('#tiles').innerHTML=S.rides.map(r=>`<button type="button" class="tile" data-sel="${r.id}" aria-pressed="${r.id===S.sel}"><b>${esc(r.name)}</b><span class="big">${persons(r)}</span><small>${r.q.length} ${r.q.length===1?'Gruppe':'Gruppen'} · ca. ${Math.round(waitAt(r,r.q.length,Date.now())/MIN)} Min.</small><span class="dot ${r.open?'on':'off'}">● ${r.open?'offen':'geschlossen'}</span></button>`).join('')}
+function renderTiles(){$('#tiles').innerHTML=S.rides.map(r=>`<button type="button" class="tile" data-sel="${r.id}" aria-pressed="${r.id===S.sel}"><b>${esc(r.name)}</b><span class="big">${persons(r)}</span><small>${r.q.length} ${r.q.length===1?'Gruppe':'Gruppen'} · ca. ${Math.round(waitAt(r,r.q.length,Date.now())/MIN)} Min.</small><small>Zeitfenster: ${r.res.reduce((a,p)=>a+p.n,0)} Pers. gebucht</small><span class="dot ${r.open?'on':'off'}">● ${r.open?'offen':'geschlossen'}</span></button>`).join('')}
 function renderRide(){const r=rideById(S.sel)||S.rides[0];if(!r){$('#ride').innerHTML='';return}S.sel=r.id;const now=Date.now();
  let nxt=0,sum=0;while(nxt<r.q.length&&(nxt===0||sum+r.q[nxt].n<=r.seats)){sum+=r.q[nxt].n;nxt++}
  const cur=r.cur?`${r.cur.l[0].no}${r.cur.l.length>1?' bis '+r.cur.l[r.cur.l.length-1].no:''}`:'–';
  const curN=r.cur?r.cur.l.reduce((a,x)=>a+x.n,0):0;
  let before=0;const items=r.q.map((p,j)=>{const b=Math.floor(before/Math.max(1,r.seats));const cut=j>0&&Math.floor(before/Math.max(1,r.seats))!==Math.floor((before-r.q[j-1].n)/Math.max(1,r.seats));before+=p.n;
-  return `<li class="${j===nxt&&j>0?'cut':''}"><span class="no">${esc(p.no)}</span><span class="who">${esc(p.na||'Gruppe')} · ${p.n} ${p.n===1?'Person':'Pers.'}<small>${b===0?'nächste Fahrt':b===1?'übernächste Fahrt':'in '+b+' Fahrten'} · ca. ${hhmm(now+waitAt(r,j,now))} Uhr</small></span><span class="tag ${p.s==='n'?'n':p.cid?'':'np'}">${p.s==='n'?'benachrichtigt':p.cid?'wartet':'ohne Handy'}</span><button type="button" class="x" data-rm="${p.id}" aria-label="${esc(p.no)} entfernen" title="Entfernen">×</button></li>`}).join('');
+  return `<li class="${j===nxt&&j>0?'cut':''}"><span class="no">${esc(p.no)}</span><span class="who">${esc(p.na||'Gruppe')} · ${p.n} ${p.n===1?'Person':'Pers.'}<small>${b===0?'nächste Fahrt':b===1?'übernächste Fahrt':'in '+b+' Fahrten'} · ca. ${hhmm(now+waitAt(r,j,now))} Uhr</small></span><span class="tag ${p.v?'v':p.s==='n'?'n':p.cid?'':'np'}">${p.v?'Zeitfenster':p.s==='n'?'benachrichtigt':p.cid?'wartet':'ohne Handy'}</span><button type="button" class="x" data-rm="${p.id}" aria-label="${esc(p.no)} entfernen" title="Entfernen">×</button></li>`}).join('');
  $('#ride').innerHTML=`<div class="now${r.open?'':' closed'}"><small>${esc(r.name)} · Einlass</small>
   <div class="cur">Gerade eingelassen: ${esc(cur)}</div>
-  <div class="meta">${r.cur?curN+' von '+r.seats+' Plätzen · seit '+hhmm(r.cur.t)+' Uhr':'Noch keine Fahrt'} · Fahrt dauert ca. ${r.dur} Min.</div>
+  <div class="meta">${r.cur?curN+' von '+r.seats+' Plätzen · seit '+hhmm(r.cur.t)+' Uhr':'Noch keine Fahrt'} · Fahrt dauert ca. ${fmtDur(r.dur)} Min.</div>
   <button type="button" class="go" id="admit" ${r.q.length?'':'disabled'}>${r.q.length?`Nächste Gruppe einlassen (${sum} ${sum===1?'Person':'Personen'})`:'Niemand in der Schlange'}</button>
   <div class="row"><button type="button" id="openT">${r.open?'Vorübergehend schließen':'Wieder öffnen'}</button></div></div>
   <div class="box"><h3>Warteschlange ${esc(r.name)} · ${persons(r)} Personen</h3>
   ${r.q.length?`<ol class="q">${items}</ol>`:'<p class="note" style="margin:0">Noch niemand angestellt.</p>'}
+  <div class="slotbox"><b>Zeitfenster-Eingang</b>${(()=>{const open=r.res.filter(p=>now>=p.st),later=r.res.filter(p=>now<p.st);
+   let h=open.length?`<ol class="q">${open.map(p=>`<li><span class="no">${esc(p.no)}</span><span class="who">${esc(p.na||'Gruppe')} · ${p.n} ${p.n===1?'Person':'Pers.'}<small>Zeitfenster ${hhmm(p.st)}–${hhmm(p.st+SLOT)} Uhr</small></span><button type="button" class="pri" data-ci="${p.id}">Ist da</button><button type="button" class="x" data-rmr="${p.id}" aria-label="${esc(p.no)} entfernen" title="Entfernen">×</button></li>`).join('')}</ol>`:'<p class="note" style="margin:0">Gerade niemand mit offenem Zeitfenster.</p>';
+   const by={};later.forEach(p=>{by[p.st]=(by[p.st]||0)+p.n});const ks=Object.keys(by).map(Number).sort((a,b)=>a-b);
+   if(ks.length)h+=`<p class="note" style="margin:4px 0 0">Gebucht: ${ks.map(k=>`${hhmm(k)} Uhr: ${by[k]} von ${r.cap}`).join(' · ')}</p>`;return h})()}
+   <p class="note" style="margin:2px 0 0">„Ist da“ setzt die Gruppe ganz nach vorne in die Schlange.</p></div>
+  <div class="rqr"><svg id="rqr" role="img" aria-label="QR-Code nur für ${esc(r.name)}"></svg><div><b>QR-Code nur für ${esc(r.name)}</b><p class="note" style="margin:2px 0 0">Hängt direkt am Fahrgeschäft. Wer ihn scannt, landet sofort beim Anstellen für ${esc(r.name)}.</p></div></div>
   <form class="addg" id="addG"><input type="text" id="gName" placeholder="Name (freiwillig)" aria-label="Name der Gruppe"><label>Personen <input type="number" id="gN" min="1" max="20" value="2"></label><button type="submit" class="pri">Gruppe ohne Handy einreihen</button></form></div>`}
-function renderCfg(){$('#cName').value=S.name;$('#cRides').innerHTML=S.rides.map(r=>`<div class="cfrow"><input type="text" data-f="name" data-id="${r.id}" value="${esc(r.name)}" aria-label="Name des Fahrgeschäfts"><input type="number" min="1" max="200" data-f="seats" data-id="${r.id}" value="${r.seats}" aria-label="Plätze pro Fahrt"><input type="number" min="1" max="60" data-f="dur" data-id="${r.id}" value="${r.dur}" aria-label="Fahrtdauer in Minuten"><button type="button" class="x" data-del="${r.id}" aria-label="${esc(r.name)} löschen" title="Löschen">×</button></div>`).join('')}
+function renderCfg(){$('#cName').value=S.name;$('#cRides').innerHTML=S.rides.map(r=>`<div class="cfrow"><input type="text" data-f="name" data-id="${r.id}" value="${esc(r.name)}" aria-label="Name des Fahrgeschäfts"><input type="number" min="1" max="200" data-f="seats" data-id="${r.id}" value="${r.seats}" aria-label="Plätze pro Fahrt"><input type="text" inputmode="numeric" data-f="dur" data-id="${r.id}" value="${fmtDur(r.dur)}" placeholder="3:15" aria-label="Fahrtdauer in Minuten und Sekunden, zum Beispiel 3:15"><input type="number" min="0" max="500" data-f="cap" data-id="${r.id}" value="${r.cap}" aria-label="Plätze fürs Zeitfenster je 15 Minuten"><button type="button" class="x" data-del="${r.id}" aria-label="${esc(r.name)} löschen" title="Löschen">×</button></div>`).join('')}
 function renderPark(){if(SOLO)return;$('#pname').textContent=S.name;renderTiles();
- const a=document.activeElement,keep=a&&a.id;renderRide();if(keep&&$('#'+keep))$('#'+keep).focus()}
+ const a=document.activeElement,keep=a&&a.id;renderRide();qrInto($('#rqr'),BASE+'#h='+TOPIC+'&r='+S.sel);if(keep&&$('#'+keep))$('#'+keep).focus()}
 
 $('#tiles')?.addEventListener('click',e=>{const t=e.target.closest('[data-sel]');if(!t)return;S.sel=+t.dataset.sel;save();renderPark()});
 $('#ride')?.addEventListener('click',e=>{const r=rideById(S.sel);if(!r)return;
  if(e.target.closest('#admit')){admit(r);changed();$('#admit')?.focus();return}
  if(e.target.closest('#openT')){r.open=!r.open;changed();$('#openT')?.focus();return}
- const x=e.target.closest('[data-rm]');if(x){r.q=r.q.filter(p=>p.id!==+x.dataset.rm);changed()}});
+ const x=e.target.closest('[data-rm]');if(x){r.q=r.q.filter(p=>p.id!==+x.dataset.rm);changed();return}
+ const ci=e.target.closest('[data-ci]');if(ci){checkIn(r,+ci.dataset.ci);changed();return}
+ const xr=e.target.closest('[data-rmr]');if(xr){r.res=r.res.filter(p=>p.id!==+xr.dataset.rmr);changed()}});
 $('#ride')?.addEventListener('submit',e=>{if(e.target.id!=='addG')return;e.preventDefault();const r=rideById(S.sel);if(!r)return;addGroup(r,$('#gName').value,+$('#gN').value,'');changed();$('#gName').focus()});
 $('#cName')?.addEventListener('input',e=>{S.name=e.target.value.slice(0,60)||'Freizeitpark';changed()});
 $('#cRides')?.addEventListener('change',e=>{const i=e.target.closest('[data-f]');if(!i)return;const r=rideById(+i.dataset.id);if(!r)return;
- if(i.dataset.f==='name')r.name=i.value.slice(0,40)||'Fahrgeschäft';else r[i.dataset.f]=Math.max(1,+i.value||1);changed()});
+ if(i.dataset.f==='name')r.name=i.value.slice(0,40)||'Fahrgeschäft';
+ else if(i.dataset.f==='dur'){const d=parseDur(i.value);if(d)r.dur=d;i.value=fmtDur(r.dur)}
+ else if(i.dataset.f==='cap')r.cap=Math.max(0,+i.value||0);
+ else r[i.dataset.f]=Math.max(1,+i.value||1);changed()});
 $('#cRides')?.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;const r=rideById(+d.dataset.del);
  if(r&&r.q.length&&!confirm(`In der Schlange von „${r.name}“ stehen noch Gäste. Trotzdem löschen?`))return;
  S.rides=S.rides.filter(x=>x.id!==+d.dataset.del);renderCfg();changed()});
-$('#cAdd')?.addEventListener('click',()=>{const id=Math.max(0,...S.rides.map(r=>r.id))+1;S.rides.push({id,name:'Neues Fahrgeschäft',seats:10,dur:3,open:true,seq:100,q:[],cur:null});renderCfg();changed()});
+$('#cAdd')?.addEventListener('click',()=>{const id=Math.max(0,...S.rides.map(r=>r.id))+1;S.rides.push({id,name:'Neues Fahrgeschäft',seats:10,dur:3,open:true,seq:100,q:[],res:[],cap:20,cur:null});renderCfg();changed()});
 $('#reset')?.addEventListener('click',()=>{if(!confirm('Alle Warteschlangen und Einstellungen zurücksetzen?'))return;S=DEF();renderCfg();changed()});
 
 // ---------- Ansicht Handy (Gast) ----------
 let DEMO_CID='demo-'+Math.random().toString(36).slice(2,8);
 let myCid='';if(SOLO){try{myCid=localStorage.getItem('wf-fp-cid-'+TOPIC)}catch(e){}if(!myCid){myCid='c'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('wf-fp-cid-'+TOPIC,myCid)}catch(e){}}}
-let pick=0,pickN=2,pickName='',pendingT=0,lastStatus='';
+let pickMode='now',pickSlot=0,myRes=null;
+let pick=SOLO&&+HP.get('r')||0,pickN=2,pickName='',pendingT=0,lastStatus='';
 function demoAct(o){onAct(o)}
 function soloAct(o){sendAct(o)}
 function beep(){try{const ac=window.__ac||(window.__ac=new (window.AudioContext||window.webkitAudioContext)());const n=ac.currentTime;[[659,0],[523,.45]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,n+d);g.gain.exponentialRampToValueAtTime(.3,n+d+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d+.8);o.start(n+d);o.stop(n+d+.85)})}catch(e){}
  try{navigator.vibrate&&navigator.vibrate([300,120,300])}catch(e){}}
 function renderPhone(st,cid,act){const el=$('#phone');if(!st){el.innerHTML='<p class="hint">Verbinde …</p>';return}
  let mine=null,ride=null,pos=0,done=null;
- st.r.forEach(r=>{r.q.forEach((p,j)=>{if(p.c===cid){mine=p;ride=r;pos=j}});if(r.cu&&r.cu.l.some(x=>x.c===cid))done={r,no:r.cu.l.find(x=>x.c===cid).no,t:r.cu.t}});
+ let res=null,resRide=null;
+ st.r.forEach(r=>{(r.rs||[]).forEach(p=>{if(p.c===cid){res=p;resRide=r}});r.q.forEach((p,j)=>{if(p.c===cid){mine=p;ride=r;pos=j}});if(r.cu&&r.cu.l.some(x=>x.c===cid))done={r,no:r.cu.l.find(x=>x.c===cid).no,t:r.cu.t}});
  let h=`<h4>${esc(st.n)}</h4>`;
- const status=mine?mine.s:done?'go':'';
- if(status!==lastStatus){if((status==='n'||status==='go')&&lastStatus)beep();lastStatus=status}
+ const status=mine?mine.s:res?'r'+res.s:done?'go':'';
+ if(status!==lastStatus){if((status==='n'||status==='go'||status==='rn')&&lastStatus)beep();lastStatus=status}
  if(mine){pendingT=0;const ahead=ride.q.slice(0,pos).reduce((a,p)=>a+p.n,0);
   if(mine.s==='n')h+=`<div class="alert"><h3>Bitte jetzt zum Eingang kommen</h3><div>${esc(ride.na)} – Sie sind in Kürze dran.</div></div>`;
   h+=`<div class="tk"><small>Ihre Nummer · ${esc(ride.na)}</small><div class="num">${esc(mine.no)}</div><div class="ah">${ahead?`Noch ${ahead} ${ahead===1?'Person':'Personen'} vor Ihnen`:'Sie sind als Nächste dran'}</div><small>${mine.w<1?'gleich dran':`dran ca. um ${hhmm(st.t+mine.w*MIN)} (noch ${mine.w} Min.)`} · ${mine.n} ${mine.n===1?'Person':'Personen'}</small></div>
   <p class="hint">Sie können nur in einer Schlange gleichzeitig stehen.</p>
   <div class="rl">${st.r.filter(r=>r.i!==ride.i).map(r=>`<div class="rr lock"><span aria-hidden="true">🔒</span><div><b>${esc(r.na)}</b><small>${r.o?'ca. '+r.w+' Min.':'geschlossen'}</small></div></div>`).join('')}</div>
   <button type="button" data-ph="leave">Platz in der Schlange freigeben</button>`}
+ else if(res){pendingT=0;
+  if(res.s==='n')h+=`<div class="alert"><h3>Ihr Zeitfenster ist jetzt offen</h3><div>Bitte bis ${hhmm(res.st+SLOT)} Uhr zum Zeitfenster-Eingang der ${esc(resRide.na)} kommen.</div></div>`;
+  h+=`<div class="tk"><small>Ihr Zeitfenster · ${esc(resRide.na)} · Nummer ${esc(res.no)}</small><div class="num" style="font-size:36px">${hhmm(res.st)}–${hhmm(res.st+SLOT)}</div><div class="ah">${res.n} ${res.n===1?'Person':'Personen'}</div><small>${res.s==='n'?'Zeigen Sie diese Seite am Zeitfenster-Eingang.':'Kommen Sie in diesem Zeitraum zum Zeitfenster-Eingang. Bis dahin haben Sie frei.'}</small></div>
+  <p class="hint">Sie können nur ein Zeitfenster oder eine Schlange gleichzeitig haben.</p>
+  <button type="button" data-ph="leave">Zeitfenster freigeben</button>`}
  else{
   if(done&&st.t-done.t<10*MIN)h+=`<div class="alert ok"><h3>Bitte jetzt einsteigen!</h3><div>${esc(done.r.na)} · Nummer ${esc(done.no)} – viel Spaß!</div></div><p class="hint">Danach können Sie sich beim nächsten Fahrgeschäft anstellen.</p>`;
   if(pick){const r=st.r.find(x=>x.i===pick);
    if(!r){pick=0}else h+=`<div class="join"><b style="text-align:center">${esc(r.na)} · ca. ${r.w} Min.</b><label>Name (freiwillig)<input type="text" id="phName" value="${esc(pickName)}" autocomplete="off" style="width:100%"></label>
     <div class="step" role="group" aria-label="Wie viele Personen fahren mit?"><button type="button" data-ph="minus" aria-label="Eine Person weniger">−</button><output id="phN" aria-live="polite">${pickN}</output><button type="button" data-ph="plus" aria-label="Eine Person mehr">+</button></div>
     <p class="hint" style="margin-top:-6px">Personen in Ihrer Gruppe</p>
-    <button type="button" class="pri" data-ph="join">Jetzt anstellen</button><button type="button" class="ghost" data-ph="cancel">Abbrechen</button>
+    <div class="seg2" role="group" aria-label="Wie möchten Sie kommen?"><button type="button" data-ph="mnow" aria-pressed="${pickMode==='now'}">Jetzt anstellen</button><button type="button" data-ph="mslot" aria-pressed="${pickMode==='slot'}">Zeitfenster wählen</button></div>
+    ${pickMode==='slot'?(r.sl&&r.sl.length?`<div class="slots" role="group" aria-label="Zeitfenster">${r.sl.map(w=>`<button type="button" data-ph="slot" data-st="${w.st}" aria-pressed="${pickSlot===w.st}" ${w.f<pickN?'disabled':''}>${hhmm(w.st)}–${hhmm(w.st+SLOT)} Uhr · ${w.f<pickN?'voll':'noch '+w.f+' Plätze'}</button>`).join('')}</div>`:'<p class="hint">Keine Zeitfenster frei.</p>'):''}
+    <button type="button" class="pri" data-ph="join">${pickMode==='slot'?'Zeitfenster buchen':'Jetzt anstellen'}</button><button type="button" class="ghost" data-ph="cancel">Abbrechen</button>
     ${pendingT&&Date.now()-pendingT>10000?'<p class="err">Das hat nicht geklappt. Bitte noch einmal versuchen.</p>':''}</div>`}
   if(!pick){h+=`<p class="hint">Wo möchten Sie sich anstellen?</p><div class="rl">${st.r.map(r=>`<div class="rr${r.o?'':' lock'}"><div><b>${esc(r.na)}</b><small>${r.o?`ca. ${r.w} Min. · ${r.c} ${r.c===1?'Person':'Personen'} vor Ihnen`:'vorübergehend geschlossen'}</small></div>${r.o?`<button type="button" class="pri" data-ph="pick" data-r="${r.i}">Anstellen</button>`:''}</div>`).join('')}</div>`}
  }
@@ -254,20 +297,25 @@ function renderPhone(st,cid,act){const el=$('#phone');if(!st){el.innerHTML='<p c
  if(keep){const f=el.querySelector('#'+keep)||el.querySelector(`[data-ph="${keep}"]`);if(f)f.focus()}}
 $('#phone').addEventListener('input',e=>{if(e.target.id==='phName')pickName=e.target.value.slice(0,30)});
 $('#phone').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;const el=$('#phone'),act=el.__act,cid=el.__cid,k=b.dataset.ph;
- if(k==='pick'){pick=+b.dataset.r;pickN=2;pendingT=0}
+ if(k==='pick'){pick=+b.dataset.r;pickN=2;pendingT=0;pickMode='now';pickSlot=0}
  else if(k==='cancel'){pick=0}
  else if(k==='minus'){pickN=Math.max(1,pickN-1)}
  else if(k==='plus'){pickN=Math.min(12,pickN+1)}
- else if(k==='join'){act({a:'join',r:pick,n:pickN,na:pickName,c:cid});pendingT=Date.now();pick=0}
- else if(k==='leave'){if(!confirm('Platz in der Schlange wirklich freigeben?'))return;act({a:'leave',c:cid})}
+ else if(k==='mnow'){pickMode='now'}
+ else if(k==='mslot'){pickMode='slot'}
+ else if(k==='slot'){pickSlot=+b.dataset.st}
+ else if(k==='join'){if(pickMode==='slot'&&!pickSlot){const e=el.querySelector('.slots');if(e&&!el.querySelector('#slotErr'))e.insertAdjacentHTML('afterend','<p class="err" id="slotErr" aria-live="polite">Bitte zuerst ein Zeitfenster wählen.</p>');return}
+  act(pickMode==='slot'?{a:'join',r:pick,n:pickN,na:pickName,c:cid,st:pickSlot}:{a:'join',r:pick,n:pickN,na:pickName,c:cid});pendingT=Date.now();pick=0;pickMode='now';pickSlot=0}
+ else if(k==='leave'){if(!confirm('Wirklich freigeben?'))return;act({a:'leave',c:cid})}
  rerenderPhone()});
 let lastSt=null;
 function rerenderPhone(){if(SOLO)renderPhone(lastSt,myCid,soloAct);else renderPhone(compact(),DEMO_CID,demoAct)}
 
 // ---------- QR-Code ----------
-function drawQR(){const url=BASE+'#h='+TOPIC;$('#lnk').textContent=url;const el=$('#qr');if(!window.qrcode){el.innerHTML='';return}
+function qrInto(el,url){if(!el)return;if(!window.qrcode){el.innerHTML='';return}
  const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
  el.setAttribute('viewBox',`-1 -1 ${n+2} ${n+2}`);el.innerHTML=`<path d="${d}" fill="#000"/>`}
+function drawQR(){const url=BASE+'#h='+TOPIC;$('#lnk').textContent=url;qrInto($('#qr'),url);qrInto($('#rqr'),url+'&r='+S.sel)}
 
 // ---------- Start ----------
 if(SOLO){document.body.classList.add('solo');$('#park').remove();
