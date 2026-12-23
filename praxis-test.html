@@ -105,6 +105,9 @@ body[data-v=patient] .phone{background:none;padding:0;box-shadow:none;border-rad
 body[data-v=patient] .scr{border-radius:20px;min-height:0;background:transparent}
 body[data-v=patient] .sbar,body[data-v=patient] .notch{display:none}
 body[data-v=patient] .push:not(.on){visibility:hidden}
+.push{z-index:60}
+body[data-v=patient] .push{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;max-width:520px;margin:0 auto;background:light-dark(#fff,#282c40);border:1px solid var(--line);font-size:16px;padding:12px 16px;transform:translateY(-160%)}
+body[data-v=patient] .push.on{transform:none}
 </style>
 <style>
 /* Namensfeld beim Nummer-Ziehen */
