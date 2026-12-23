@@ -784,7 +784,7 @@ async function pushOn(){if(pushBusy)return;pushBusy=true;pushMsgTxt='';
   }catch(e){pushMsgTxt=T('pushFail')}finally{pushBusy=false;renderPhone()}}
 function sendPush(p){if(!PUSH_URL||!p||!p.pe||PAT)return;
   fetch(PUSH_URL,{method:'POST',body:JSON.stringify({e:p.pe})}).then(r=>{if(r.status===410)delete p.pe}).catch(()=>{})}
-let sndOn=false,iosHelp=false,sndMute=false;try{sndMute=localStorage.getItem('wf-mute')==='1'}catch(e){}
+let sndOn=false,iosHelp=false,sndMute=false,hadTk=false;try{sndMute=localStorage.getItem('wf-mute')==='1'}catch(e){}
 const sndActive=()=>!sndMute&&!!ac&&ac.state==='running';
 const SPK='<path d="M3 9.5h3.5L11.5 5v14l-5-4.5H3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>';
 const SPK_ON='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true">'+SPK+'<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M17 7a7 7 0 0 1 0 10"/><path d="M19.5 4.5a10.5 10.5 0 0 1 0 15"/></g></svg>';
@@ -858,8 +858,11 @@ function renderPhone(){
   $('#clock').textContent=hhmm(S.t);
   const org=langBar()+`<div class="org"><span>${esc(S.cfg.name)}</span>${PAT?sndBtn():''}</div>`;
   $('#app').dir=LANG==='ar'?'rtl':'ltr';$('#app').lang=LANG;
+  // Nummer über den Tresen-QR gezogen und jetzt erledigt (dran gewesen, fertig oder verfallen): zurück zur Startseite
+  if(PAT&&HP.get('q')&&snapS){const act=S.view&&(find(S.view)>=0||called().some(c=>c.id===S.view));
+    if(act)hadTk=true;else if(hadTk){hadTk=false;location.replace(location.pathname+'?h='+TOPIC+'&id='+S.view+'#h='+TOPIC+'&id='+S.view);return}}
   // Allgemeinen Tresen-QR gescannt: eine alte, erledigte oder verfallene Nummer auf diesem Handy zählt nicht mehr – man kann neu ziehen
-  if(PAT&&(HP.get('q')||HP.get('e'))&&!HP.get('id')&&S.view&&S.cfg.kind!==undefined&&find(S.view)<0&&!called().some(c=>c.id===S.view)){S.view=0;lastStat='';try{localStorage.removeItem('wf-id-'+TOPIC)}catch(e){}}
+  if(PAT&&(HP.get('q')||HP.get('e'))&&!HP.get('id')&&S.view&&snapS&&find(S.view)<0&&!called().some(c=>c.id===S.view)){S.view=0;lastStat='';try{localStorage.removeItem('wf-id-'+TOPIC)}catch(e){}}
   const i=find(S.view),p=S.list[i];
   let h='';
   const me=called().find(c=>c.id===S.view);
