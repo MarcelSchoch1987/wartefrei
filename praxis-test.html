@@ -712,8 +712,10 @@ function praxisLive(){
     if(o.a==='leave'){snap();S.list.splice(i,1);stAdd('x');check();render()}
     else if(o.a==='here'||o.a==='more'||o.a==='less')act(o.a,+o.id);
   };
+  const seenA=new Set(); // jede Meldung nur einmal verarbeiten, auch wenn die Verbindung neu aufgebaut wird
   listen(TOPIC+'/a',(path,d)=>{if(d==null)return;
-    if(path==='/'){if(typeof d==='object')Object.values(d).forEach(v=>{try{onAct(JSON.parse(v))}catch(x){}});return}
+    if(path==='/'){if(typeof d==='object')Object.entries(d).forEach(([k,v])=>{if(seenA.has(k))return;seenA.add(k);try{onAct(JSON.parse(v))}catch(x){}fetch(DB+TOPIC+'/a/'+k+'.json',{method:'DELETE'}).catch(()=>{})});return}
+    const k=path.replace(/^\//,'').split('/')[0];if(seenA.has(k))return;seenA.add(k);
     try{onAct(JSON.parse(d))}catch(x){}
     fetch(DB+TOPIC+'/a'+path+'.json',{method:'DELETE'}).catch(()=>{})});
   // Statt alle 20 Sekunden nur noch: beim Start, bei jeder Änderung und höchstens alle 30 Minuten zur Sicherheit.
@@ -853,6 +855,8 @@ function renderPhone(){
   $('#clock').textContent=hhmm(S.t);
   const org=langBar()+`<div class="org"><span>${esc(S.cfg.name)}</span>${PAT?sndBtn():''}</div>`;
   $('#app').dir=LANG==='ar'?'rtl':'ltr';$('#app').lang=LANG;
+  // Allgemeinen Tresen-QR gescannt: eine alte, erledigte oder verfallene Nummer auf diesem Handy zählt nicht mehr – man kann neu ziehen
+  if(PAT&&HP.get('q')&&!HP.get('id')&&S.view&&S.cfg.kind!==undefined&&find(S.view)<0&&!called().some(c=>c.id===S.view)){S.view=0;lastStat='';try{localStorage.removeItem('wf-id-'+TOPIC)}catch(e){}}
   const i=find(S.view),p=S.list[i];
   let h='';
   const me=called().find(c=>c.id===S.view);
