@@ -790,7 +790,7 @@ function scanClose(){cancelAnimationFrame(scanRaf);if(scanStream)scanStream.getT
 function scanHit(txt){let u;try{u=new URL(txt,location.href)}catch(e){return false}
   const q=new URLSearchParams(u.hash.startsWith('#h=')?u.hash.slice(1):u.search.slice(1));
   if(u.host!==location.host||!/^wartefrei-[a-z0-9]{4,12}$/.test(q.get('h')||''))return false;
-  scanClose();location.href=location.pathname+'?'+q.toString()+'#'+q.toString();location.reload();return true}
+  scanClose();const qs=q.toString(),nu=u.pathname+'?'+qs+'#'+qs;if(nu===location.pathname+location.search+location.hash)location.reload();else location.replace(nu);return true}
 async function scanOpen(){scanClose();const o=document.createElement('div');o.id='scanO';o.innerHTML=`<video playsinline muted autoplay></video><div class="sframe"></div><p>${T('scanHint')}</p><button type="button" id="scanX">${T('close')}</button>`;document.body.appendChild(o);
   $('#scanX').onclick=scanClose;const v=o.querySelector('video');
   try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});v.srcObject=scanStream;await v.play()}
