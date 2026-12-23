@@ -417,8 +417,16 @@ aside{position:sticky;top:16px}
 .app input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);width:100%}
 .tip{font-size:14px;color:var(--mut);text-align:center}
 </style>
+<div id="qb" class="qb" hidden><div class="qbin" role="dialog" aria-modal="true" aria-labelledby="qbH"><h3 id="qbH">Wartenummer holen</h3><p>QR-Code mit dem Handy scannen</p><svg id="qbS" viewBox="0 0 25 25" role="img" aria-label="QR-Code"></svg><div class="qbc" id="qbC"></div><button type="button" id="qbX">Schließen</button></div></div>
 <div id="pq" class="pq" hidden><div class="pqin" role="dialog" aria-modal="true" aria-labelledby="pqH"><h3 id="pqH">Handy-QR</h3><p id="pqT"></p><svg id="pqS" viewBox="0 0 10 10" aria-label="QR-Code"></svg><div class="pqcode" id="pqC" hidden><span>Kein QR-Scanner? Einfach auf <b>waitimo.de/code</b> diesen Code eingeben:</span><strong id="pqCode"></strong></div><button type="button" id="pqX">Schließen</button></div></div>
-<style>.pq{position:fixed;inset:0;background:rgba(10,14,30,.6);display:flex;align-items:center;justify-content:center;z-index:80;padding:16px}.pq[hidden]{display:none}
+<style>.qb{position:fixed;inset:0;background:rgba(10,14,30,.7);display:flex;align-items:center;justify-content:center;z-index:85;padding:14px}.qb[hidden]{display:none}
+.qbin{background:#fff;color:#12151c;border-radius:24px;padding:22px 22px 18px;width:min(94vw,82vh,680px);display:grid;gap:8px;text-align:center}
+.qbin h3{font-size:clamp(24px,4vw,40px);font-weight:800;margin:0}.qbin p{margin:0;color:#5a6070;font-size:clamp(15px,2.2vw,22px)}
+#qbS{width:100%;height:auto;aspect-ratio:1;display:block;background:#fff}
+.qbc{font-size:clamp(15px,2.2vw,22px);color:#3a4050}.qbc strong{display:block;font-size:clamp(34px,7vw,64px);font-weight:800;letter-spacing:.08em;color:#12151c;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:2px}
+#qbX{justify-self:center;margin-top:4px;padding:10px 22px;border-radius:12px;border:1.5px solid #d6d9e0;background:#fff;color:#12151c;font-weight:700;font-size:16px;cursor:pointer}
+#qrSvg{cursor:zoom-in}
+.pq{position:fixed;inset:0;background:rgba(10,14,30,.6);display:flex;align-items:center;justify-content:center;z-index:80;padding:16px}.pq[hidden]{display:none}
 .pqin{background:var(--card);border-radius:22px;padding:22px;max-width:360px;width:100%;display:grid;gap:10px;text-align:center}.pqin h3{font-size:24px;font-weight:800}.pqin p{margin:0;color:var(--mut)}
 .pqin svg{width:100%;max-width:260px;margin:auto;background:#fff;border-radius:12px}
 body[data-v=patient] #start,body[data-v=patient] header,body[data-v=patient] main>section,body[data-v=patient] .tvband,body[data-v=patient] .landwrap,body[data-v=patient] .pick{display:none!important}
@@ -728,6 +736,11 @@ async function newJ(why){if(jBusy)return;jBusy=true;const m=JMODE(),old=S.cfg.jc
     c=t}
   if(old&&old!==c){if(why==='time'&&m==='5m'){S.cfg.jp=old;S.cfg.jpx=S.t+60000}else{S.cfg.jp=null;fetch(DB+'wartefrei-p'+old+'.json',{method:'DELETE'}).catch(()=>{})}}
   S.cfg.jc=c;S.cfg.jx=end;S.cfg.jm=m;save();jBusy=false;render()}
+function qbSync(){const o=$('#qb');if(!o||o.hidden)return;const s=$('#qrSvg'),b=$('#qbS'),code=S.cfg.jc||'';
+  if(S.cfg.qr===false){o.hidden=true;return}
+  b.setAttribute('viewBox',s.getAttribute('viewBox')||'0 0 25 25');b.innerHTML=s.innerHTML;
+  $('#qbC').innerHTML=code?'Ohne Scanner: auf <b>waitimo.de/code</b> diesen Code eingeben<strong>'+code.slice(0,3)+' '+code.slice(3)+'</strong>':''}
+function qbOpen(){if(S.cfg.qr===false)return;$('#qb').hidden=false;qbSync();$('#qbX').focus()}
 function renderQr(){
   const on=S.cfg.qr!==false,mode=JMODE();
   if(on&&(!S.cfg.jc||S.cfg.jm!==mode||S.t>=(S.cfg.jx||0)))newJ('time');
@@ -793,14 +806,20 @@ function scanHit(txt){let u;try{u=new URL(txt,location.href)}catch(e){return fal
   scanClose();const qs=q.toString(),nu=u.pathname+'?'+qs+'#'+qs;if(nu===location.pathname+location.search+location.hash)location.reload();else location.replace(nu);return true}
 async function scanOpen(){scanClose();const o=document.createElement('div');o.id='scanO';o.innerHTML=`<video playsinline muted autoplay></video><div class="sframe"></div><p>${T('scanHint')}</p><button type="button" id="scanX">${T('close')}</button>`;document.body.appendChild(o);
   $('#scanX').onclick=scanClose;const v=o.querySelector('video');
-  try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});v.srcObject=scanStream;await v.play()}
+  try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}},audio:false});v.srcObject=scanStream;await v.play()}
   catch(e){o.querySelector('p').textContent=T('camErr');return}
   let det=null;try{if('BarcodeDetector' in window)det=new BarcodeDetector({formats:['qr_code']})}catch(e){}
   if(!det){try{await loadJsQR()}catch(e){o.querySelector('p').textContent=T('camErr');return}}
-  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true}),fr=o.querySelector('.sframe');let n=0;
+  // Jedes zweite Bild: nur den Bereich im Rahmen in voller Auflösung prüfen (wirkt wie Zoom, damit auch kleine QR-Codes am Bildschirm klappen)
+  const grab=crop=>{const vw=v.videoWidth,vh=v.videoHeight;let sx=0,sy=0,sw=vw,sh=vh;
+    if(crop){const vr=v.getBoundingClientRect(),fb=fr.getBoundingClientRect(),sc=Math.max(vr.width/vw,vr.height/vh),side=Math.min(vw,vh,fb.width*1.5/sc);
+      sx=Math.max(0,Math.min(vw-side,vw/2+((fb.left+fb.width/2)-(vr.left+vr.width/2))/sc-side/2));sy=Math.max(0,Math.min(vh-side,vh/2+((fb.top+fb.height/2)-(vr.top+vr.height/2))/sc-side/2));sw=sh=side}
+    const k=Math.min(1,(crop?900:800)/Math.max(sw,sh)),w=Math.round(sw*k),h=Math.round(sh*k);cv.width=w;cv.height=h;cx.drawImage(v,sx,sy,sw,sh,0,0,w,h);return[w,h]};
   const step=async()=>{if(!scanStream)return;
-    try{if(v.readyState>=2){if(det){const r=await det.detect(v);for(const c of r)if(scanHit(c.rawValue))return}
-      else{const w=Math.min(640,v.videoWidth),hh=Math.round(v.videoHeight*w/v.videoWidth);cv.width=w;cv.height=hh;cx.drawImage(v,0,0,w,hh);const r=jsQR(cx.getImageData(0,0,w,hh).data,w,hh);if(r&&scanHit(r.data))return}}}catch(e){}
+    try{if(v.readyState>=2&&v.videoWidth){const crop=(n++%2)===0,[w,h]=grab(crop);
+      if(det){const r=await det.detect(cv);for(const c of r)if(scanHit(c.rawValue))return}
+      else{const r=jsQR(cx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});if(r&&scanHit(r.data))return}}}catch(e){}
     scanRaf=requestAnimationFrame(step)};step()}
 let lastCall=null,flashT=null,ac=null;
 function gong(){
@@ -882,7 +901,7 @@ function render(){
   if(PAT)return renderPhone();
   const k=document.activeElement?.dataset?.k;
   {const am=S.cfg.kind==='amt',a=document.querySelector('#addF .addt');if(a){a.hidden=am;if(am&&addM)setAddM(0)}}  // „Fertig in“ nicht bei Ämtern
-  renderPraxis();renderQr();renderPhone();renderTv();
+  renderPraxis();renderQr();qbSync();renderPhone();renderTv();
   if(k){const e=document.querySelector(`[data-k="${k}"]`);if(e)e.focus()}
   save();maybePub();
 }
@@ -997,7 +1016,11 @@ async function ensurePin(p){if(p.pin&&p.pinx>Date.now())return p.pin;
       const x=Date.now()+12*3600e3;const w=await putJ('wartefrei-p'+c+'/s',JSON.stringify({h:TOPIC,id:p.id,x}));if(!w.ok)return null;
       p.pin=c;p.pinx=x;save();return c}catch(e){return null}}return null}
 const dropPin=p=>{if(p&&p.pin){fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{});delete p.pin}};
-$('#pqX').addEventListener('click',()=>{$('#pq').hidden=true});$('#pq').addEventListener('click',e=>{if(e.target.id==='pq')$('#pq').hidden=true});
+$('#pqX').addEventListener('click',()=>{$('#pq').hidden=true});
+$('#qrSvg').setAttribute('title','Antippen: QR-Code groß anzeigen');$('#qrSvg').setAttribute('tabindex','0');
+$('#qrSvg').addEventListener('click',qbOpen);$('#qrSvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();qbOpen()}});
+$('#qbX').addEventListener('click',()=>{$('#qb').hidden=true});$('#qb').addEventListener('click',e=>{if(e.target.id==='qb')$('#qb').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#qb').hidden)$('#qb').hidden=true});$('#pq').addEventListener('click',e=>{if(e.target.id==='pq')$('#pq').hidden=true});
 $('#app').addEventListener('click',e=>{
   const lb=e.target.closest('button[data-lang]');if(lb){LANG=lb.dataset.lang;try{localStorage.setItem('waitimo-lang',LANG)}catch(x){}renderPhone();const nb=document.querySelector(`#app button[data-lang="${LANG}"]`);if(nb)nb.focus();return}
   const b=e.target.closest('button[data-p]');if(!b)return;const a=b.dataset.p;
@@ -1187,7 +1210,7 @@ else{if(h&&h.ready)h.ready(d=>{start(d);praxisLive()});else{start(h?.data??{});p
 .app .scanrow .pri{display:flex;align-items:center;justify-content:center;text-align:center;min-height:58px;border-radius:14px;font-weight:800;font-size:15.5px;line-height:1.2;padding:6px 10px;text-decoration:none;background:var(--blue);color:#fff;border:0}
 #scanO{position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
 #scanO video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#scanO .sframe{position:relative;width:min(70vw,280px);aspect-ratio:1;border:4px solid #fff;border-radius:22px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+#scanO .sframe{position:relative;width:min(50vw,200px);aspect-ratio:1;border:4px solid #fff;border-radius:22px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
 #scanO p{position:relative;margin:22px 0 14px;font-weight:700;font-size:17px;max-width:320px}
 #scanO button{position:relative;min-height:48px;padding:0 26px;border-radius:14px;border:0;background:#fff;color:#12151c;font-weight:800;font-size:16px}
 
