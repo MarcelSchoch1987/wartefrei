@@ -856,7 +856,7 @@ function renderPhone(){
   const org=langBar()+`<div class="org"><span>${esc(S.cfg.name)}</span>${PAT?sndBtn():''}</div>`;
   $('#app').dir=LANG==='ar'?'rtl':'ltr';$('#app').lang=LANG;
   // Allgemeinen Tresen-QR gescannt: eine alte, erledigte oder verfallene Nummer auf diesem Handy zählt nicht mehr – man kann neu ziehen
-  if(PAT&&HP.get('q')&&!HP.get('id')&&S.view&&S.cfg.kind!==undefined&&find(S.view)<0&&!called().some(c=>c.id===S.view)){S.view=0;lastStat='';try{localStorage.removeItem('wf-id-'+TOPIC)}catch(e){}}
+  if(PAT&&(HP.get('q')||HP.get('e'))&&!HP.get('id')&&S.view&&S.cfg.kind!==undefined&&find(S.view)<0&&!called().some(c=>c.id===S.view)){S.view=0;lastStat='';try{localStorage.removeItem('wf-id-'+TOPIC)}catch(e){}}
   const i=find(S.view),p=S.list[i];
   let h='';
   const me=called().find(c=>c.id===S.view);
@@ -865,7 +865,7 @@ function renderPhone(){
   }else if(me&&!p){
     h=`<div class="okbox" style="padding:28px 16px"><div style="font-size:26px;font-weight:800">${T('turn')}</div>${esc(T('goNow',{d:trDest(me.dest||dest())}))}</div>`;
   }else if(!p){
-    h=paused()?`<div class="tk"><small>${T('pauseNow')}</small><div class="ahead" style="margin:6px 0">${T('numbersFrom',{t:hhmm(S.pause.until)})}</div></div>`:S.cfg.qr!==false&&PAT&&!HP.get('q')?`<div class="tk"><small>${T('noNo')}</small><div class="ahead" style="margin:6px 0">${T('scanOr')}</div></div>${scanBox(false)}<p class="tip">${T('askDesk')}</p>`:S.cfg.qr!==false?`<div class="tk"><small>${T('noNo')}</small><div class="ahead" style="margin:6px 0">${T('scanQR')}</div><small>${T('findQR')}</small></div>
+    h=paused()?`<div class="tk"><small>${T('pauseNow')}</small><div class="ahead" style="margin:6px 0">${T('numbersFrom',{t:hhmm(S.pause.until)})}</div></div>`:S.cfg.qr!==false&&PAT&&!HP.get('q')?`${HP.get('e')?`<p class="tip" role="alert" style="color:var(--coral);font-weight:700">${T('joinErr')}</p>`:''}<div class="tk"><small>${T('noNo')}</small><div class="ahead" style="margin:6px 0">${T('scanOr')}</div></div>${scanBox(false)}<p class="tip">${T('askDesk')}</p>`:S.cfg.qr!==false?`<div class="tk"><small>${T('noNo')}</small><div class="ahead" style="margin:6px 0">${T('scanQR')}</div><small>${T('findQR')}</small></div>
       ${(!PAT||HP.get('q'))?`<label class="pname" for="pName">${T('name')}<input id="pName" data-k="p-name" autocomplete="name" maxlength="40" placeholder="${T('namePh')}"></label><p class="pnerr" id="pnErr" hidden>${T('nameErr')}</p>`:''}
       ${!PAT?`<button class="pri" type="button" data-p="scan" data-k="p-scan">${T('scanSim')}</button>`:HP.get('q')?`<button class="pri" type="button" data-p="scan" data-k="p-scan">${T('draw')}</button>`:''}
       <p class="tip">${T('orDesk')}</p>`
@@ -1032,7 +1032,7 @@ $('#app').addEventListener('click',e=>{
   if(PAT&&a==='push'){sndUnlock();if(pushOK())pushOn();else{if(isIOS&&!isStandalone())iosHelp=true;renderPhone()}return}
   if(a==='qrscan'){scanOpen();return}
   if(PAT){if(a==='scan'){const nm=needName();if(!nm)return;myCid=myCid||Math.random().toString(36).slice(2,10);try{localStorage.setItem('wf-cid-'+TOPIC,myCid)}catch(x){}sendAct({a:'join',cid:myCid,q:HP.get('q'),nm});b.disabled=true;b.textContent=T('fetching');
-      setTimeout(()=>{if(S.view)return;const bb=document.querySelector('button[data-p=scan]'),er=$('#pnErr');if(bb){bb.disabled=false;bb.textContent=T('draw')}if(er){er.textContent=T('joinErr');er.hidden=false}},12000);return}
+      setTimeout(()=>{if(S.view)return;location.replace(location.pathname+'?h='+TOPIC+'#h='+TOPIC+'&e=1')},12000);return}
     if(a==='leave'){if(!confirmLeave){confirmLeave=1;b.textContent=T('confirmLeave');return}sendAct({a:'leave',id:S.view});try{localStorage.removeItem('wf-id-'+TOPIC);localStorage.removeItem('wf-cid-'+TOPIC)}catch(x){}myCid='';S.view=0;renderPhone();return}
     sendAct({a,id:S.view});b.disabled=true;return}
   if(a==='scan'){const nm=needName();if(!nm)return;snap();const p=addPerson(nm);pNameVal='';S.view=p.id;check();render();return}
