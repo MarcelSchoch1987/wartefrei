@@ -139,6 +139,14 @@ body[data-v=patient] .pabout a{color:var(--mut)}
  body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats{align-self:start}
 }
 </style>
+<style>
+.duebar{display:inline-flex;align-items:center;margin:0 auto 0 14px;padding:6px 14px;border-radius:999px;background:#ff7a00;color:#fff;font-weight:800;font-size:15px;animation:dueP 1.6s ease-in-out infinite}
+.duebar[hidden]{display:none}
+.now.due{background:#ff7a00!important;animation:dueP 1.6s ease-in-out infinite}
+#desks.due .desk:not(.busy),#desks.due>*{animation:dueP 1.6s ease-in-out infinite}
+@keyframes dueP{0%,100%{box-shadow:0 0 0 0 rgba(255,122,0,.55)}50%{box-shadow:0 0 0 10px rgba(255,122,0,0)}}
+@media (prefers-reduced-motion:reduce){.duebar,.now.due,#desks.due>*{animation:none}}
+</style>
 </head>
 <body data-v="start">
 <style>
@@ -347,7 +355,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
 <div class="pbrand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2a45f5"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-width="5"/><line x1="50.0" y1="27.0" x2="50.0" y2="21.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="63.0" y1="27.5" x2="64.5" y2="24.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="72.5" y1="37.0" x2="75.1" y2="35.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="73.0" y1="50.0" x2="79.0" y2="50.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="72.5" y1="63.0" x2="75.1" y2="64.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="63.0" y1="72.5" x2="64.5" y2="75.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="50.0" y1="73.0" x2="50.0" y2="79.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="37.0" y1="72.5" x2="35.5" y2="75.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="27.5" y1="63.0" x2="24.9" y2="64.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="27.0" y1="50.0" x2="21.0" y2="50.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="27.5" y1="37.0" x2="24.9" y2="35.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="37.0" y1="27.5" x2="35.5" y2="24.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M35 42L41 60L50 48L59 60L65 42" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Waitimo</span></div>
 <main>
 <section aria-label="Praxis-Ansicht">
-  <div class="bar"><h2 id="pname">Praxis am Markt</h2>
+  <div class="bar"><h2 id="pname">Praxis am Markt</h2><span id="dueBar" class="duebar" role="alert" hidden></span>
     <div class="tools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="pauseB" type="button">Pause</button><button id="statB" type="button">📊 Statistik</button><button id="undo" type="button">Rückgängig</button><button type="button" id="liveDot" class="ldot" title="Live-Verbindung wird aufgebaut …" aria-label="Live-Verbindung wird aufgebaut …"></button></div></div>
   <form id="pauseF" class="pbox" hidden><button type="button" id="pauseLunch" class="pri lunchb">Feste Pause</button><span class="lunchor">oder</span><label for="pauseUntil">Pause bis</label><input type="time" id="pauseUntil" required><button type="submit" class="pri">Pause starten</button><button type="button" id="pauseX">Abbrechen</button><span id="pauseErr"></span></form>
   <div id="pauseOn" class="pbox on" hidden><div><b id="pauseTxt">Pause</b><span>Alle Wartenden wurden informiert. Neue Nummern per QR-Code sind gesperrt.</span></div><button type="button" id="pauseEnd">Pause beenden</button></div>
@@ -638,9 +646,26 @@ function row(p,i){
   return `<li class="${p.status}${p.sos?' sos':''}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>seit ${mins(S.t-p.joined)} Min.</small></div><div class="who"><b>${esc(p.name)}</b>${tag}</div><div class="acts">${acts}</div>${p.nophone?`<button type="button" class="qrmini prmini" data-a="print" data-id="${p.id}" data-k="print-${p.id}" title="Wartezettel drucken" aria-label="Wartezettel für ${esc(p.no)} drucken"><span class="pri" aria-hidden="true">🖨️</span><span class="prt">Zettel<br>drucken</span></button>`:`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
 }
 
+// Erinnerung: Die nächste Person ist da und ihre Zeit ist erreicht, aber niemand hat „Nächster bitte“ gedrückt
+let dueSince=0,dueGong=0;
+function dueCheck(){
+  const k=S.list.findIndex(q=>!(q.ready&&q.status==='wait'&&S.t<q.ready)),f=S.list[k],A=S.cfg.avg*MIN;
+  let cond=false,from=S.t;
+  if(f&&f.status==='here'&&!paused()&&S.cfg.kind!=='imbiss'){
+    const busy=[...new Map(called().map(c=>[c.id,c])).values()].filter(c=>!(c.desk&&isLk(c.desk)));
+    const freeAt=busy.length<slots()?S.t:Math.min(...busy.map(c=>(c.t||S.t)+A));
+    cond=freeAt<=S.t;if(cond)from=busy.length<slots()?(dueSince||S.t):freeAt}
+  if(cond&&!dueSince)dueSince=from;if(!cond)dueSince=0;
+  const due=cond&&S.t-dueSince>=60000;
+  const who=S.cfg.kind==='arzt'?'Patient':'Kunde';
+  const bar=$('#dueBar');if(bar){bar.hidden=!due;bar.textContent=due?`⏰ ${who} wartet – bitte aufrufen: ${f.no}${f.name&&f.name!=='Ohne Namen'?' · '+f.name:''}`:''}
+  document.querySelectorAll('.now,#desks').forEach(e=>e.classList.toggle('due',due));
+  if(due){if(S.t-dueSince>=3*MIN&&S.t-dueGong>=2*MIN){dueGong=S.t;gong()}}else dueGong=0;
+}
 function renderPraxis(){
   $('#pname').textContent=S.cfg.name;$('#pname').dataset.icon=K().icon||'';$('#lHere').textContent=K().here;$('#lNow').textContent=K().now;
   $('#sWait').textContent=S.list.length;
+  dueCheck();
   $('#sHere').textContent=S.list.filter(p=>p.status==='here').length;
   {const dy=new Date(S.t).toDateString();if(S.day!==dy){if(S.day){if(S.list.length)stAdd('x',S.list.length,Date.parse(S.day)+12*3600e3);S.list.forEach(p=>{if(p.pin)try{fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{})}catch(e){}});S.list=[];S.cur=null;S.desks={};S.calls=[];S.served=[];S.seq=0;S.pause=null}S.day=dy;save()}} // neuer Tag (0 Uhr): Liste leeren, Ø-Wartezeit von vorne, Nummern wieder ab 1
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
