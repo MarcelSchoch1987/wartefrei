@@ -26,8 +26,17 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;padding:24p
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .bar h2{margin:0;font-size:26px;font-weight:800;margin-right:auto}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:16px}
-.tile{text-align:left;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--soft);display:grid;gap:2px}
-.tile[aria-pressed=true]{border-color:var(--blue);background:var(--card);box-shadow:0 0 0 2px var(--blue) inset}
+.tile{border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--soft);display:grid;gap:6px;position:relative}
+.tile.sel{border-color:var(--blue);background:var(--card);box-shadow:0 0 0 2px var(--blue) inset}
+.tile.off .tsel{opacity:.5}
+.tsel{all:unset;cursor:pointer;display:grid;gap:2px;text-align:left;border-radius:10px}
+.tsel:focus-visible{outline:3px solid #8fa0ff;outline-offset:2px}
+.sw{justify-self:start;display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;padding:2px 0;font-size:13px;font-weight:700;color:var(--ok)}
+.sw .knb{width:34px;height:20px;border-radius:99px;background:#22a55a;position:relative;flex:none;transition:background .2s}
+.sw .knb::after{content:'';position:absolute;top:2px;left:16px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-checked=false]{color:var(--bad)}
+.sw[aria-checked=false] .knb{background:light-dark(#c3c8d4,#4a5060)}
+.sw[aria-checked=false] .knb::after{left:2px}
 .tile b{font-size:16px}
 .tile .big{font-size:28px;font-weight:800;line-height:1.1}
 .tile small{color:var(--mut)}
@@ -116,9 +125,9 @@ body.solo aside .lbl{display:none}
 <main>
  <section class="panel" id="park" aria-label="Ansicht für den Park">
   <div class="bar"><h2 id="pname">Freizeitpark</h2><button type="button" id="reset">Alles zurücksetzen</button></div>
-  <details class="cfg" id="cfg"><summary>Einstellungen: Name und Fahrgeschäfte</summary>
+  <details class="cfg" id="cfg"><summary>Einstellungen der Fahrgeschäfte</summary>
    <div class="cfgrid">
-    <label>Name des Parks <input id="cName" type="text"></label>
+    <label id="cNameL">Name des Parks <input id="cName" type="text"></label>
     <div class="cfrow h"><span>Fahrgeschäft</span><span>Plätze pro Fahrt</span><span>Fahrt dauert (Min:Sek)</span><span>Zeitfenster-Plätze je 15 Min.</span><span></span></div>
     <div id="cRides" class="cfgrid"></div>
     <div><button type="button" id="cAdd">+ Fahrgeschäft hinzufügen</button></div>
@@ -208,7 +217,7 @@ function sendAct(o){o.ts=Date.now();fetch(DB+TOPIC+'/a.json',{method:'POST',body
 function changed(){autoNotify(Date.now());save();renderPark();maybePub();if(!SOLO)renderPhone(compact(),DEMO_CID,demoAct)}
 
 // ---------- Ansicht Park ----------
-function renderTiles(){$('#tiles').innerHTML=S.rides.map(r=>`<button type="button" class="tile" data-sel="${r.id}" aria-pressed="${r.id===S.sel}"><b>${esc(r.name)}</b><span class="big">${persons(r)}</span><small>${r.q.length} ${r.q.length===1?'Gruppe':'Gruppen'} · ca. ${Math.round(waitAt(r,r.q.length,Date.now())/MIN)} Min.</small><small>Zeitfenster: ${r.res.reduce((a,p)=>a+p.n,0)} Pers. gebucht</small><span class="dot ${r.open?'on':'off'}">● ${r.open?'offen':'geschlossen'}</span></button>`).join('')}
+function renderTiles(){$('#tiles').innerHTML=S.rides.map(r=>`<div class="tile${r.id===S.sel?' sel':''}${r.open?'':' off'}"><button type="button" class="tsel" data-sel="${r.id}" aria-pressed="${r.id===S.sel}"><b>${esc(r.name)}</b><span class="big">${persons(r)}</span><small>${r.q.length} ${r.q.length===1?'Gruppe':'Gruppen'} · ca. ${Math.round(waitAt(r,r.q.length,Date.now())/MIN)} Min.</small><small>Zeitfenster: ${r.res.reduce((a,p)=>a+p.n,0)} Pers. gebucht</small></button><button type="button" class="sw" role="switch" data-op="${r.id}" aria-checked="${r.open}" aria-label="${esc(r.name)} geöffnet"><span class="knb" aria-hidden="true"></span>${r.open?'offen':'geschlossen'}</button></div>`).join('')}
 function renderRide(){const r=rideById(S.sel)||S.rides[0];if(!r){$('#ride').innerHTML='';return}S.sel=r.id;const now=Date.now();
  let nxt=0,sum=0;while(nxt<r.q.length&&(nxt===0||sum+r.q[nxt].n<=r.seats)){sum+=r.q[nxt].n;nxt++}
  const cur=r.cur?`${r.cur.l[0].no}${r.cur.l.length>1?' bis '+r.cur.l[r.cur.l.length-1].no:''}`:'–';
@@ -219,7 +228,7 @@ function renderRide(){const r=rideById(S.sel)||S.rides[0];if(!r){$('#ride').inne
   <div class="cur">Gerade eingelassen: ${esc(cur)}</div>
   <div class="meta">${r.cur?curN+' von '+r.seats+' Plätzen · seit '+hhmm(r.cur.t)+' Uhr':'Noch keine Fahrt'} · Fahrt dauert ca. ${fmtDur(r.dur)} Min.</div>
   <button type="button" class="go" id="admit" ${r.q.length?'':'disabled'}>${r.q.length?`Nächste Gruppe einlassen (${sum} ${sum===1?'Person':'Personen'})`:'Niemand in der Schlange'}</button>
-  <div class="row"><button type="button" id="openT">${r.open?'Vorübergehend schließen':'Wieder öffnen'}</button></div></div>
+  ${r.open?'':'<div class="meta" style="font-weight:700">Geschlossen – Gäste können sich gerade nicht anstellen.</div>'}</div>
   <div class="box"><h3>Warteschlange ${esc(r.name)} · ${persons(r)} Personen</h3>
   ${r.q.length?`<ol class="q">${items}</ol>`:'<p class="note" style="margin:0">Noch niemand angestellt.</p>'}
   <div class="slotbox"><b>Zeitfenster-Eingang</b>${(()=>{const open=r.res.filter(p=>now>=p.st),later=r.res.filter(p=>now<p.st);
@@ -233,10 +242,10 @@ function renderCfg(){$('#cName').value=S.name;$('#cRides').innerHTML=S.rides.map
 function renderPark(){if(SOLO)return;$('#pname').textContent=S.name;renderTiles();
  const a=document.activeElement,keep=a&&a.id;renderRide();qrInto($('#rqr'),BASE+'#h='+TOPIC+'&r='+S.sel);if(keep&&$('#'+keep))$('#'+keep).focus()}
 
-$('#tiles')?.addEventListener('click',e=>{const t=e.target.closest('[data-sel]');if(!t)return;S.sel=+t.dataset.sel;save();renderPark()});
+$('#tiles')?.addEventListener('click',e=>{const o=e.target.closest('[data-op]');if(o){const r=rideById(+o.dataset.op);if(r){r.open=!r.open;changed();document.querySelector(`[data-op="${r.id}"]`)?.focus()}return}
+ const t=e.target.closest('[data-sel]');if(!t)return;S.sel=+t.dataset.sel;save();renderPark();document.querySelector(`[data-sel="${S.sel}"]`)?.focus()});
 $('#ride')?.addEventListener('click',e=>{const r=rideById(S.sel);if(!r)return;
  if(e.target.closest('#admit')){admit(r);changed();$('#admit')?.focus();return}
- if(e.target.closest('#openT')){r.open=!r.open;changed();$('#openT')?.focus();return}
  const x=e.target.closest('[data-rm]');if(x){r.q=r.q.filter(p=>p.id!==+x.dataset.rm);changed();return}
  const ci=e.target.closest('[data-ci]');if(ci){checkIn(r,+ci.dataset.ci);changed();return}
  const xr=e.target.closest('[data-rmr]');if(xr){r.res=r.res.filter(p=>p.id!==+xr.dataset.rmr);changed()}});
@@ -253,6 +262,8 @@ $('#cRides')?.addEventListener('click',e=>{const d=e.target.closest('[data-del]'
 $('#cAdd')?.addEventListener('click',()=>{const id=Math.max(0,...S.rides.map(r=>r.id))+1;S.rides.push({id,name:'Neues Fahrgeschäft',seats:10,dur:3,open:true,seq:100,q:[],res:[],cap:20,cur:null});renderCfg();changed()});
 $('#reset')?.addEventListener('click',()=>{if(!confirm('Alle Warteschlangen und Einstellungen zurücksetzen?'))return;S=DEF();renderCfg();changed()});
 
+// Eingebettet in die normale Waitimo-Seite: Name kommt aus deren Einstellungen
+window.fpSetName=n=>{n=String(n||'').slice(0,60)||'Freizeitpark';if(S.name!==n){S.name=n;changed()}};
 // ---------- Ansicht Handy (Gast) ----------
 let DEMO_CID='demo-'+Math.random().toString(36).slice(2,8);
 let myCid='';if(SOLO){try{myCid=localStorage.getItem('wf-fp-cid-'+TOPIC)}catch(e){}if(!myCid){myCid='c'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('wf-fp-cid-'+TOPIC,myCid)}catch(e){}}}
