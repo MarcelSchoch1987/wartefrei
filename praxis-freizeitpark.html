@@ -1121,11 +1121,20 @@ function act(a,id){if(a==='print'){printTicket(id);return}
   check();render();
 }
 
+// Einstellungen in die Felder schreiben
+function cfgFill(){
+  const c=S.cfg;$('#cLunchFrom').value=c.lunchFrom||'12:00';$('#cLunchTo').value=c.lunchTo||'14:00';$('#cName').value=c.name;setCome();$('#cAhead').value=String(c.buf??2);$('#cAvg').value=c.avg;$('#cSpeed').value=S.speed;$('#cPre').value=c.pre??'A';$('#cKind').value=c.kind||'arzt';$('#cDesks').value=nDesks();$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;lunchBtn()}
+// Jede Art der Einrichtung merkt sich ihre eigenen Einstellungen (Zimmernamen und Leistungen liegen ohnehin je Art in dn und sv)
+const KCFG=['name','dest','desks','avg','come','buf','pre','lunchFrom','lunchTo','locked'];
+function kindTo(nk){const c=S.cfg,ok=c.kind||'arzt';if(nk===c.kind)return;
+  c.pk=c.pk||{};c.pk[ok]=Object.fromEntries(KCFG.filter(f=>c[f]!==undefined).map(f=>[f,c[f]]));
+  const v=c.pk[nk]||{name:KINDS[nk].name,avg:nk==='restaurant'?0:8,come:10,pre:'A'}; // beim ersten Mal: Grundeinstellung
+  KCFG.forEach(f=>{if(v[f]===undefined)delete c[f];else c[f]=v[f]});c.kind=nk;cfgFill()}
 function start(d){
   S=d&&d.list?d:(load()||sample(Date.now()));
   S.speed=1;S.t=Date.now();   // beim Öffnen immer mit der echten Uhrzeit weitermachen
   window.claude?.hot?.snapshot?.(()=>S);
-  const c=S.cfg;$('#cLunchFrom').value=c.lunchFrom||'12:00';$('#cLunchTo').value=c.lunchTo||'14:00';$('#cName').value=c.name;setCome();$('#cAhead').value=String(c.buf??2);$('#cAvg').value=c.avg;$('#cSpeed').value=S.speed;$('#cPre').value=c.pre??'A';$('#cKind').value=c.kind||'arzt';$('#cDesks').value=nDesks();$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;
+  cfgFill();
   svRender();check();render();
   let lastReal=Date.now();
   setInterval(()=>{const n=Date.now();S.t+=(n-lastReal)*S.speed;lastReal=n;if(S.speed===1&&S.t<n)S.t=n;check();render()},1000);
@@ -1174,7 +1183,8 @@ $('#next').addEventListener('click',()=>{
   callNext(0);
   check();render();
 });
-$('#undo').addEventListener('click',()=>{if(!undo.length)return;const t=S.t,v=S.view,sv=S.cfg.sv,dn=S.cfg.dn;S=JSON.parse(undo.pop());S.cfg.sv=sv;S.cfg.dn=dn;S.t=t;S.view=v;check();render()});
+$('#undo').addEventListener('click',()=>{if(!undo.length)return;const t=S.t,v=S.view,cf=S.cfg;S=JSON.parse(undo.pop()); // Einstellungen bleiben, nur die Sperren gehören zum Rückgängigmachen
+  if((S.cfg.kind||'arzt')===(cf.kind||'arzt')){if(S.cfg.locked)cf.locked=S.cfg.locked;else delete cf.locked}S.cfg=cf;S.t=t;S.view=v;check();render()});
 
 let addM=0;
 // Auswahl der Leistung beim Einreihen; „Standard“ = die eine Dauer aus den Einstellungen
@@ -1359,10 +1369,7 @@ $('#pinF').addEventListener('submit',async e=>{e.preventDefault();const v=$('#pi
 $('#home').addEventListener('click',e=>{e.preventDefault();show('start')});
 $('#gear').addEventListener('click',()=>{const d=$('#cfg');{const a=document.activeElement;if(a&&d.contains(a)&&a.blur)a.blur()}{const f=document.getElementById('fpPark');if(!d.open&&document.body.classList.contains('fpmode')&&f&&f.contentWindow&&f.contentWindow.fpRenderCfg)f.contentWindow.fpRenderCfg()}d.open=!d.open;$('#gear').setAttribute('aria-expanded',d.open);if(d.open)$('#cKind').focus()});
 $('#cKind').innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v.icon} ${v.label}</option>`).join('');
-$('#cKind').addEventListener('change',e=>{const old=K();S.cfg.kind=e.target.value;const nw=K();
-  if(!S.cfg.name||S.cfg.name===old.name){S.cfg.name=nw.name;$('#cName').value=nw.name}
-  S.cfg.dest='';$('#cDest').value='';$('#cDest').placeholder=nw.dest;
-  if(S.cfg.kind==='restaurant')S.cfg.avg=0;else if(!S.cfg.avg)S.cfg.avg=8;$('#cAvg').value=S.cfg.avg;svRender();render()});
+$('#cKind').addEventListener('change',e=>{kindTo(e.target.value);svRender();check();render()});
 $('#cDest').addEventListener('input',e=>{S.cfg.dest=e.target.value.trim();render()});
 $('#cName').addEventListener('input',e=>{S.cfg.name=e.target.value||'Meine Praxis';render()});
 $('#cPre').addEventListener('input',e=>{S.cfg.pre=e.target.value.trim().toUpperCase();render()});
