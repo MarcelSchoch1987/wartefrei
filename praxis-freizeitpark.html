@@ -666,7 +666,7 @@ function estAt(i){let A=S.cfg.avg*MIN;const sl=slots(),gastro=S.cfg.kind==='imbi
 function estMin(i){return Math.max(0,Math.ceil((estAt(i)-S.t)/MIN-1e-9))}
 const rMin=t=>Math.round(t/MIN)*MIN;
 // Wer schon vor Ort wartet (Zettel oder „ist da“), darf nie von später Kommenden überholt werden
-const minPos=()=>{let k=0;S.list.forEach((q,j)=>{if(q.nophone||q.status==='here')k=j+1});return k};
+const minPos=()=>{let k=0;S.list.forEach((q,j)=>{if(q.status==='here'||(q.nophone&&!q.ready))k=j+1});return k};
 const dest=()=>S.cfg.dest||K().dest;
 // ---- Sprachen für die Handy-Ansicht (Kunden wählen per Flagge; der Betrieb bleibt auf Deutsch) ----
 const LANGS=['de','en','tr','ar','ru','pl','uk'];
@@ -888,11 +888,13 @@ let qrKey=null;
 // Tresen-Code: 6 zufällige Ziffern. Modus „5 Min.“: wechselt alle 5 Minuten und nach jeder gezogenen Nummer.
 const JMODE=()=>{const m=S.cfg.qrMode||'5m';return m==='2m'?'5m':m};
 function jEnd(m){const d=new Date(S.t);if(m==='day'){d.setHours(24,0,0,0);return +d}if(m==='fix')return S.t+365*864e5;return S.t+5*60000}
+// Welche Seite gehört zum Code? waitimo.de/code leitet dann auf genau diese Datei weiter
+const PAGE=(m=>m?m[0]:undefined)(/^[\w-]+(\.html)?$/.exec(location.pathname.split('/').pop()));
 let jBusy=false;
 async function newJ(why){if(jBusy)return;jBusy=true;const m=JMODE(),old=S.cfg.jc,end=jEnd(m);let c=null;
   for(let k=0;k<6&&!c;k++){const t=String(Math.floor(100000+Math.random()*900000));
     try{const v=await(await fetch(DB+'wartefrei-p'+t+'/s.json')).json();if(v){let o=null;try{o=JSON.parse(v)}catch(e){}if(o&&o.x>Date.now())continue}
-      await putJ('wartefrei-p'+t+'/s',JSON.stringify({h:TOPIC,q:t,x:Date.now()+(end-S.t)+60000}))}catch(e){}
+      await putJ('wartefrei-p'+t+'/s',JSON.stringify({h:TOPIC,q:t,x:Date.now()+(end-S.t)+60000,p:PAGE}))}catch(e){}
     c=t}
   if(old&&old!==c){if(why==='time'&&m==='5m'){S.cfg.jp=old;S.cfg.jpx=S.t+60000}else{S.cfg.jp=null;fetch(DB+'wartefrei-p'+old+'.json',{method:'DELETE'}).catch(()=>{})}}
   S.cfg.jc=c;S.cfg.jx=end;S.cfg.jm=m;save();jBusy=false;render()}
@@ -1044,7 +1046,7 @@ function renderPhone(){
     if(paused())tk=`<div class="alert" style="background:#ffb020;color:#1a1300"><h3>${T('pauseH')}</h3><div>${T('pauseT',{t:hhmm(S.pause.until)})}</div></div>`+tk;
     if(!p.sos&&S.list.slice(0,i).some(q=>q.sos))tk+=`<p class="tip sosnote">${T('sosNote')}</p>`;
     if(p.away&&p.status==='wait'&&p.ready)tk=`<div class="alert" style="background:light-dark(#ffedd5,#3a2410);color:light-dark(#9a3412,#fdba74)"><h3>${T('awayH')}</h3><div>${T('awayT',{t:hhmm(rMin(p.ready))})}</div></div>`+tk;
-    if(p.status==='wait'&&!paused()){const nt=estAt(i)-(S.cfg.come+(S.cfg.buf??2))*MIN;if(nt>S.t)tk+=`<p class="tip" style="font-weight:600">${T('notifyAt',{t:hhmm(rMin(Math.max(nt,p.ready?p.ready-S.cfg.come*MIN:0))),n:S.cfg.come})}</p>`}
+    if(p.status==='wait'&&!p.nophone&&!paused()){const nt=estAt(i)-(S.cfg.come+(S.cfg.buf??2))*MIN;if(nt>S.t)tk+=`<p class="tip" style="font-weight:600">${T('notifyAt',{t:hhmm(rMin(Math.max(nt,p.ready?p.ready-S.cfg.come*MIN:0))),n:S.cfg.come})}</p>`}
     tk+=pushBox();
     if(p.delay&&p.status==='wait')tk+=`<p class="tip" style="color:var(--coral);font-weight:600">${T('delay',{n:p.delay})}</p>`;
     if(p.status==='notified'){
@@ -1151,10 +1153,16 @@ function start(d){
 }
 
 // Wartezettel für Leute ohne Handy (Bon-Format 80 mm)
-function printTicket(id){const i=S.list.findIndex(q=>q.id===id);if(i<0)return;const p=S.list[i];
+let prBusy=false;
+async function printTicket(id){if(prBusy||find(id)<0)return;prBusy=true;let pin=null;
+  // Nummerncode holen; ohne Internet nach 4 Sekunden trotzdem drucken, dann nur ohne Code
+  try{pin=await Promise.race([ensurePin(S.list[find(id)]),new Promise(r=>setTimeout(()=>r(null),4000))])}catch(e){}
+  prBusy=false;const i=find(id);if(i<0)return;const p=S.list[i];
+  const qr=window.qrcode?qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id):'';
+  const live=qr||pin?`<div class="tk-live"><b>Platz live auf dem Handy ansehen</b>${qr?`<div class="tk-qr">${qr}</div>`:''}${pin?`<div>${qr?'QR-Code scannen oder auf':'Auf'} <b>waitimo.de/code</b> eingeben:</div><div class="tk-code">${pin.slice(0,3)} ${pin.slice(3)}</div>`:'<div>QR-Code mit der Handykamera scannen</div>'}</div>`:'';
   const at=rMin(Math.max(estAt(i)+pauseRem()*MIN,p.ready?p.ready:0));
   const d=new Date(S.t);const dat=d.toLocaleDateString('de-DE')+' · '+hhmm(S.t)+' Uhr';
-  $('#ticket').innerHTML=`<div class="tk-org">${esc(S.cfg.name)}</div><div class="tk-l">Ihre Nummer</div><div class="tk-no">${esc(p.no)}</div>${p.name?`<div class="tk-n">${esc(p.name)}</div>`:''}<div class="tk-row"><span>Vor Ihnen</span><b>${i} ${i===1?'Person':'Personen'}</b></div><div class="tk-row"><span>Voraussichtlich dran</span><b>ca. ${hhmm(at)} Uhr</b></div><div class="tk-h">Bitte bleiben Sie in der Nähe und achten Sie auf den Aufruf Ihrer Nummer.</div><div class="tk-f">${dat} · Waitimo</div>`;
+  $('#ticket').innerHTML=`<div class="tk-org">${esc(S.cfg.name)}</div><div class="tk-l">Ihre Nummer</div><div class="tk-no">${esc(p.no)}</div>${p.name?`<div class="tk-n">${esc(p.name)}</div>`:''}<div class="tk-row"><span>Vor Ihnen</span><b>${i} ${i===1?'Person':'Personen'}</b></div><div class="tk-row"><span>Voraussichtlich dran</span><b>ca. ${hhmm(at)} Uhr</b></div><div class="tk-h">Bitte bleiben Sie in der Nähe und achten Sie auf den Aufruf Ihrer Nummer.</div>${live}<div class="tk-f">${dat} · Waitimo</div>`;
   document.body.classList.add('printing');setTimeout(()=>{window.print();document.body.classList.remove('printing')},50)}
 $('#q').addEventListener('change',e=>{if(e.target.id!=='svSel')return;const v=e.target.value,id=+e.target.dataset.id;e.target.blur();act('svs'+v,id)});
 $('#q').addEventListener('focusout',e=>{if(e.target.id==='svSel')setTimeout(()=>{if(svPick&&document.activeElement?.id!=='svSel'){svPick=0;render()}},250)});
@@ -1232,7 +1240,7 @@ $('#addF').addEventListener('submit',e=>{e.preventDefault();const n=$('#addName'
   else{ // ohne feste Zeit: vor alle, die erst später fertig sind
     S.list.pop();let at=S.list.findIndex((q,i)=>q.ready&&q.status==='wait'&&q.ready>S.t+off(i)*MIN);if(at<0)at=S.list.length;S.list.splice(at,0,p)}
   if(!addM)p.status='here'; // „sofort“ = steht schon am Tresen: gilt gleich als „ist da“
-  if(x.checked){p.nophone=true;p.status='here'}else S.view=p.id;n.value='';x.checked=false;setAddM(0);addSv='';check();render()});
+  if(x.checked)p.nophone=true;else S.view=p.id;n.value='';x.checked=false;setAddM(0);addSv='';check();render()});
 // Vollbild: ganze App ohne Browserleisten, oder nur der Wartezimmer-Bildschirm. Dabei bleibt der Bildschirm wach.
 let wakeL=null;
 async function keepAwake(on){try{if(on&&navigator.wakeLock&&!wakeL){wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>wakeL=null)}else if(!on&&wakeL){await wakeL.release();wakeL=null}}catch(e){}}
@@ -1257,7 +1265,7 @@ function showPQ(p){$('#pqH').textContent='Handy-QR für '+p.no;$('#pqT').textCon
 async function ensurePin(p){if(p.pin&&p.pinx>Date.now())return p.pin;
   for(let k=0;k<6;k++){const c=String(Math.floor(100000+Math.random()*900000));
     try{const v=await(await fetch(DB+'wartefrei-p'+c+'/s.json')).json();if(v){let o=null;try{o=JSON.parse(v)}catch(e){}if(o&&o.x>Date.now())continue}
-      const x=Date.now()+12*3600e3;const w=await putJ('wartefrei-p'+c+'/s',JSON.stringify({h:TOPIC,id:p.id,x}));if(!w.ok)return null;
+      const x=Date.now()+12*3600e3;const w=await putJ('wartefrei-p'+c+'/s',JSON.stringify({h:TOPIC,id:p.id,x,p:PAGE}));if(!w.ok)return null;
       p.pin=c;p.pinx=x;save();return c}catch(e){return null}}return null}
 const dropPin=p=>{if(p&&p.pin){fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{});delete p.pin}};
 $('#pqX').addEventListener('click',()=>{$('#pq').hidden=true});
@@ -1654,6 +1662,9 @@ main .stats span{grid-row:2;grid-column:1/-1;display:block;line-height:1.3}
  .tk-n{font-size:12pt;margin-bottom:2mm}
  .tk-row{display:flex;justify-content:space-between;font-size:10.5pt;border-top:1px solid #000;padding:1.5mm 0}
  .tk-h{font-size:9.5pt;margin:3mm 0;border-top:1.5px dashed #000;padding-top:3mm}
+ .tk-live{border-top:1.5px dashed #000;padding-top:3mm;margin-bottom:3mm;font-size:9.5pt;break-inside:avoid}
+ .tk-qr svg{display:block;width:36mm;height:36mm;margin:2mm auto;shape-rendering:crispEdges}
+ .tk-code{font-size:20pt;font-weight:900;letter-spacing:1mm;line-height:1.3}
  .tk-f{font-size:8pt}
 }
 </style>
