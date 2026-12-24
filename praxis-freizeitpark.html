@@ -447,7 +447,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
       <label id="cDestL">Wohin wird man aufgerufen, z. B. „zu Beratungsplatz 2“<input id="cDest" autocomplete="off"></label>
       <label id="cDesksL"><span id="cDesksT">Anzahl der Schalter (0 = ohne Schalter)</span><input id="cDesks" type="number" min="0" max="20" inputmode="numeric"></label>
       <label>Buchstabe vor der Nummer (leer = keiner)<input id="cPre" maxlength="3" autocomplete="off"></label>
-      <label>Nächste Nummer, die vergeben wird<input id="cSeq" type="number" min="1" max="9999" inputmode="numeric"></label>
+      <label>Nächste Nummer, die vergeben wird<input id="cSeq" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label>
       <div class="seg" role="group" aria-labelledby="comeL"><span id="comeL">Zeit zum Kommen nach Benachrichtigung</span><div id="cCome"><button type="button" data-m="2" aria-pressed="false">2 Min.</button><button type="button" data-m="5" aria-pressed="false">5 Min.</button><button type="button" data-m="10" aria-pressed="false">10 Min.</button><button type="button" data-m="15" aria-pressed="false">15 Min.</button><button type="button" data-m="20" aria-pressed="false">20 Min.</button><button type="button" data-m="30" aria-pressed="false">30 Min.</button></div></div>
       <label>Nachricht etwas früher schicken (Puffer)<select id="cAhead"><option value="0">kein Puffer</option><option value="2">2 Min. früher</option><option value="5">5 Min. früher</option><option value="10">10 Min. früher</option></select></label>
       <label>Feste Pause (z. B. Mittag) von<input id="cLunchFrom" type="time"></label>
@@ -620,8 +620,11 @@ const KINDS={
   freizeitpark:{icon:'🎢',label:'Freizeitpark (eigene Ansicht)',name:'Freizeitpark',dest:'zum Einlass',now:'Jetzt beim Einlass',here:'warten am Eingang',at:'im Park',org:'Der Park',sit:'Bitte warten Sie am Eingang.'},
   sonstige:{icon:'📍',label:'Sonstige',name:'Meine Warteschlange',dest:'nach vorne – Sie sind dran',now:'Jetzt dran',here:'warten vor Ort',at:'vor Ort',org:'Der Betreiber',sit:'Bitte warten Sie kurz vor Ort.'}};
 const K=()=>{const k=KINDS[S.cfg.kind]||KINDS.arzt;return S.cfg.kind==='amt'&&(S.cfg.desks??3)===0?{...k,now:'Jetzt aufgerufen',dest:'zur Anmeldung'}:k};
-const isAmt=()=>['amt','werkstatt','arzt'].includes(S.cfg.kind); // Betriebe mit mehreren Plätzen: Schalter (Amt) bzw. Bühnen (Werkstatt)
-const DW=()=>S.cfg.kind==='werkstatt'?'Bühne':S.cfg.kind==='arzt'?'Behandlungszimmer':'Schalter';
+// Plätze je Art: Einzahl, Mehrzahl, Aufruf, Anzahl am Anfang (0 = ohne Plätze, nur „Jetzt dran“)
+const DK={amt:['Schalter','Schalter','zu Schalter',3],friseur:['Friseurstuhl','Friseurstühle','zu Friseurstuhl',2],arzt:['Behandlungszimmer','Behandlungszimmer','ins Behandlungszimmer',2],werkstatt:['Bühne','Bühnen','zur Bühne',2],
+  imbiss:['Ausgabe','Ausgaben','zur Ausgabe',0],restaurant:['Tisch','Tische','zu Tisch',0],service:['Beratungsplatz','Beratungsplätze','zu Beratungsplatz',0],sonstige:['Platz','Plätze','zu Platz',0]};
+const isAmt=()=>!!DK[S.cfg.kind];
+const DW=()=>(DK[S.cfg.kind]||DK.amt)[0];
 const DWs=()=>DW(); // Beschriftung für die Kästchen und die Anzeige
 // Eigene Namen (z. B. Labor, Röntgen, Kasse), je Art der Einrichtung; ohne Eintrag „Behandlungszimmer 1“ usw.
 const dCust=d=>((((S.cfg.dn||{})[S.cfg.kind||'arzt'])||{})[d]||'').trim();
@@ -630,16 +633,16 @@ const dName=d=>dCust(d)||DWs()+' '+d;
 function dTo(d){const n=dCust(d);if(!n)return DWto()+' '+d;const m=/^([^\s]+)( (?:\d+|[A-Za-z]))?$/.exec(n);if(!m)return 'zu: '+n;const w=m[1];
   if(/(zimmer|labor|büro|studio)$/i.test(w))return 'ins '+n;
   if(/(nahme|kasse|bühne|stelle|theke|annahme|ausgabe|ung)$/i.test(w))return (m[2]&&!/bühne$/i.test(w)?'zu ':'zur ')+n;
-  if(/(röntgen|ultraschall|ekg|mrt|empfang|raum|saal|schalter|platz|service)$/i.test(w))return (m[2]?'zu ':'zum ')+n;
-  return 'zu: '+n}
-const DWto=()=>S.cfg.kind==='werkstatt'?'zur Bühne':S.cfg.kind==='arzt'?'ins Behandlungszimmer':'zu Schalter';
-const nDesks=()=>Math.max(0,Math.min(20,S.cfg.desks??(S.cfg.kind==='amt'?3:2)));
+  if(/(röntgen|ultraschall|ekg|mrt|empfang|raum|saal|schalter|platz|service|stuhl|tisch)$/i.test(w))return (m[2]?'zu ':'zum ')+n;
+  return (S.cfg.kind==='friseur'&&!m[2]?'zu ':'zu: ')+n}
+const DWto=()=>(DK[S.cfg.kind]||DK.amt)[2];
+const nDesks=()=>Math.max(0,Math.min(20,S.cfg.desks??(DK[S.cfg.kind]||DK.arzt)[3]));
 const deskMode=()=>isAmt()&&nDesks()>0;   // Amt mit 0 Schaltern = normale Anmeldung wie in der Praxis
 const called=()=>[S.cur,...Object.values(S.desks||{})].filter(Boolean);
 // Geschätzte Minuten, bis Platz i dran ist: Leute davor × Dauer (verteilt auf Schalter) + Restzeit der Person, die gerade dran ist
 const isLk=d=>!!(S.cfg.locked&&S.cfg.locked[d]);   // gesperrte Schalter/Bühnen (z. B. kein Internet, Bühne kaputt)
 const openDesks=()=>{let n=0;for(let d=1;d<=nDesks();d++)if(!isLk(d))n++;return n};
-const slots=()=>deskMode()?Math.max(1,openDesks()):1;
+const slots=()=>deskMode()&&S.cfg.kind!=='imbiss'?Math.max(1,openDesks()):1;
 // ---- Leistungen mit eigener Dauer (freiwillig, je Art der Einrichtung). Ohne Leistungen gilt für alle die eine Dauer wie bisher. ----
 const SV_DEF={friseur:[['Herrenschnitt',20],['Damenschnitt',30],['Färben und Styling',60]],arzt:[['Normaler Termin',20],['Längeres Gespräch',30]],imbiss:[['Döner',5],['Pizza',20]],
   amt:[['Kurzes Anliegen',10],['Längeres Anliegen',20]],werkstatt:[['Reifenwechsel',30],['Inspektion',60]],service:[['Kurze Frage',10],['Beratung',30]]};
@@ -778,6 +781,7 @@ function fpMode(){const on=S.cfg.kind==='freizeitpark';document.body.classList.t
   const bind=()=>{const w=f.contentWindow;if(w&&w.fpPv)w.fpPv(document.body.classList.contains('pv'));if(f.dataset.b||!w||!w.fpBindHost)return;f.dataset.b=1;w.fpBindHost(document.getElementById('fpRides'),document.getElementById('fpAdd'))};
   if(on&&f){if(!f.dataset.l){f.dataset.l=1;f.addEventListener('load',bind)}bind()}
   if(on&&f&&f.contentWindow&&f.contentWindow.fpSetName)f.contentWindow.fpSetName(S.cfg.name)}
+const seqTxt=()=>String(S.seq+1).padStart(3,'0');
 function renderPraxis(){fpMode();
   $('#pname').textContent=S.cfg.name;$('#pname').dataset.icon=K().icon||'';$('#lHere').textContent=K().here;$('#lNow').textContent=K().now;
   $('#sWait').textContent=S.list.length;
@@ -785,13 +789,13 @@ function renderPraxis(){fpMode();
   $('#sHere').textContent=S.list.filter(p=>p.status==='here').length;
   {const dy=new Date(S.t).toDateString();if(S.day!==dy){if(S.day){if(S.list.length)stAdd('x',S.list.length,Date.parse(S.day)+12*3600e3);S.list.forEach(p=>{if(p.pin)try{fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{})}catch(e){}});S.list=[];S.cur=null;S.desks={};S.calls=[];S.served=[];S.seq=0;S.pause=null}S.day=dy;save()}} // neuer Tag (0 Uhr): Liste leeren, Ø-Wartezeit von vorne, Nummern wieder ab 1
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
-  document.body.classList.toggle('amt',deskMode());$('#cAvgT').textContent=S.cfg.kind==='restaurant'?'Dauer pro Gast, z. B. fürs Platzieren (Min., 0 = keine)':'Durchschnittliche Dauer pro Person (Min.)';$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt();$('#cDesksT').textContent=S.cfg.kind==='werkstatt'?'Anzahl der Bühnen (0 = ohne Bühnen)':S.cfg.kind==='arzt'?'Anzahl der Behandlungszimmer (0 = ohne Zimmernummer)':'Anzahl der Schalter (0 = ohne Schalter)';if(document.activeElement!==$('#cDesks'))$('#cDesks').value=nDesks();
+  document.body.classList.toggle('amt',deskMode());$('#cAvgT').textContent=S.cfg.kind==='restaurant'?'Dauer pro Gast, z. B. fürs Platzieren (Min., 0 = keine)':'Durchschnittliche Dauer pro Person (Min.)';$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt();$('#cDesksT').textContent='Anzahl der '+(DK[S.cfg.kind]||DK.amt)[1]+' (0 = '+(S.cfg.kind==='arzt'?'ohne Zimmernummer':'ohne '+(DK[S.cfg.kind]||DK.amt)[1])+')';if(document.activeElement!==$('#cDesks'))$('#cDesks').value=nDesks();
   if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d);return `<div class="${lk?'lk':''}" data-dz="${d}"><p class="dhd"><span title="${esc(dName(d))}">${esc(dName(d))}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!lk}" aria-label="${esc(dName(d))} ${lk?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${lk?'zu':'offen'}</em></button></p>${c?`<p class="nmrow"><strong>${esc(c.no)} · ${esc(c.name)}</strong><button type="button" class="xbtn" data-x="${d}" aria-label="${esc(dName(d))} freigeben" title="Fertig – ${esc(dName(d))} freigeben">×</button></p>`:lk?'<strong>gesperrt</strong>':'<strong>frei</strong>'}${lk?'':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
   $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';$('#curX').hidden=!S.cur;$('#curX').setAttribute('aria-label','Fertig: '+(S.cur?S.cur.no+' ':'')+'entfernen');
   $('#next').disabled=!S.list.length||paused();
   const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);$('#pauseB').textContent=pz?'Pause läuft':'Pause';if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
   $('#undo').disabled=!undo.length;
-  if(document.activeElement?.id!=='cSeq')$('#cSeq').value=S.seq+1;
+  if(document.activeElement?.id!=='cSeq')$('#cSeq').value=seqTxt();
   if(!(editId!==null&&$('#noIn'))&&!(svPick&&document.activeElement?.id==='svSel'))$('#q').innerHTML=S.list.length?S.list.map(row).join(''):'<li class="empty" style="display:block">Die Schlange ist leer.</li>';
   const opts=S.list.filter(p=>!p.nophone).map(p=>`<option value="${p.id}">${esc(p.no)} · ${esc(p.name)}</option>`).join('')+[...new Map(called().map(c=>[c.id,c])).values()].map(c=>`<option value="${c.id}">${esc(c.no)} · ${esc(c.name)} (aufgerufen)</option>`).join('')+'<option value="0">Jemand ohne Nummer</option>';
   const v=$('#view');if(v.dataset.o!==opts){v.innerHTML=opts;v.dataset.o=opts}
@@ -1216,7 +1220,7 @@ $('#svPickBar').addEventListener('change',e=>{addSv=e.target.value});
 // Einstellungen: eigene Namen für Behandlungszimmer, Schalter oder Bühnen
 function dnRender(){const b=$('#dnBox'),on=deskMode();b.hidden=!on;if(!on){b.dataset.s='';return}
   const sig=S.cfg.kind+nDesks();if(b.dataset.s===sig)return;b.dataset.s=sig;
-  $('#dnT').textContent='Namen der '+({werkstatt:'Bühnen',arzt:'Behandlungszimmer'}[S.cfg.kind]||'Schalter');
+  $('#dnT').textContent='Namen der '+DK[S.cfg.kind][1];
   $('#dnList').innerHTML=Array.from({length:nDesks()},(_,k)=>`<label>Platz ${k+1}<input data-dn="${k+1}" maxlength="30" autocomplete="off" value="${esc(dCust(k+1))}" placeholder="${DWs()} ${k+1}"></label>`).join('')}
 $('#dnList').addEventListener('input',e=>{const d=e.target.dataset.dn;if(!d)return;const k=S.cfg.kind||'arzt';S.cfg.dn=S.cfg.dn||{};const o=S.cfg.dn[k]=S.cfg.dn[k]||{};const v=e.target.value.replace(/\s+/g,' ').trim();if(v)o[d]=v;else delete o[d];render()});
 // Einstellungen: Leistungen anlegen, ändern, löschen
@@ -1393,7 +1397,7 @@ $('#cKind').addEventListener('change',e=>{kindTo(e.target.value);svRender();chec
 $('#cDest').addEventListener('input',e=>{S.cfg.dest=e.target.value.trim();render()});
 $('#cName').addEventListener('input',e=>{S.cfg.name=e.target.value||'Meine Praxis';render()});
 $('#cPre').addEventListener('input',e=>{S.cfg.pre=e.target.value.trim().toUpperCase();render()});
-$('#cSeq').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>0){S.seq=v-1;render()}else e.target.value=S.seq+1});
+$('#cSeq').addEventListener('change',e=>{const v=parseInt(e.target.value.replace(/\D/g,''),10);if(v>0){S.seq=v-1;render()}e.target.value=seqTxt()});
 function endEd(saveIt,blur){
   const n=$('#noIn');if(editId===null||!n)return;const id=editId,i=find(id);
   if(saveIt&&i>=0){
