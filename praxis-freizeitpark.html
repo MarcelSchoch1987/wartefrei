@@ -131,6 +131,13 @@ body[data-v=patient] .pabout a{color:var(--mut)}
 </style>
 <style>
 #tv .tvd{display:block;font-size:.5em;font-weight:600;line-height:1.3;margin-bottom:.35em}
+/* Schalter-Boxen: breit genug für lange Namen; Name, Belegung und Knopf liegen in jeder Reihe auf einer Linie */
+#desks{grid-template-columns:repeat(auto-fill,minmax(min(100%,238px),1fr))!important}
+#desks>div{grid-row:span 3;grid-template-rows:subgrid;row-gap:8px;padding:14px 13px!important;align-content:start}
+#desks .dhd{align-items:flex-start!important;white-space:normal!important}
+#desks .dhd>span{flex:1 1 0;min-width:0;padding-top:8px;line-height:20px;overflow-wrap:anywhere;hyphens:auto;overflow:visible!important}
+#desks .lsw{gap:5px!important;margin-left:auto}
+#desks>div>strong,#desks .nmrow{align-self:center}
 /* Person mit der Maus in ein Zimmer ziehen */
 @media(hover:hover) and (pointer:fine){#q li:not(.empty){cursor:grab;user-select:none;-webkit-user-select:none}}
 #q button[data-a=call]{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important}
@@ -166,6 +173,11 @@ body.fpmode #svBox{display:none}
 #svBox input{width:100%;box-sizing:border-box;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:var(--card);color:var(--ink)}
 #svBox .svx{min-height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:20px}
 form.add .svpick[hidden]{display:none}
+form.add .svpick label{font-size:14px;color:var(--mut);font-weight:600;margin-right:4px}
+form.add .svpick select,#svSel{min-height:44px;max-width:100%;font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:var(--card);color:var(--ink)}
+form.add .svpick select{flex:0 1 340px;min-width:0}
+#svSel{min-height:40px}
+form.add .svpick select:focus-visible,#svSel:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
 .svtg{order:3}
 #q button.svt{min-height:0;border:1px dashed currentColor;cursor:pointer;background:light-dark(#f1ecff,#2a2150);color:light-dark(#5b34c9,#c4b1ff);font-family:inherit;line-height:1.35}
 #q button.svt:hover{border-style:solid}
@@ -338,7 +350,6 @@ main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 48px;display:grid;g
 #desks button{background:var(--blue);color:#fff;border:0}
 #desks .dhd{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;margin:0;white-space:nowrap}
 #desks .dhd>span{overflow:hidden;text-overflow:ellipsis}
-#desks .dhd{flex-wrap:wrap!important;gap:0 8px!important}
 #desks .lsw{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--mut);min-height:36px;padding:0;font-size:13px;font-weight:600;cursor:pointer;box-shadow:none}
 #desks .lsw .trk{position:relative;display:block;width:34px;height:20px;border-radius:99px;background:#9aa5b4;transition:background .2s}
 #desks .lsw .knb{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
@@ -726,7 +737,7 @@ function row(p,i){
   const b=(a,t,l)=>`<button type="button" data-a="${a}" data-id="${p.id}" data-k="${a}-${p.id}"${l?` title="${l}" aria-label="${l}"`:''}>${t}</button>`;
   let acts='';
   if(callPick===p.id&&deskMode()&&!paused())acts='<span class="awq">Wohin?</span>'+Array.from({length:nDesks()},(_,k)=>k+1).filter(d=>!isLk(d)).map(d=>b('cd'+d,esc(dName(d))+((S.desks||{})[d]?' (besetzt)':''))).join('')+b('cdx','Abbrechen');
-  else if(svPick===p.id&&svs().length)acts='<span class="awq">Welche Leistung?</span>'+svs().map(x=>b('svs'+x.id,esc(x.n)+' · '+x.m+' Min.')).join('')+b('svs','Keine')+b('svx','Abbrechen');
+  else if(svPick===p.id&&svs().length)acts=`<label class="awq" for="svSel">Welche Leistung?</label><select id="svSel" data-id="${p.id}"><option value="">Keine Auswahl</option>${svs().map(x=>`<option value="${x.id}"${p.sv===x.id?' selected':''}>${esc(x.n)} · ${x.m} Min.</option>`).join('')}</select>`+b('svx','Abbrechen');
   else if(p.status==='late')acts=b('plus','+10 Min.')+b('remove','Entfernen');
   else{
     if(awayPick===p.id){acts='<span class="awq">Wie lange weg?</span>'+[5,10,20,30,60].map(m=>b('aw'+m,m+' Min.')).join('')+b('awx','Abbrechen');}else{
@@ -781,7 +792,7 @@ function renderPraxis(){fpMode();
   const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);$('#pauseB').textContent=pz?'Pause läuft':'Pause';if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
   $('#undo').disabled=!undo.length;
   if(document.activeElement?.id!=='cSeq')$('#cSeq').value=S.seq+1;
-  if(!(editId!==null&&$('#noIn')))$('#q').innerHTML=S.list.length?S.list.map(row).join(''):'<li class="empty" style="display:block">Die Schlange ist leer.</li>';
+  if(!(editId!==null&&$('#noIn'))&&!(svPick&&document.activeElement?.id==='svSel'))$('#q').innerHTML=S.list.length?S.list.map(row).join(''):'<li class="empty" style="display:block">Die Schlange ist leer.</li>';
   const opts=S.list.filter(p=>!p.nophone).map(p=>`<option value="${p.id}">${esc(p.no)} · ${esc(p.name)}</option>`).join('')+[...new Map(called().map(c=>[c.id,c])).values()].map(c=>`<option value="${c.id}">${esc(c.no)} · ${esc(c.name)} (aufgerufen)</option>`).join('')+'<option value="0">Jemand ohne Nummer</option>';
   const v=$('#view');if(v.dataset.o!==opts){v.innerHTML=opts;v.dataset.o=opts}
   v.value=String(S.view||0);if(v.value!==String(S.view||0)&&!(S.timedOut||[]).includes(S.view)){S.view=0;v.value='0'}
@@ -1067,7 +1078,6 @@ const needName=()=>{const n=pNameVal.trim();if(n.length<2){const er=$('#pnErr');
 function render(){
   if(PAT)return renderPhone();
   const k=document.activeElement?.dataset?.k;
-  {const am=S.cfg.kind==='amt',a=document.querySelector('#addF .addt');if(a){a.hidden=am;if(am&&addM)setAddM(0)}}  // „Fertig in“ nicht bei Ämtern
   svBar();dnRender();renderPraxis();renderQr();qbSync();renderPhone();renderTv();
   if(k){const e=document.querySelector(`[data-k="${k}"]`);if(e)e.focus()}
   save();maybePub();
@@ -1086,11 +1096,11 @@ function act(a,id){if(a==='print'){printTicket(id);return}
   if(a==='qr'){showPQ(p);return}
   if(a==='away'){awayPick=id;svPick=0;callPick=0;render();return}
   if(a==='awx'){awayPick=0;render();return}
-  if(a==='sv'){svPick=svPick===id?0:id;awayPick=0;callPick=0;render();return}
+  if(a==='sv'){svPick=svPick===id?0:id;awayPick=0;callPick=0;render();const e=$('#svSel');if(e){e.focus();try{e.showPicker()}catch(x){}}return}
   if(a==='call'){if(paused())return;if(deskMode()){callPick=callPick===id?0:id;awayPick=0;svPick=0;render()}else callTo(0,id);return}
   if(a==='cdx'){callPick=0;render();return}
   if(/^cd\d+$/.test(a)){callTo(+a.slice(2),id);return}
-  if(a==='svx'){svPick=0;render();return}
+  if(a==='svx'){const e=$('#svSel');if(e)e.blur();svPick=0;render();return}
   if(a==='edit'){editId=id;render();const n=$('#noIn');if(n){n.focus();n.select()}return}
   snap();
   if(a.startsWith('svs')){svPick=0;const v=a.slice(3);if(v)p.sv=v;else delete p.sv}
@@ -1146,6 +1156,8 @@ function printTicket(id){const i=S.list.findIndex(q=>q.id===id);if(i<0)return;co
   const d=new Date(S.t);const dat=d.toLocaleDateString('de-DE')+' · '+hhmm(S.t)+' Uhr';
   $('#ticket').innerHTML=`<div class="tk-org">${esc(S.cfg.name)}</div><div class="tk-l">Ihre Nummer</div><div class="tk-no">${esc(p.no)}</div>${p.name?`<div class="tk-n">${esc(p.name)}</div>`:''}<div class="tk-row"><span>Vor Ihnen</span><b>${i} ${i===1?'Person':'Personen'}</b></div><div class="tk-row"><span>Voraussichtlich dran</span><b>ca. ${hhmm(at)} Uhr</b></div><div class="tk-h">Bitte bleiben Sie in der Nähe und achten Sie auf den Aufruf Ihrer Nummer.</div><div class="tk-f">${dat} · Waitimo</div>`;
   document.body.classList.add('printing');setTimeout(()=>{window.print();document.body.classList.remove('printing')},50)}
+$('#q').addEventListener('change',e=>{if(e.target.id!=='svSel')return;const v=e.target.value,id=+e.target.dataset.id;e.target.blur();act('svs'+v,id)});
+$('#q').addEventListener('focusout',e=>{if(e.target.id==='svSel')setTimeout(()=>{if(svPick&&document.activeElement?.id!=='svSel'){svPick=0;render()}},250)});
 $('#q').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)act(b.dataset.a,+b.dataset.id)});
 // Eine bestimmte Person direkt aufrufen (Knopf „Aufrufen“ oder mit der Maus gezogen)
 function callTo(desk,id){if(paused()||find(id)<0||(desk&&(!deskMode()||desk>nDesks()||isLk(desk))))return;callPick=0;snap();callNext(desk,id);check();render()}
@@ -1155,7 +1167,7 @@ function callTo(desk,id){if(paused()||find(id)<0||(desk&&(!deskMode()||desk>nDes
   const end=()=>{if(!d)return;clearInterval(d.iv);if(d.g)d.g.remove();document.body.classList.remove('dragq');mark(null);document.querySelectorAll('#q li.drg').forEach(e=>e.classList.remove('drg'));d=null};
   const paint=()=>{if(!d||!d.g)return;d.g.style.transform=`translate(${Math.min(d.x+14,innerWidth-d.g.offsetWidth-6)}px,${d.y+12}px)`;const z=zone(d.x,d.y);mark(z);if(z)z.classList.add('dzo');
     const r=document.querySelector(`#q [data-k="edit-${d.id}"]`);if(r)r.closest('li').classList.add('drg')};
-  $('#q').addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||paused()||e.target.closest('button,input'))return;
+  $('#q').addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||paused()||e.target.closest('button,input,select,label'))return;
     const n=e.target.closest('li')?.querySelector('button.nob');if(!n)return;d={id:+n.dataset.id,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY}});
   document.addEventListener('pointermove',e=>{if(!d)return;if(!(e.buttons&1)){end();return}d.x=e.clientX;d.y=e.clientY;
     if(!d.g){if(Math.hypot(d.x-d.x0,d.y-d.y0)<7)return;const p=S.list[find(d.id)];if(!p){end();return}
@@ -1190,9 +1202,9 @@ let addM=0;
 // Auswahl der Leistung beim Einreihen; „Standard“ = die eine Dauer aus den Einstellungen
 var addSv='';
 function svBar(){const b=$('#svPickBar'),l=svs();if(!l.some(x=>x.id===addSv))addSv='';b.hidden=!l.length;
-  const h=l.length?'<span>Leistung:</span>'+[{id:'',n:'Standard',m:S.cfg.avg},...l].map(x=>`<button type="button" data-sv="${x.id}" data-k="asv-${x.id}" aria-pressed="${x.id===addSv}">${esc(x.n)}${x.m?' · '+x.m+' Min.':''}</button>`).join(''):'';
-  if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}}
-$('#svPickBar').addEventListener('click',e=>{const b=e.target.closest('button');if(b){addSv=b.dataset.sv;render()}});
+  const h=l.length?'<label for="addSvS">Leistung</label><select id="addSvS">'+[{id:'',n:'Keine Auswahl',m:S.cfg.avg},...l].map(x=>`<option value="${x.id}">${esc(x.n)}${x.m?' · '+x.m+' Min.':''}</option>`).join('')+'</select>':'';
+  if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}const e=$('#addSvS');if(e&&e.value!==addSv)e.value=addSv}
+$('#svPickBar').addEventListener('change',e=>{addSv=e.target.value});
 // Einstellungen: eigene Namen für Behandlungszimmer, Schalter oder Bühnen
 function dnRender(){const b=$('#dnBox'),on=deskMode();b.hidden=!on;if(!on){b.dataset.s='';return}
   const sig=S.cfg.kind+nDesks();if(b.dataset.s===sig)return;b.dataset.s=sig;
