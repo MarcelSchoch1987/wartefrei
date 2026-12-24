@@ -768,7 +768,7 @@ function dueCheck(){
   const who=S.cfg.kind==='arzt'?'Patient':'Kunde';
   const bar=$('#dueBar');if(bar){bar.hidden=!due;bar.textContent=due?`⏰ ${who} wartet – bitte aufrufen: ${f.no}${f.name&&f.name!=='Ohne Namen'?' · '+f.name:''}`:''}
   document.querySelectorAll('.now,#desks').forEach(e=>e.classList.toggle('due',due));
-  if(due){if(S.t-dueSince>=3*MIN&&S.t-dueGong>=2*MIN){dueGong=S.t;gong()}}else dueGong=0;
+  if(due){if(document.body.dataset.v==='app'&&S.t-dueSince>=3*MIN&&S.t-dueGong>=2*MIN){dueGong=S.t;gong()}}else dueGong=0;
 }
 function fpMode(){const on=S.cfg.kind==='freizeitpark';document.body.classList.toggle('fpmode',on);
   let f=document.getElementById('fpPark');
