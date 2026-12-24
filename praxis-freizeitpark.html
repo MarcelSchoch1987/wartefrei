@@ -135,7 +135,8 @@ body[data-v=patient] .pabout a{color:var(--mut)}
 form.add #addName{flex:1 1 120px;min-width:0;text-overflow:ellipsis}
 form.add #addName::placeholder{text-overflow:ellipsis}
 form.add #addSos{white-space:nowrap}
-body.prio form.add #addSos{background:#ea580c;min-height:44px;font-size:15px;padding:0 14px;border-radius:14px;align-self:center}
+body.prio form.add #addSos,body.prio form.add button[type=submit]{flex:none;width:158px;height:54px;min-height:54px;padding:0 8px;font-size:17px;font-weight:600;border-radius:14px;white-space:nowrap}
+body.prio form.add #addSos{background:#ea580c;box-shadow:0 8px 18px -8px #ea580c}
 body.prio #q li.sos{background:light-dark(#fff3e6,#33210f);box-shadow:inset 5px 0 0 #ea580c;animation:none}
 body.prio #q .tag.sos,body.prio #q li.sos button[data-a=sos]{background:#ea580c;color:#fff}
 body.prio #q li:not(.sos) button[data-a=sos]{border-color:#ea580c;color:light-dark(#a84900,#fdba74)}
