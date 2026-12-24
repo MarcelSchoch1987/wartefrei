@@ -135,10 +135,10 @@ body[data-v=patient] .pabout a{color:var(--mut)}
 form.add #addName{flex:1 1 120px;min-width:0;text-overflow:ellipsis}
 form.add #addName::placeholder{text-overflow:ellipsis}
 form.add #addSos{white-space:nowrap}
-body.prio form.add #addSos{background:#d95f00}
-body.prio #q li.sos{background:light-dark(#fff3e6,#33210f);box-shadow:inset 5px 0 0 #d95f00;animation:none}
-body.prio #q .tag.sos,body.prio #q li.sos button[data-a=sos]{background:#d95f00;color:#fff}
-body.prio #q li:not(.sos) button[data-a=sos]{border-color:#d95f00;color:light-dark(#a84900,#fdba74)}
+body.prio form.add #addSos{background:#ea580c;min-height:44px;font-size:15px;padding:0 14px;border-radius:14px;align-self:center}
+body.prio #q li.sos{background:light-dark(#fff3e6,#33210f);box-shadow:inset 5px 0 0 #ea580c;animation:none}
+body.prio #q .tag.sos,body.prio #q li.sos button[data-a=sos]{background:#ea580c;color:#fff}
+body.prio #q li:not(.sos) button[data-a=sos]{border-color:#ea580c;color:light-dark(#a84900,#fdba74)}
 /* Schalter-Boxen: breit genug für lange Namen; Name, Belegung und Knopf liegen in jeder Reihe auf einer Linie */
 #desks{grid-template-columns:repeat(auto-fill,minmax(min(100%,238px),1fr))!important}
 #desks>div{grid-row:span 3;grid-template-rows:subgrid;row-gap:8px;padding:14px 13px!important;align-content:start}
@@ -644,7 +644,7 @@ function dTo(d){const n=dCust(d);if(!n)return DWto()+' '+d;const m=/^([^\s]+)( (
   if(/(röntgen|ultraschall|ekg|mrt|empfang|raum|saal|schalter|platz|service|stuhl|tisch)$/i.test(w))return (m[2]?'zu ':'zum ')+n;
   return (S.cfg.kind==='friseur'&&!m[2]?'zu ':'zu: ')+n}
 const DWto=()=>(DK[S.cfg.kind]||DK.amt)[2];
-const isDoc=()=>(S.cfg.kind||'arzt')==='arzt', sosW=()=>isDoc()?'Notfall':'Nach vorne', sosI=()=>isDoc()?'🚨':'⏫';
+const isDoc=()=>(S.cfg.kind||'arzt')==='arzt', sosW=()=>isDoc()?'Notfall':'Nach vorne', sosI=()=>isDoc()?'🚨 ':'';
 const nDesks=()=>Math.max(0,Math.min(20,S.cfg.desks??(DK[S.cfg.kind]||DK.arzt)[3]));
 const deskMode=()=>isAmt()&&nDesks()>0;   // Amt mit 0 Schaltern = normale Anmeldung wie in der Praxis
 const called=()=>[S.cur,...Object.values(S.desks||{})].filter(Boolean);
@@ -741,7 +741,7 @@ function row(p,i){
   let tag=`<span class="tag ${p.away&&p.status==='wait'?'away':p.status}">${p.away&&p.status==='wait'?'kurz weg':LBL[p.status]}${p.status==='notified'?' · noch '+mmss(dl(p)-S.t):''}</span>`;
   if(p.status==='wait'||p.status==='here'){const at=rMin(Math.max(estAt(i)+pauseRem()*MIN,p.ready&&p.status==='wait'?p.ready:0));tag+=`<span class="tag time">dran ca. ${hhmm(at)} Uhr</span>`}
   else if(p.status==='notified'||p.status==='late')tag+=`<span class="tag time">dran ca. ${hhmm(rMin(Math.max(dl(p),estAt(i))))} Uhr</span>`;
-  if(p.sos)tag=`<span class="tag sos">${sosI()} ${isDoc()?'Notfall':'vorgezogen'}</span>`+tag;
+  if(p.sos)tag=`<span class="tag sos">${sosI()}${isDoc()?'Notfall':'vorgezogen'}</span>`+tag;
   if(p.nophone)tag+='<span class="tag">ohne Handy</span>';
   if(svs().length){const v=svOf(p);tag+=`<button type="button" class="tag svt" data-a="sv" data-id="${p.id}" data-k="sv-${p.id}" title="Leistung ändern">${v?esc(v.n)+' · '+v.m+' Min.':'Leistung wählen'} ✎</button>`}
   if(p.ext)tag+=`<span class="tag more">verlängert ${p.ext}×</span>`;
@@ -760,7 +760,7 @@ function row(p,i){
     if(p.status==='wait'&&!p.nophone)acts+=b('notify','Jetzt benachrichtigen');
     if(i>0)acts+=b('up','↑','Einen Platz hoch');
     if(i<n-1)acts+=b('down','↓','Einen Platz runter');
-    acts+=b('sos',p.sos?(isDoc()?'Notfall':'Vorziehen')+' aufheben':sosI()+' '+sosW(),p.sos?(isDoc()?'Notfall':'Vorziehen')+' aufheben':(isDoc()?'Als Notfall g':'G')+'anz nach vorne setzen');
+    acts+=b('sos',p.sos?(isDoc()?'Notfall':'Vorziehen')+' aufheben':sosI()+sosW(),p.sos?(isDoc()?'Notfall':'Vorziehen')+' aufheben':(isDoc()?'Als Notfall g':'G')+'anz nach vorne setzen');
     acts+=b('remove','Entfernen');}
   }
   return `<li class="${p.status}${p.sos?' sos':''}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>seit ${mins(S.t-p.joined)} Min.</small></div><div class="who"><b>${esc(p.name)}</b>${tag}</div><div class="acts">${acts}</div>${p.nophone?`<button type="button" class="qrmini prmini" data-a="print" data-id="${p.id}" data-k="print-${p.id}" title="Wartezettel drucken" aria-label="Wartezettel für ${esc(p.no)} drucken"><span class="pri" aria-hidden="true">🖨️</span><span class="prt">Zettel<br>drucken</span></button>`:`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
@@ -791,7 +791,7 @@ function fpMode(){const on=S.cfg.kind==='freizeitpark';document.body.classList.t
   if(on&&f){if(!f.dataset.l){f.dataset.l=1;f.addEventListener('load',bind)}bind()}
   if(on&&f&&f.contentWindow&&f.contentWindow.fpSetName)f.contentWindow.fpSetName(S.cfg.name)}
 const seqTxt=()=>String(S.seq+1).padStart(3,'0');
-function renderPraxis(){document.body.classList.toggle('prio',!isDoc());{const b=$('#addSos'),t=isDoc()?'🚨 Notfall einreihen':'⏫ Vorne einreihen';if(b.textContent!==t){b.textContent=t;b.title=(isDoc()?'Akuter Fall: ':'')+'Kommt sofort ganz nach vorne'}}fpMode();
+function renderPraxis(){document.body.classList.toggle('prio',!isDoc());{const b=$('#addSos'),t=isDoc()?'🚨 Notfall einreihen':'Vorne einreihen';if(b.textContent!==t){b.textContent=t;b.title=(isDoc()?'Akuter Fall: ':'')+'Kommt sofort ganz nach vorne'}}fpMode();
   $('#pname').textContent=S.cfg.name;$('#pname').dataset.icon=K().icon||'';$('#lHere').textContent=K().here;$('#lNow').textContent=K().now;
   $('#sWait').textContent=S.list.length;
   dueCheck();
