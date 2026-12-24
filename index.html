@@ -819,8 +819,8 @@ const SPK='<path d="M3 9.5h3.5L11.5 5v14l-5-4.5H3z" fill="currentColor" stroke="
 const SPK_ON='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true">'+SPK+'<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M17 7a7 7 0 0 1 0 10"/><path d="M19.5 4.5a10.5 10.5 0 0 1 0 15"/></g></svg>';
 const SPK_OFF='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true">'+SPK+'<g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 9l6 6M21 9l-6 6"/></g></svg>';
 function sndBtn(){const o=sndActive();return`<button type="button" class="sndt" data-p="snd" data-k="p-snd" aria-pressed="${o}">${o?SPK_ON+T('sndOnL'):SPK_OFF+T('sndOffL')}</button>`}
-function sndToggle(wasOn){if(wasOn)sndMute=true;else{sndMute=false;sndUnlock()}try{localStorage.setItem('wf-mute',sndMute?'1':'0')}catch(e){}renderPhone();setTimeout(renderPhone,400)}
-function sndUnlock(){const g=S.cfg.gong;S.cfg.gong=true;gong();S.cfg.gong=g;try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}sndOn=true;sndMute=false;try{localStorage.setItem('wf-mute','0')}catch(e){}}
+function sndToggle(wasOn){if(wasOn)sndMute=true;else{sndMute=false;sndUnlock(true)}try{localStorage.setItem('wf-mute',sndMute?'1':'0')}catch(e){}renderPhone();setTimeout(renderPhone,400)}
+function sndUnlock(quiet){if(quiet){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();g.gain.value=0;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.05)}catch(e){}}else{const g=S.cfg.gong;S.cfg.gong=true;gong();S.cfg.gong=g;try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}sndOn=true;sndMute=false;try{localStorage.setItem('wf-mute','0')}catch(e){}}
 function pushBox(){if(!PAT||!S.view)return'';
   if(pushIsOn())return`<p class="tip pushok">${T('pushOn')}</p>`;
   const btn=`<button type="button" class="pushb" data-p="push" data-k="p-push">${T('pushBtn')}</button>`;
