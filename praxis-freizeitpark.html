@@ -947,10 +947,10 @@ function renderQr(){
   if(on&&(!S.cfg.jc||S.cfg.jm!==mode||S.t>=(S.cfg.jx||0)))newJ('time');
   const code=S.cfg.jc||'',slot=+code||7;
   document.querySelectorAll('#qrMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===mode));
-  $('#qrTxt').textContent={'5m':'Wer ihn vor Ort scannt, bekommt eine Nummer. Er wechselt alle 5 Minuten und nach jeder gezogenen Nummer, damit niemand von zu Hause aus eine Nummer zieht. Dafür braucht es einen Bildschirm am Tresen.','day':'Jeden Morgen gibt es einen neuen Code zum Ausdrucken. Wer ihn fotografiert, kann sich höchstens am selben Tag von unterwegs eine Nummer holen.','fix':'Der Code bleibt immer gleich: einmal ausdrucken, laminieren, aufhängen. Wer ein Foto davon hat, kann sich allerdings jederzeit von überall eine Nummer holen.'}[mode];
+  $('#qrTxt').textContent={'5m':'Wer ihn vor Ort scannt, bekommt eine Wartenummer. Er wechselt alle 5 Minuten und nach jeder gezogenen Wartenummer, damit niemand von zu Hause aus eine Wartenummer zieht. Dafür braucht es einen Bildschirm am Tresen.','day':'Jeden Morgen gibt es einen neuen Code zum Ausdrucken. Wer ihn fotografiert, kann sich höchstens am selben Tag von unterwegs eine Wartenummer holen.','fix':'Der Code bleibt immer gleich: einmal ausdrucken, laminieren, aufhängen. Wer ein Foto davon hat, kann sich allerdings jederzeit von überall eine Wartenummer holen.'}[mode];
   $('.qr').classList.toggle('off',!on);$('#cdTf').hidden=!on;
-  $('#qrTog').textContent='Nummer ziehen per QR: '+(on?'an':'aus');$('#qrTog').setAttribute('aria-pressed',on);
-  $('#qrCode').innerHTML=on?(code?'Ohne Scanner: Code <b class="jc">'+code.slice(0,3)+' '+code.slice(3)+'</b> unten eingeben':'Code wird erstellt …')+'<br>'+(mode==='5m'?'Neuer Code in '+mmss(Math.max(0,(S.cfg.jx||S.t)-S.t))+' oder nach jeder Nummer':mode==='day'?'Gilt heute bis Mitternacht':'Fester Code'):'Ausgeschaltet: Nummern gibt es nur am Tresen.';
+  $('#qrTog').textContent='Wartenummer ziehen per QR: '+(on?'an':'aus');$('#qrTog').setAttribute('aria-pressed',on);
+  $('#qrCode').innerHTML=on?(code?'Ohne Scanner: Code <b class="jc">'+code.slice(0,3)+' '+code.slice(3)+'</b> unten eingeben':'Code wird erstellt …')+'<br>'+(mode==='5m'?'Neuer Code in '+mmss(Math.max(0,(S.cfg.jx||S.t)-S.t))+' oder nach jeder Wartenummer':mode==='day'?'Gilt heute bis Mitternacht':'Fester Code'):'Ausgeschaltet: Wartenummern gibt es nur am Tresen.';
   if(!code||qrKey===code)return;qrKey=code;
   if(qrSvgOf(BASE+'#h='+TOPIC+'&q='+code,$('#qrSvg')))return;
   let x=slot*2654435761%4294967296||1;const r=()=>(x=x*1103515245+12345&2147483647)/2147483647;
