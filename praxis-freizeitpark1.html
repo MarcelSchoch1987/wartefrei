@@ -413,7 +413,7 @@ B.addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)
   B.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded',x===b&&open));
   P.hidden=!open;if(!open)return;
   const x=X[b.dataset.x];
-  P.innerHTML=`<figcaption>${x.c}</figcaption><div class="pic" role="img" aria-label="Beispielbild ${x.t}: ${x.d.map(d=>d[0]).join(', ')} und ${x.q.length} Wartende"><div aria-hidden="true"><div class="ph">${x.i} ${x.t}<i>Beispiel</i></div><div class="pd">${x.d.map(d=>`<div${d[1]?'':' class="fr"'}><small>${d[0]}</small><b>${d[1]||'frei'}</b><em>${d[2]}</em></div>`).join('')}</div><p class="pt">In der Warteschlange: ${x.q.length}</p>${x.q.map(q=>`<div class="pr"><b>${q[0]}</b><div>${q[1]}<small>${q[2]}</small></div><span>ca. ${q[3]} Uhr${ST[q[4]]}</span></div>`).join('')}</div></div>`;
+  P.innerHTML=`<figcaption>${x.c}</figcaption><div class="pic" role="img" aria-label="Beispielbild ${x.t}: ${x.d.map(d=>d[0]).join(', ')} und ${x.q.length} Wartende"><div aria-hidden="true"><div class="ph">${x.i} ${x.t}<i>Beispiel</i></div><div class="pd">${x.d.map(d=>`<div${d[1]?'':' class="fr"'}><small>${d[0]}</small><b>${d[1]||'frei'}</b><em>${d[2]}</em></div>`).join('')}</div><p class="pt">In der Warteschlange: ${x.q.length}</p>${x.q.map(q=>`<div class="pr"><b>${q[0]}</b><div>${q[1]}<small>${q[2]}</small></div><span>dran ca. ${q[3]} Uhr${ST[q[4]]}</span></div>`).join('')}</div></div>`;
   P.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 })();
 </script>
@@ -861,10 +861,11 @@ function row(p,i){
   const n=S.list.length;
   // Links Name und Leistung, dahinter Uhrzeit und Status
   let at='',tag='',sv='';
-  if(p.status==='wait'||p.status==='here')at=hhmm(rMin(Math.max(estAt(i)+pauseRem()*MIN,p.ready&&p.status==='wait'?p.ready:0)));
-  else if(p.status==='notified'||p.status==='late')at=hhmm(rMin(Math.max(dl(p),estAt(i))));
+  // Überall einheitlich „dran ca.“: geschätzte Uhrzeit, frühestens die gewählte Zeit
+  const est=rMin(p.status==='notified'||p.status==='late'?Math.max(dl(p),estAt(i)):Math.max(estAt(i)+pauseRem()*MIN,p.ready&&p.status==='wait'?p.ready:0));
+  at='dran ca. '+hhmm(est);
   const gone=p.away&&p.status==='wait',st=gone?'kurz weg':p.status==='wait'?'wartend':LBL[p.status]+(p.status==='notified'?' · noch '+mmss(dl(p)-S.t):'');
-  const tm=`<div class="tm"><b>${at?'ca. '+at+' Uhr':''}</b> <span class="st ${gone?'away':p.status}">${st}</span>${p.nophone?'<span class="st nh">ohne Handy</span>':''}</div>`;
+  const tm=`<div class="tm"><b>${at} Uhr</b> <span class="st ${gone?'away':p.status}">${st}</span>${p.nophone?'<span class="st nh">ohne Handy</span>':''}</div>`;
   if(p.sos)tag+=`<span class="tag sos">${sosI()}${isDoc()?'Notfall':'vorgezogen'}</span>`;
   if(p.ext)tag+=`<span class="tag more">verlängert ${p.ext}×</span>`;
   if(p.more&&p.status!=='here')tag+='<span class="tag more">bittet um mehr Zeit</span>';
