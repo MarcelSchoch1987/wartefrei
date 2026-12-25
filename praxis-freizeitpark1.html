@@ -887,16 +887,16 @@ function row(p,i){
     const sosB=b('sos',p.sos?(isDoc()?'Notfall':'Vorziehen')+' aufheben':sosI()+sosW(),p.sos?(isDoc()?'Notfall':'Vorziehen')+' aufheben':(isDoc()?'Als Notfall g':'G')+'anz nach vorne setzen');
     if(isDoc())acts+=sosB;
     const op=morePick===p.id;
-    // „Mehr“ nur zeigen, wenn auch etwas darin steht
-    if((wide&&!p.more)||(p.status==='here'&&!p.nophone)||n>1||!isDoc())acts+=`<button type="button" data-a="mr" data-id="${p.id}" data-k="mr-${p.id}" aria-expanded="${op}" aria-label="Mehr Möglichkeiten für ${esc(p.no)}">Mehr <span aria-hidden="true">${op?'▴':'▾'}</span></button>`;
+    acts+=`<button type="button" data-a="mr" data-id="${p.id}" data-k="mr-${p.id}" aria-expanded="${op}" aria-label="Mehr Möglichkeiten für ${esc(p.no)}">Mehr <span aria-hidden="true">${op?'▴':'▾'}</span></button>`;
     if(op){
       if(wide&&!p.more)xtra+=b('plus','+10 Min.');
       if(p.status==='here'&&!p.nophone)xtra+=b('away','Kurz weg','Geht kurz weg – reiht sich nach der gewählten Zeit wieder ein');
       if(i>0)xtra+=b('up','↑ Hoch','Einen Platz hoch');
       if(i<n-1)xtra+=b('down','↓ Runter','Einen Platz runter');
-      if(!isDoc())xtra+=sosB;}}
+      if(!isDoc())xtra+=sosB;
+      xtra+=b('remove','Entfernen')}}
   }
-  return `<li class="${p.status}${p.sos?' sos':''}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>seit ${mins(S.t-p.joined)} Min.</small></div><div class="wt"><div class="who"><button type="button" class="del" data-a="remove" data-id="${p.id}" data-k="del-${p.id}" title="Entfernen" aria-label="${esc(p.no)} ${esc(p.name)} entfernen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button><b>${esc(p.name)}</b>${tag}${sv}</div>${tm}</div><div class="acts${pick?' pick2':''}">${acts}</div>${xtra?`<div class="acts xtra" role="group" aria-label="Mehr Möglichkeiten">${xtra}</div>`:''}${p.nophone?`<button type="button" class="qrmini prmini" data-a="print" data-id="${p.id}" data-k="print-${p.id}" title="Wartezettel drucken" aria-label="Wartezettel für ${esc(p.no)} drucken"><span class="pri" aria-hidden="true">🖨️</span><span class="prt">Zettel<br>drucken</span></button>`:`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
+  return `<li class="${p.status}${p.sos?' sos':''}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>seit ${mins(S.t-p.joined)} Min.</small></div><div class="wt"><div class="who"><button type="button" class="del" data-a="remove" data-id="${p.id}" data-k="del-${p.id}" title="Entfernen" aria-label="${esc(p.no)} ${esc(p.name)} entfernen"><svg viewBox="3 3 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button><b>${esc(p.name)}</b>${tag}${sv}</div>${tm}</div><div class="acts${pick?' pick2':''}">${acts}</div>${xtra?`<div class="acts xtra" role="group" aria-label="Mehr Möglichkeiten">${xtra}</div>`:''}${p.nophone?`<button type="button" class="qrmini prmini" data-a="print" data-id="${p.id}" data-k="print-${p.id}" title="Wartezettel drucken" aria-label="Wartezettel für ${esc(p.no)} drucken"><span class="pri" aria-hidden="true">🖨️</span><span class="prt">Zettel<br>drucken</span></button>`:`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
 }
 
 // Erinnerung: Die nächste Person ist da und ihre Zeit ist erreicht, aber niemand hat „Nächster bitte“ gedrückt
@@ -1888,6 +1888,7 @@ body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats span{font-size
 @media(max-width:700px){body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats{gap:8px}body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats div{flex-direction:column;justify-content:flex-start;gap:6px;padding:12px 6px!important;text-align:center!important}body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats b{font-size:30px}body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats span{font-size:14px;hyphens:auto;overflow-wrap:anywhere}}
 #q .xtra{grid-column:1/-1!important;grid-row:auto;background:var(--soft);border-radius:14px;padding:8px;margin-top:6px}
 #q .xtra button,#q .xtra button[data-a=up],#q .xtra button[data-a=down]{font-size:14px;font-weight:600;padding:0 14px;min-width:0;background:var(--card);color:var(--ink);border-color:var(--line)}
+body.prio #q li:not(.sos) .xtra button[data-a=sos]{border-color:var(--line);color:var(--ink);font-weight:600}
 #q .xtra button[data-a=remove]{color:light-dark(#c01818,#ff9a9a);margin-left:auto}
 #q .acts button[data-a=mr]{background:transparent;color:var(--mut)}
 #q .acts button[data-a=mr][aria-expanded=true]{background:light-dark(#e8ecff,#1f2756);color:var(--blue)}
@@ -1895,10 +1896,10 @@ body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats span{font-size
 #q .wt{display:flex;align-items:center;gap:4px 16px}
 #q .who{flex:1 1 0}#q .who .tag{margin:0 0 0 8px}
 #q .svl{display:block;min-height:0;border:0;background:none;padding:3px 0;margin:0;text-align:left;font-size:14px;font-weight:600;line-height:1.35;color:light-dark(#5b34c9,#c4b1ff);border-radius:6px}
-#q .del{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;min-height:0;padding:0;margin:0 7px 0 0;border:0;background:none!important;color:var(--mut);vertical-align:-3px;border-radius:5px}
-#q .del::after{content:"";position:absolute;inset:-12px -7px -7px -14px}
+#q .del{position:relative;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;min-height:0;padding:0;margin:0 7px 0 0;border:0;background:none!important;color:var(--mut);vertical-align:-1.3px;border-radius:4px}
+#q .del::after{content:"";position:absolute;inset:-14px -7px -9px -18px}
 #q .del:hover{color:#c81e1e}
-#q .who .svl{margin-left:25px}
+#q .who .svl{margin-left:22px}
 #delD{max-width:430px;width:calc(100% - 32px);border:0;border-radius:18px;padding:22px 24px;background:var(--card);color:var(--ink);box-shadow:0 24px 60px -20px rgba(10,20,50,.6)}
 #delD::backdrop{background:rgba(10,20,50,.55)}
 #delD h2{font-size:21px;line-height:1.25;overflow-wrap:anywhere}#delD p{margin:8px 0 18px;color:var(--mut)}
