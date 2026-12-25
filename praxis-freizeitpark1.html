@@ -406,7 +406,7 @@ restaurant:{i:'🍽️',t:'Trattoria Oliveto',c:'So kann es im Restaurant ausseh
 service:{i:'📞',t:'Kundenservice Handyladen',c:'So kann es im Kundenservice aussehen, zum Beispiel im Handyladen, in der Bank oder in der Post.',
  d:[['Beratung 1','A-15','Neuer Vertrag'],['Beratung 2','A-16','Rechnung'],['Reparatur','','']],
  q:[['A-17','M. Seidel','Display kaputt','16:05','da'],['A-18','Z. Öztürk','Neuer Vertrag','16:15','weg'],['A-19','R. Ernst','Umtausch','16:25','weg'],['A-20','H. Graf','Frage zur Rechnung','16:35','zettel']]}};
-const ST={da:'<u class="da">ist da</u>',weg:'<u>wartend</u>',zettel:'<u>ohne Handy</u>'};
+const ST={da:'<u class="da">vor Ort</u>',weg:'<u>wartend</u>',zettel:'<u>ohne Handy</u>'};
 const B=document.getElementById('exB'),P=document.getElementById('exP');
 B.addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;
   const open=b.getAttribute('aria-expanded')!=='true';
@@ -865,7 +865,7 @@ function row(p,i){
   // Überall einheitlich „dran ca.“: geschätzte Uhrzeit, frühestens die gewählte Zeit
   const est=rMin(p.status==='notified'||p.status==='late'?Math.max(dl(p),estAt(i)):Math.max(estAt(i)+pauseRem()*MIN,p.ready&&p.status==='wait'?p.ready:0));
   at='dran ca. '+hhmm(est);
-  const gone=p.away&&p.status==='wait',st=gone?'kurz weg':p.status==='wait'?'wartend':LBL[p.status]+(p.status==='notified'?' · noch '+mmss(dl(p)-S.t):'');
+  const gone=p.away&&p.status==='wait',st=gone?'kurz weg':p.status==='wait'?'wartend':p.status==='here'?'vor Ort':LBL[p.status]+(p.status==='notified'?' · noch '+mmss(dl(p)-S.t):'');
   const tm=`<div class="tm"><b>${at} Uhr</b> <span class="st ${gone?'away':p.status}">${st}</span>${p.nophone?'<span class="st nh">ohne Handy</span>':''}</div>`;
   if(p.sos)tag+=`<span class="tag sos">${sosI()}${isDoc()?'Notfall':'vorgezogen'}</span>`;
   if(p.ext)tag+=`<span class="tag more">verlängert ${p.ext}×</span>`;
@@ -880,12 +880,13 @@ function row(p,i){
     if(awayPick===p.id){acts='<span class="awq">Wie lange weg?</span>'+[5,10,20,30,60].map(m=>b('aw'+m,m+' Min.')).join('')+b('awx','Abbrechen');}else{
     // Sichtbar bleibt nur, was man ständig braucht; der Rest liegt unter „Mehr“
     const wide=p.status==='notified'||p.status==='wait';
+    if(wide&&p.more)acts+=b('plus','+10 Min.');
     if(p.status==='wait'&&!p.nophone)acts+=b('notify','Benachrichtigen','Jetzt benachrichtigen');
     if(!paused())acts+=b('call','Aufrufen','Diese Person jetzt aufrufen');
-    if(p.status!=='here')acts+=b('here','Ist da');
-    if(wide&&p.more)acts+=b('plus','+10 Min.');
+    // „Ist da“ behält immer seinen Platz, damit „Aufrufen“ in jeder Zeile an derselben Stelle steht
+    acts+=p.status!=='here'?b('here','Ist da'):'<span class="isda">✓ Ist da</span>';
     const sosB=b('sos',p.sos?(isDoc()?'Notfall':'Vorziehen')+' aufheben':sosI()+sosW(),p.sos?(isDoc()?'Notfall':'Vorziehen')+' aufheben':(isDoc()?'Als Notfall g':'G')+'anz nach vorne setzen');
-    if(isDoc())acts+=sosB;
+    if(isDoc())acts+=p.sos?b('sos','🚨 Aufheben','Notfall aufheben'):sosB;
     const op=morePick===p.id;
     acts+=`<button type="button" data-a="mr" data-id="${p.id}" data-k="mr-${p.id}" aria-expanded="${op}" aria-label="Mehr Möglichkeiten für ${esc(p.no)}">Mehr <span aria-hidden="true">${op?'▴':'▾'}</span></button>`;
     if(op){
@@ -1915,6 +1916,22 @@ body.prio #q li:not(.sos) .xtra button[data-a=sos]{border-color:var(--line);colo
 .qrmore{margin-top:10px}.qrmore summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--blue);list-style:none}
 .qrmore summary::-webkit-details-marker{display:none}.qrmore summary::after{content:"▾"}.qrmore[open] summary::after{content:"▴"}
 .qrmore summary:focus-visible{outline:3px solid var(--blue);border-radius:8px}
+#q .isda{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;background:light-dark(#dff5ea,#123326);color:var(--ok)}
+/* Feste Plätze: gleiche Breite in jeder Zeile */
+#q .acts:not(.xtra):not(.pick2)>*{flex:none}
+#q .acts:not(.xtra) button[data-a=notify]{width:135px;padding:0}
+/* Tablet: Knöpfe stehen links, Zusätzliches kommt dahinter */
+@media(min-width:601px) and (max-width:1179px){#q .acts:not(.xtra):not(.pick2)>button[data-a=notify],#q .acts:not(.xtra):not(.pick2)>button[data-a=plus]{order:9}}
+#q .acts:not(.xtra) button[data-a=call]{width:84px;padding:0}
+#q .acts:not(.xtra) button[data-a=here],#q .isda{width:78px;padding:0}
+#q .acts:not(.xtra) button[data-a=mr]{width:72px;padding:0}
+#q .acts:not(.xtra) button[data-a=sos]{width:112px;padding:0}
+@media(max-width:600px){
+ #q .acts:not(.xtra):not(.pick2)>*{flex:1 1 0;width:auto!important}
+ #q .acts:not(.xtra):not(.pick2)>button[data-a=notify],#q .acts:not(.xtra):not(.pick2)>button[data-a=plus]{flex:1 0 100%}
+ body:not(.prio) #q .acts:not(.xtra):not(.pick2)>*{flex:1 0 calc(50% - 3px)}
+ body:not(.prio) #q .acts:not(.xtra):not(.pick2)>button[data-a=notify]{flex:1 0 100%}
+}
 @media(max-width:600px){#q .xtra button[data-a=remove]{margin-left:0}}
 @media(min-width:1180px){
  body[data-v=app]:not(.fpmode) main>section[aria-label="Praxis-Ansicht"]{grid-template-areas:"bar bar" "pf pf" "po po" "cfg cfg" "warn warn" "quota quota" "now now" "add add" "stats stats" "q q" "qr qr"!important}
@@ -1924,13 +1941,19 @@ body.prio #q li:not(.sos) .xtra button[data-a=sos]{border-color:var(--line);colo
  body[data-v=app]:not(.fpmode) main>section[aria-label="Praxis-Ansicht"]>.stats{align-self:start}
 }
 @media(min-width:1180px){
- body:not(.pv) #q li:not(.empty){grid-template-columns:96px minmax(0,1fr) 370px 92px;padding:10px 14px}
- body:not(.pv):not(.prio) #q li:not(.empty){grid-template-columns:96px minmax(0,1fr) 440px 92px}
+ body:not(.pv) #q li:not(.empty){grid-template-columns:96px minmax(0,1fr) 390px 92px;padding:10px 14px}
+ body:not(.pv):not(.prio) #q li:not(.empty){grid-template-columns:96px minmax(0,1fr) 366px 92px}
  body:not(.pv) #q li:not(.empty) .acts:not(.xtra):not(.pick2){grid-column:3;grid-row:1;justify-content:flex-end;flex-wrap:nowrap}
- body:not(.pv):not(.prio) #q li:not(.empty) .acts:not(.xtra):not(.pick2){flex-wrap:wrap}
+ body:not(.pv) #q li:not(.empty) .acts:not(.xtra):not(.pick2){flex-wrap:wrap}
+ /* passt nicht mehr in die Reihe: rechtsbündig in eine eigene Zeile darüber */
+ body:not(.pv) #q li:not(.empty) .acts:not(.xtra):not(.pick2)>button[data-a=plus]{width:135px;margin-left:calc(100% - 135px)}
  body:not(.pv) #q li:not(.empty) .acts.pick2{grid-column:2/4;grid-row:2}
  body:not(.pv) #q li:not(.empty) .qrmini{grid-column:4;grid-row:1}
 }
+@media(min-width:1180px) and (max-width:1299px){
+ body:not(.pv):not(.prio) #q li:not(.empty) .acts:not(.xtra):not(.pick2)>button[data-a=notify]{margin-left:calc(100% - 135px)}
+}
+@media(min-width:1300px){body:not(.pv):not(.prio) #q li:not(.empty){grid-template-columns:96px minmax(0,1fr) 508px 92px}}
 </style>
 </body>
 </html>
