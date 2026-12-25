@@ -354,7 +354,69 @@ body.xmas .moon{display:block}
     <li><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M12 20h26v14a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10z" fill="#fff"/><path d="M38 23h3a5 5 0 0 1 0 10h-3" fill="none" stroke="#fff" stroke-width="4"/><path d="M19 8c-3 4 3 5 0 9M27 8c-3 4 3 5 0 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg><b>Zeit nutzen</b><span>Einkaufen, Kaffee trinken, spazieren gehen. Niemand muss vor Ort warten.</span></li>
     <li><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="15" y="4" width="24" height="46" rx="6" fill="#fff"/><rect x="18" y="10" width="18" height="10" rx="3" fill="var(--coral)"/><circle cx="27" cy="42" r="3" fill="var(--blue)"/><path d="M42 12a9 9 0 0 1 0 14M46 8a15 15 0 0 1 0 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><b>Nachricht kommt</b><span>„Sie sind gleich dran!“ – mit Countdown, damit Sie rechtzeitig da sind.</span></li>
   </ol>
-  <div class="for"><em>Für:</em><span>🏛️ Ämter</span><span>✂️ Friseure</span><span>🏥 Arztpraxen</span><span>🔧 Werkstätten</span><span>🍔 Imbisse</span><span>🍽️ Restaurants</span><span>📞 Kundenservice</span><span>➕ und viele mehr</span></div>
+  <div class="for" id="exB"><em>Für:</em><button type="button" data-x="amt" aria-expanded="false" aria-controls="exP">🏛️ Ämter</button><button type="button" data-x="friseur" aria-expanded="false" aria-controls="exP">✂️ Friseure</button><button type="button" data-x="arzt" aria-expanded="false" aria-controls="exP">🏥 Arztpraxen</button><button type="button" data-x="werkstatt" aria-expanded="false" aria-controls="exP">🔧 Werkstätten</button><button type="button" data-x="imbiss" aria-expanded="false" aria-controls="exP">🍔 Imbisse</button><button type="button" data-x="restaurant" aria-expanded="false" aria-controls="exP">🍽️ Restaurants</button><button type="button" data-x="service" aria-expanded="false" aria-controls="exP">📞 Kundenservice</button><span>➕ und viele mehr</span><small class="exh">Antippen und Beispiel ansehen</small></div>
+  <figure id="exP" hidden></figure>
+<style>
+/* Beispielbilder je Branche: nur zum Anschauen, nichts darin ist bedienbar */
+#start #exB button{background:#fff;color:#2a45f5;border:0;border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px;min-height:44px}
+#start #exB button[aria-expanded=true]{background:#12151c;color:#fff}
+#start #exB button:focus-visible{outline:3px solid #fff}
+#start #exB span{padding:10px 14px;background:rgba(255,255,255,.16);color:#fff}
+#start #exB{margin-bottom:18px}
+.exh{flex-basis:100%;font-size:14px;opacity:.85}
+#exP{margin:0 0 34px;max-width:860px}#exP[hidden]{display:none}
+#exP figcaption{font-size:17px;line-height:1.45;margin:0 0 12px}
+#exP .pic{color-scheme:light;background:#fff;color:#12151c;border-radius:20px;padding:16px;box-shadow:0 24px 60px -24px rgba(0,0,30,.6);pointer-events:none;user-select:none;-webkit-user-select:none}
+#exP .ph{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;line-height:1.2;padding-bottom:12px;border-bottom:1px solid #e2e4ea;margin-bottom:12px}
+#exP .ph i{font-style:normal;font-size:12px;font-weight:700;color:#5a6070;background:#f0f1f5;border-radius:99px;padding:4px 10px;margin-left:auto}
+#exP .pd{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:16px}
+#exP .pd div{background:#f2f4ff;border-radius:14px;padding:11px 12px}
+#exP .pd small,#exP .pd em{display:block;font-size:13px;line-height:1.35;color:#5a6070;font-style:normal;overflow-wrap:anywhere}
+#exP .pd b{display:block;font-size:21px;line-height:1.35;color:#2a45f5}#exP .pd .fr b{color:#0f7a52}
+#exP .pt{font-size:14px;font-weight:700;margin:0 0 2px}
+#exP .pr{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #e2e4ea}
+#exP .pr>b{font-size:18px}
+#exP .pr div{line-height:1.35;font-weight:600;font-size:15px}
+#exP .pr div small{display:block;font-size:13px;font-weight:600;color:#5b34c9}
+#exP .pr>span{font-size:12.5px;font-weight:700;text-align:right;line-height:1.35;color:#2a45f5}
+#exP .pr>span u{display:block;text-decoration:none;color:#5a6070}#exP .pr>span u.da{color:#0f7a52}
+</style>
+<script>
+(()=>{
+// t: Name, c: Satz darüber, d: Plätze [Name, Nummer, Leistung], q: Wartende [Nummer, Name, Leistung, Uhrzeit, Status]
+const X={
+amt:{i:'🏛️',t:'Bürgerbüro',c:'So kann es im Amt aussehen: Jeder Schalter hat seinen Namen, und das Team sieht vorher, worum es geht.',
+ d:[['Kfz-Zulassung','A-12','Ummeldung'],['Führerschein','A-14','Umtausch'],['Ausweise','A-15','Reisepass']],
+ q:[['A-16','S. Brandt','Personalausweis','10:20','da'],['A-17','M. Yilmaz','Auto anmelden','10:25','weg'],['A-18','H. Vogt','Führerschein abholen','10:30','zettel'],['A-19','L. Neumann','Wohnsitz ummelden','10:40','weg']]},
+friseur:{i:'✂️',t:'Salon Schnittpunkt',c:'So kann es beim Friseur aussehen: Jeder Schnitt hat seine eigene Dauer, danach richtet sich die Wartezeit.',
+ d:[['Friseurstuhl 1','A-07','Damenschnitt'],['Friseurstuhl 2','A-08','Herrenschnitt'],['Farbe','A-05','Färben']],
+ q:[['A-09','T. Berger','Herrenschnitt','14:20','da'],['A-10','J. Kaya','Bart','14:40','weg'],['A-11','C. Lorenz','Färben','15:00','weg'],['A-12','E. Haas','Kinderschnitt','15:10','zettel']]},
+arzt:{i:'🏥',t:'Praxis Lindenhof',c:'So kann es in der Arztpraxis aussehen: Alle Zimmer auf einen Blick, und im Wartezimmer wird es ruhiger.',
+ d:[['Behandlungszimmer 1','A-21','Sprechstunde'],['Röntgen','A-19','Röntgen'],['Blutabnahme','','']],
+ q:[['A-22','K. Winter','Blutabnahme','09:10','da'],['A-23','R. Aydin','Sprechstunde','09:20','weg'],['A-24','G. Sommer','Impfung','09:35','zettel'],['A-25','P. Franke','Sprechstunde','09:45','weg']]},
+werkstatt:{i:'🔧',t:'Autowerkstatt Kolbe',c:'So kann es in der Werkstatt aussehen: Ihre Kunden kommen erst zurück, wenn das Auto an der Reihe ist.',
+ d:[['Bühne 1','A-03','Reifenwechsel'],['Bühne 2','A-04','Ölwechsel'],['Annahme','','']],
+ q:[['A-05','D. Schuster','Reifenwechsel','11:15','da'],['A-06','N. Demir','Bremsen prüfen','11:45','weg'],['A-07','F. Engel','Ölwechsel','12:15','weg'],['A-08','I. Pohl','Lichttest','12:30','zettel']]},
+imbiss:{i:'🍔',t:'Imbiss Goldene Pfanne',c:'So kann es im Imbiss aussehen: Bestellen, kurz etwas erledigen und abholen, wenn das Essen fertig ist.',
+ d:[['Ausgabe','A-31','Döner, Pommes'],['Kasse','','']],
+ q:[['A-32','B. Keller','Burger, Pommes','12:10','da'],['A-33','O. Arslan','2 × Döner','12:15','weg'],['A-34','V. Roth','Currywurst','12:20','zettel'],['A-35','A. Simon','Falafel-Teller','12:25','weg']]},
+restaurant:{i:'🍽️',t:'Trattoria Oliveto',c:'So kann es im Restaurant aussehen: Ihre Gäste gehen spazieren, bis der Tisch frei ist, statt am Eingang zu stehen.',
+ d:[['Tisch 4','A-08','2 Personen'],['Tisch 7','A-09','4 Personen'],['Terrasse','','']],
+ q:[['A-10','W. Hartmann','2 Personen','19:10','da'],['A-11','Y. Celik','4 Personen','19:20','weg'],['A-12','U. Busch','6 Personen','19:35','weg'],['A-13','E. Jung','2 Personen','19:40','zettel']]},
+service:{i:'📞',t:'Kundenservice Handyladen',c:'So kann es im Kundenservice aussehen, zum Beispiel im Handyladen, in der Bank oder in der Post.',
+ d:[['Beratung 1','A-15','Neuer Vertrag'],['Beratung 2','A-16','Rechnung'],['Reparatur','','']],
+ q:[['A-17','M. Seidel','Display kaputt','16:05','da'],['A-18','Z. Öztürk','Neuer Vertrag','16:15','weg'],['A-19','R. Ernst','Umtausch','16:25','weg'],['A-20','H. Graf','Frage zur Rechnung','16:35','zettel']]}};
+const ST={da:'<u class="da">ist da</u>',weg:'<u>unterwegs</u>',zettel:'<u>ohne Handy</u>'};
+const B=document.getElementById('exB'),P=document.getElementById('exP');
+B.addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;
+  const open=b.getAttribute('aria-expanded')!=='true';
+  B.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded',x===b&&open));
+  P.hidden=!open;if(!open)return;
+  const x=X[b.dataset.x];
+  P.innerHTML=`<figcaption>${x.c}</figcaption><div class="pic" role="img" aria-label="Beispielbild ${x.t}: ${x.d.map(d=>d[0]).join(', ')} und ${x.q.length} Wartende"><div aria-hidden="true"><div class="ph">${x.i} ${x.t}<i>Beispiel</i></div><div class="pd">${x.d.map(d=>`<div${d[1]?'':' class="fr"'}><small>${d[0]}</small><b>${d[1]||'frei'}</b><em>${d[2]}</em></div>`).join('')}</div><p class="pt">In der Warteschlange: ${x.q.length}</p>${x.q.map(q=>`<div class="pr"><b>${q[0]}</b><div>${q[1]}<small>${q[2]}</small></div><span>ca. ${q[3]} Uhr${ST[q[4]]}</span></div>`).join('')}</div></div>`;
+  P.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+})();
+</script>
   <button type="button" id="go">Jetzt ausprobieren</button>
   <div class="vid"><h2>So funktioniert Waitimo</h2>
     <video controls playsinline preload="metadata" src="waitimo-video.mp4#t=2.5" aria-label="Erklärvideo zu Waitimo"></video></div>
