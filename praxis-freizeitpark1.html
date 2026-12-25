@@ -633,7 +633,7 @@ aside{position:sticky;top:16px}
 .tip{font-size:14px;color:var(--mut);text-align:center}
 </style>
 <div id="qb" class="qb" hidden><div class="qbin" role="dialog" aria-modal="true" aria-labelledby="qbH"><h3 id="qbH">Wartenummer holen</h3><p>QR-Code mit dem Handy scannen</p><svg id="qbS" viewBox="0 0 25 25" role="img" aria-label="QR-Code"></svg><div class="qbc" id="qbC"></div><form class="cdf cdb" id="cdGf" novalidate><label for="cdG">Code hier eingeben:</label><div class="cdr"><input class="cdi" id="cdG" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123 456" dir="ltr"><button type="submit">Weiter</button></div><p class="cde" role="alert" hidden></p></form><button type="button" id="qbX">Schließen</button></div></div>
-<div id="pq" class="pq" hidden><div class="pqin" role="dialog" aria-modal="true" aria-labelledby="pqH"><h3 id="pqH">Handy-QR</h3><p id="pqT"></p><svg id="pqS" viewBox="0 0 10 10" aria-label="QR-Code"></svg><div class="pqcode" id="pqC" hidden><span>Kein QR-Scanner? Einfach auf <b>waitimo.de/code</b> diesen Code eingeben:</span><strong id="pqCode"></strong></div><button type="button" id="pqX">Schließen</button></div></div>
+<div id="pq" class="pq" hidden><div class="pqin" role="dialog" aria-modal="true" aria-labelledby="pqH"><h3 id="pqH">Handy-QR</h3><p id="pqT"></p><svg id="pqS" viewBox="0 0 10 10" aria-label="QR-Code"></svg><div class="pqcode" id="pqC" hidden><span>Ohne Scanner: diesen Code unten eingeben</span><strong id="pqCode"></strong><form class="cdf cdb" id="cdKf" novalidate><label for="cdK">Code hier eingeben:</label><div class="cdr"><input class="cdi" id="cdK" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123 456" dir="ltr"><button type="submit">Weiter</button></div><p class="cde" role="alert" hidden></p></form></div><button type="button" id="pqX">Schließen</button></div></div>
 <style>.qb{position:fixed;inset:0;background:rgba(10,14,30,.7);display:flex;align-items:center;justify-content:center;z-index:85;padding:14px}.qb[hidden]{display:none}
 .qbin{background:#fff;color:#12151c;border-radius:24px;padding:22px 22px 18px;width:min(94vw,82vh,680px);display:grid;gap:8px;text-align:center}
 .qbin h3{font-size:clamp(24px,4vw,40px);font-weight:800;margin:0}.qbin p{margin:0;color:#5a6070;font-size:clamp(15px,2.2vw,22px)}
@@ -744,7 +744,7 @@ function dTo(d){const n=dCust(d);if(!n)return DWto()+' '+d;const m=/^([^\s]+)( (
   if(/(röntgen|ultraschall|ekg|mrt|empfang|raum|saal|schalter|platz|service|stuhl|tisch)$/i.test(w))return (m[2]?'zu ':'zum ')+n;
   return (S.cfg.kind==='friseur'&&!m[2]?'zu ':'zu: ')+n}
 const DWto=()=>(DK[S.cfg.kind]||DK.amt)[2];
-const isDoc=()=>(S.cfg.kind||'arzt')==='arzt', sosW=()=>isDoc()?'Notfall':'Nach vorne', sosI=()=>isDoc()?'🚨 ':'';
+const isDoc=()=>(S.cfg.kind||'arzt')==='arzt', sosW=()=>isDoc()?'Notfall':'Ganz vorne', sosI=()=>isDoc()?'🚨 ':'';
 const nDesks=()=>Math.max(0,Math.min(20,S.cfg.desks??(DK[S.cfg.kind]||DK.arzt)[3]));
 const deskMode=()=>isAmt()&&nDesks()>0;   // Amt mit 0 Schaltern = normale Anmeldung wie in der Praxis
 const called=()=>[S.cur,...Object.values(S.desks||{})].filter(Boolean);
@@ -1441,7 +1441,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 $('#addSos').addEventListener('click',()=>{const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(n.value);if(addSv)p.sv=addSv;S.list.pop();p.sos=true;p.status='here';if(x.checked)p.nophone=true;else S.view=p.id;
   S.list.splice(S.list.filter(q=>q.sos).length,0,p);n.value='';x.checked=false;setAddM(0);addSv='';check();render()});
 $('#view').addEventListener('change',e=>{S.view=+e.target.value;render()});
-function showPQ(p){$('#pqH').textContent='Handy-QR für '+p.no;$('#pqT').textContent=p.name+' scannt diesen Code und sieht dann seinen Platz live auf dem eigenen Handy.';
+function showPQ(p){cd.v='';cd.e='';cdSync();$('#pqH').textContent='Handy-QR für '+p.no;$('#pqT').textContent=p.name+' scannt diesen Code und sieht dann seinen Platz live auf dem eigenen Handy.';
   if(!qrSvgOf(BASE+'#h='+TOPIC+'&id='+p.id,$('#pqS')))$('#pqT').textContent='QR-Code konnte hier nicht erzeugt werden.';$('#pq').hidden=false;$('#pqX').focus();
   $('#pqC').hidden=false;$('#pqCode').textContent='…';ensurePin(p).then(c=>{if(c)$('#pqCode').textContent=c.slice(0,3)+' '+c.slice(3);else $('#pqC').hidden=true})}
 // Kunden-Code: 6 Ziffern, verweisen 12 Std. lang auf die Handy-Ansicht dieser Person
@@ -1870,11 +1870,16 @@ main .stats span{grid-row:2;grid-column:1/-1;display:block;line-height:1.3}
 </style>
 <style>
 /* praxis-freizeitpark1: aufgeräumte Betriebsansicht */
+#cdKf{justify-self:center;width:min(100%,380px);margin:4px 0}#cdKf label{text-align:center}#cdKf .cde{color:#c01818}
+.pqin svg{max-width:min(380px,42vh)}
 #desks{grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr))!important}
-body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats{display:flex;flex-wrap:wrap;gap:4px 22px;margin:4px 4px 12px}
-body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats div{display:flex;align-items:baseline;gap:6px;padding:0;border:0;background:none;box-shadow:none}
-body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats div::before{display:none}
-body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats b{font-size:20px}
+/* Kennzahlen: drei gut lesbare Felder nebeneinander */
+body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats div{display:flex!important;align-items:center!important;justify-content:center;gap:12px;padding:12px 14px!important;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats div::before{display:none!important}
+body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats b{font-size:34px;line-height:1!important;white-space:nowrap}
+body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats span{font-size:17px;font-weight:600;line-height:1.25;color:var(--ink)}
+@media(max-width:700px){body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats{gap:8px}body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats div{flex-direction:column;justify-content:flex-start;gap:6px;padding:12px 6px!important;text-align:center!important}body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats b{font-size:30px}body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats span{font-size:14px;hyphens:auto;overflow-wrap:anywhere}}
 #q .xtra{grid-column:1/-1!important;grid-row:auto;background:var(--soft);border-radius:14px;padding:8px;margin-top:6px}
 #q .xtra button,#q .xtra button[data-a=up],#q .xtra button[data-a=down]{font-size:14px;font-weight:600;padding:0 14px;min-width:0;background:var(--card);color:var(--ink);border-color:var(--line)}
 #q .xtra button[data-a=remove]{color:light-dark(#c01818,#ff9a9a);margin-left:auto}
@@ -1889,7 +1894,6 @@ body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats b{font-size:20
 #q .tm b{display:block;font-size:15.5px;font-weight:700;color:var(--blue)}
 #q .acts button,#q .tm b{white-space:nowrap}#q li.sos button.svl{background:none}
 @media(min-width:1300px){#q .tm{flex-basis:205px}}
-main .stats div{display:flex!important;align-items:baseline!important}main .stats div::before{display:none!important}
 #q .st{color:var(--mut)}#q .st.here{color:var(--ok)}#q .st.notified,#q .st.late{color:light-dark(#c93a1d,#ff8a70)}#q .st.away{color:light-dark(#c2410c,#fdba74)}
 #q .st.nh::before{content:" · "}
 @media(max-width:600px){#q .wt{flex-direction:column;align-items:stretch}#q .who,#q .tm{flex:none}#q .tm b{display:inline;margin-right:6px}#q .svl{min-height:32px}}
