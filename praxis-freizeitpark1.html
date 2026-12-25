@@ -406,7 +406,7 @@ restaurant:{i:'🍽️',t:'Trattoria Oliveto',c:'So kann es im Restaurant ausseh
 service:{i:'📞',t:'Kundenservice Handyladen',c:'So kann es im Kundenservice aussehen, zum Beispiel im Handyladen, in der Bank oder in der Post.',
  d:[['Beratung 1','A-15','Neuer Vertrag'],['Beratung 2','A-16','Rechnung'],['Reparatur','','']],
  q:[['A-17','M. Seidel','Display kaputt','16:05','da'],['A-18','Z. Öztürk','Neuer Vertrag','16:15','weg'],['A-19','R. Ernst','Umtausch','16:25','weg'],['A-20','H. Graf','Frage zur Rechnung','16:35','zettel']]}};
-const ST={da:'<u class="da">ist da</u>',weg:'<u>unterwegs</u>',zettel:'<u>ohne Handy</u>'};
+const ST={da:'<u class="da">ist da</u>',weg:'<u>wartend</u>',zettel:'<u>ohne Handy</u>'};
 const B=document.getElementById('exB'),P=document.getElementById('exP');
 B.addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;
   const open=b.getAttribute('aria-expanded')!=='true';
@@ -859,14 +859,16 @@ function qrMarkup(text){if(qrCache[text])return qrCache[text];if(!window.qrcode)
   return qrCache[text]=`<svg viewBox="-1 -1 ${n+2} ${n+2}" aria-hidden="true"><path d="${d}" fill="#111"/></svg>`}
 function row(p,i){
   const n=S.list.length;
-  let tag=`<span class="tag ${p.away&&p.status==='wait'?'away':p.status}">${p.away&&p.status==='wait'?'kurz weg':LBL[p.status]}${p.status==='notified'?' · noch '+mmss(dl(p)-S.t):''}</span>`;
-  if(p.status==='wait'||p.status==='here'){const at=rMin(Math.max(estAt(i)+pauseRem()*MIN,p.ready&&p.status==='wait'?p.ready:0));tag+=`<span class="tag time">dran ca. ${hhmm(at)} Uhr</span>`}
-  else if(p.status==='notified'||p.status==='late')tag+=`<span class="tag time">dran ca. ${hhmm(rMin(Math.max(dl(p),estAt(i))))} Uhr</span>`;
-  if(p.sos)tag=`<span class="tag sos">${sosI()}${isDoc()?'Notfall':'vorgezogen'}</span>`+tag;
-  if(p.nophone)tag+='<span class="tag">ohne Handy</span>';
-  if(svs().length){const v=svOf(p);tag+=`<button type="button" class="tag svt" data-a="sv" data-id="${p.id}" data-k="sv-${p.id}" title="Leistung ändern">${v?esc(v.n)+' · '+v.m+' Min.':(svMulti()?'Gericht wählen':'Leistung wählen')} ✎</button>`}
+  // Links Name und Leistung, dahinter Uhrzeit und Status
+  let at='',tag='',sv='';
+  if(p.status==='wait'||p.status==='here')at=hhmm(rMin(Math.max(estAt(i)+pauseRem()*MIN,p.ready&&p.status==='wait'?p.ready:0)));
+  else if(p.status==='notified'||p.status==='late')at=hhmm(rMin(Math.max(dl(p),estAt(i))));
+  const gone=p.away&&p.status==='wait',st=gone?'kurz weg':p.status==='wait'?'wartend':LBL[p.status]+(p.status==='notified'?' · noch '+mmss(dl(p)-S.t):'');
+  const tm=`<div class="tm"><b>${at?'ca. '+at+' Uhr':''}</b> <span class="st ${gone?'away':p.status}">${st}</span>${p.nophone?'<span class="st nh">ohne Handy</span>':''}</div>`;
+  if(p.sos)tag+=`<span class="tag sos">${sosI()}${isDoc()?'Notfall':'vorgezogen'}</span>`;
   if(p.ext)tag+=`<span class="tag more">verlängert ${p.ext}×</span>`;
   if(p.more&&p.status!=='here')tag+='<span class="tag more">bittet um mehr Zeit</span>';
+  if(svs().length){const v=svOf(p);sv=`<button type="button" class="svl${v?'':' none'}" data-a="sv" data-id="${p.id}" data-k="sv-${p.id}" title="Leistung ändern">${v?esc(v.n)+' · '+v.m+' Min.':(svMulti()?'+ Gericht wählen':'+ Leistung wählen')}</button>`}
   const b=(a,t,l)=>`<button type="button" data-a="${a}" data-id="${p.id}" data-k="${a}-${p.id}"${l?` title="${l}" aria-label="${l}"`:''}>${t}</button>`;
   let acts='',xtra='';const pick=(callPick===p.id&&deskMode()&&!paused())||(svPick===p.id&&svs().length)||(awayPick===p.id&&p.status!=='late');
   if(callPick===p.id&&deskMode()&&!paused())acts='<span class="awq">Wohin?</span>'+Array.from({length:nDesks()},(_,k)=>k+1).filter(d=>!isLk(d)).map(d=>b('cd'+d,esc(dName(d))+((S.desks||{})[d]?' (besetzt)':''))).join('')+b('cdx','Abbrechen');
@@ -892,7 +894,7 @@ function row(p,i){
       if(!isDoc())xtra+=sosB;
       xtra+=b('remove','Entfernen')}}
   }
-  return `<li class="${p.status}${p.sos?' sos':''}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>seit ${mins(S.t-p.joined)} Min.</small></div><div class="who"><b>${esc(p.name)}</b>${tag}</div><div class="acts${pick?' pick2':''}">${acts}</div>${xtra?`<div class="acts xtra" role="group" aria-label="Mehr Möglichkeiten">${xtra}</div>`:''}${p.nophone?`<button type="button" class="qrmini prmini" data-a="print" data-id="${p.id}" data-k="print-${p.id}" title="Wartezettel drucken" aria-label="Wartezettel für ${esc(p.no)} drucken"><span class="pri" aria-hidden="true">🖨️</span><span class="prt">Zettel<br>drucken</span></button>`:`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
+  return `<li class="${p.status}${p.sos?' sos':''}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>seit ${mins(S.t-p.joined)} Min.</small></div><div class="wt"><div class="who"><b>${esc(p.name)}</b>${tag}${sv}</div>${tm}</div><div class="acts${pick?' pick2':''}">${acts}</div>${xtra?`<div class="acts xtra" role="group" aria-label="Mehr Möglichkeiten">${xtra}</div>`:''}${p.nophone?`<button type="button" class="qrmini prmini" data-a="print" data-id="${p.id}" data-k="print-${p.id}" title="Wartezettel drucken" aria-label="Wartezettel für ${esc(p.no)} drucken"><span class="pri" aria-hidden="true">🖨️</span><span class="prt">Zettel<br>drucken</span></button>`:`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
 }
 
 // Erinnerung: Die nächste Person ist da und ihre Zeit ist erreicht, aber niemand hat „Nächster bitte“ gedrückt
@@ -1335,7 +1337,15 @@ async function printTicket(id){if(prBusy||find(id)<0)return;prBusy=true;let pin=
   const at=rMin(Math.max(estAt(i)+pauseRem()*MIN,p.ready?p.ready:0));
   const d=new Date(S.t);const dat=d.toLocaleDateString('de-DE')+' · '+hhmm(S.t)+' Uhr';
   $('#ticket').innerHTML=`<div class="tk-org">${esc(S.cfg.name)}</div><div class="tk-l">Ihre Nummer</div><div class="tk-no">${esc(p.no)}</div>${p.name?`<div class="tk-n">${esc(p.name)}</div>`:''}<div class="tk-row"><span>Vor Ihnen</span><b>${i} ${i===1?'Person':'Personen'}</b></div><div class="tk-row"><span>Voraussichtlich dran</span><b>ca. ${hhmm(at)} Uhr</b></div><div class="tk-h">Bitte bleiben Sie in der Nähe und achten Sie auf den Aufruf Ihrer Nummer.</div>${live}<div class="tk-f">${dat} · Waitimo</div>`;
-  document.body.classList.add('printing');setTimeout(()=>{window.print();document.body.classList.remove('printing')},50)}
+  // Papierhöhe passend zum Bon. „printing“ bleibt gesetzt, bis wieder jemand die Seite bedient: Am Handy wartet window.print() nicht,
+  // und zu frühes Zurückschalten würde die ganze Seite drucken. Die Klasse wirkt nur beim Drucken, nicht auf dem Bildschirm.
+  const t=$('#ticket');t.classList.add('mess');const mm=Math.ceil(t.getBoundingClientRect().height*25.4/96)+12;t.classList.remove('mess');
+  let ps=$('#tkPage');if(!ps){ps=document.createElement('style');ps.id='tkPage';document.head.appendChild(ps)}
+  ps.textContent=`@media print{@page{size:80mm ${Math.max(mm,81)}mm;margin:4mm}}`;
+  document.body.classList.add('printing');prAt=Date.now();setTimeout(()=>window.print(),50)}
+let prAt=0;
+const prEnd=()=>{if(prAt&&Date.now()-prAt>800){prAt=0;document.body.classList.remove('printing');const e=$('#tkPage');if(e)e.textContent=''}};
+['pointerdown','keydown'].forEach(n=>document.addEventListener(n,prEnd,true));
 $('#q').addEventListener('change',e=>{if(e.target.id!=='svSel')return;const v=e.target.value,id=+e.target.dataset.id;e.target.blur();act('svs'+v,id)});
 $('#q').addEventListener('focusout',e=>{if(e.target.id==='svSel')setTimeout(()=>{if(svPick&&document.activeElement?.id!=='svSel'){svPick=0;render()}},250)});
 $('#q').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)act(b.dataset.a,+b.dataset.id)});
@@ -1841,21 +1851,22 @@ main .stats span{grid-row:2;grid-column:1/-1;display:block;line-height:1.3}
 #q .prmini .pri{font-size:36cqw;line-height:1}
 #q .prmini .prt{font-size:17cqw;font-weight:800;line-height:1.1;text-align:center}
 @media print{
- @page{size:80mm auto;margin:4mm}
  body.printing>*:not(#ticket){display:none!important}
- body.printing{background:#fff!important;margin:0;overflow:visible}
- body.printing #ticket{display:block;width:72mm;font-family:system-ui,Arial,sans-serif;color:#000;text-align:center}
- .tk-org{font-size:15pt;font-weight:800;border-bottom:1.5px dashed #000;padding-bottom:2mm;margin-bottom:3mm}
- .tk-l{font-size:10pt}
- .tk-no{font-size:40pt;font-weight:900;line-height:1.1;margin:1mm 0 2mm}
- .tk-n{font-size:12pt;margin-bottom:2mm}
- .tk-row{display:flex;justify-content:space-between;font-size:10.5pt;border-top:1px solid #000;padding:1.5mm 0}
- .tk-h{font-size:9.5pt;margin:3mm 0;border-top:1.5px dashed #000;padding-top:3mm}
- .tk-live{border-top:1.5px dashed #000;padding-top:3mm;margin-bottom:3mm;font-size:9.5pt;break-inside:avoid}
- .tk-qr svg{display:block;width:36mm;height:36mm;margin:2mm auto;shape-rendering:crispEdges}
- .tk-code{font-size:20pt;font-weight:900;letter-spacing:1mm;line-height:1.3}
- .tk-f{font-size:8pt}
+ body.printing{background:#fff!important;margin:0;padding:0;min-height:0!important;overflow:visible}
+ body.printing #ticket{display:block}
 }
+#ticket{width:72mm;font:12pt/1.4 system-ui,Arial,sans-serif;color:#000;background:#fff;text-align:center}
+#ticket.mess{display:block;position:absolute;left:0;top:0;visibility:hidden}
+.tk-org{font-size:15pt;font-weight:800;border-bottom:1.5px dashed #000;padding-bottom:2mm;margin-bottom:3mm}
+.tk-l{font-size:10pt}
+.tk-no{font-size:40pt;font-weight:900;line-height:1.1;margin:1mm 0 2mm}
+.tk-n{font-size:12pt;margin-bottom:2mm}
+.tk-row{display:flex;justify-content:space-between;font-size:10.5pt;border-top:1px solid #000;padding:1.5mm 0}
+.tk-h{font-size:9.5pt;margin:3mm 0;border-top:1.5px dashed #000;padding-top:3mm}
+.tk-live{border-top:1.5px dashed #000;padding-top:3mm;margin-bottom:3mm;font-size:9.5pt;break-inside:avoid}
+.tk-qr svg{display:block;width:36mm;height:36mm;margin:2mm auto;shape-rendering:crispEdges}
+.tk-code{font-size:20pt;font-weight:900;letter-spacing:1mm;line-height:1.3}
+.tk-f{font-size:8pt}
 </style>
 <style>
 /* praxis-freizeitpark1: aufgeräumte Betriebsansicht */
@@ -1870,6 +1881,18 @@ body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats b{font-size:20
 #q .acts button[data-a=mr]{background:transparent;color:var(--mut)}
 #q .acts button[data-a=mr][aria-expanded=true]{background:light-dark(#e8ecff,#1f2756);color:var(--blue)}
 #q li.sos button[data-a=mr]{background:transparent}
+#q .wt{display:flex;align-items:center;gap:4px 16px}
+#q .who{flex:1 1 0}#q .who .tag{margin:0 0 0 8px}
+#q .svl{display:block;min-height:0;border:0;background:none;padding:3px 0;margin:0;text-align:left;font-size:14px;font-weight:600;line-height:1.35;color:light-dark(#5b34c9,#c4b1ff);border-radius:6px}
+#q .svl:hover{text-decoration:underline}#q .svl.none{color:var(--mut)}
+#q .tm{flex:0 0 172px;line-height:1.4;font-size:14px;font-weight:600}
+#q .tm b{display:block;font-size:15.5px;font-weight:700;color:var(--blue)}
+#q .acts button,#q .tm b{white-space:nowrap}#q li.sos button.svl{background:none}
+@media(min-width:1300px){#q .tm{flex-basis:205px}}
+main .stats div{display:flex!important;align-items:baseline!important}main .stats div::before{display:none!important}
+#q .st{color:var(--mut)}#q .st.here{color:var(--ok)}#q .st.notified,#q .st.late{color:light-dark(#c93a1d,#ff8a70)}#q .st.away{color:light-dark(#c2410c,#fdba74)}
+#q .st.nh::before{content:" · "}
+@media(max-width:600px){#q .wt{flex-direction:column;align-items:stretch}#q .who,#q .tm{flex:none}#q .tm b{display:inline;margin-right:6px}#q .svl{min-height:32px}}
 .qrmore{margin-top:10px}.qrmore summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--blue);list-style:none}
 .qrmore summary::-webkit-details-marker{display:none}.qrmore summary::after{content:"▾"}.qrmore[open] summary::after{content:"▴"}
 .qrmore summary:focus-visible{outline:3px solid var(--blue);border-radius:8px}
@@ -1882,12 +1905,12 @@ body[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats b{font-size:20
  body[data-v=app]:not(.fpmode) main>section[aria-label="Praxis-Ansicht"]>.stats{align-self:start}
 }
 @media(min-width:1180px){
- body:not(.pv) #q li:not(.empty){grid-template-columns:96px minmax(0,1fr) auto 92px;padding:10px 14px}
+ body:not(.pv) #q li:not(.empty){grid-template-columns:96px minmax(0,1fr) 370px 92px;padding:10px 14px}
+ body:not(.pv):not(.prio) #q li:not(.empty){grid-template-columns:96px minmax(0,1fr) 440px 92px}
  body:not(.pv) #q li:not(.empty) .acts:not(.xtra):not(.pick2){grid-column:3;grid-row:1;justify-content:flex-end;flex-wrap:nowrap}
+ body:not(.pv):not(.prio) #q li:not(.empty) .acts:not(.xtra):not(.pick2){flex-wrap:wrap}
  body:not(.pv) #q li:not(.empty) .acts.pick2{grid-column:2/4;grid-row:2}
  body:not(.pv) #q li:not(.empty) .qrmini{grid-column:4;grid-row:1}
- body:not(.pv) #q li:not(.empty) .who b{display:block;margin-bottom:4px}
- body:not(.pv) #q li:not(.empty) .who .tag{margin:0 6px 0 0}
 }
 </style>
 </body>
