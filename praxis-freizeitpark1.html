@@ -874,7 +874,7 @@ function estAt(i){if(svKit()&&S.list[i])return Math.max(S.t,finOf(S.list[i]));
       return S.t+Math.max(0,dur(c)*MIN-(S.t-c.t))});while(f.length<sl)f.push(S.t);f.sort((a,b)=>a-b);f.length=sl}
   let st=S.t;for(let k=0;k<=i&&k<S.list.length;k++){const q=S.list[k];A=dur(q)*MIN;
     const av=gastro?Math.max(q.joined||0,q.status==='wait'&&q.ready?q.ready-A:0)
-      :(q.status==='notified'||q.status==='late')?dl(q):(q.status==='wait'&&q.ready?q.ready:S.t);
+      :(q.status==='notified'||q.status==='late')?arr(q):(q.status==='wait'&&q.ready?q.ready:S.t);
     f.sort((a,b)=>a-b);st=Math.max(f[0],av);f[0]=st+A}
   // Imbiss: dran, wenn das Essen fertig ist (frühestens jetzt); sonst: wenn der Platz frei ist
   return gastro?Math.max(S.t,st+A):Math.max(S.t,st)}
@@ -922,7 +922,9 @@ function snap(){undo.push(JSON.stringify(S));undoSt.push({d:dKey(S.t),v:JSON.str
 const arrB=p=>p.notifiedAt+(S.cfg.come+(p.extra||0))*MIN;
 const FOODMIN=10;
 const dl=p=>svKit()?Math.max(arrB(p),finOf(p)+(FOODMIN+(p.extra||0))*MIN):arrB(p);
-const arr=p=>svKit()?Math.max(arrB(p),finOf(p)):arrB(p);
+// Hat jemand eine Zeit gewählt („in 10 Min.“), läuft der Countdown bis dahin und nicht länger; p.tt = wann man laut Schlange dran wäre.
+// Verfallen kann die Nummer trotzdem erst, wenn die ganze Zeit zum Kommen um ist.
+const arr=p=>{const own=p.ready&&p.tt?Math.max(p.ready,p.tt)+(p.extra||0)*MIN:0;return svKit()?Math.max(own||arrB(p),finOf(p)):own?Math.min(arrB(p),own):arrB(p)};
 // Der Countdown läuft bis zum Fertigwerden, danach bis zum Verfallen
 const cdEnd=p=>S.t<arr(p)?arr(p):dl(p);
 const find=id=>S.list.findIndex(p=>p.id===id);
@@ -937,7 +939,7 @@ function check(){
   if(paused())return;
   S.list.forEach((p,i)=>{
     if(p.nophone)return;
-    if(p.status==='wait'&&(estMin(i)<=S.cfg.come+(nvl(S.cfg.buf,()=>(2)))&&(!p.ready||S.t>=p.ready-S.cfg.come*MIN))){p.status='notified';p.notifiedAt=S.t;p.extra=0;sendPush(p);if(find(S.view)<0&&!(S.timedOut||[]).includes(S.view))S.view=p.id;if(p.id===S.view)showPush(p)}
+    if(p.status==='wait'&&(estMin(i)<=S.cfg.come+(nvl(S.cfg.buf,()=>(2)))&&(!p.ready||S.t>=p.ready-S.cfg.come*MIN))){p.tt=estAt(i);p.status='notified';p.notifiedAt=S.t;p.extra=0;sendPush(p);if(find(S.view)<0&&!(S.timedOut||[]).includes(S.view))S.view=p.id;if(p.id===S.view)showPush(p)}
     if(p.status==='notified'&&S.t>dl(p))p.status='late';
   });
   // Wer mit Handy zu spät ist, verliert seine Nummer und muss sich neu anmelden
@@ -1070,7 +1072,7 @@ function compact(){const c=S.cfg;return{v:1,n:c.name,k:c.kind,d:c.dest,c:c.come,
   ov:svFood()&&S.ov&&S.ov.length?S.ov.map(r=>[r.i,r.u,+r.w.toFixed(4)]):undefined,
   x2:fest()?{a:S.cfg.avg2,t:S.r2||0,l:(S.l2||[]).slice(0,120).map(p=>[p.id,p.no,p.paid,svClean(p.sv),p.fo||0]),r:(S.rdy||[]).map(p=>[p.id,p.no,p.t,svClean(p.sv)])}:undefined,
   cur:atDesk().map(x=>({i:x.id,n:x.no,d:x.dest||'',t:x.t||0,dk:x.desk||0,du:(svOf(x)||{}).m})),
-  l:S.list.slice(0,40).map(p=>({i:p.id,n:p.no,s:ST[p.status],j:p.joined,na:p.notifiedAt||0,x:p.extra||0,r:p.ready||0,m:p.more?1:0,e:p.ext||0,k:p.rk==='ext'?1:0,dl:p.delay||0,h:p.nophone?1:0,c:p.cid||'',o:p.sos?1:0,w:p.away?1:0,du:(svOf(p)||{}).m,fb:svKit()?Math.max(p.fb||0,p.fo||0):undefined})),kp:svKit()&&S.kp||undefined}}
+  l:S.list.slice(0,40).map(p=>({i:p.id,n:p.no,s:ST[p.status],j:p.joined,na:p.notifiedAt||0,tt:p.tt?Math.round(p.tt):undefined,x:p.extra||0,r:p.ready||0,m:p.more?1:0,e:p.ext||0,k:p.rk==='ext'?1:0,dl:p.delay||0,h:p.nophone?1:0,c:p.cid||'',o:p.sos?1:0,w:p.away?1:0,du:(svOf(p)||{}).m,fb:svKit()?Math.max(p.fb||0,p.fo||0):undefined})),kp:svKit()&&S.kp||undefined}}
 let lastPub='',pubT=null;
 function maybePub(){if(PAT)return;const k=JSON.stringify(compact());if(k===lastPub)return;lastPub=k;clearTimeout(pubT);pubT=setTimeout(pub,700)}
 // Liste speichern: Die Praxis schreibt die aktuelle Liste nach q/<Thema>/s, die Handys lesen dort live mit.
@@ -1121,7 +1123,7 @@ function praxisLive(){
     if(o.a==='hello'){if(Date.now()-pubLast>15000)pub();return}
     if(o.a==='join'){if(S.cfg.qr===false||paused())return;
       const jq=String(o.q||''),ok=!!jq&&(jq===S.cfg.jc||(jq===S.cfg.jp&&S.t<(S.cfg.jpx||0)));if(!ok||!o.cid||S.list.some(p=>p.cid===o.cid)||called().some(c=>c&&c.cid===o.cid)||(fest()&&(S.l2||[]).some(c=>c.cid===o.cid)))return; // ein Handy = eine Nummer, auch während es gerade dran ist
-      snap();const nm=String(o.nm||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,40);const p=addPerson(nm||'per QR-Code');p.cid=String(o.cid).slice(0,20);{const v=svClean(o.sv);if(v)p.sv=v}if(PTM.includes(+o.tm))comeIn(p,+o.tm);if(jq===S.cfg.jp)S.cfg.jp=null;if(JMODE()==='5m'&&jq===S.cfg.jc)newJ('use');check();render();return}
+      snap();const nm=String(o.nm||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,40);const p=addPerson(nm||'per QR-Code');p.cid=String(o.cid).slice(0,20);{const v=svClean(o.sv);if(v)p.sv=v}if(PTM.includes(+o.tm))comeIn(p,+o.tm);else nowHere(p);if(jq===S.cfg.jp)S.cfg.jp=null;if(JMODE()==='5m'&&jq===S.cfg.jc)newJ('use');check();render();return}
     const i=S.list.findIndex(p=>p.id===+o.id);if(i<0)return;
     if(o.a==='push'){if(typeof o.e==='string'&&/^https:\/\//.test(o.e)&&o.e.length<480){S.list[i].pe=o.e;save()}return}
     if(o.a==='leave'){snap();S.list.splice(i,1);stAdd('x');check();render()}
@@ -1351,7 +1353,7 @@ function renderPhone(){
     tk+=pushBox();
     if(p.delay&&p.status==='wait')tk+=`<p class="tip" style="color:var(--coral);font-weight:600">${T('delay',{n:p.delay})}</p>`;
     if(p.status==='notified'){
-      h=`<div class="alert"><h3>${T('soonH')}</h3><div>${T('beAt',{at:kAt()})}</div><div class="cd" dir="ltr">${mmss(cdEnd(p)-S.t)}</div><div style="font-size:13px;opacity:.9;margin-top:4px">${svKit()&&S.t<arr(p)?GB(hhmm(dl(p))):T('orExp')}</div></div>${tk}
+      h=`<div class="alert"><h3>${T('soonH')}</h3><div>${T('beAt',{at:kAt()})}</div><div class="cd" dir="ltr">${mmss(cdEnd(p)-S.t)}</div><div style="font-size:13px;opacity:.9;margin-top:4px">${S.t<arr(p)&&dl(p)-arr(p)>30000?GB(hhmm(dl(p))):T('orExp')}</div></div>${tk}
         <button class="pri" type="button" data-p="here" data-k="p-here">${T('here')}</button>
         ${moreBtn(p)}`;
     }else if(p.status==='late'){
@@ -1412,6 +1414,9 @@ function render(){
 function comeIn(p,m){p.ready=Math.floor(S.t/MIN)*MIN+m*MIN;S.list.pop();
     const exp=(q,i)=>nvl(q.ready,()=>(S.t+off(i)*MIN));
     let at=S.list.findIndex((q,i)=>exp(q,i)>p.ready);if(at<0)at=S.list.length;at=Math.max(at,minPos());S.list.splice(at,0,p)}
+// „Sofort“ gewählt und niemand davor: Wer gerade vor Ort gescannt hat, steht am Tresen und gilt als „ist da“.
+// Warten noch andere, bleibt es bei „wartend“, denn dann kann man in der Zeit etwas erledigen. Bei festen QR-Codes (täglich/nie) ist nicht sicher, dass jemand vor Ort ist.
+function nowHere(p){const i=find(p.id);if(i>=0&&!p.ready&&!paused()&&!svKit()&&JMODE()==='5m'&&estMin(i)<=1)p.status='here'}
 function addPerson(name){
   S.seq++;const pre=nvl(S.cfg.pre,()=>('A'));const p={id:S.nextId++,no:(pre?pre+'-':'')+String(S.seq).padStart(3,'0'),name:name.trim()||'Ohne Namen',joined:S.t,status:'wait'};
   S.list.push(p);stAdd('j');return p;
@@ -1441,7 +1446,7 @@ function act(a,id){if(a==='print'){printTicket(id);return}
   else if(a==='here'){p.status='here';p.more=false;delete p.away}
   else if(/^aw\d+$/.test(a)){awayPick=0;p.away=true;p.status='wait';p.more=false;delete p.notifiedAt;p.extra=0;p.ready=S.t+(+a.slice(2))*MIN;delete p.rk;
     S.list.splice(i,1);const exp=(q,j)=>nvl(q.ready,()=>(S.t+off(j)*MIN));let at=S.list.findIndex((q,j)=>j>=i&&exp(q,j)>p.ready);if(at<0)at=S.list.length;S.list.splice(Math.max(at,i),0,p)}
-  else if(a==='notify'){delete p.away;p.status='notified';p.notifiedAt=S.t;p.extra=0;sendPush(p);S.view=p.id;showPush(p)}
+  else if(a==='notify'){delete p.away;delete p.tt;p.status='notified';p.notifiedAt=S.t;p.extra=0;sendPush(p);S.view=p.id;showPush(p)}
   else if(a==='remove'){dropPin(p);S.list.splice(i,1);stAdd('x')}
   else if(a==='up'&&i>0){S.list.splice(i,1);S.list.splice(i-1,0,p)}
   else if(a==='down'){S.list.splice(i,1);S.list.splice(i+1,0,p)}
@@ -1647,7 +1652,7 @@ $('#app').addEventListener('click',e=>{
       setTimeout(()=>{if(S.view)return;location.replace(location.pathname+'?h='+TOPIC+'#h='+TOPIC+'&e=1'+(SK?'&k='+SK.slice(1):''))},12000);return}
     if(a==='leave'){if(!confirmLeave){confirmLeave=1;b.textContent=T('confirmLeave');return}sendAct({a:'leave',id:S.view});try{localStorage.removeItem('wf-id-'+TOPIC+SK);localStorage.removeItem('wf-cid-'+TOPIC+SK)}catch(x){}myCid='';S.view=0;renderPhone();return}
     sendAct({a,id:S.view});b.disabled=true;return}
-  if(a==='scan'){const nm=needName();if(!nm||!needSv())return;snap();const p=addPerson(nm);if(pSvVal()&&pSv!=='-')p.sv=pSv;if(pTm)comeIn(p,pTm);pTm=0;pNameVal='';pSv='';pCf=false;S.view=p.id;check();render();return}
+  if(a==='scan'){const nm=needName();if(!nm||!needSv())return;snap();const p=addPerson(nm);if(pSvVal()&&pSv!=='-')p.sv=pSv;if(pTm)comeIn(p,pTm);else nowHere(p);pTm=0;pNameVal='';pSv='';pCf=false;S.view=p.id;check();render();return}
   if(a==='leave'){const i=find(S.view);if(i>=0){snap();S.list.splice(i,1)}S.view=0;check();render()}
   else act(a,S.view);
 });
@@ -1804,7 +1809,7 @@ function patStart(){
   const apply=o=>{if(!o||o.v!==1)return;snapS=o;
     S.cfg={name:o.n,kind:o.k,dest:o.d,come:o.c,buf:nvl(o.b,()=>(2)),avg:o.a,qr:o.q,ahead:1,desks:o.ds,locked:o.lk||{},svl:(o.sv||[]).map(x=>({id:x[0],n:x[1],m:x[2],e:x[3],o:x[4]})),rest:o.rest};if(o.x2){S.cfg.avg2=o.x2.a;S.r2=o.x2.t;S.l2=o.x2.l.map(x=>({id:x[0],no:x[1],paid:x[2],sv:x[3]||undefined,fo:x[4]}));S.rdy=o.x2.r.map(x=>({id:x[0],no:x[1],t:x[2],sv:x[3]||undefined,dest:AUSG}))}else{S.l2=[];S.rdy=[]}
     S.ov=(o.ov||[]).map(x=>({i:x[0],u:x[1],w:x[2]}));S.timedOut=o.to||[];S.speed=o.sp||1;S.pause=o.p?{until:o.p}:null;S.kp=o.kp||0;
-    S.list=o.l.map(x=>({id:x.i,no:x.n,name:'',status:TS[x.s],joined:x.j,notifiedAt:x.na||undefined,extra:x.x,ready:x.r||undefined,more:!!x.m,ext:x.e||0,rk:x.k?'ext':undefined,delay:x.dl,nophone:!!x.h,cid:x.c,sos:!!x.o,away:!!x.w,du:x.du,fb:x.fb}));
+    S.list=o.l.map(x=>({id:x.i,no:x.n,name:'',status:TS[x.s],joined:x.j,notifiedAt:x.na||undefined,tt:x.tt,extra:x.x,ready:x.r||undefined,more:!!x.m,ext:x.e||0,rk:x.k?'ext':undefined,delay:x.dl,nophone:!!x.h,cid:x.c,sos:!!x.o,away:!!x.w,du:x.du,fb:x.fb}));
     const cc=o.cur.map(x=>({id:x.i,no:x.n,name:'',dest:x.d,t:x.t||undefined,desk:x.dk||undefined,du:x.du}));S.cur=cc[0]||null;S.desks={};cc.slice(1).forEach((x,k)=>S.desks[k+1]=x);
     if(myCid){const me=S.list.find(p=>p.cid===myCid);if(me){S.view=me.id;try{localStorage.setItem('wf-id-'+TOPIC+SK,me.id)}catch(e){}}}
     if(S.view&&!HP.get('id')){}tick()};
