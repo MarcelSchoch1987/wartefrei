@@ -834,6 +834,7 @@ function ovenPlan(){if(PAT)return[];const L=svKit()?S.list:fest()?S.l2||[]:[],us
   if(sig===S.os)return[];S.os=sig;
   const st=p=>Math.max(p.paid||p.joined||S.t,p.ready?p.ready-((svOf(p)||{}).m||0)*MIN:0);
   const ov=(S.ov||[]).filter(r=>r.i<=S.t&&L.some(p=>p.id===r.id&&svHas(svClean(p.sv),r.x))),ch=[];
+  ov.forEach(r=>{const x=svs().find(y=>y.id===r.x);if(x&&x.o){r.u=r.i+x.m*MIN;r.w=1/x.o}}); // geänderte Backzeit gilt auch für das, was schon im Ofen ist
   [...L].sort((a,b)=>(b.sos?1:0)-(a.sos?1:0)||st(a)-st(b)||a.id-b.id).forEach(p=>{
     const mine=ov.filter(r=>r.id===p.id),late=mine.reduce((a,r)=>Math.max(a,r.i),0);
     const end=ovAdd(ov,p.sv,mine.length||S.t-st(p)>1500?Math.max(S.t,st(p),late):st(p),p.id,x=>mine.filter(r=>r.x===x).length);
@@ -902,6 +903,8 @@ function trDest(s){if(LANG==='de'||!s)return s;const m=/^(zu Schalter|zur Bühne
   for(const k in KINDS)if(KINDS[k].dest===s)return (KT[LANG]&&KT[LANG][k]||[])[2]||s;if(s==='zur Anmeldung')return T('toReception');return s.replace(/^(ins|zur|zum|zu:?) /,'')}
 Object.entries({"en": ["at the till", "Please wait briefly at the till.", "Till"], "tr": ["kasada", "Lütfen kasada kısa bir süre bekleyin.", "Kasa"], "ar": ["عند الصندوق", "يرجى الانتظار قليلًا عند الصندوق.", "الصندوق"], "pl": ["przy kasie", "Prosimy chwilę poczekać przy kasie.", "Kasa"], "ru": ["у кассы", "Пожалуйста, подождите у кассы.", "Касса"], "uk": ["біля каси", "Будь ласка, зачекайте біля каси.", "Каса"]}).forEach(([l,v])=>{KT[l].fest=v});
 const FT={"de": {"k": "Kasse", "a": "Ausgabe", "nx": "Ihre Bestellung ist als Nächstes an der Reihe", "n": "Bestellungen vor Ihnen: {n}", "t": "fertig ca. um {t}", "p": "Bezahlt. Wir melden uns, sobald Ihre Bestellung fertig ist."}, "en": {"k": "Till", "a": "Pick-up", "nx": "Your order is next", "n": "Orders ahead of you: {n}", "t": "ready at about {t}", "p": "Paid. We’ll let you know as soon as your order is ready."}, "tr": {"k": "Kasa", "a": "Teslim", "nx": "Sıradaki sipariş sizin", "n": "Sizden önceki sipariş: {n}", "t": "yaklaşık {t} hazır", "p": "Ödendi. Siparişiniz hazır olunca haber vereceğiz."}, "ar": {"k": "الصندوق", "a": "الاستلام", "nx": "طلبك هو التالي", "n": "الطلبات قبلك: {n}", "t": "جاهز حوالي الساعة {t}", "p": "تم الدفع. سنخبرك عندما يصبح طلبك جاهزًا."}, "pl": {"k": "Kasa", "a": "Odbiór", "nx": "Państwa zamówienie jest następne", "n": "Zamówienia przed Państwem: {n}", "t": "gotowe ok. {t}", "p": "Zapłacono. Damy znać, gdy zamówienie będzie gotowe."}, "ru": {"k": "Касса", "a": "Выдача", "nx": "Ваш заказ следующий", "n": "Заказов перед вами: {n}", "t": "готово примерно в {t}", "p": "Оплачено. Мы сообщим, когда ваш заказ будет готов."}, "uk": {"k": "Каса", "a": "Видача", "nx": "Ваше замовлення наступне", "n": "Замовлень перед вами: {n}", "t": "готово приблизно о {t}", "p": "Оплачено. Ми повідомимо, коли ваше замовлення буде готове."}};
+const GTX={"de": "Ihre Nummer gilt bis {t} Uhr.", "en": "Your number is valid until {t}.", "tr": "Numaranızın geçerlilik sonu: {t}.", "ar": "رقمك صالح حتى الساعة {t}.", "pl": "Numer jest ważny do godz. {t}.", "ru": "Ваш номер действителен до {t}.", "uk": "Ваш номер дійсний до {t}."};
+const GB=t=>(GTX[LANG]||GTX.de).replace('{t}',t);
 const FTX=(k,v={})=>(FT[LANG]||FT.de)[k].replace(/\{(\w+)\}/g,(_,x)=>v[x]);
 const langBar=()=>`<div class="langs" role="group" aria-label="${T('langLabel')}">${LANGS.map(l=>`<button type="button" data-lang="${l}" aria-pressed="${l===LANG}" aria-label="${LNAMES[l]}" title="${LNAMES[l]}" lang="${l}">${FLAGS[l]}</button>`).join('')}</div>`;
 
@@ -914,7 +917,14 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));return d&&d.list?d:null}catch(e){return null}}
 const undoSt=[]; // Stand der Statistik zu jedem Rückgängig-Schritt, damit nichts doppelt gezählt wird
 function snap(){undo.push(JSON.stringify(S));undoSt.push({d:dKey(S.t),v:JSON.stringify(stLoad()[dKey(S.t)]||null)});if(undo.length>30){undo.shift();undoSt.shift()}}
-const dl=p=>p.notifiedAt+(S.cfg.come+(p.extra||0))*MIN;
+// arr = bis wann soll die Person da sein (Countdown). dl = wann verfällt die Nummer.
+// Beim Imbiss verfällt sie frühestens 10 Minuten, nachdem das Essen fertig ist.
+const arrB=p=>p.notifiedAt+(S.cfg.come+(p.extra||0))*MIN;
+const FOODMIN=10;
+const dl=p=>svKit()?Math.max(arrB(p),finOf(p)+(FOODMIN+(p.extra||0))*MIN):arrB(p);
+const arr=p=>svKit()?Math.max(arrB(p),finOf(p)):arrB(p);
+// Der Countdown läuft bis zum Fertigwerden, danach bis zum Verfallen
+const cdEnd=p=>S.t<arr(p)?arr(p):dl(p);
 const find=id=>S.list.findIndex(p=>p.id===id);
 const mins=ms=>Math.max(0,Math.round(ms/MIN));
 const mmss=ms=>{ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
@@ -954,11 +964,11 @@ function row(p,i){
   // Links Name und Leistung, dahinter Uhrzeit und Status
   let at='',tag='',sv='';
   // Überall einheitlich „dran ca.“: geschätzte Uhrzeit, frühestens die gewählte Zeit
-  const est=rMin(p.status==='notified'||p.status==='late'?Math.max(dl(p),estAt(i)):Math.max(estAt(i)+pauseRem()*MIN,p.ready&&p.status==='wait'?p.ready:0));
+  const est=rMin(p.status==='notified'||p.status==='late'?Math.max(arr(p),estAt(i)):Math.max(estAt(i)+pauseRem()*MIN,p.ready&&p.status==='wait'?p.ready:0));
   at='dran ca. '+hhmm(est);
   // „kurz weg · noch 18 Min.“: läuft rückwärts bis zur Rückkehr, auch wenn die Nachricht schon raus ist
   const wegM=p.away&&p.ready?Math.ceil((p.ready-S.t)/MIN-1e-9):0,gone=p.away&&(p.status==='wait'||(p.status==='notified'&&wegM>0));
-  const st=gone?'kurz weg · '+(wegM>0?'noch '+wegM+' Min.':'müsste zurück sein'):p.status==='wait'?'wartend':p.status==='here'?'vor Ort':LBL[p.status]+(p.status==='notified'?' · noch '+mmss(dl(p)-S.t):'');
+  const st=gone?'kurz weg · '+(wegM>0?'noch '+wegM+' Min.':'müsste zurück sein'):p.status==='wait'?'wartend':p.status==='here'?'vor Ort':LBL[p.status]+(p.status==='notified'?' · noch '+mmss(cdEnd(p)-S.t):'');
   const tm=`<div class="tm"><b>${at} Uhr</b> <span class="st ${gone?'away':p.status}">${st}</span>${p.nophone?'<span class="st nh">ohne Handy</span>':''}</div>`;
   if(p.sos)tag+=`<span class="tag sos">${sosI()}${isDoc()?'Notfall':'vorgezogen'}</span>`;
   if(p.ext)tag+=`<span class="tag more">verlängert ${p.ext}×</span>`;
@@ -1341,7 +1351,7 @@ function renderPhone(){
     tk+=pushBox();
     if(p.delay&&p.status==='wait')tk+=`<p class="tip" style="color:var(--coral);font-weight:600">${T('delay',{n:p.delay})}</p>`;
     if(p.status==='notified'){
-      h=`<div class="alert"><h3>${T('soonH')}</h3><div>${T('beAt',{at:kAt()})}</div><div class="cd" dir="ltr">${mmss(dl(p)-S.t)}</div><div style="font-size:13px;opacity:.9;margin-top:4px">${T('orExp')}</div></div>${tk}
+      h=`<div class="alert"><h3>${T('soonH')}</h3><div>${T('beAt',{at:kAt()})}</div><div class="cd" dir="ltr">${mmss(cdEnd(p)-S.t)}</div><div style="font-size:13px;opacity:.9;margin-top:4px">${svKit()&&S.t<arr(p)?GB(hhmm(dl(p))):T('orExp')}</div></div>${tk}
         <button class="pri" type="button" data-p="here" data-k="p-here">${T('here')}</button>
         ${moreBtn(p)}`;
     }else if(p.status==='late'){
