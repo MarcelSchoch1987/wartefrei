@@ -544,7 +544,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
 <div class="pbrand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2a45f5"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-width="5"/><line x1="50.0" y1="27.0" x2="50.0" y2="21.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="63.0" y1="27.5" x2="64.5" y2="24.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="72.5" y1="37.0" x2="75.1" y2="35.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="73.0" y1="50.0" x2="79.0" y2="50.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="72.5" y1="63.0" x2="75.1" y2="64.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="63.0" y1="72.5" x2="64.5" y2="75.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="50.0" y1="73.0" x2="50.0" y2="79.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="37.0" y1="72.5" x2="35.5" y2="75.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="27.5" y1="63.0" x2="24.9" y2="64.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="27.0" y1="50.0" x2="21.0" y2="50.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="27.5" y1="37.0" x2="24.9" y2="35.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="37.0" y1="27.5" x2="35.5" y2="24.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M35 42L41 60L50 48L59 60L65 42" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Waitimo</span></div>
 <main>
 <section aria-label="Praxis-Ansicht">
-  <div class="bar"><h2 id="pname">Praxis am Markt</h2><span id="dueBar" class="duebar" role="alert" hidden></span>
+  <div class="bar"><h2 id="pname">Praxis am Markt</h2><div class="plan" id="plan" role="group" aria-label="Version"><button type="button" data-v="basis" aria-pressed="false">Basis</button><button type="button" data-v="plus" aria-pressed="true">Plus</button></div><span id="dueBar" class="duebar" role="alert" hidden></span>
     <div class="tools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="pauseB" type="button">Pause</button><button id="statB" type="button">📊 Statistik</button><button id="undo" type="button">Rückgängig</button><button id="fpReset" type="button" onclick="var f=document.getElementById('fpPark');if(f&&f.contentWindow&&f.contentWindow.fpReset)f.contentWindow.fpReset()">Alles zurücksetzen</button><button type="button" id="liveDot" class="ldot" title="Live-Verbindung wird aufgebaut …" aria-label="Live-Verbindung wird aufgebaut …"></button></div></div>
   <form id="pauseF" class="pbox" hidden><button type="button" id="pauseLunch" class="pri lunchb">Feste Pause</button><span class="lunchor">oder</span><label for="pauseUntil">Pause bis</label><input type="time" id="pauseUntil" required><button type="submit" class="pri">Pause starten</button><button type="button" id="pauseX">Abbrechen</button><span id="pauseErr"></span></form>
   <div id="pauseOn" class="pbox on" hidden><div><b id="pauseTxt">Pause</b><span>Alle Wartenden wurden informiert. Neue Nummern per QR-Code sind gesperrt.</span></div><button type="button" id="pauseEnd">Pause beenden</button></div>
@@ -729,7 +729,7 @@ const KINDS={
   service:{icon:'📞',label:'Kundenservice (Handyladen, Bank, Post)',name:'Kundenservice',dest:'zu Beratungsplatz 2',now:'Jetzt in der Beratung',here:'warten vor Ort',at:'im Geschäft',org:'Das Geschäft',sit:'Bitte warten Sie im Wartebereich.'},
   freizeitpark:{icon:'🎢',label:'Freizeitpark (eigene Ansicht)',name:'Freizeitpark',dest:'zum Einlass',now:'Jetzt beim Einlass',here:'warten am Eingang',at:'im Park',org:'Der Park',sit:'Bitte warten Sie am Eingang.'},
   sonstige:{icon:'📍',label:'Sonstige',name:'Meine Warteschlange',dest:'nach vorne – Sie sind dran',now:'Jetzt dran',here:'warten vor Ort',at:'vor Ort',org:'Der Betreiber',sit:'Bitte warten Sie kurz vor Ort.'}};
-const K=()=>{const k=KINDS[S.cfg.kind]||KINDS.arzt;return S.cfg.kind==='amt'&&(S.cfg.desks??3)===0?{...k,now:'Jetzt aufgerufen',dest:'zur Anmeldung'}:k};
+const K=()=>{const k=KINDS[S.cfg.kind]||KINDS.arzt;return S.cfg.kind==='amt'&&nDesks()===0?{...k,now:'Jetzt aufgerufen',dest:'zur Anmeldung'}:k};
 // Plätze je Art: Einzahl, Mehrzahl, Aufruf, Anzahl am Anfang (0 = ohne Plätze, nur „Jetzt dran“)
 const DK={amt:['Schalter','Schalter','zu Schalter',3],friseur:['Friseurstuhl','Friseurstühle','zu Friseurstuhl',2],arzt:['Behandlungszimmer','Behandlungszimmer','ins Behandlungszimmer',2],werkstatt:['Bühne','Bühnen','zur Bühne',2],
   imbiss:['Ausgabe','Ausgaben','zur Ausgabe',0],restaurant:['Tisch','Tische','zu Tisch',0],service:['Beratungsplatz','Beratungsplätze','zu Beratungsplatz',0],sonstige:['Platz','Plätze','zu Platz',0]};
@@ -747,39 +747,45 @@ function dTo(d){const n=dCust(d);if(!n)return DWto()+' '+d;const m=/^([^\s]+)( (
   return (S.cfg.kind==='friseur'&&!m[2]?'zu ':'zu: ')+n}
 const DWto=()=>(DK[S.cfg.kind]||DK.amt)[2];
 const isDoc=()=>(S.cfg.kind||'arzt')==='arzt', sosW=()=>isDoc()?'Notfall':'Ganz vorne', sosI=()=>isDoc()?'🚨 ':'';
-const nDesks=()=>Math.max(0,Math.min(20,S.cfg.desks??(DK[S.cfg.kind]||DK.arzt)[3]));
+// ---- Versionen Basis und Plus: Hier steht, was es nur in Plus gibt. Auf false gesetzt, ist es auch in Basis dabei. ----
+const NUR_PLUS={plaetze:true,leistungen:true};   // plaetze = Schalter/Zimmer/Stühle/Bühnen, leistungen = Leistungen bzw. Gerichte
+const isBasis=()=>!PAT&&S.cfg.plan==='basis'&&S.cfg.kind!=='freizeitpark';
+const ohne=f=>isBasis()&&NUR_PLUS[f];
+const nDesks=()=>ohne('plaetze')?0:Math.max(0,Math.min(20,S.cfg.desks??(DK[S.cfg.kind]||DK.arzt)[3]));
 const deskMode=()=>isAmt()&&nDesks()>0;   // Amt mit 0 Schaltern = normale Anmeldung wie in der Praxis
-const called=()=>[S.cur,...Object.values(S.desks||{})].filter(Boolean);
+const called=()=>[S.cur,...(ohne('plaetze')?[]:Object.values(S.desks||{}))].filter(Boolean);
 // Geschätzte Minuten, bis Platz i dran ist: Leute davor × Dauer (verteilt auf Schalter) + Restzeit der Person, die gerade dran ist
 const isLk=d=>!!(S.cfg.locked&&S.cfg.locked[d]);   // gesperrte Schalter/Bühnen (z. B. kein Internet, Bühne kaputt)
 const openDesks=()=>{let n=0;for(let d=1;d<=nDesks();d++)if(!isLk(d))n++;return n};
 const slots=()=>deskMode()&&S.cfg.kind!=='imbiss'?Math.max(1,openDesks()):1;
 // ---- Leistungen mit eigener Dauer (freiwillig, je Art der Einrichtung). Ohne Leistungen gilt für alle die eine Dauer wie bisher. ----
-const SV_DEF={friseur:[['Herrenschnitt',20],['Damenschnitt',30],['Färben und Styling',60]],arzt:[['Normaler Termin',20],['Längeres Gespräch',30]],imbiss:[['Döner',5],['Pizza',20]],
-  amt:[['Kurzes Anliegen',10],['Längeres Anliegen',20]],werkstatt:[['Reifenwechsel',30],['Inspektion',60]],service:[['Kurze Frage',10],['Beratung',30]]};
+// Es ist nichts vorgegeben: Jeder Betrieb trägt seine Leistungen bzw. Gerichte selbst ein. Zum Start gibt es eine leere Zeile.
 const svId=()=>Math.random().toString(36).slice(2,7);
 const svCfg=()=>((S.cfg.sv||{})[S.cfg.kind||'arzt'])||{on:false,l:[]};
-const svs=()=>PAT?(S.cfg.svl||[]):svCfg().on&&S.cfg.kind!=='freizeitpark'?svCfg().l.filter(x=>x.n&&x.m>0):[];
-// Beim Imbiss dürfen es mehrere sein (gespeichert als „id.id“). Sie werden gleichzeitig zubereitet: Es zählt die längste Zeit, nicht die Summe.
-const svMulti=()=>S.cfg.kind==='imbiss';
+const svs=()=>PAT?(S.cfg.svl||[]):!ohne('leistungen')&&svCfg().on&&S.cfg.kind!=='freizeitpark'?svCfg().l.filter(x=>x.n&&x.m>0):[];
+// Bei Imbiss, Friseur und Werkstatt dürfen es mehrere sein (gespeichert als „id.id“).
+// Imbiss (svKit): alles wird gleichzeitig zubereitet, es zählt die längste Zeit. Friseur/Werkstatt: nacheinander, die Zeiten werden zusammengezählt.
+const svKit=()=>S.cfg.kind==='imbiss';
+const svMulti=()=>svKit()||S.cfg.kind==='friseur'||S.cfg.kind==='werkstatt';
+const svSum=l=>svKit()?Math.max(...l.map(x=>x.m)):l.reduce((a,x)=>a+x.m,0);
 const svClean=t=>{const w=String(t||'').split('.'),l=svs().filter(x=>w.includes(x.id)).map(x=>x.id);return(svMulti()?l:l.slice(0,1)).join('.')};
 const svTog1=(t,id)=>{const w=String(t||'').split('.').filter(Boolean);return svClean((w.includes(id)?w.filter(x=>x!==id):[...w,id]).join('.'))};
 const svHas=(t,id)=>String(t||'').split('.').includes(id);
-const svOf=p=>{if(!p||!p.sv)return;const w=svClean(p.sv).split('.'),l=svs().filter(x=>w.includes(x.id));return l.length>1?{n:l.map(x=>x.n).join(', '),m:Math.max(...l.map(x=>x.m))}:l[0]};
+const svOf=p=>{if(!p||!p.sv)return;const w=svClean(p.sv).split('.'),l=svs().filter(x=>w.includes(x.id));return l.length>1?{n:l.map(x=>x.n).join(', '),m:svSum(l)}:l[0]};
 const dur=p=>(PAT?p&&p.du:(svOf(p)||{}).m)??S.cfg.avg;          // Dauer dieser Person in Minuten
 const off=j=>{let m=0;for(let k=0;k<j;k++)m+=k<S.list.length?dur(S.list[k]):S.cfg.avg;return m}; // Minuten aller Leute vor Platz j
 // ---- Imbiss: Jede Bestellung läuft für sich. p.fb = wann das Essen fertig ist. Wer zuerst fertig ist, steht vorne; die anderen Zeiten bleiben gleich. ----
 const finOf=p=>Math.max((p.fb??(p.joined||S.t)+dur(p)*MIN)+(S.kp?Math.max(0,S.t-S.kp):0),p.ready||0);
-function kitchen(){if(PAT)return;if(!svMulti()){S.kp=0;return}
+function kitchen(){if(PAT)return;if(!svKit()){S.kp=0;return}
   if(paused()){if(!S.kp)S.kp=S.t}else if(S.kp){const d=Math.max(0,S.t-S.kp);S.list.forEach(p=>{if(p.fb>S.kp)p.fb+=d});S.kp=0}
   for(const p of [...S.list]){const d=dur(p),k=(p.sv||'')+'|'+d+'|'+(p.ready||0);if(p.fk===k)continue;
     if(p.fb===undefined)p.fb=(p.joined||S.t)+d*MIN;else if(p.fd!==d)p.fb=Math.max(S.t,Math.max(p.fb,S.t)+(d-p.fd)*MIN);
     p.fk=k;p.fd=d;if(p.sos)continue;const e=finOf(p);
     S.list.splice(S.list.indexOf(p),1);let at=S.list.findIndex(q=>!q.sos&&q.fk!==undefined&&finOf(q)>e);if(at<0)at=S.list.length;S.list.splice(at,0,p)}}
 // Minuten, bis Person p (Platz i) ohne Verlängerung dran wäre
-const offP=(p,i)=>svMulti()&&!PAT?Math.max(0,(finOf(p)-S.t)/MIN):off(i);
+const offP=(p,i)=>svKit()&&!PAT?Math.max(0,(finOf(p)-S.t)/MIN):off(i);
 // Geschätzter Zeitpunkt (ms), zu dem Person i dran ist – fest verankert, damit die Uhrzeiten nicht hin- und herspringen.
-function estAt(i){if(svMulti()&&S.list[i])return Math.max(S.t,finOf(S.list[i]));
+function estAt(i){if(svKit()&&S.list[i])return Math.max(S.t,finOf(S.list[i]));
   let A=S.cfg.avg*MIN;const sl=slots(),gastro=S.cfg.kind==='imbiss'; // Restaurant: Gäste warten auf einen Tisch, nicht aufs Essen
   let f;
   if(gastro){ // Imbiss/Restaurant: Ausgabe = Essen fertig. Die Küche ist frei, seit der letzte Kunde in die Ausgabe kam.
@@ -876,11 +882,11 @@ function row(p,i){
   if(p.sos)tag+=`<span class="tag sos">${sosI()}${isDoc()?'Notfall':'vorgezogen'}</span>`;
   if(p.ext)tag+=`<span class="tag more">verlängert ${p.ext}×</span>`;
   if(p.more&&p.status!=='here')tag+='<span class="tag more">bittet um mehr Zeit</span>';
-  if(svs().length){const v=svOf(p);sv=`<button type="button" class="svl${v?'':' none'}" data-a="sv" data-id="${p.id}" data-k="sv-${p.id}" title="Leistung ändern">${v?esc(v.n)+' · '+v.m+' Min.':(svMulti()?'+ Gericht wählen':'+ Leistung wählen')}</button>`}
+  if(svs().length){const v=svOf(p);sv=`<button type="button" class="svl${v?'':' none'}" data-a="sv" data-id="${p.id}" data-k="sv-${p.id}" title="Leistung ändern">${v?esc(v.n)+' · '+v.m+' Min.':(svKit()?'+ Gericht wählen':'+ Leistung wählen')}</button>`}
   const b=(a,t,l)=>`<button type="button" data-a="${a}" data-id="${p.id}" data-k="${a}-${p.id}"${l?` title="${l}" aria-label="${l}"`:''}>${t}</button>`;
   let acts='',xtra='';const pick=(callPick===p.id&&deskMode()&&!paused())||(svPick===p.id&&svs().length)||(awayPick===p.id&&p.status!=='late');
   if(callPick===p.id&&deskMode()&&!paused())acts='<span class="awq">Wohin?</span>'+Array.from({length:nDesks()},(_,k)=>k+1).filter(d=>!isLk(d)).map(d=>b('cd'+d,esc(dName(d))+((S.desks||{})[d]?' (besetzt)':''))).join('')+b('cdx','Abbrechen');
-  else if(svPick===p.id&&svs().length)acts=`<label class="awq" for="svSel">${svMulti()?'Gericht dazu oder weg:':'Welche Leistung?'}</label><select id="svSel" data-id="${p.id}">${svMulti()?'<option value="" selected disabled>Bitte wählen</option><option value="-">Alle entfernen</option>':'<option value="">Keine Auswahl</option>'}${svs().map(x=>`<option value="${x.id}"${!svMulti()&&p.sv===x.id?' selected':''}>${svMulti()&&svHas(p.sv,x.id)?'✓ ':''}${esc(x.n)} · ${x.m} Min.</option>`).join('')}</select>`+b('svx','Abbrechen');
+  else if(svPick===p.id&&svs().length)acts=`<label class="awq" for="svSel">${svKit()?'Gericht dazu oder weg:':svMulti()?'Leistung dazu oder weg:':'Welche Leistung?'}</label><select id="svSel" data-id="${p.id}">${svMulti()?'<option value="" selected disabled>Bitte wählen</option><option value="-">Alle entfernen</option>':'<option value="">Keine Auswahl</option>'}${svs().map(x=>`<option value="${x.id}"${!svMulti()&&p.sv===x.id?' selected':''}>${svMulti()&&svHas(p.sv,x.id)?'✓ ':''}${esc(x.n)} · ${x.m} Min.</option>`).join('')}</select>`+b('svx','Abbrechen');
   else if(p.status==='late')acts=b('plus','+10 Min.')+b('remove','Entfernen');
   else{
     if(awayPick===p.id){acts='<span class="awq">Wie lange weg?</span>'+[5,10,20,30,60].map(m=>b('aw'+m,m+' Min.')).join('')+b('awx','Abbrechen');}else{
@@ -942,7 +948,7 @@ function renderPraxis(){document.body.classList.toggle('prio',!isDoc());{const b
   $('#sHere').textContent=S.list.filter(p=>p.status==='here').length;
   {const dy=new Date(S.t).toDateString();if(S.day!==dy){if(S.day){if(S.list.length)stAdd('x',S.list.length,Date.parse(S.day)+12*3600e3);S.list.forEach(p=>{if(p.pin)try{fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{})}catch(e){}});S.list=[];S.cur=null;S.desks={};S.calls=[];S.served=[];S.seq=0;S.pause=null}S.day=dy;save()}} // neuer Tag (0 Uhr): Liste leeren, Ø-Wartezeit von vorne, Nummern wieder ab 1
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
-  document.body.classList.toggle('amt',deskMode());$('#cAvgT').textContent=S.cfg.kind==='restaurant'?'Dauer pro Gast, z. B. fürs Platzieren (Min., 0 = keine)':'Durchschnittliche Dauer pro Person (Min.)';$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt();$('#cDesksT').textContent='Anzahl der '+(DK[S.cfg.kind]||DK.amt)[1]+' (0 = '+(S.cfg.kind==='arzt'?'ohne Zimmernummer':'ohne '+(DK[S.cfg.kind]||DK.amt)[1])+')';if(document.activeElement!==$('#cDesks'))$('#cDesks').value=nDesks();
+  document.body.classList.toggle('amt',deskMode());$('#cAvgT').textContent=S.cfg.kind==='restaurant'?'Dauer pro Gast, z. B. fürs Platzieren (Min., 0 = keine)':'Durchschnittliche Dauer pro Person (Min.)';$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt()||ohne('plaetze');$('#svBox').hidden=ohne('leistungen');document.querySelectorAll('#plan button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='basis')===(S.cfg.plan==='basis')));$('#cDesksT').textContent='Anzahl der '+(DK[S.cfg.kind]||DK.amt)[1]+' (0 = '+(S.cfg.kind==='arzt'?'ohne Zimmernummer':'ohne '+(DK[S.cfg.kind]||DK.amt)[1])+')';if(document.activeElement!==$('#cDesks'))$('#cDesks').value=nDesks();
   if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d);return `<div class="${lk?'lk':''}" data-dz="${d}"><p class="dhd"><span title="${esc(dName(d))}">${esc(dName(d))}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!lk}" aria-label="${esc(dName(d))} ${lk?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${lk?'zu':'offen'}</em></button></p>${c?`<p class="nmrow"><span class="dn"><strong>${esc(c.no)} · ${esc(c.name)}</strong>${dsv(c)}</span><button type="button" class="xbtn" data-x="${d}" aria-label="${esc(dName(d))} freigeben" title="Fertig – ${esc(dName(d))} freigeben">×</button></p>`:`<div class="dn"><strong>${lk?'gesperrt':'frei'}</strong>${dsv(null)}</div>`}${lk?'':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
   $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';$('#curSv').textContent=svTxt(S.cur);$('#curSv').hidden=!svTxt(S.cur);$('#curX').hidden=!S.cur;$('#curX').setAttribute('aria-label','Fertig: '+(S.cur?S.cur.no+' ':'')+'entfernen');
   $('#next').disabled=!S.list.length||paused();
@@ -968,10 +974,10 @@ const SK=/^[a-z0-9]{1,8}$/.test(HP.get('k')||'')?'-'+HP.get('k'):'';
 const qrSlot=t=>{const m=S.cfg.qrMode||'2m',d=new Date(t);return m==='fix'?7:m==='day'?d.getFullYear()*400+d.getMonth()*32+d.getDate():Math.floor(t/120000)};
 const qrCodeOf=sl=>1000+sl*7919%9000;
 const ST={wait:'w',notified:'n',here:'h',late:'l'},TS={w:'wait',n:'notified',h:'here',l:'late'};
-function compact(){const c=S.cfg;return{v:1,n:c.name,k:c.kind,d:c.dest,c:c.come,b:c.buf??2,a:c.avg,q:c.qr,ds:c.desks,lk:c.locked||{},sp:S.speed,p:S.pause?S.pause.until:0,sv:svs().length?svs().map(x=>[x.id,x.n,x.m]):undefined,rest:S.list.length>40?S.list.slice(40).reduce((a,q)=>[a[0]+1,a[1]+dur(q)],[0,0]):undefined,
+function compact(){const c=S.cfg;return{v:1,n:c.name,k:c.kind,d:c.dest,c:c.come,b:c.buf??2,a:c.avg,q:c.qr,ds:ohne('plaetze')?0:c.desks,lk:c.locked||{},sp:S.speed,p:S.pause?S.pause.until:0,sv:svs().length?svs().map(x=>[x.id,x.n,x.m]):undefined,rest:S.list.length>40?S.list.slice(40).reduce((a,q)=>[a[0]+1,a[1]+dur(q)],[0,0]):undefined,
   to:(S.timedOut||[]).slice(-30),
   cur:called().map(x=>({i:x.id,n:x.no,d:x.dest||'',t:x.t||0,dk:x.desk||0,du:(svOf(x)||{}).m})),
-  l:S.list.slice(0,40).map(p=>({i:p.id,n:p.no,s:ST[p.status],j:p.joined,na:p.notifiedAt||0,x:p.extra||0,r:p.ready||0,m:p.more?1:0,e:p.ext||0,k:p.rk==='ext'?1:0,dl:p.delay||0,h:p.nophone?1:0,c:p.cid||'',o:p.sos?1:0,w:p.away?1:0,du:(svOf(p)||{}).m,fb:svMulti()?p.fb:undefined})),kp:svMulti()&&S.kp||undefined}}
+  l:S.list.slice(0,40).map(p=>({i:p.id,n:p.no,s:ST[p.status],j:p.joined,na:p.notifiedAt||0,x:p.extra||0,r:p.ready||0,m:p.more?1:0,e:p.ext||0,k:p.rk==='ext'?1:0,dl:p.delay||0,h:p.nophone?1:0,c:p.cid||'',o:p.sos?1:0,w:p.away?1:0,du:(svOf(p)||{}).m,fb:svKit()?p.fb:undefined})),kp:svKit()&&S.kp||undefined}}
 let lastPub='',pubT=null;
 function maybePub(){if(PAT)return;const k=JSON.stringify(compact());if(k===lastPub)return;lastPub=k;clearTimeout(pubT);pubT=setTimeout(pub,700)}
 // Liste speichern: Die Praxis schreibt die aktuelle Liste nach q/<Thema>/s, die Handys lesen dort live mit.
@@ -1260,10 +1266,10 @@ function preview(){
   const keep=S.list,v=pSvVal(),q={id:-1,no:'',name:'',joined:S.t,status:'wait'};S.list=[...keep];
   try{if(v&&v!=='-'){q.sv=v;q.du=(svOf(q)||{}).m}
     S.list.push(q);if(pTm)comeIn(q,pTm);
-    if(svMulti()){q.fb=S.t+dur(q)*MIN;S.list=S.list.filter(x=>x!==q);const e=finOf(q);let at=S.list.findIndex(x=>!x.sos&&finOf(x)>e);S.list.splice(at<0?S.list.length:at,0,q)}
+    if(svKit()){q.fb=S.t+dur(q)*MIN;S.list=S.list.filter(x=>x!==q);const e=finOf(q);let at=S.list.findIndex(x=>!x.sos&&finOf(x)>e);S.list.splice(at<0?S.list.length:at,0,q)}
     let i=S.list.indexOf(q),t=estAt(i)+pauseRem()*MIN;const near=(t-S.t)/MIN<=S.cfg.come+(S.cfg.buf??2);
-    if(PAT&&S.cfg.rest&&!pTm&&i===S.list.length-1&&!svMulti()){i+=S.cfg.rest[0];t+=S.cfg.rest[1]*MIN/slots()}
-    return{n:i,soon:i===0&&!q.ready&&near,t:rMin(near&&i>0&&!q.ready&&!svMulti()?Math.max(t,S.t+S.cfg.come*MIN):t)}
+    if(PAT&&S.cfg.rest&&!pTm&&i===S.list.length-1&&!svKit()){i+=S.cfg.rest[0];t+=S.cfg.rest[1]*MIN/slots()}
+    return{n:i,soon:i===0&&!q.ready&&near,t:rMin(near&&i>0&&!q.ready&&!svKit()?Math.max(t,S.t+S.cfg.come*MIN):t)}
   }finally{S.list=keep}}
 function confirmView(){const v=preview();
   return`<div class="tk pvw"><div class="ahead" id="pvH" tabindex="-1">${v.n===0?T('pv0'):v.n===1?T('pv1'):T('pvN',{n:v.n})}</div><p>${v.soon?T('pvSoon'):T('pvT',{t:hhmm(v.t)})}</p><small>${T('pvNote')}</small></div>
@@ -1277,7 +1283,7 @@ const tmAsk=()=>`<fieldset class="psv ptm"><legend>${T('tmQ')}</legend>${[0,...P
 let pSv='',pSvErr=false;
 const pSvVal=()=>pSv==='-'?'-':svClean(pSv);
 function svAsk(){const l=svs();if(!l.length)return'';const v=pSvVal();const o=(id,t)=>`<button type="button" data-p="sv" data-sv="${id}" data-k="p-sv-${id}" aria-pressed="${id==='-'?v==='-':svHas(v,id)}"${id==='-'?' class="sno"':''}>${svMulti()&&id!=='-'&&svHas(v,id)?'✓ ':''}${id==='-'?t:`<span lang="de">${t}</span>`}</button>`;
-  return`<fieldset class="psv psl${l.length%2?' odd':''}"><legend>${svMulti()?T('svQ2')+` <span class="mul">${T('svMul')}</span>`:T('svQ')}</legend>${l.map(x=>o(x.id,esc(x.n))).join('')}${o('-',T('svNo'))}</fieldset>${pSvErr&&!v?`<p class="pnerr" id="svErr" role="alert">${T('svErr')}</p>`:''}`}
+  return`<fieldset class="psv psl${l.length%2?' odd':''}"><legend>${svMulti()?T(svKit()?'svQ2':'svQ')+` <span class="mul">${T('svMul')}</span>`:T('svQ')}</legend>${l.map(x=>o(x.id,esc(x.n))).join('')}${o('-',T('svNo'))}</fieldset>${pSvErr&&!v?`<p class="pnerr" id="svErr" role="alert">${T('svErr')}</p>`:''}`}
 const needSv=()=>{if(!svs().length||pSvVal())return true;pSvErr=true;renderPhone();return false};
 document.addEventListener('input',e=>{if(e.target.id==='pName'){pNameVal=e.target.value;const er=$('#pnErr');if(er)er.hidden=true}});
 const needName=()=>{const n=pNameVal.trim();if(n.length<2){const er=$('#pnErr');if(er)er.hidden=false;const pn=$('#pName');if(pn)pn.focus();return ''}return n};
@@ -1355,6 +1361,12 @@ function kindTo(nk){const c=S.cfg,ok=c.kind||'arzt';if(nk===c.kind)return;
   c.pk=c.pk||{};c.pk[ok]=Object.fromEntries(KCFG.filter(f=>c[f]!==undefined).map(f=>[f,c[f]]));
   const v=c.pk[nk]||{name:KINDS[nk].name,avg:nk==='restaurant'?0:8,come:10,pre:'A'}; // beim ersten Mal: Grundeinstellung
   KCFG.forEach(f=>{if(v[f]===undefined)delete c[f];else c[f]=v[f]});c.kind=nk;cfgFill()}
+// Umschalter Basis/Plus. Alle Einstellungen bleiben erhalten, in Basis sind sie nur ausgeblendet.
+$('#plan').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b||b.dataset.v===(S.cfg.plan||'plus'))return;
+  S.cfg.plan=b.dataset.v;callPick=0;svPick=0;
+  // zurück zu Plus: Wer in Basis aufgerufen wurde, bekommt den ersten freien Platz, damit er sichtbar bleibt
+  if(!isBasis()&&deskMode()&&S.cur&&!S.cur.desk){S.desks=S.desks||{};for(let d=1;d<=nDesks();d++)if(!S.desks[d]&&!isLk(d)){S.cur.desk=d;S.cur.dest=dTo(d);S.desks[d]=S.cur;break}}
+  cfgFill();svRender();check();render()});
 function start(d){
   S=d&&d.list?d:(load()||sample(Date.now()));
   S.speed=1;S.t=Date.now();   // beim Öffnen immer mit der echten Uhrzeit weitermachen
@@ -1411,6 +1423,7 @@ function callNext(desk,id){
   if(id)k=find(id);
   const p=S.list.splice(k,1)[0];sendPush(p);S.served.push(mins(S.t-p.joined));stAdd('s',mins(S.t-p.joined));if(p.sv){const w=svClean(p.sv).split('.');svs().filter(x=>w.includes(x.id)).forEach(x=>stAdd('v',x.n))}
   const c={id:p.id,no:p.no,name:p.name,t:S.t};if(p.sv)c.sv=p.sv;if(desk){c.desk=desk;c.dest=dTo(desk);(S.desks=S.desks||{})[desk]=c}
+  if(ohne('plaetze')&&S.cur&&S.cur.desk&&S.desks)delete S.desks[S.cur.desk]; // Basis: Der Vorige ist fertig, sein Platz in Plus wird frei
   S.cur=c;(S.calls=S.calls||[]).push({no:p.no,t:S.t,desk:desk||undefined});gong(undefined,'Aufruf: '+p.no);announce(c);
 }
 // Kleines X: aufgerufene Person ist fertig und wird entfernt
@@ -1431,7 +1444,7 @@ let addM=0;
 // Auswahl der Leistung beim Einreihen; „Standard“ = die eine Dauer aus den Einstellungen
 var addSv='';
 function svBar(){const b=$('#svPickBar'),l=svs();addSv=svClean(addSv);b.hidden=!l.length;
-  if(svMulti()&&l.length){const w=l.filter(x=>svHas(addSv,x.id)),mh='<label for="addSvS">Gerichte</label>'+w.map(x=>`<button type="button" class="svc" data-x="${x.id}" aria-label="${esc(x.n)} entfernen">${esc(x.n)} ×</button>`).join('')+'<select id="addSvS"><option value="">'+(w.length?'+ noch ein Gericht':'Gericht wählen')+'</option>'+l.filter(x=>!w.includes(x)).map(x=>`<option value="${x.id}">${esc(x.n)} · ${x.m} Min.</option>`).join('')+'</select>'+(w.length>1?`<span class="svm">zusammen ${Math.max(...w.map(x=>x.m))} Min.</span>`:'');
+  if(svMulti()&&l.length){const w=l.filter(x=>svHas(addSv,x.id)),kt=svKit(),mh='<label for="addSvS">'+(kt?'Gerichte':'Leistungen')+'</label>'+w.map(x=>`<button type="button" class="svc" data-x="${x.id}" aria-label="${esc(x.n)} entfernen">${esc(x.n)} ×</button>`).join('')+'<select id="addSvS"><option value="">'+(w.length?(kt?'+ noch ein Gericht':'+ noch eine Leistung'):kt?'Gericht wählen':'Leistung wählen')+'</option>'+l.filter(x=>!w.includes(x)).map(x=>`<option value="${x.id}">${esc(x.n)} · ${x.m} Min.</option>`).join('')+'</select>'+(w.length>1?`<span class="svm">zusammen ${svSum(w)} Min.</span>`:'');
     if(b.dataset.h!==mh){b.innerHTML=mh;b.dataset.h=mh}return}
   const h=l.length?'<label for="addSvS">Leistung</label><select id="addSvS">'+[{id:'',n:'Keine Auswahl',m:S.cfg.avg},...l].map(x=>`<option value="${x.id}">${esc(x.n)}${x.m?' · '+x.m+' Min.':''}</option>`).join('')+'</select>':'';
   if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}const e=$('#addSvS');if(e&&e.value!==addSv)e.value=addSv}
@@ -1445,10 +1458,10 @@ function dnRender(){const b=$('#dnBox'),on=deskMode();b.hidden=!on;if(!on){b.dat
 $('#dnList').addEventListener('input',e=>{const d=e.target.dataset.dn;if(!d)return;const k=S.cfg.kind||'arzt';S.cfg.dn=S.cfg.dn||{};const o=S.cfg.dn[k]=S.cfg.dn[k]||{};const v=e.target.value.replace(/\s+/g,' ').trim();if(v)o[d]=v;else delete o[d];render()});
 // Einstellungen: Leistungen anlegen, ändern, löschen
 function svRender(){const c=svCfg(),t=$('#svTog');t.setAttribute('aria-checked',!!c.on);t.querySelector('em').textContent=c.on?'an':'aus';
-  $('#svTxt').textContent=c.on?'Beim Einreihen wählt man die Leistung, die Wartezeit rechnet sich daraus. Wer nichts auswählt, bekommt die durchschnittliche Dauer von oben.':'Aus: Für alle gilt die eine durchschnittliche Dauer von oben. Einschalten lohnt sich, wenn manche Kunden viel länger brauchen als andere.';
+  $('#svTxt').textContent=c.on?'Beim Einreihen wählt man die Leistung, die Wartezeit rechnet sich daraus. Wer nichts auswählt, bekommt die durchschnittliche Dauer von oben.'+(svKit()?' Mehrere Gerichte sind möglich, es zählt die längste Zeit.':svMulti()?' Mehrere Leistungen sind möglich, die Zeiten werden zusammengezählt.':''):'Aus: Für alle gilt die eine durchschnittliche Dauer von oben. Einschalten lohnt sich, wenn manche Kunden viel länger brauchen als andere.';
   $('#svAdd').hidden=!c.on||c.l.length>=12;
   $('#svList').innerHTML=c.on?(c.l.length?'<div class="svr h"><span>Leistung</span><span>Dauer (Min.)</span><span></span></div>':'')+c.l.map((x,i)=>`<div class="svr" data-i="${i}"><input data-f="n" maxlength="30" value="${esc(x.n)}" placeholder="z. B. Beratung" aria-label="Name der Leistung ${i+1}" autocomplete="off"><input data-f="m" type="number" min="1" max="480" inputmode="numeric" value="${x.m||''}" aria-label="Dauer in Minuten"><button type="button" class="svx" aria-label="Leistung ${esc(x.n)} löschen" title="Löschen">×</button></div>`).join(''):''}
-const svEdit=()=>{const k=S.cfg.kind||'arzt';S.cfg.sv=S.cfg.sv||{};return S.cfg.sv[k]=S.cfg.sv[k]||{on:false,l:(SV_DEF[k]||[['Kurz',10],['Lang',30]]).map(([n,m])=>({id:svId(),n,m}))}};
+const svEdit=()=>{const k=S.cfg.kind||'arzt';S.cfg.sv=S.cfg.sv||{};return S.cfg.sv[k]=S.cfg.sv[k]||{on:false,l:[{id:svId(),n:'',m:15}]}};
 $('#svTog').addEventListener('click',()=>{const c=svEdit();c.on=!c.on;svRender();check();render()});
 $('#svAdd').addEventListener('click',()=>{const c=svEdit();c.l.push({id:svId(),n:'',m:15});svRender();const r=[...document.querySelectorAll('#svList input[data-f=n]')].pop();if(r)r.focus()});
 $('#svList').addEventListener('input',e=>{const r=e.target.closest('.svr'),x=r&&svEdit().l[+r.dataset.i];if(!x)return;
@@ -1999,6 +2012,14 @@ body.prio #q li:not(.sos) .xtra button[data-a=sos]{border-color:var(--line);colo
  body:not(.pv):not(.prio) #q li:not(.empty) .acts:not(.xtra):not(.pick2)>button[data-a=notify]{margin-left:calc(100% - 135px)}
 }
 @media(min-width:1300px){body:not(.pv):not(.prio) #q li:not(.empty){grid-template-columns:96px minmax(0,1fr) 508px 92px}}
+</style>
+<style>
+/* Umschalter Basis/Plus neben dem Namen */
+.plan{display:inline-flex;padding:4px;gap:4px;border-radius:99px;background:light-dark(#eef0f6,#262b3a);margin:0 auto 0 8px}
+.bar .plan button{min-height:36px;padding:0 18px;border:0;border-radius:99px;background:none;box-shadow:none;font-size:15px;font-weight:700;color:var(--mut);cursor:pointer}
+.bar .plan button[aria-pressed=true]{background:#2a45f5;color:#fff}
+.plan button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+body.fpmode .plan,#svBox[hidden]{display:none!important}
 </style>
 </body>
 </html>
