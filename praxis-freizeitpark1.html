@@ -978,7 +978,8 @@ function estAt(i){if(!svKit()&&apAny()&&S.list[i])return apPlan()[i];if(svKit()&
   // Imbiss: dran, wenn das Essen fertig ist (frühestens jetzt); sonst: wenn der Platz frei ist
   return gastro?Math.max(S.t,st+A):Math.max(S.t,st)}
 function estMin(i){return Math.max(0,Math.ceil((estAt(i)-S.t)/MIN-1e-9))}
-const rMin=t=>Math.round(t/MIN)*MIN;
+const rMin=t=>Math.ceil(t/MIN-.05)*MIN; // immer aufrunden: lieber eine Minute mehr versprechen als zu wenig
+const estX=i=>Math.max(0,(estAt(i)-S.t)/MIN);
 // Wer schon vor Ort wartet (Zettel oder „ist da“), darf nie von später Kommenden überholt werden
 const minPos=()=>{let k=0;S.list.forEach((q,j)=>{if(q.status==='here'||(q.nophone&&!q.ready))k=j+1});return k};
 const dest=()=>S.cfg.dest||K().dest;
@@ -1039,7 +1040,7 @@ const soonN=p=>p&&p.status==='notified'?Math.max(1,Math.round((arr(p)-S.t)/MIN))
 // Die Zeit zum Kommen ist um, die Nummer gilt aber noch ein paar Minuten
 const LONG=60; // ab hier steht eine Uhrzeit statt der Minuten
 const inUhr=n=>hhmm(rMin(S.t+n*MIN));
-const dueTx=n=>{const x=T('dueAt',{t:hhmm(S.t+n*MIN),n});return n>LONG?x.replace(/\s*\([^)]*\)/,''):x};
+const dueTx=n=>{const x=T('dueAt',{t:inUhr(n),n:Math.ceil(n-.05)});return n>LONG?x.replace(/\s*\([^)]*\)/,''):x};
 const backAt=(p,i)=>Math.max(p.ready||0,p.status==='wait'?estAt(i)+pauseRem()*MIN:arr(p));
 // 10 Minuten mehr: zählen ab jetzt, wenn die Zeit schon um ist, sonst kommen sie obendrauf
 const add10=p=>{const w=svKit()?(p.ready&&p.tt?Math.max(p.ready,p.tt)+(p.extra||0)*MIN:arrB(p)):arr(p),g=10+(S.t>=arr(p)?Math.max(0,S.t-w)/MIN:0);p.extra=(p.extra||0)+g;return g};
@@ -1088,7 +1089,7 @@ function row(p,i){
   at='dran ca. '+hhmm(est);
   // „kurz weg · noch 18 Min.“: läuft rückwärts bis zur Rückkehr, auch wenn die Nachricht schon raus ist
   const wegM=p.away&&p.ready?Math.ceil((backAt(p,i)-S.t)/MIN-1e-9):0,gone=p.away&&(p.status==='wait'||(p.status==='notified'&&wegM>0));
-  const st=gone?'kurz weg · '+(wegM>LONG?'bis ca. '+inUhr(wegM)+' Uhr':wegM>0?'noch '+wegM+' Min.':'müsste zurück sein'):p.status==='wait'?'wartend':p.status==='here'?'vor Ort':over(p)?'sollte da sein · gilt noch '+mmss(dl(p)-S.t):LBL[p.status]+(p.status==='notified'?' · noch '+mmss(cdEnd(p)-S.t):'');
+  const st=gone?'kurz weg · '+(wegM>LONG?'bis ca. '+hhmm(rMin(backAt(p,i)))+' Uhr':wegM>0?'noch '+wegM+' Min.':'müsste zurück sein'):p.status==='wait'?'wartend':p.status==='here'?'vor Ort':over(p)?'sollte da sein · gilt noch '+mmss(dl(p)-S.t):LBL[p.status]+(p.status==='notified'?' · noch '+mmss(cdEnd(p)-S.t):'');
   const tm=`<div class="tm"><b>${at} Uhr</b> <span class="st ${gone?'away':p.status}">${st}</span>${p.nophone?'<span class="st nh">ohne Handy</span>':''}</div>`;
   if(p.sos)tag+=`<span class="tag sos">${sosI()}${isDoc()?'Notfall':'vorgezogen'}</span>`;
   if(!p.ap&&apWb(p))tag+=`<span class="tag apt">zu ${esc(apWb(p))}</span>`;
@@ -1474,7 +1475,7 @@ function renderPhone(){
     if(PAT&&!HP.get('q')&&!zu()&&(paused()||S.cfg.qr===false))h+=scanBox();
   }else{
     const an=p.dk?wAhead(i):i,dots=Array.from({length:Math.min(an,10)},()=>'<i></i>').join('')+'<i class="me"></i>';
-    let tk=`<div class="tk"><small>${T('yourNo')}</small><div class="big">${esc(p.no)}</div><div class="ahead">${p.ap&&apFar(p)?T('apH'):an===0?T('next'):an===1?T('ahead1'):T('aheadN',{n:an})}</div>${apWb(p)?`<div class="ford">${wbT(apWb(p),p.ap)}</div>`:''}${p.ap&&apFar(p)?'':`<div class="dots" aria-hidden="true">${dots}</div>`}<small>${p.ap&&apFar(p)?T('apAt',{t:hhmm(p.ready)}):p.ready&&p.status==='wait'&&p.rk==='ext'?(()=>{const n=Math.max(1,Math.ceil((p.ready-S.t)/MIN)+pauseRem());return dueTx(n)})():p.ready&&p.status==='wait'?(()=>{const n=Math.max(1,estMin(i)+pauseRem());return dueTx(n)})():i===0&&!(p.status==='notified'&&p.extra)&&(p.status==='notified'||p.status==='here'&&estMin(0)<=S.cfg.come||estMin(0)<=S.cfg.come+(nvl(S.cfg.buf,()=>(2))))?T('soon'):(()=>{const n=Math.max(1,estMin(i)+pauseRem()+(p.status==='notified'?(p.extra||0):0));return dueTx(n)})()}</small></div>`;
+    let tk=`<div class="tk"><small>${T('yourNo')}</small><div class="big">${esc(p.no)}</div><div class="ahead">${p.ap&&apFar(p)?T('apH'):an===0?T('next'):an===1?T('ahead1'):T('aheadN',{n:an})}</div>${apWb(p)?`<div class="ford">${wbT(apWb(p),p.ap)}</div>`:''}${p.ap&&apFar(p)?'':`<div class="dots" aria-hidden="true">${dots}</div>`}<small>${p.ap&&apFar(p)?T('apAt',{t:hhmm(p.ready)}):p.ready&&p.status==='wait'&&p.rk==='ext'?(()=>{const n=Math.max(1,(p.ready-S.t)/MIN+pauseRem());return dueTx(n)})():p.ready&&p.status==='wait'?(()=>{const n=Math.max(1,estX(i)+pauseRem());return dueTx(n)})():i===0&&!(p.status==='notified'&&p.extra)&&(p.status==='notified'||p.status==='here'&&estMin(0)<=S.cfg.come||estMin(0)<=S.cfg.come+(nvl(S.cfg.buf,()=>(2))))?T('soon'):(()=>{const n=Math.max(1,p.status==='notified'?Math.max(estX(i)+pauseRem(),(arr(p)-S.t)/MIN):estX(i)+pauseRem());return dueTx(n)})()}</small></div>`;
     if(paused())tk=`<div class="alert" style="background:#ffb020;color:#1a1300"><h3>${T('pauseH')}</h3><div>${T('pauseT',{t:hhmm(S.pause.until)})}</div></div>`+tk;
     if(isDoc()&&!p.sos&&S.list.slice(0,i).some(q=>q.sos))tk+=`<p class="tip sosnote">${T('sosNote')}</p>`;
     if(p.away&&p.status==='wait'&&p.ready)tk=`<div class="alert" style="background:light-dark(#ffedd5,#3a2410);color:light-dark(#9a3412,#fdba74)"><h3>${T('awayH')}</h3><div>${T('awayT',{t:hhmm(rMin(backAt(p,i)))})}</div></div>`+tk;
@@ -1541,7 +1542,7 @@ function render(){
 }
 
 // Neue Person (gerade hinten angestellt) kommt erst in m Minuten: an die passende Stelle setzen
-function comeIn(p,m){p.ready=Math.floor(S.t/MIN)*MIN+m*MIN;S.list.pop();
+function comeIn(p,m){p.ready=S.t+m*MIN;S.list.pop();
     const exp=(q,i)=>nvl(q.ready,()=>(S.t+off(i)*MIN));
     let at=S.list.findIndex((q,i)=>exp(q,i)>p.ready);if(at<0)at=S.list.length;at=Math.max(at,minPos());S.list.splice(at,0,p)}
 // „Sofort“ gewählt und niemand davor: Wer gerade vor Ort gescannt hat, steht am Tresen und gilt als „ist da“.
@@ -1620,14 +1621,14 @@ const wName=d=>(wishL(1).find(x=>x[0]===d)||[0,''])[1];
 // Wie viele sind auf demselben Stuhl vorher dran?
 const wAhead=i=>{const t=apPlan();let n=0;for(let k=0;k<i;k++)if(t.at[k]===t.at[i])n++;return n};
 // Minuten bis man dran wäre. Ein Name wird nie schneller angezeigt als „Egal“.
-const wMin=(sv,tm,d)=>Math.max(0,Math.round((Math.max(apStart(sv,tm,d),d?apStart(sv,tm):0)-S.t)/MIN)+pauseRem());
+const wEx=(sv,tm,d)=>Math.max(0,(Math.max(apStart(sv,tm,d),d?apStart(sv,tm):0)-S.t)/MIN+pauseRem());
 let pDk=0;
 function wmAsk(){const l=wishL();if(!l.length)return'';const sel=wOk(pDk),v=pSvVal(),sv=v&&v!=='-'?v:undefined;
-  return`<fieldset class="psv pwm"><legend>${T('wmQ')}</legend>${[[0,T('wmE')],...l].map(([d,n])=>{const m=wMin(sv,pTm,d);return`<button type="button" data-p="wm" data-w="${d}" data-k="p-wm-${d}" aria-pressed="${sel===d}"><span>${esc(n)}</span><small>${m<=1?T('wmS'):m>LONG?T('wmU',{t:inUhr(m)}):T('wmN',{n:m})}</small></button>`}).join('')}</fieldset>`}
+  return`<fieldset class="psv pwm"><legend>${T('wmQ')}</legend>${[[0,T('wmE')],...l].map(([d,n])=>{const x=wEx(sv,pTm,d),m=Math.ceil(x-.05);return`<button type="button" data-p="wm" data-w="${d}" data-k="p-wm-${d}" aria-pressed="${sel===d}"><span>${esc(n)}</span><small>${m<=1?T('wmS'):m>LONG?T('wmU',{t:inUhr(x)}):T('wmN',{n:m})}</small></button>`}).join('')}</fieldset>`}
 // Dieselbe Auswahl am Tresen
 function dkBar(){const b=$('#dkBar'),l=wishL();b.hidden=!l.length;if(!l.length){addDk=0;return}
   addDk=wOk(addDk);const e=$('#addDkS');if(e&&document.activeElement===e)return; // offene Auswahl nicht neu zeichnen
-  const h='<label for="addDkS">Zu wem?</label><select id="addDkS">'+[[0,'Egal'],...l].map(([d,n])=>{const m=wMin(addSv||undefined,addM,d);return`<option value="${d}">${esc(n)} · ${m<=1?'gleich dran':m>LONG?'ca. '+inUhr(m)+' Uhr dran':'in ca. '+m+' Min. dran'}</option>`}).join('')+'</select>';
+  const h='<label for="addDkS">Zu wem?</label><select id="addDkS">'+[[0,'Egal'],...l].map(([d,n])=>{const x=wEx(addSv||undefined,addM,d),m=Math.ceil(x-.05);return`<option value="${d}">${esc(n)} · ${m<=1?'gleich dran':m>LONG?'ca. '+inUhr(x)+' Uhr dran':'in ca. '+m+' Min. dran'}</option>`}).join('')+'</select>';
   if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}$('#addDkS').value=addDk}
 $('#dkBar').addEventListener('change',e=>{addDk=+e.target.value;e.target.blur();render()});
 // Arbeitszeiten in den Einstellungen
@@ -1653,7 +1654,7 @@ function ohWarn(t,mi){if(!wtOn())return'';const o=wtOpen(t),y=wtOpen(day0(t,-1)+
   return S.cfg.kind!=='restaurant'&&t+mi*MIN>o[1]?'Der Termin geht über das Ende um '+hhmm(o[1])+' Uhr hinaus.':''}
 // Wer gerade dran ist: „Damenhaarschnitt · noch 9 Min.“, damit man sieht, wann der Platz frei wird
 function leftTx(c){const v=svTxt(c),d=dur(c);if(svKit()||['fest','freizeitpark'].includes(S.cfg.kind)||!c.t||!(d>0))return v;
-  const n=Math.round(d-(S.t-c.t)/MIN),z=n>LONG?'bis ca. '+inUhr(n)+' Uhr':n>=1?'noch '+n+' Min.':n>-2?'gleich fertig':(-n)+' Min. über der Zeit';
+  const x=d-(S.t-c.t)/MIN,n=Math.ceil(x-.05),z=n>LONG?'bis ca. '+inUhr(x)+' Uhr':n>=1?'noch '+n+' Min.':n>-2?'gleich fertig':(-n)+' Min. über der Zeit';
   return(v?v.replace(/ · [\d.,:]+ Min\.$/,'')+' · ':'')+z}
 const leftH=c=>{const t=leftTx(c);return t?`<em class="dsv">${esc(t)}</em>`:dsv(c)};
 // Meldung „bitte Platz freigeben“: ab OVMIN Minuten über der Zeit. Antippen verschiebt sie um 10 Minuten (c.oz).
