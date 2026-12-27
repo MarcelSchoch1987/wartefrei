@@ -1690,7 +1690,7 @@ function apCal(){const w=apView==='w',d0=w?apMon(apDy):apDy,days=Array.from({len
   // Tag mit mehreren Plätzen: eine Spalte je Platz, dazu eine für Termine ohne festen Platz
   const sp=!w&&apMulti(),C=w?days.map(d=>({d})):sp?[...Array.from({length:nDesks()},(_,k)=>({d:d0,dk:k+1})),...(apL().some(a=>day0(a.t)===d0&&!aDk(a))?[{d:d0,dk:0}]:[])]:[{d:d0}];
   const all=C.map(({d,dk})=>apL().filter(a=>day0(a.t)===d&&(dk===undefined||aDk(a)===dk)).sort((a,b)=>a.t-b.t||aDk(a)-aDk(b)||b.m-a.m).map(a=>({a,s:hr(a.t,d),e:hr(a.t+a.m*MIN,d)})));
-  const od=days.filter(d=>d>=today||!w).map(d=>wtOpen(d+12*3600e3)).filter(Boolean);
+  const od=days.map(d=>wtOpen(d+12*3600e3)).filter(Boolean); // Wochenansicht: von der frühesten Öffnung bis zum spätesten Schluss
   let h0=od.length?Math.min(...od.map(o=>Math.floor(hr(o[0],day0(o[0]))))):8,h1=od.length?Math.max(...od.map(o=>Math.ceil(hr(o[1],day0(o[0]))))):18;all.flat().forEach(x=>{h0=Math.min(h0,Math.floor(x.s));h1=Math.max(h1,Math.ceil(x.e))});
   const hrs=Array.from({length:h1-h0},(_,k)=>h0+k),H=(h1-h0)*AH;
   const cols=C.map(({d,dk},k)=>{ // Termine, die sich überschneiden, stehen nebeneinander
@@ -1705,7 +1705,7 @@ function apCal(){const w=apView==='w',d0=w?apMon(apDy):apDy,days=Array.from({len
     const bd=(a,b,t,c)=>b>a?`<i class="appz${c||''}" style="top:${((a-h0)*AH).toFixed(1)}px;height:${((b-a)*AH).toFixed(1)}px">${t}</i>`:'';
     return`<div class="apc${d<today?' past':''}${d===today?' tod':''}" data-c0="${d}" data-ck="${dk||0}" style="height:${H}px">${wo===false?bd(h0,h1,'geschlossen',' zu'):wo?bd(h0,hr(wo[0],d),'',' zu')+bd(hr(wo[1],d),h1,'',' zu'):''}${bd(l0,l1,'Pause')}${nowH>=h0&&nowH<h1?`<i class="apw" style="top:${((nowH-h0)*AH).toFixed(1)}px"></i>`:''}${body}</div>`}).join('');
   const e=$('#apCal');e.className=w?'wk':sp?'dy sp':'dy';e.dataset.h0=h0;
-  const h=`<div class="apgr" style="--n:${C.length}"><span class="aph0"></span>${sp?C.map(({dk},k)=>`<span class="aphd nm">${dk?`<i class="apdt k${(dk-1)%6+1}"></i>`:'<i class="apdt k0"></i>'}<b>${dk?esc(dName(dk)):'Egal bei wem'}</b><em>${all[k].length||''}</em></span>`).join(''):''}${w?days.map((d,k)=>`<button type="button" class="aphd${d===today?' tod':''}${d<today?' past':''}" data-g="${d}"${d<today?' disabled':''}><small>${new Date(d).toLocaleDateString('de-DE',{weekday:'short'})}</small><b>${new Date(d).getDate()}.${new Date(d).getMonth()+1}.</b><em>${all[k].length||''}</em></button>`).join(''):''}<div class="aphr" style="height:${H}px">${hrs.map((x,k)=>`<span style="top:${k*AH}px">${x}:00</span>`).join('')}</div>${cols}</div>`;
+  const h=`<div class="apgr" style="--n:${C.length}"><span class="aph0"></span>${sp?C.map(({dk},k)=>`<span class="aphd nm">${dk?`<i class="apdt k${(dk-1)%6+1}"></i>`:'<i class="apdt k0"></i>'}<b>${dk?esc(dName(dk)):'Egal bei wem'}</b><em>${all[k].length||''}</em></span>`).join(''):''}${w?days.map((d,k)=>`<button type="button" class="aphd${d===today?' tod':''}${d<today?' past':''}" data-g="${d}"${d<today?' disabled':''}><small>${new Date(d).toLocaleDateString('de-DE',{weekday:'short'})}</small><b>${new Date(d).getDate()}.${new Date(d).getMonth()+1}.</b><em>${all[k].length||''}</em></button>`).join(''):''}<div class="aphr" style="height:${H}px">${hrs.map((x,k)=>`<span style="top:${k*AH}px">${x}:00</span>`).join('')}<span class="end">${h1%24}:00</span></div>${cols}</div>`;
   if(e.dataset.h!==h){const x=e.scrollLeft;e.innerHTML=h;e.dataset.h=h;e.scrollLeft=x}}
 const apFmt=(t,o)=>new Date(t).toLocaleDateString('de-DE',o);
 function apSetV(v){apView=v;apShow()}
@@ -2380,6 +2380,7 @@ header>div{max-width:1600px}
 .duebar.ovb{cursor:pointer}
 #desks>div.over{animation:dueP 1.6s ease-in-out infinite;border-color:#ff7a00!important}#desks>div.over .dsv{color:#b34700;color:light-dark(#b34700,#ffb27a)}
 @media (prefers-reduced-motion:reduce){#desks>div.over{animation:none}}
+#apCal .aphr span.end{bottom:4px;padding-top:0}
 #stD .sthd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 #stD h2{margin:0;font-size:24px}
 #stD .stx{border:0;background:#eef1f8;border-radius:50%;width:36px;height:36px;min-height:0;font-size:16px;cursor:pointer;color:#1a2233}
