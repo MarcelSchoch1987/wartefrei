@@ -1126,7 +1126,7 @@ function row(p,i){
 }
 
 // Erinnerung: Die nächste Person ist da und ihre Zeit ist erreicht, aber niemand hat „Nächster bitte“ gedrückt
-let dueSince=0,dueGong=0,dueOpen=0; // dueOpen: seit wann die Betriebsansicht offen ist, damit es nicht sofort beim Öffnen klingelt
+let ovSince=0,ovGong=0,dueSince=0,dueGong=0,dueOpen=0; // dueOpen: seit wann die Betriebsansicht offen ist, damit es nicht sofort beim Öffnen klingelt
 function dueCheck(){
   const pl=apAny()?apPlan():null,k=S.list.findIndex((q,j)=>pl?!(q.ap&&q.status==='late')&&pl[j]<=S.t+MIN:!(q.ready&&q.status==='wait'&&S.t<q.ready)),f=S.list[k];
   let cond=false,from=S.t;
@@ -1137,10 +1137,14 @@ function dueCheck(){
   if(cond&&!dueSince)dueSince=from;if(!cond)dueSince=0;
   const due=cond&&S.t-dueSince>=60000;
   const who=S.cfg.kind==='arzt'?'Patient':'Kunde';
-  const bar=$('#dueBar');if(bar){bar.hidden=!due;bar.textContent=due?`⏰ ${who} wartet – bitte aufrufen: ${f.no}${f.name&&f.name!=='Ohne Namen'?' · '+f.name:''}`:''}
-  document.querySelectorAll('.now,#desks,#fest').forEach(e=>e.classList.toggle('due',due));
+  // Wer wartet, geht vor. Sonst: Zeit seit mindestens OVMIN Minuten um und der Platz ist noch belegt
+  const ov=due?[]:ovList(),ovT=ov.length?'⏰ Zeit ist um – bitte Platz freigeben: '+ov.map(c=>c.desk?dName(c.desk)+' ('+(c.name&&c.name!=='Ohne Namen'?c.name:c.no)+')':c.no+(c.name&&c.name!=='Ohne Namen'?' · '+c.name:'')).join(', '):'';
+  const bar=$('#dueBar');if(bar){bar.classList.toggle('ovb',!!ovT);bar.title=ovT?'Noch nicht fertig? Antippen, dann kommt die Meldung in 10 Minuten wieder.':'';bar.hidden=!due&&!ovT;const bt=ovT||(due?`⏰ ${who} wartet – bitte aufrufen: ${f.no}${f.name&&f.name!=='Ohne Namen'?' · '+f.name:''}`:'');if(bar.textContent!==bt)bar.textContent=bt}
+  document.querySelectorAll('.now,#desks,#fest').forEach(e=>e.classList.toggle('due',due||!!ovT&&e.classList.contains('now')));
   if(document.body.dataset.v!=='app')dueOpen=0;else if(!dueOpen)dueOpen=S.t;
   if(due){if(dueOpen&&S.t-Math.max(dueSince,dueOpen)>=3*MIN&&S.t-dueGong>=2*MIN){dueGong=S.t;gong(undefined,'Erinnerung: '+f.no+' wartet')}}else dueGong=0;
+  // Ton wie bei Wartenden: 3 Minuten nach der Meldung, dann alle 2 Minuten
+  if(ovT){ovSince=ovSince||S.t;if(dueOpen&&S.t-Math.max(ovSince,dueOpen)>=3*MIN&&S.t-ovGong>=2*MIN){ovGong=S.t;gong(undefined,'Erinnerung: bitte Platz freigeben')}}else ovSince=ovGong=0;
 }
 function fpMode(){const on=S.cfg.kind==='freizeitpark';document.body.classList.toggle('fpmode',on);
   let f=document.getElementById('fpPark');
@@ -1162,7 +1166,7 @@ function renderPraxis(){document.body.classList.toggle('prio',!isDoc());{const b
   {const dy=new Date(bizT()).toDateString();if(!S.day||Date.parse(dy)>Date.parse(S.day)){if(S.day){if(S.list.length)stAdd('x',S.list.length,Date.parse(S.day)+12*3600e3);S.list.forEach(p=>{if(p.pin)try{fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{})}catch(e){}});S.list=[];S.cur=null;S.desks={};S.l2=[];S.rdy=[];S.r2=0;S.ov=[];S.os='';S.calls=[];S.served=[];S.seq=0;S.pause=null}S.day=dy;save()}} // neuer Tag (0 Uhr, bei Betrieb über Mitternacht erst zum Feierabend): Liste leeren, Ø-Wartezeit von vorne, Nummern wieder ab 1
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
   document.body.classList.toggle('amt',deskMode());$('#cAvgT').textContent=fest()?'Dauer pro Person an der Kasse (Min.)':S.cfg.kind==='restaurant'?'Dauer pro Gast, z. B. fürs Platzieren (Min., 0 = keine)':'Durchschnittliche Dauer pro Person (Min.)';$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt()||ohne('plaetze');$('#svBox').hidden=ohne('leistungen');document.querySelectorAll('#plan button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='basis')===(S.cfg.plan==='basis')));$('#cDesksT').textContent='Anzahl der '+(DK[S.cfg.kind]||DK.amt)[1]+' (0 = '+(S.cfg.kind==='arzt'?'ohne Zimmernummer':'ohne '+(DK[S.cfg.kind]||DK.amt)[1])+')';if(document.activeElement!==$('#cDesks'))$('#cDesks').value=nDesks();
-  if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d);return `<div class="${lk?'lk':''}" data-dz="${d}"><p class="dhd"><span title="${esc(dName(d))}">${esc(dName(d))}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!lk}" aria-label="${esc(dName(d))} ${lk?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${lk?'zu':'offen'}</em></button></p>${c?`<p class="nmrow"><span class="dn"><strong>${esc(c.no)} · ${esc(c.name)}</strong>${leftH(c)}</span><button type="button" class="xbtn" data-x="${d}" aria-label="${esc(dName(d))} freigeben" title="Fertig – ${esc(dName(d))} freigeben">×</button></p>`:`<div class="dn"><strong>${lk?'gesperrt':'frei'}</strong>${dsv(null)}</div>`}${lk?'':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
+  if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d);return `<div class="${lk?'lk':''}${c&&!paused()&&isOver(c)?' over':''}" data-dz="${d}"><p class="dhd"><span title="${esc(dName(d))}">${esc(dName(d))}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!lk}" aria-label="${esc(dName(d))} ${lk?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${lk?'zu':'offen'}</em></button></p>${c?`<p class="nmrow"><span class="dn"><strong>${esc(c.no)} · ${esc(c.name)}</strong>${leftH(c)}</span><button type="button" class="xbtn" data-x="${d}" aria-label="${esc(dName(d))} freigeben" title="Fertig – ${esc(dName(d))} freigeben">×</button></p>`:`<div class="dn"><strong>${lk?'gesperrt':'frei'}</strong>${dsv(null)}</div>`}${lk?'':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
   $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';{const v=S.cur?leftTx(S.cur):'';$('#curSv').textContent=v;$('#curSv').hidden=!v}$('#curX').hidden=!S.cur;$('#curX').setAttribute('aria-label','Fertig: '+(S.cur?S.cur.no+' ':'')+'entfernen');
   $('#next').disabled=!S.list.length||paused();
   const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);$('#pauseB').textContent=pz?'Pause läuft':'Pause';if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
@@ -1650,6 +1654,11 @@ function leftTx(c){const v=svTxt(c),d=dur(c);if(svKit()||['fest','freizeitpark']
   const n=Math.round(d-(S.t-c.t)/MIN),z=n>LONG?'bis ca. '+inUhr(n)+' Uhr':n>=1?'noch '+n+' Min.':n>-2?'gleich fertig':(-n)+' Min. über der Zeit';
   return(v?v.replace(/ · [\d.,:]+ Min\.$/,'')+' · ':'')+z}
 const leftH=c=>{const t=leftTx(c);return t?`<em class="dsv">${esc(t)}</em>`:dsv(c)};
+// Meldung „bitte Platz freigeben“: ab OVMIN Minuten über der Zeit. Antippen verschiebt sie um 10 Minuten (c.oz).
+const OVMIN=10;
+const isOver=c=>{const d=dur(c);return !PAT&&!svKit()&&!['fest','freizeitpark'].includes(S.cfg.kind)&&!!c.t&&d>0&&S.t-c.t>=(d+OVMIN)*MIN&&!(c.oz&&S.t<c.oz)};
+const ovList=()=>paused()?[]:[...new Map(atDesk().map(c=>[c.id,c])).values()].filter(isOver);
+$('#dueBar').addEventListener('click',()=>{if(!$('#dueBar').classList.contains('ovb'))return;const l=ovList().map(c=>c.id);[S.cur,...Object.values(S.desks||{})].forEach(c=>{if(c&&l.includes(c.id))c.oz=S.t+10*MIN});render()});
 const apOut=()=>apL().forEach(a=>{const i=find(a.id);if(i>=0){if(S.list[i].pe)a.pe=S.list[i].pe;S.list.splice(i,1);a.q=0}});
 function apCfg(){const on=apOn(),t=$('#apTog'),n=apCan()?apL().filter(a=>a.t>S.t).length:0;$('#apBox').hidden=!apCan();t.setAttribute('aria-checked',on);t.querySelector('em').textContent=on?'an':'aus';
   $('#apBT').textContent=on?'Der Knopf „Termine“ steht oben neben den Einstellungen. Eingetragene Termine kommen am jeweiligen Tag von selbst in die Schlange.':'Aus: Es gibt nur die normale Warteschlange.'+(n?' '+(n===1?'Ein eingetragener Termin bleibt':n+' eingetragene Termine bleiben')+' gespeichert, '+(n===1?'steht':'stehen')+' aber nicht in der Schlange, bis Sie wieder einschalten.':'')}
@@ -2359,6 +2368,9 @@ header>div{max-width:1600px}
 @media(max-width:900px){#luBox .wtr{grid-template-columns:104px minmax(0,1fr)}#luBox .wtt,#luBox .wtr small{grid-column:1/-1}#luBox .wtn{align-self:center}}
 #apCal .appz{position:absolute;left:0;right:0;font-style:normal;font-size:12.5px;font-weight:700;color:#5a6678;padding:4px 8px;background:repeating-linear-gradient(135deg,#e9ecf2 0 8px,#f3f5f9 8px 16px);pointer-events:none}
 #apCal .appz.zu{background:#e9ecf2;color:#5a6678}
+.duebar.ovb{cursor:pointer}
+#desks>div.over{animation:dueP 1.6s ease-in-out infinite;border-color:#ff7a00!important}#desks>div.over .dsv{color:#b34700;color:light-dark(#b34700,#ffb27a)}
+@media (prefers-reduced-motion:reduce){#desks>div.over{animation:none}}
 #stD .sthd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 #stD h2{margin:0;font-size:24px}
 #stD .stx{border:0;background:#eef1f8;border-radius:50%;width:36px;height:36px;min-height:0;font-size:16px;cursor:pointer;color:#1a2233}
