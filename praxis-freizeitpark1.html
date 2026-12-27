@@ -1041,6 +1041,8 @@ const LONG=60; // ab hier steht eine Uhrzeit statt der Minuten
 const inUhr=n=>hhmm(rMin(S.t+n*MIN));
 const dueTx=n=>{const x=T('dueAt',{t:hhmm(S.t+n*MIN),n});return n>LONG?x.replace(/\s*\([^)]*\)/,''):x};
 const backAt=(p,i)=>Math.max(p.ready||0,p.status==='wait'?estAt(i)+pauseRem()*MIN:arr(p));
+// 10 Minuten mehr: zählen ab jetzt, wenn die Zeit schon um ist, sonst kommen sie obendrauf
+const add10=p=>{const w=svKit()?(p.ready&&p.tt?Math.max(p.ready,p.tt)+(p.extra||0)*MIN:arrB(p)):arr(p),g=10+(S.t>=arr(p)?Math.max(0,S.t-w)/MIN:0);p.extra=(p.extra||0)+g;return g};
 const over=p=>p.status==='notified'&&!svKit()&&S.t>=arr(p)&&S.t<dl(p);
 const find=id=>S.list.findIndex(p=>p.id===id);
 const mins=ms=>Math.max(0,Math.round(ms/MIN));
@@ -1586,17 +1588,17 @@ function act(a,id){if(a==='print'){printTicket(id);return}
     if((p.ext||0)>=3){render();return}
     (p.hist=p.hist||[]).push({i,ready:nvl(p.ready,()=>(null)),rk:nvl(p.rk,()=>(null)),extra:p.extra||0});
     p.ext=(p.ext||0)+1;p.more=false;S.list.splice(i,1);
-    if(p.status==='notified'){p.extra=(p.extra||0)+10;S.list.splice(Math.min(S.list.length,i+n10(i)),0,p)}
+    if(p.status==='notified'){p.hist[p.hist.length-1].g=add10(p);S.list.splice(Math.min(S.list.length,i+n10(i)),0,p)}
     else{if(p.ready)p.ready+=10*MIN;else{p.ready=S.t+(offP(p,i)+10)*MIN;p.rk='ext'}
       const exp=(q,j)=>nvl(q.ready,()=>(S.t+off(j)*MIN));let at=S.list.findIndex((q,j)=>exp(q,j)>p.ready);if(at<0)at=S.list.length;at=Math.max(at,minPos());S.list.splice(at,0,p)}}
   else if(a==='less'){ // Verlängerung zurücknehmen: jederzeit, genau an den alten Platz
     if(!(p.ext>0)||!['wait','notified'].includes(p.status)||!(p.hist&&p.hist.length)){render();return}
     const o=p.hist.pop();p.ext--;
-    if(p.status==='notified')p.extra=Math.max(0,(p.extra||0)-10);else{p.ready=nvl(o.ready,()=>(undefined));p.rk=nvl(o.rk,()=>(undefined));if(p.ready==null){delete p.ready;delete p.rk}}
+    if(p.status==='notified')p.extra=Math.max(0,(p.extra||0)-(o.g||10));else{p.ready=nvl(o.ready,()=>(undefined));p.rk=nvl(o.rk,()=>(undefined));if(p.ready==null){delete p.ready;delete p.rk}}
     S.list.splice(i,1);S.list.splice(Math.min(o.i,S.list.length),0,p)}
   else if(a==='plus'){if(p.status==='wait'){p.ready=(p.ready||S.t+offP(p,i)*MIN)+10*MIN;p.delay=(p.delay||0)+10;
     // nach hinten sortieren: wer vorher fertig/dran wäre, rutscht vor (nie nach vorne verschieben)
-    S.list.splice(i,1);const exp=(q,j)=>nvl(q.ready,()=>(S.t+off(j)*MIN));let at=S.list.findIndex((q,j)=>j>=i&&exp(q,j)>p.ready);if(at<0)at=S.list.length;S.list.splice(Math.max(at,i),0,p)}else{p.extra=(p.extra||0)+10;if(p.status==='late')p.status=p.ap&&p.nophone?'wait':'notified';p.more=false}}
+    S.list.splice(i,1);const exp=(q,j)=>nvl(q.ready,()=>(S.t+off(j)*MIN));let at=S.list.findIndex((q,j)=>j>=i&&exp(q,j)>p.ready);if(at<0)at=S.list.length;S.list.splice(Math.max(at,i),0,p)}else{add10(p);if(p.status==='late')p.status=p.ap&&p.nophone?'wait':'notified';p.more=false}}
   check();render();
 }
 
