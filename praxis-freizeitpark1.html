@@ -1645,9 +1645,9 @@ function ohWarn(t,mi){if(!wtOn())return'';const o=wtOpen(t),y=wtOpen(day0(t,-1)+
   if(!o)return WT[new Date(t).getDay()]+' ist geschlossen.';
   if(t<o[0]||t>=o[1])return'Geöffnet ist an diesem Tag nur von '+hhmm(o[0])+' bis '+hhmm(o[1])+' Uhr.';
   return S.cfg.kind!=='restaurant'&&t+mi*MIN>o[1]?'Der Termin geht über das Ende um '+hhmm(o[1])+' Uhr hinaus.':''}
-// Wer gerade dran ist: „Damenhaarschnitt · noch 9 von 30 Min.“, damit man sieht, wann der Platz frei wird
+// Wer gerade dran ist: „Damenhaarschnitt · noch 9 Min.“, damit man sieht, wann der Platz frei wird
 function leftTx(c){const v=svTxt(c),d=dur(c);if(svKit()||['fest','freizeitpark'].includes(S.cfg.kind)||!c.t||!(d>0))return v;
-  const n=Math.round(d-(S.t-c.t)/MIN),z=n>LONG?'bis ca. '+inUhr(n)+' Uhr':n>=1?'noch '+n+' von '+fmM(d)+' Min.':n>-2?'gleich fertig':'seit '+(-n)+' Min. über der Zeit';
+  const n=Math.round(d-(S.t-c.t)/MIN),z=n>LONG?'bis ca. '+inUhr(n)+' Uhr':n>=1?'noch '+n+' Min.':n>-2?'gleich fertig':(-n)+' Min. über der Zeit';
   return(v?v.replace(/ · [\d.,:]+ Min\.$/,'')+' · ':'')+z}
 const leftH=c=>{const t=leftTx(c);return t?`<em class="dsv">${esc(t)}</em>`:dsv(c)};
 const apOut=()=>apL().forEach(a=>{const i=find(a.id);if(i>=0){if(S.list[i].pe)a.pe=S.list[i].pe;S.list.splice(i,1);a.q=0}});
