@@ -601,7 +601,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
   <div id="rqBar" role="status" hidden></div><p id="apMsg" role="status" hidden></p><ol id="q"></ol>
   <div class="qr"><svg id="qrSvg" viewBox="0 0 25 25" aria-label="QR-Code am Tresen" role="img"></svg>
     <div><h3>QR-Code am Tresen</h3><span id="qrCode"></span><form class="cdf cdb" id="cdTf" novalidate><label for="cdT">Code hier eingeben:</label><div class="cdr"><input class="cdi" id="cdT" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123 456" dir="ltr"><button type="submit">Weiter</button></div><p class="cde" role="alert" hidden></p></form>
-    <details class="qrmore"><summary>QR-Code einstellen</summary><p id="qrTxt"></p><div class="seg qseg" role="group" aria-label="Wie oft wechselt der Code"><span>Code wechselt</span><div id="qrMode"><button type="button" data-q="5m">alle 5 Min.</button><button type="button" data-q="day">täglich</button><button type="button" data-q="fix">nie</button></div></div><button type="button" id="qrTog" aria-pressed="true">Nummer ziehen per QR: an</button></details></div></div>
+    <details class="qrmore"><summary>QR-Code einstellen</summary><p id="qrTxt"></p><div class="seg qseg" role="group" aria-label="Wie oft wechselt der Code"><span>Code wechselt</span><div id="qrMode"><button type="button" data-q="5m">alle 5 Min.</button><button type="button" data-q="day">täglich</button><button type="button" data-q="fix">nie</button></div></div><button type="button" id="sgBtn">Schild drucken</button><p id="sgMsg" role="status" hidden></p><button type="button" id="qrTog" aria-pressed="true">Nummer ziehen per QR: an</button></details></div></div>
 </section>
 
 <style>
@@ -1300,17 +1300,17 @@ function qrSvgOf(text,el){if(!window.qrcode){el.innerHTML='';return false}const 
 let qrKey=null;
 // Tresen-Code: 6 zufällige Ziffern. Modus „5 Min.“: wechselt alle 5 Minuten und nach jeder gezogenen Nummer.
 const JMODE=()=>{const m=S.cfg.qrMode||'5m';return m==='2m'?'5m':m};
-function jEnd(m){const d=new Date(S.t);if(m==='day'){d.setHours(24,0,0,0);return +d}if(m==='fix')return S.t+365*864e5;return S.t+5*60000}
+function jEnd(m){const d=new Date(S.t);if(m==='day'){d.setHours(24,0,0,0);return +d}if(m==='fix')return S.t+36500*864e5;return S.t+5*60000}
 // Welche Seite gehört zum Code? waitimo.de/code leitet dann auf genau diese Datei weiter
 const PAGE=(m=>m?m[0]:undefined)(/^[\w-]+(\.html)?$/.exec(location.pathname.split('/').pop()));
 let jBusy=false;
 async function newJ(why){if(jBusy)return;jBusy=true;const m=JMODE(),old=S.cfg.jc,end=jEnd(m);let c=null;
-  for(let k=0;k<6&&!c;k++){const t=String(Math.floor(100000+Math.random()*900000));
-    try{const v=await(await fetch(DB+'wartefrei-p'+t+'/s.json')).json();if(v){let o=null;try{o=JSON.parse(v)}catch(e){}if(o&&o.x>Date.now())continue}
+  for(let k=0;k<6&&!c;k++){const t=!k&&m==='fix'&&S.cfg.jf||String(Math.floor(100000+Math.random()*900000));
+    try{const v=await(await fetch(DB+'wartefrei-p'+t+'/s.json')).json();if(v){let o=null;try{o=JSON.parse(v)}catch(e){}if(o&&o.x>Date.now()&&!(t===S.cfg.jf&&o.h===TOPIC))continue}
       await putJ('wartefrei-p'+t+'/s',JSON.stringify({h:TOPIC,q:t,x:Date.now()+(end-S.t)+60000,p:PAGE}))}catch(e){}
     c=t}
   if(old&&old!==c){if(why==='time'&&m==='5m'){S.cfg.jp=old;S.cfg.jpx=S.t+60000}else{S.cfg.jp=null;fetch(DB+'wartefrei-p'+old+'.json',{method:'DELETE'}).catch(()=>{})}}
-  S.cfg.jc=c;S.cfg.jx=end;S.cfg.jm=m;save();jBusy=false;render()}
+  S.cfg.jc=c;S.cfg.jx=end;S.cfg.jm=m;if(m==='fix')S.cfg.jf=c;fxOk=null;fxTry=0;save();jBusy=false;render()}
 function qbSync(){const o=$('#qb');if(!o||o.hidden)return;const s=$('#qrSvg'),b=$('#qbS'),code=S.cfg.jc||'';
   if(S.cfg.qr===false){o.hidden=true;return}
   b.setAttribute('viewBox',s.getAttribute('viewBox')||'0 0 25 25');b.innerHTML=s.innerHTML;
@@ -1318,7 +1318,7 @@ function qbSync(){const o=$('#qb');if(!o||o.hidden)return;const s=$('#qrSvg'),b=
 function qbOpen(){if(S.cfg.qr===false)return;$('#qb').hidden=false;qbSync();$('#qbX').focus()}
 function renderQr(){
   const on=S.cfg.qr!==false,mode=JMODE();
-  if(on&&(!S.cfg.jc||S.cfg.jm!==mode||S.t>=(S.cfg.jx||0)))newJ('time');
+  if(on&&(!S.cfg.jc||S.cfg.jm!==mode||mode!=='fix'&&S.t>=(S.cfg.jx||0)))newJ('time');fixTick();
   const code=S.cfg.jc||'',slot=+code||7;
   document.querySelectorAll('#qrMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===mode));
   $('#qrTxt').textContent={'5m':'Wer ihn vor Ort scannt, bekommt eine Wartenummer. Er wechselt alle 5 Minuten und nach jeder gezogenen Wartenummer, damit niemand von zu Hause aus eine Wartenummer zieht. Dafür braucht es einen Bildschirm am Tresen.','day':'Jeden Morgen gibt es einen neuen Code zum Ausdrucken. Wer ihn fotografiert, kann sich höchstens am selben Tag von unterwegs eine Wartenummer holen.','fix':'Der Code bleibt immer gleich: einmal ausdrucken, laminieren, aufhängen. Wer ein Foto davon hat, kann sich allerdings jederzeit von überall eine Wartenummer holen.'}[mode];
@@ -2174,6 +2174,31 @@ function rmShow(){const l=(snapS&&snapS.rm||[]).map(x=>x.join()),id=S.view;if(rm
 let paTry='';
 function pushAuto(){try{const id=pvId();if(!id||paTry===String(id)||pushBusy||!pushOK()||Notification.permission!=='granted'||localStorage.getItem('wf-pa')!=='1'||pushIsOn())return;
   if(!(bkM()&&bkMe)&&find(id)<0)return;paTry=String(id);pushOn().then(()=>{if(pushMsgTxt){pushMsgTxt='';renderPhone()}})}catch(e){}}
+// ===== Schild für den Tresen (A4) =====
+// „Code wechselt: nie“: Eintrag für waitimo.de/code prüfen und ohne Ablauf speichern. Gibt true zurück, wenn der Code sicher gilt.
+let fxOk=null,fxRun=null,fxTry=0;
+function fixJ(){const c=S.cfg.jc;if(!DB||JMODE()!=='fix'||S.cfg.jm!=='fix'||!c||jBusy)return Promise.resolve(false);if(fxOk===c)return Promise.resolve(true);if(fxRun)return fxRun;fxTry=Date.now();
+  return fxRun=(async()=>{try{const g=await fetch(DB+'wartefrei-p'+c+'/s.json',{cache:'no-store'});if(!g.ok)return false;const v=await g.json();let o=null;try{o=v&&JSON.parse(v)}catch(e){}
+      if(JMODE()!=='fix'||S.cfg.jc!==c)return false;
+      if(o&&o.h!==TOPIC&&o.x>Date.now()){S.cfg.jf=null;S.cfg.jm='';return false} // Zahl gehört schon einem anderen Betrieb: neue holen
+      if(!(o&&o.h===TOPIC&&o.q===c&&o.p===PAGE&&o.x>Date.now()+18250*864e5)){const w=await putJ('wartefrei-p'+c+'/s',JSON.stringify({h:TOPIC,q:c,x:Date.now()+36500*864e5,p:PAGE}));if(w&&w.ok===false)return false}
+      S.cfg.jf=c;fxOk=c;save();return true}catch(e){return false}finally{fxRun=null}})()}
+function fixTick(){if(S.cfg.qr!==false&&JMODE()==='fix'&&S.cfg.jc&&fxOk!==S.cfg.jc&&Date.now()-fxTry>60000)fixJ()}
+let sgT=0;
+function sgSay(t){const e=$('#sgMsg');e.textContent=t;e.hidden=!t;clearTimeout(sgT);if(t)sgT=setTimeout(()=>{e.hidden=true},12000)}
+async function printSign(){if(prBusy)return;const m=JMODE();
+  if(S.cfg.qr===false){sgSay('Bitte zuerst „Wartenummer ziehen per QR“ einschalten.');return}
+  if(m==='5m'){sgSay('Der Code wechselt gerade alle 5 Minuten, ein Schild wäre sofort veraltet. Bitte oben erst „nie“ oder „täglich“ wählen.');return}
+  if(!window.qrcode){sgSay('Der QR-Code konnte nicht geladen werden. Bitte Internet prüfen und Waitimo neu laden.');return}
+  prBusy=true;sgSay('');let ok=!!S.cfg.jc&&S.cfg.jm===m;
+  if(m==='fix')try{ok=await Promise.race([fixJ(),new Promise(r=>setTimeout(()=>r(false),6000))])}catch(e){ok=false}
+  prBusy=false;if(!ok||JMODE()!==m){sgSay('Der Code ist noch nicht gespeichert. Bitte Internet prüfen und gleich noch einmal drücken.');return}
+  const c=S.cfg.jc,n=String(S.cfg.name||'');
+  $('#sign').innerHTML=`<div class="sg-h">${n?`<div class="sg-n${n.length>34?' lg2':''}">${esc(n)}</div>`:''}<div class="sg-t">Keine Lust zu warten?</div><p>Hier mit dem Handy in die Warteschlange einreihen.<br>Ihr Handy zeigt Ihnen, wann Sie dran sind.</p></div><div class="sg-a"><b>Handykamera auf dieses Bild halten</b><span>und dann auf den Link tippen, der erscheint</span><div class="sg-q">${qrMarkup(BASE+'#h='+TOPIC+'&q='+c)}</div></div><div class="sg-o"><i></i>oder ohne Kamera<i></i></div><div class="sg-b"><div><span>1. Im Internet öffnen</span><b>waitimo.de/code</b></div><div><span>2. Diese Zahl eingeben</span><b class="z">${c.slice(0,3)} ${c.slice(3)}</b></div></div><div class="sg-f">Kein Handy? Sagen Sie uns einfach Bescheid.</div><div class="sg-w">${m==='day'?'Gilt nur am '+new Date(S.t).toLocaleDateString('de-DE')+' · ':''}Waitimo</div>`;
+  let ps=$('#tkPage');if(!ps){ps=document.createElement('style');ps.id='tkPage';document.head.appendChild(ps)}
+  ps.textContent='@media print{@page{size:A4 portrait;margin:0}}';
+  document.body.classList.remove('printing');document.body.classList.add('sgn');prAt=Date.now();setTimeout(()=>window.print(),50)}
+$('#sgBtn').addEventListener('click',printSign);
 // Einstellungen in die Felder schreiben
 function cfgFill(){
   const c=S.cfg;wtRender();$('#cName').value=c.name;setCome();$('#cAhead').value=String(nvl(c.buf,()=>(2)));$('#cAvg').value=fmM(c.avg);$('#cSpeed').value=S.speed;$('#cPre').value=nvl(c.pre,()=>('A'));$('#cKind').value=c.kind||'arzt';$('#cDesks').value=nDesks();$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;lunchBtn()}
@@ -2216,9 +2241,9 @@ async function printTicket(id){if(prBusy||find(id)<0)return;prBusy=true;let pin=
   const t=$('#ticket');t.classList.add('mess');const mm=Math.ceil(t.getBoundingClientRect().height*25.4/96)+12;t.classList.remove('mess');
   let ps=$('#tkPage');if(!ps){ps=document.createElement('style');ps.id='tkPage';document.head.appendChild(ps)}
   ps.textContent=`@media print{@page{size:80mm ${Math.max(mm,81)}mm;margin:4mm}}`;
-  document.body.classList.add('printing');prAt=Date.now();setTimeout(()=>window.print(),50)}
+  document.body.classList.remove('sgn');document.body.classList.add('printing');prAt=Date.now();setTimeout(()=>window.print(),50)}
 let prAt=0;
-const prEnd=()=>{if(prAt&&Date.now()-prAt>800){prAt=0;document.body.classList.remove('printing');const e=$('#tkPage');if(e)e.textContent=''}};
+const prEnd=()=>{if(prAt&&Date.now()-prAt>800){prAt=0;document.body.classList.remove('printing','sgn');const e=$('#tkPage');if(e)e.textContent=''}};
 ['pointerdown','keydown'].forEach(n=>document.addEventListener(n,prEnd,true));
 $('#q').addEventListener('change',e=>{if(e.target.id!=='svSel')return;const v=e.target.value,id=+e.target.dataset.id;e.target.blur();act('svs'+v,id)});
 $('#q').addEventListener('focusout',e=>{if(e.target.id==='svSel')setTimeout(()=>{if(svPick&&opt(document.activeElement,v9_=>v9_.id)!=='svSel'){svPick=0;render()}},250)});
@@ -2662,7 +2687,7 @@ header>div{max-width:1600px}
 @media(min-width:1180px){body[data-v=app].amt:not(.pv) main>section[aria-label="Praxis-Ansicht"]{grid-template-areas:"bar bar" "pf pf" "po po" "cfg cfg" "warn warn" "quota quota" "add now" "q now" "q stats" "q qr" "q note" "q ."}
  body.amt main>section[aria-label="Praxis-Ansicht"]>form.add{align-self:start}}
 @media(min-width:1640px){body[data-v=app].amt.pv main>section[aria-label="Praxis-Ansicht"]{grid-template-areas:"bar bar" "pf pf" "po po" "cfg cfg" "warn warn" "quota quota" "add now" "q now" "q stats" "q qr" "q note" "q ."}}
-</style><div id="ticket" aria-hidden="true"></div>
+</style><div id="ticket" aria-hidden="true"></div><div id="sign" aria-hidden="true"></div>
 <style id="ticketCss">
 .app .pushios{background:#eef2ff;background:light-dark(#eef2ff,#1b2140);border-radius:14px;padding:12px 14px;text-align:left;font-size:14.5px;line-height:1.45}
 .app .pushios b{display:block;margin-bottom:4px}
@@ -2774,6 +2799,19 @@ header>div{max-width:1600px}
 .duebar.ovb{cursor:pointer}
 #desks>div.over{animation:dueP 1.6s ease-in-out infinite;border-color:#ff7a00!important}#desks>div.over .dsv{color:#b34700;color:light-dark(#b34700,#ffb27a)}
 @media (prefers-reduced-motion:reduce){#desks>div.over{animation:none}}
+#sgMsg{margin:8px 0 0;font-size:14px;color:#a33a00}#sgBtn{margin:0 10px 8px 0}
+#sign{display:none}
+#sign{width:210mm;height:296mm;overflow:hidden;box-sizing:border-box;flex-direction:column;background:#fff;color:#12151c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;line-height:1.25;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#sign *{box-sizing:border-box}
+.sg-h{background:#2a45f5;color:#fff;padding:12mm 12mm 9mm}.sg-n{font-size:20pt;font-weight:700;margin-bottom:3mm;overflow-wrap:anywhere}.sg-n.lg2{font-size:15pt}
+.sg-t{font-size:47pt;font-weight:800;line-height:1.05;white-space:nowrap;letter-spacing:-.02em}.sg-h p{font-size:20pt;line-height:1.35;margin:4mm 0 0;font-weight:500;color:#fff}
+.sg-a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}.sg-a>b{font-size:27pt;font-weight:800}.sg-a>span{font-size:17pt;margin-top:1mm}
+.sg-q{margin-top:5mm;padding:3mm;border:1.8mm solid #2a45f5;border-radius:9mm}.sg-q svg{display:block;width:78mm;height:78mm;shape-rendering:crispEdges}
+.sg-o{display:flex;align-items:center;font-size:20pt;font-weight:700;color:#4b5263;margin:0 16mm}.sg-o i{flex:1;height:.5mm;background:#cfd5e6}.sg-o i:first-child{margin-right:6mm}.sg-o i:last-child{margin-left:6mm}
+.sg-b{display:flex;padding:5mm 14mm 7mm}.sg-b div{flex:1 1 auto;background:#eef1fe;border-radius:6mm;padding:4mm 3mm}.sg-b div+div{margin-left:5mm}
+.sg-b span{display:block;font-size:16pt;font-weight:500;margin-bottom:1mm}.sg-b b{font-size:30pt;font-weight:800;color:#2a45f5;white-space:nowrap}.sg-b b.z{letter-spacing:.05em}
+.sg-f{background:#12151c;color:#fff;padding:6mm 5mm;font-size:22pt;font-weight:700;white-space:nowrap}.sg-w{font-size:10pt;padding:2.5mm 0 5mm;color:#4b5263}
+@media print{body.sgn>*:not(#sign){display:none!important}body.sgn{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important;overflow:visible;max-width:none!important}body.sgn #sign{display:flex}}
 #stfBox{margin:4px 0 14px;padding-top:14px;border-top:1px solid var(--line)}#stfBox[hidden],body.fpmode #stfBox{display:none}
 #stfBox .svh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#stfBox .svh strong{font-size:15px}#stfBox p{margin:2px 0 12px;color:var(--mut);font-size:14px;max-width:70ch}
 #stfBox .svtog{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font-weight:600;padding:0 4px;min-height:44px;cursor:pointer}#stfBox .svtog i{font-style:normal;display:block}
