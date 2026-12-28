@@ -1115,7 +1115,7 @@ function row(p,i){
   if(svs().length){const v=svOf(p);sv=`<button type="button" class="svl${v?'':' none'}" data-a="sv" data-id="${p.id}" data-k="sv-${p.id}" title="Leistung ändern">${v?esc(v.n)+' · '+fmM(v.m)+' Min.':(fest()?'+ Bestellung':svKit()?'+ Gericht wählen':'+ Leistung wählen')}</button>`}
   const b=(a,t,l)=>`<button type="button" data-a="${a}" data-id="${p.id}" data-k="${a}-${p.id}"${l?` title="${l}" aria-label="${l}"`:''}>${t}</button>`;
   let acts='',xtra='';const pick=(wmPick===p.id&&wishL().length)||(callPick===p.id&&deskMode()&&!paused())||(svPick===p.id&&svs().length)||(awayPick===p.id&&p.status!=='late');
-  if(callPick===p.id&&deskMode()&&!paused())acts='<span class="awq">Wohin?</span>'+Array.from({length:nDesks()},(_,k)=>k+1).filter(d=>!isLk(d)).map(d=>b('cd'+d,(p.dk&&p.dk===uAt(d)?'★ ':'')+esc(dLab(d))+((S.desks||{})[d]?' (besetzt)':''))).join('')+b('cdx','Abbrechen');
+  if(callPick===p.id&&deskMode()&&!paused())acts='<span class="awq">Wohin?</span>'+Array.from({length:nDesks()},(_,k)=>k+1).filter(d=>!(S.cfg.locked||{})[d]).map(d=>b('cd'+d,(p.dk&&p.dk===uAt(d)?'★ ':'')+esc(dLab(d))+((S.desks||{})[d]?' (besetzt)':''))).join('')+b('cdx','Abbrechen');
   else if(svPick===p.id&&svs().length)acts=`<label class="awq" for="svSel">${svFood()?'Gericht dazu oder weg:':svMulti()?'Leistung dazu oder weg:':'Welche Leistung?'}</label><select id="svSel" data-id="${p.id}">${svMulti()?'<option value="" selected disabled>Bitte wählen</option><option value="-">Alle entfernen</option>':'<option value="">Keine Auswahl</option>'}${svs().map(x=>`<option value="${x.id}"${!svMulti()&&p.sv===x.id?' selected':''}>${svFood()?'+ ':svMulti()&&svHas(p.sv,x.id)?'✓ ':''}${esc(x.n)} · ${fmM(x.m)} Min.</option>`).join('')}${svFood()?svs().filter(x=>svHas(p.sv,x.id)).map(x=>`<option value="-${x.id}">− ${esc(x.n)} (eins weniger)</option>`).join(''):''}</select>`+b('svx','Abbrechen');
   else if(wmPick===p.id&&wishL().length)acts='<span class="awq">Zu wem?</span>'+b('wk0','Egal')+wishL().map(([d,n])=>b('wk'+d,esc(n))).join('')+b('wmx','Abbrechen');
   else if(p.status==='late')acts=(p.ap?b('here','Ist da'):'')+b('plus','+10 Min.')+b('remove','Entfernen');
@@ -1129,7 +1129,7 @@ function row(p,i){
     // „Ist da“ behält immer seinen Platz, damit „Aufrufen“ in jeder Zeile an derselben Stelle steht
     acts+=p.status!=='here'?b('here','Ist da'):'<span class="isda">✓ Ist da</span>';
     const sosB=b('sos',p.sos?(isDoc()?'Notfall':'Vorziehen')+' aufheben':sosI()+sosW(),p.sos?(isDoc()?'Notfall':'Vorziehen')+' aufheben':(isDoc()?'Als Notfall g':'G')+'anz nach vorne setzen');
-    if(isDoc())acts+=p.sos?b('sos','🚨 Aufheben','Notfall aufheben'):sosB;
+    if(isDoc()&&!isPet())acts+=p.sos?b('sos','🚨 Aufheben','Notfall aufheben'):sosB;
     const op=morePick===p.id;
     acts+=`<button type="button" data-a="mr" data-id="${p.id}" data-k="mr-${p.id}" aria-expanded="${op}" aria-label="Mehr Möglichkeiten für ${esc(p.no)}">Mehr <span aria-hidden="true">${op?'▴':'▾'}</span></button>`;
     if(op){
@@ -1137,7 +1137,7 @@ function row(p,i){
       if(p.status==='here'&&!p.nophone)xtra+=b('away','Kurz weg','Geht kurz weg – reiht sich nach der gewählten Zeit wieder ein');
       if(i>0)xtra+=b('up','↑ Hoch','Einen Platz hoch');
       if(i<n-1)xtra+=b('down','↓ Runter','Einen Platz runter');
-      if(!isDoc())xtra+=sosB;
+      if(!isDoc()||isPet())xtra+=sosB;
       if(!p.ap&&wishL().length)xtra+=b('wm','Zu wem?','Wunsch ändern: zu einer bestimmten Person oder egal');
       xtra+=b('remove','Entfernen')}}
   }
@@ -1185,7 +1185,7 @@ function renderPraxis(){{const e=$('#addPet'),n=$('#addName'),x=isPet();if(e.hid
   {const dy=new Date(bizT()).toDateString();if(!S.day||Date.parse(dy)>Date.parse(S.day)){if(S.day){if(S.list.length)stAdd('x',S.list.length,Date.parse(S.day)+12*3600e3);S.list.forEach(p=>{if(p.pin)try{fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{})}catch(e){}});S.list=[];S.cur=null;S.desks={};S.l2=[];S.rdy=[];S.r2=0;S.ov=[];S.os='';S.calls=[];S.served=[];S.seq=0;S.pause=null}S.day=dy;save()}} // neuer Tag (0 Uhr, bei Betrieb über Mitternacht erst zum Feierabend): Liste leeren, Ø-Wartezeit von vorne, Nummern wieder ab 1
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
   document.body.classList.toggle('amt',deskMode());$('#cAvgT').textContent=fest()?'Dauer pro Person an der Kasse (Min.)':S.cfg.kind==='restaurant'?'Dauer pro Gast, z. B. fürs Platzieren (Min., 0 = keine)':'Durchschnittliche Dauer pro Person (Min.)';$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt()||ohne('plaetze');$('#svBox').hidden=ohne('leistungen');document.querySelectorAll('#plan button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='basis')===(S.cfg.plan==='basis')));$('#cDesksT').textContent='Anzahl der '+(DK[S.cfg.kind]||DK.amt)[1]+' (0 = '+(isDoc()?'ohne Zimmernummer':'ohne '+(DK[S.cfg.kind]||DK.amt)[1])+')';if(document.activeElement!==$('#cDesks'))$('#cDesks').value=nDesks();
-  if(deskMode()){const D=S.desks||{},sf=stfOn();const h=stBar()+Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d),ls=!!(S.cfg.locked||{})[d],u=sf&&uAt(d);return `<div class="${lk?'lk':''}${c&&!paused()&&isOver(c)?' over':''}" data-dz="${d}"><p class="dhd"><span title="${esc(dName(d))}">${u?`<b class="dpn"><i class="apdt k${uCol(u)}"></i>${esc(uName(u))}</b><small>${esc(dName(d))}</small>`:esc(dName(d))}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!ls}" aria-label="${esc(dName(d))} ${ls?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${ls?'zu':'offen'}</em></button></p>${c?`<p class="nmrow"><span class="dn"><strong>${esc(c.no)} · ${esc(c.name)}</strong>${leftH(c)}</span><button type="button" class="xbtn" data-x="${d}" aria-label="${esc(dName(d))} freigeben" title="Fertig – ${esc(dName(d))} freigeben">×</button></p>`:`<div class="dn"><strong>${ls?'gesperrt':lk?'nicht besetzt':'frei'}</strong>${dsv(null)}</div>`}${lk?'':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
+  if(deskMode()){const D=S.desks||{},sf=stfOn();const h=stBar()+Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d),ls=!!(S.cfg.locked||{})[d],u=sf&&uAt(d);return `<div class="${ls?'lk':''}${c&&!paused()&&isOver(c)?' over':''}" data-dz="${d}"><p class="dhd"><span title="${esc(dName(d))}">${u?`<b class="dpn" data-st="${u}" title="Ziehen: anderer Platz oder herausnehmen">${esc(uName(u))}</b><small>${esc(dName(d))}</small>`:esc(dName(d))}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!ls}" aria-label="${esc(dName(d))} ${ls?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${ls?'zu':'offen'}</em></button></p>${c?`<p class="nmrow"><span class="dn"><strong>${esc(c.no)} · ${esc(c.name)}</strong>${leftH(c)}</span><button type="button" class="xbtn" data-x="${d}" aria-label="${esc(dName(d))} freigeben" title="Fertig – ${esc(dName(d))} freigeben">×</button></p>`:`<div class="dn"><strong>${ls?'gesperrt':'frei'}</strong>${dsv(null)}</div>`}${ls?'':lk?'<p class="nost">'+(c?'Ohne Mitarbeiter':'Ohne Mitarbeiter – Person hierher ziehen')+'</p>':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
   $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';{const v=S.cur?leftTx(S.cur):'';$('#curSv').textContent=v;$('#curSv').hidden=!v}$('#curX').hidden=!S.cur;$('#curX').setAttribute('aria-label','Fertig: '+(S.cur?S.cur.no+' ':'')+'entfernen');
   $('#next').disabled=!S.list.length||paused();
   const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);$('#pauseB').textContent=pz?'Pause läuft':'Pause';if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
@@ -1214,7 +1214,7 @@ function compact(){const c=S.cfg;return{v:1,n:c.name,k:c.kind,d:c.dest,c:c.come,
   bk:bkOn()?bkData():undefined,rq:rqPub(),to:(S.timedOut||[]).slice(-30),tb:apOn()?apL().filter(a=>!a.q).slice(0,200).map(a=>apWb(a)?[a.id,a.t,apWb(a)]:[a.id,a.t]):undefined, // kommende Termine: nur Kennung und Uhrzeit, keine Namen
   ov:svFood()&&S.ov&&S.ov.length?S.ov.map(r=>[r.i,r.u,+r.w.toFixed(4)]):undefined,
   x2:fest()?{a:S.cfg.avg2,t:S.r2||0,l:(S.l2||[]).slice(0,120).map(p=>[p.id,p.no,p.paid,svClean(p.sv),p.fo||0]),r:(S.rdy||[]).map(p=>[p.id,p.no,p.t,svClean(p.sv)])}:undefined,
-  cur:atDesk().map(x=>({i:x.id,n:x.no,d:x.dest||'',t:x.t||0,dk:x.desk&&unitOf(x)||0,du:x.ap&&!apFree()?x.ap:(svOf(x)||{}).m})),
+  cur:atDesk().map(x=>({i:x.id,n:x.no,d:x.dest||'',t:x.t||0,dk:x.desk&&unitOf(x)||(x.desk&&stfOn()?-1:0),du:x.ap&&!apFree()?x.ap:(svOf(x)||{}).m})),
   l:S.list.slice(0,40).map(p=>({i:p.id,n:p.no,s:ST[p.status],j:p.joined,na:p.notifiedAt||0,tt:p.tt?Math.round(p.tt):undefined,x:p.extra||0,r:p.ready||0,m:p.more?1:0,e:p.ext||0,k:p.rk==='ext'?1:0,dl:p.delay||0,h:p.nophone?1:0,c:p.cid||'',o:p.sos?1:0,w:p.away?1:0,ap:p.ap,dk:p.dk,wb:uOk(p.dk)&&apWb(p)||undefined,du:(svOf(p)||{}).m,fb:svKit()?Math.max(p.fb||0,p.fo||0):undefined})),kp:svKit()&&S.kp||undefined}}
 let lastPub='',pubT=null;
 function maybePub(){if(PAT)return;const k=JSON.stringify(compact());if(k===lastPub)return;lastPub=k;clearTimeout(pubT);pubT=setTimeout(pub,700)}
@@ -1840,47 +1840,53 @@ const uOk=d=>units().includes(d);
 // Zeitfenster heute für den Plan. Wer schon am Platz ist, kann sofort.
 function uWin(d){if(PAT)return(S.cfg.uw||{})[d]||null;if(!stfOn())return null;const m=stfM(d),w=m&&stToday(m);return w?[seatOf(d)?0:w[0],w[1]]:null}
 const uEnd=d=>{const w=d&&uWin(d);return w?w[1]:Infinity};
-// Wer kommt, bekommt seinen Stammplatz (oder den nächsten freien). Wer Feierabend hat, macht den Platz frei, sobald niemand mehr darauf sitzt.
-function stSync(){if(!stfOn())return;if(S.sd!==stSd()){S.sd=stSd();S.seat={};S.sx={}}
+// Wer kommt, bekommt seinen Stammplatz. Alle anderen setzt der Betrieb selbst (S.sn = heute von Hand vom Platz genommen). Wer Feierabend hat, macht den Platz frei, sobald niemand mehr darauf sitzt.
+function stSync(){if(!stfOn())return;if(S.sd!==stSd()){S.sd=stSd();S.seat={};S.sx={};S.sn={}}
   const D=S.desks||{},L=S.cfg.locked||{},seat=S.seat=S.seat||{};S.sx=S.sx||{};
   for(const d of Object.keys(seat)){const m=stfM(seat[d]);if(+d>nDesks()||!m||!D[d]&&(!stHere(m)||L[d]))delete seat[d]}
   const free=d=>d>=1&&d<=nDesks()&&!seat[d]&&!L[d],todo=()=>stfL().filter(m=>stHere(m)&&!seatOf(m.id));
-  todo().forEach(m=>{if(free(m.seat))seat[m.seat]=m.id});
-  todo().forEach(m=>{for(let d=1;d<=nDesks();d++)if(free(d)){seat[d]=m.id;break}});
+  todo().forEach(m=>{if(!(S.sn||{})[m.id]&&free(m.seat))seat[m.seat]=m.id});
   for(const d in D)if(D[d]&&!D[d].mk&&seat[d])D[d].mk=seat[d]}
 // Jemanden an einen Platz setzen; wer dort schon war, tauscht
 function stMove(id,d){const m=stfM(id),D=S.desks||{},from=seatOf(id),o=uAt(d);if(!m||!stHere(m)||from===d||d>nDesks()||(S.cfg.locked||{})[d])return;
-  const b=D[from]?[from,id]:D[d]?[d,o]:0;if(b){const c=D[b[0]];apSay((b[1]?'Bei '+uName(b[1]):'An '+dName(b[0]))+' ist gerade noch '+c.no+(c.name&&c.name!=='Ohne Namen'?' · '+c.name:'')+'. Bitte erst fertig machen, dann tauschen.');stPick=0;render();return}
-  snap();if(from)delete S.seat[from];if(o&&from)S.seat[from]=o;S.seat[d]=id;stPick=0;apSay('');check();render()}
+  const b=D[from]?[from,id]:D[d]&&o?[d,o]:0;if(b){const c=D[b[0]];apSay((b[1]?'Bei '+uName(b[1]):'An '+dName(b[0]))+' ist gerade noch '+c.no+(c.name&&c.name!=='Ohne Namen'?' · '+c.name:'')+'. Bitte erst fertig machen, dann tauschen.');stPick=0;render();return}
+  snap();if(from)delete S.seat[from];if(o&&from)S.seat[from]=o;S.seat[d]=id;if(S.sn){delete S.sn[id];if(from)delete S.sn[o]}stPick=0;apSay('');check();render()}
+const stWish=(id,why)=>{const m=stfM(id),w=S.list.filter(p=>p.dk===id);if(w.length)apSay((w.length===1?w[0].no+' · '+w[0].name+' wollte':w.length+' Personen wollten')+' zu '+m.n+' und '+(w.length===1?'kommt':'kommen')+' jetzt bei der nächsten freien Person dran.')};
+// Jemanden vom Platz nehmen, der heute aber weiter da ist
+function stOff(id){const m=stfM(id),d=seatOf(id),c=d&&(S.desks||{})[d];if(!m||!d)return;
+  if(c){apSay('Bei '+m.n+' ist gerade noch '+c.no+(c.name&&c.name!=='Ohne Namen'?' · '+c.name:'')+'. Bitte erst fertig machen.');stPick=0;render();return}
+  snap();delete S.seat[d];(S.sn=S.sn||{})[id]=1;stPick=0;apSay('');check();render();stWish(id)}
 let stPick=0;
 function stSet(id,v){const m=stfM(id),d=seatOf(id),c=d&&(S.desks||{})[d];if(!m)return;
   if(v==='out'&&c){apSay('Bei '+m.n+' ist gerade noch '+c.no+(c.name&&c.name!=='Ohne Namen'?' · '+c.name:'')+'. Bitte erst fertig machen.');stPick=0;render();return}
-  snap();S.sx=S.sx||{};S.sx[id]=v==='out'?{out:1,t:S.t}:{in:1,t:S.t};if(v==='out'&&d)delete S.seat[d];stPick=0;check();render();
-  const w=v==='out'?S.list.filter(p=>p.dk===id):[];
-  if(w.length)apSay((w.length===1?w[0].no+' · '+w[0].name+' wollte':w.length+' Personen wollten')+' zu '+m.n+' und '+(w.length===1?'kommt':'kommen')+' jetzt bei der nächsten freien Person dran.');
-  else if(v!=='out'&&!seatOf(id))apSay(m.n+' ist da, aber gerade ist kein Platz frei.')}
+  snap();S.sx=S.sx||{};S.sx[id]=v==='out'?{out:1,t:S.t}:{in:1,t:S.t};if(v==='out'&&d)delete S.seat[d];if(S.sn)delete S.sn[id];stPick=0;check();render();
+  if(v==='out')stWish(id);else if(!seatOf(id))apSay(m.n+' ist da. Bitte noch auf einen Platz ziehen oder antippen und auswählen.')}
 // Leiste über den Plätzen
+let stOpen=false;try{stOpen=localStorage.getItem('wf-stw')==='1'}catch(e){}
 function stBar(){if(!stfOn())return'';const td=stTd();
-  const l=stfL().map(m=>{const w=stToday(m),h=stHere(m),d=seatOf(m.id),x=(S.sx||{})[m.id];
+  // Wer an einem Platz ist, steht schon in der Box. Die anderen liegen hinter einem kleinen Knopf, damit es oben ruhig bleibt.
+  const we=stfL().filter(m=>!seatOf(m.id)).sort((a,b)=>stHere(b)-stHere(a));
+  const l=!stOpen?'':we.map(m=>{const w=stToday(m),h=stHere(m),d=seatOf(m.id),x=(S.sx||{})[m.id];
     const t=w===false?(x&&x.out?'heute nicht da':stWhy(m,td)):h||d?(d?dName(d):'ohne Platz')+(w?' · bis '+hhmm(w[1]):''):S.t<w[0]?'ab '+hhmm(w[0]):'Feierabend';
-    return`<button type="button" class="stc${h||d?' on':''}" data-st="${m.id}" data-k="st-${m.id}" aria-expanded="${stPick===m.id}"><i class="apdt k${uCol(m.id)}"></i><span><b>${esc(m.n)}</b><small>${esc(t)}</small></span></button>`}).join('');
+    return`<button type="button" class="stc${h||d?' on':''}" data-st="${m.id}" data-k="st-${m.id}" aria-expanded="${stPick===m.id}"><span><b>${esc(m.n)}</b><small>${esc(t)}</small></span></button>`}).join('');
   const m=stfM(stPick);let p='';
-  if(m){const h=stHere(m),cur=seatOf(m.id);p=`<p class="stp"><span>${esc(m.n)}:</span>${h?uSeats().filter(d=>d!==cur).map(d=>`<button type="button" data-sm="${d}" data-k="sm-${d}">zu ${esc(dName(d))}</button>`).join('')+`<button type="button" data-sm="out" data-k="sm-out">Heute nicht mehr da</button>`:cur?'<span>Feierabend, sobald der Platz frei ist</span>':'<button type="button" data-sm="in" data-k="sm-in">Heute trotzdem da</button>'}<button type="button" data-sm="x" data-k="sm-x">Abbrechen</button></p>`}
+  if(m){const h=stHere(m),cur=seatOf(m.id);p=`<p class="stp"><span>${esc(m.n)}:</span>${h?uSeats().filter(d=>d!==cur).map(d=>`<button type="button" data-sm="${d}" data-k="sm-${d}">zu ${esc(dName(d))}</button>`).join('')+(cur?`<button type="button" data-sm="off" data-k="sm-off">vom Platz nehmen</button>`:'')+`<button type="button" data-sm="out" data-k="sm-out">Heute nicht mehr da</button>`:cur?'<span>Feierabend, sobald der Platz frei ist</span>':'<button type="button" data-sm="in" data-k="sm-in">Heute trotzdem da</button>'}<button type="button" data-sm="x" data-k="sm-x">Abbrechen</button></p>`}
   $('#desks').style.setProperty('--dn',Math.max(1,nDesks()));
-  return`<section class="stfr" aria-label="Mitarbeiter heute"><p class="stcs">${l}</p>${p}</section>`}
+  if(!we.length&&!p)return'';
+  return`<section class="stfr" aria-label="Mitarbeiter heute">${we.length?`<button type="button" class="stw" data-stw data-k="st-w" aria-expanded="${stOpen}">Weitere Mitarbeiter (${we.length}) <span aria-hidden="true">${stOpen?'▴':'▾'}</span></button>`:''}${l?`<p class="stcs">${l}</p>`:''}${p}</section>`}
 const uSeats=()=>Array.from({length:nDesks()},(_,k)=>k+1).filter(d=>!(S.cfg.locked||{})[d]);
 let stDrag=0; // Zeitpunkt des letzten Ziehens, damit danach kein Klick zählt
-$('#desks').addEventListener('click',e=>{const c=e.target.closest('[data-st]'),b=e.target.closest('[data-sm]');
+$('#desks').addEventListener('click',e=>{if(e.target.closest('[data-stw]')){stOpen=!stOpen;try{localStorage.setItem('wf-stw',stOpen?'1':'0')}catch(x){}render();return}const c=e.target.closest('[data-st]'),b=e.target.closest('[data-sm]');
   if(c){if(Date.now()-stDrag<400)return;const id=+c.dataset.st;stPick=stPick===id?0:id;render();return}
   if(!b)return;const v=b.dataset.sm;if(v==='plan'){spOpen();return}if(v==='x'){stPick=0;render();return}
-  if(v==='in'||v==='out')stSet(stPick,v);else stMove(stPick,+v)});
+  if(v==='in'||v==='out')stSet(stPick,v);else if(v==='off')stOff(stPick);else stMove(stPick,+v)});
 {let d=null;const zone=(x,y)=>{const e=document.elementFromPoint(x,y),z=e&&e.closest('#desks>div[data-dz]');return z&&!(S.cfg.locked||{})[z.dataset.dz]?z:null};
   const end=()=>{if(!d)return;if(d.g){d.g.remove();stDrag=Date.now()}document.body.classList.remove('drags');document.querySelectorAll('#desks .dzo').forEach(e=>e.classList.remove('dzo'));d=null};
-  $('#desks').addEventListener('pointerdown',e=>{const c=e.target.closest('.stc.on');if(!c||e.pointerType!=='mouse'||e.button!==0)return;const m=stfM(+c.dataset.st);if(!m||!stHere(m))return;e.preventDefault();d={id:m.id,n:m.n,x:e.clientX,y:e.clientY}});
+  $('#desks').addEventListener('pointerdown',e=>{const c=e.target.closest('.stc.on,.dpn');if(!c||e.pointerType!=='mouse'||e.button!==0)return;const m=stfM(+c.dataset.st);if(!m||!stHere(m))return;e.preventDefault();d={id:m.id,n:m.n,o:c.classList.contains('dpn'),x:e.clientX,y:e.clientY}});
   document.addEventListener('pointermove',e=>{if(!d)return;if(!(e.buttons&1)){end();return}
     if(!d.g){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;d.g=document.createElement('div');d.g.id='dragG';d.g.textContent=d.n;document.body.appendChild(d.g);document.body.classList.add('drags')}
-    d.g.style.transform=`translate(${Math.min(e.clientX+14,innerWidth-d.g.offsetWidth-6)}px,${e.clientY+12}px)`;const z=zone(e.clientX,e.clientY);document.querySelectorAll('#desks .dzo').forEach(q=>{if(q!==z)q.classList.remove('dzo')});if(z)z.classList.add('dzo')});
-  document.addEventListener('pointerup',e=>{if(!d)return;const g=d.g,id=d.id,z=g?zone(e.clientX,e.clientY):null;end();if(z)stMove(id,+z.dataset.dz)});
+    d.g.style.transform=`translate(${Math.min(e.clientX+14,innerWidth-d.g.offsetWidth-6)}px,${e.clientY+12}px)`;const z=zone(e.clientX,e.clientY);document.querySelectorAll('#desks .dzo').forEach(q=>{if(q!==z)q.classList.remove('dzo')});if(z)z.classList.add('dzo');{const q=document.querySelector('#desks .stfr');if(q&&d.o&&!z)q.classList.add('dzo')}});
+  document.addEventListener('pointerup',e=>{if(!d)return;const g=d.g,id=d.id,o=d.o,z=g?zone(e.clientX,e.clientY):null;end();if(z)stMove(id,+z.dataset.dz);else if(g&&o)stOff(id)}); // aus der Box herausgezogen
   document.addEventListener('pointercancel',end);addEventListener('blur',end)}
 // ---- Termine: passt die Zeit zum Arbeitsplan? Gibt sonst den Hinweis zurück ----
 function stWarn(id,t,mi){const m=stfOn()&&stfM(id);if(!m)return'';const w=stOnD(m,day0(t));if(w===null)return'';
@@ -1890,20 +1896,20 @@ const stCap=(t,mi)=>Math.min(nDesks(),stfL().filter(m=>!stWarn(m.id,t,mi)).lengt
 const stBad=()=>stfOn()&&apOn()?apL().filter(a=>a.t>S.t&&!(a.q&&find(a.id)<0)&&aDk(a)&&stWarn(a.dk,a.t,a.m)).sort((a,b)=>a.t-b.t):[];
 // ---- Einstellungen ----
 function stfCfg(){const b=$('#stfBox'),on=stfCan();b.hidden=!on;if(!on)return;const c=stfC(),t=$('#stfTog');t.setAttribute('aria-checked',!!c.on);t.querySelector('em').textContent=c.on?'an':'aus';
-  $('#stfT').textContent=c.on?'Der Platz ist nur noch der Ort. Termine und Wünsche gehören zur Person, egal wo sie arbeitet. Wer frei hat, ist grau.':'Aus: Es zählen nur die '+DK[stfKey()][1]+'. An: Sie tragen Ihre Mitarbeiter ein und legen im Arbeitsplan fest, wer wann da ist.';
+  $('#stfT').textContent=c.on?'Wer einen Stammplatz hat, sitzt morgens automatisch dort. Alle anderen ziehen Sie selbst auf einen Platz. Termine und Wünsche gehören zur Person, egal wo sie arbeitet.':'Aus: Es zählen nur die '+DK[stfKey()][1]+'. An: Sie tragen Ihre Mitarbeiter ein und legen im Arbeitsplan fest, wer wann da ist.';
   $('#stfAdd').hidden=$('#stfPl').hidden=$('#stfLi').hidden=!c.on;$('#stfPl').disabled=!stfL().length;
   const sig=stfKey()+nDesks()+c.on+c.l.map(m=>m.id).join();if($('#stfLi').dataset.s===sig)return;$('#stfLi').dataset.s=sig;
-  $('#stfLi').innerHTML=c.l.map(m=>`<div class="stfe" data-id="${m.id}"><label>Name<input data-f="n" maxlength="30" autocomplete="off" value="${esc(m.n)}" placeholder="z. B. Sabine"></label><label>Stammplatz<select data-f="seat"><option value="0">egal</option>${Array.from({length:nDesks()},(_,k)=>`<option value="${k+1}"${m.seat===k+1?' selected':''}>${esc(dName(k+1))}</option>`).join('')}</select></label><button type="button" class="svx" aria-label="${esc(m.n||'Mitarbeiter')} löschen">×</button></div>`).join('')}
+  $('#stfLi').innerHTML=c.l.map(m=>`<div class="stfe" data-id="${m.id}"><label>Name<input data-f="n" maxlength="30" autocomplete="off" value="${esc(m.n)}" placeholder="z. B. Sabine"></label><label>Stammplatz<select data-f="seat"><option value="0">keiner</option>${Array.from({length:nDesks()},(_,k)=>`<option value="${k+1}"${m.seat===k+1?' selected':''}>${esc(dName(k+1))}</option>`).join('')}</select></label><button type="button" class="svx" aria-label="${esc(m.n||'Mitarbeiter')} löschen">×</button></div>`).join('')}
 const stfE=()=>{const k=stfKey();S.cfg.stf=S.cfg.stf||{};return S.cfg.stf[k]=S.cfg.stf[k]||{on:false,n:20,l:[]}};
-const stfNew=n=>{const c=stfE();c.n=(c.n||20)+1;const m={id:c.n,n:n||'',seat:0};c.l.push(m);return m}; // ab 21, damit alte Platznummern nie eine Person treffen
+const stfNew=n=>{const c=stfE();c.n=(c.n||20)+1;let st=0;for(let d=1;d<=nDesks()&&!st;d++)if(!c.l.some(m=>m.seat===d))st=d;const m={id:c.n,n:n||'',seat:st};c.l.push(m);return m}; // ab 21, damit alte Platznummern nie eine Person treffen
 $('#stfTog').addEventListener('click',()=>{const c=stfE(),k=stfKey();c.on=!c.on;S.cfg.dn=S.cfg.dn||{};const o=S.cfg.dn[k]=S.cfg.dn[k]||{};
   if(c.on){if(k==='friseur')Object.keys(o).filter(d=>+d<=nDesks()&&(!c.l.some(m=>m.n)||(c.dn||{})[d]===o[d])).forEach(d=>{(c.dn=c.dn||{})[d]=o[d];if(!c.l.some(m=>m.id===+d||m.n===o[d]))c.l.push({id:+d,n:o[d],seat:+d});delete o[d]}); // Namen der Stühle werden zu Mitarbeitern
     c.l=c.l.filter(m=>m.n);if(!c.l.length)stfNew()}
   else Object.keys(c.dn||{}).forEach(d=>{if(!o[d])o[d]=c.dn[d]}); // zurück: Die Stühle heißen wieder wie vorher
-  S.seat={};S.sx={};stPick=0;$('#dnBox').dataset.s='';$('#stfLi').dataset.s='';check();render()});
+  S.seat={};S.sx={};S.sn={};stPick=0;$('#dnBox').dataset.s='';$('#stfLi').dataset.s='';check();render()});
 $('#stfAdd').addEventListener('click',()=>{const m=stfNew();render();const i=$(`#stfLi [data-id="${m.id}"] input`);if(i)i.focus()});
 $('#stfPl').addEventListener('click',()=>spOpen());
-const stfEv=e=>{const r=e.target.closest('.stfe'),f=e.target.dataset.f;if(!r||!f)return;const m=stfE().l.find(x=>x.id===+r.dataset.id);if(!m)return;if(f==='n')m.n=e.target.value.replace(/[<>\s]+/g,' ').trim();else m.seat=+e.target.value;check();render()};
+const stfEv=e=>{const r=e.target.closest('.stfe'),f=e.target.dataset.f;if(!r||!f)return;const m=stfE().l.find(x=>x.id===+r.dataset.id);if(!m)return;if(f==='n')m.n=e.target.value.replace(/[<>\s]+/g,' ').trim();else{const d=seatOf(m.id);m.seat=+e.target.value;if(S.sn)delete S.sn[m.id];if(d&&!(S.desks||{})[d])delete S.seat[d]}check();render()};
 $('#stfLi').addEventListener('input',e=>{if(e.target.dataset.f==='n')stfEv(e)});$('#stfLi').addEventListener('change',e=>{if(e.target.dataset.f==='seat')stfEv(e)});
 $('#stfLi').addEventListener('click',e=>{const b=e.target.closest('.svx');if(!b)return;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich?';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='×'}},4000);return}
   const c=stfE(),id=+b.closest('.stfe').dataset.id,d=seatOf(id);c.l=c.l.filter(m=>m.id!==id);if(d&&S.seat)delete S.seat[d];check();render();$('#stfAdd').focus()});
@@ -2148,7 +2154,7 @@ $('#q').addEventListener('change',e=>{if(e.target.id!=='svSel')return;const v=e.
 $('#q').addEventListener('focusout',e=>{if(e.target.id==='svSel')setTimeout(()=>{if(svPick&&opt(document.activeElement,v9_=>v9_.id)!=='svSel'){svPick=0;render()}},250)});
 $('#q').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)act(b.dataset.a,+b.dataset.id)});
 // Eine bestimmte Person direkt aufrufen (Knopf „Aufrufen“ oder mit der Maus gezogen)
-function callTo(desk,id){if(paused()||find(id)<0||(desk&&(!deskMode()||desk>nDesks()||isLk(desk))))return;callPick=0;snap();callNext(desk,id);check();render()}
+function callTo(desk,id){if(paused()||find(id)<0||(desk&&(!deskMode()||desk>nDesks()||(S.cfg.locked||{})[desk])))return;callPick=0;snap();callNext(desk,id);check();render()}
 {let d=null; // laufendes Ziehen
   const zone=(x,y)=>{const e=document.elementFromPoint(x,y),z=e&&e.closest('#desks>div[data-dz],.now,#festK');return z&&!z.classList.contains('lk')?z:null};
   const mark=z=>document.querySelectorAll('.dzo').forEach(e=>{if(e!==z)e.classList.remove('dzo')});
@@ -2729,6 +2735,9 @@ body.drags{cursor:grabbing}body.drags #desks>div{outline:3px dashed var(--blue);
 #spD #spDs [aria-pressed=true]{background:#157a3f;border-color:#157a3f}#spD #spDs [aria-pressed=false]{background:#e9ecf2;color:#5a6678}
 #spCal{margin-top:10px;touch-action:manipulation;user-select:none}#spCal .cwd{text-align:center;font-size:13px;font-weight:700;color:#5a6678}#spD #spCal .aw{background:#c2410c;border-color:#c2410c;color:#fff}#spD #spCal .fr{background:#e9ecf2;color:#5a6678;opacity:1}#spD #spCal .tod{box-shadow:inset 0 0 0 2px #2a45f5}
 @media(max-width:620px){#spDs,#spCal{gap:4px}}
+
+#desks .dpn{cursor:grab;touch-action:manipulation;user-select:none}#desks .stfr.dzo{outline:3px dashed var(--blue);outline-offset:4px;border-radius:12px}#desks .nost{margin:0;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:0 10px}
+#desks .stw{width:auto;min-height:40px;padding:0 4px;border:0;background:none;box-shadow:none;color:var(--mut);font-size:15px;font-weight:600}#desks .stw+.stcs{margin-top:4px}
 #bkBox{margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}#bkBox[hidden],#bkL[hidden],#rqBar[hidden],#apRq[hidden]{display:none}
 #bkL{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;max-width:640px;margin-bottom:14px}#bkQ{width:120px;height:120px;background:#fff;border-radius:10px}#bkL div{display:flex;flex-wrap:wrap;gap:10px}#bkU{flex:1 1 100%;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);box-sizing:border-box}
 #rqBar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:10px 12px 10px 16px;border-radius:14px;background:#2a45f5;color:#fff;font-weight:700;font-size:16px}#rqBar button{min-height:44px;border:0;border-radius:11px;background:#fff;color:#1a2fb8;font:inherit;font-weight:700;padding:0 18px;cursor:pointer}
