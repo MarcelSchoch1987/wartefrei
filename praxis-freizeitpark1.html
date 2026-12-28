@@ -574,7 +574,8 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
     </div>
   <p class="note">Personen, die zu spät kommen: Mit Handy verfällt die Nummer nach Ablauf der Zeit automatisch; Leute mit Zettel kann die Praxis mit den Pfeilen verschieben, verlängern oder entfernen.</p>
   <div id="dnBox" hidden><strong id="dnT"></strong><p>Freiwillig: Wer nichts einträgt, behält den vorgeschlagenen Namen. Der Name steht auch auf der Anzeige und auf dem Kundenhandy.</p><div id="dnList"></div></div>
-  <div id="stfBox" hidden><div class="svh"><strong>Mitarbeiter und Arbeitsplan</strong><button type="button" id="stfTog" class="svtog" role="switch" aria-checked="false" aria-label="Mitarbeiter und Arbeitsplan"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="stfT"></p><div id="stfLi"></div><div class="stfb"><button type="button" id="stfAdd">+ Mitarbeiter</button><button type="button" id="stfPl">Arbeitsplan öffnen</button></div></div>
+  <div id="stfBox" hidden><div class="svh"><strong>Mitarbeiter und Arbeitsplan</strong><button type="button" id="stfTog" class="svtog" role="switch" aria-checked="false" aria-label="Mitarbeiter und Arbeitsplan"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="stfT"></p><div id="stfLi"></div><label id="stfWl"><input type="checkbox" id="stfWi"> Kunden dürfen auswählen, zu wem sie möchten</label><div class="stfb"><button type="button" id="stfAdd">+ Mitarbeiter</button><button type="button" id="stfPl">Arbeitsplan öffnen</button></div></div>
+  <div id="taBox" hidden><div class="svh"><strong>Tierart</strong><button type="button" id="taTog" class="svtog" role="switch" aria-checked="false" aria-label="Tierart"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="taT"></p><div id="taLi"></div><button type="button" id="taAdd" hidden>+ Tierart hinzufügen</button></div>
   <div id="svBox"><div class="svh"><strong>Leistungen mit eigener Dauer</strong><button type="button" id="svTog" class="svtog" role="switch" aria-checked="false"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div>
     <p id="svTxt"></p><div id="svList"></div><button type="button" id="svAdd" hidden>+ Leistung hinzufügen</button></div>
   <div id="luBox"><div class="svh"><strong>Arbeitszeiten</strong><button type="button" id="luTog" class="svtog" role="switch" aria-checked="false" aria-label="Arbeitszeiten"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="luT"></p><div id="wtL"></div><button type="button" id="wtCp">Montag für alle Tage übernehmen</button></div>
@@ -586,7 +587,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
   <div class="now"><div><span id="lNow">Jetzt im Behandlungszimmer</span><p class="nmrow"><strong id="cur">–</strong><button type="button" id="curX" class="xbtn" aria-label="Fertig: aus dem Behandlungszimmer entfernen" title="Fertig – entfernen" hidden>×</button></p><em id="curSv" hidden></em></div><button id="next" type="button">Nächster bitte</button></div>
   <div id="desks" aria-label="Schalter"></div>
   <div id="fest" aria-label="Kasse und Ausgabe" hidden></div>
-  <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><input id="addPet" placeholder="Name des Tieres, z. B. Bello" autocomplete="off" maxlength="20" aria-label="Name des Tieres" hidden><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true" title="Person ist schon da und wartet vor Ort">sofort · ist da</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button><button type="button" data-m="60" aria-pressed="false">in 60 Min.</button></div><div class="addt svpick" id="svPickBar" role="group" aria-label="Welche Leistung?" hidden></div><div class="addt svpick" id="dkBar" role="group" aria-label="Zu wem?" hidden></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button><button type="button" id="addSos" title="Akuter Fall: kommt sofort ganz nach vorne">🚨 Notfall einreihen</button></form>
+  <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><input id="addPet" placeholder="Name des Tieres, z. B. Bello" autocomplete="off" maxlength="20" aria-label="Name des Tieres" hidden><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true" title="Person ist schon da und wartet vor Ort">sofort · ist da</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button><button type="button" data-m="60" aria-pressed="false">in 60 Min.</button></div><div class="addt svpick" id="svPickBar" role="group" aria-label="Welche Leistung?" hidden></div><div class="addt svpick" id="dkBar" role="group" aria-label="Zu wem?" hidden></div><div class="addt svpick" id="taBar" role="group" aria-label="Tierart" hidden></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button><button type="button" id="addSos" title="Akuter Fall: kommt sofort ganz nach vorne">🚨 Notfall einreihen</button></form>
   <p id="liveWarn" role="status" hidden style="margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Live-Verbindung inaktiv.</p>
   <p id="quota" hidden style="margin:-6px 0 12px;font-size:14px;font-weight:600;color:#3d4a5c"></p>
   <div class="stats">
@@ -717,7 +718,7 @@ body[data-v=patient] main{display:block;padding:12px}body[data-v=patient] aside{
 <div id="apRq" hidden></div><div class="apnav"><button type="button" id="apPrev" aria-label="Einen Tag zurück">‹</button><input type="date" id="apDay" aria-label="Tag"><button type="button" id="apNext" aria-label="Einen Tag weiter">›</button><button type="button" id="apT0">Heute</button><button type="button" id="apT1">Morgen</button></div>
 <h3 id="apDT"></h3><div id="apCal"></div><button type="button" id="apNew" class="ok">+ Neuer Termin</button><div id="apL"></div><div id="apQ" hidden></div>
 <form id="apF" autocomplete="off" novalidate><h3 id="apFT">Neuer Termin</h3><div class="apg">
-<label>Uhrzeit<input type="time" id="apTi" required></label><label class="w">Name<input id="apN" maxlength="40" placeholder="z. B. Familie Müller"></label><label class="w" id="apPetL" hidden>Name des Tieres<input id="apPet" maxlength="20" placeholder="z. B. Bello"></label>
+<label>Uhrzeit<input type="time" id="apTi" required></label><label class="w">Name<input id="apN" maxlength="40" placeholder="z. B. Familie Müller"></label><label class="w" id="apPetL" hidden>Name des Tieres<input id="apPet" maxlength="20" placeholder="z. B. Bello"></label><label id="apTaL" hidden>Tierart<select id="apTa"></select></label>
 <label id="apPL">Personen<input id="apP" type="number" min="1" max="99" inputmode="numeric" value="2"></label><label><span id="apMT">Dauer (Min.)</span><input id="apM" type="number" min="1" max="720" inputmode="numeric"></label></div>
 <div id="apK" role="group" aria-labelledby="apKT" hidden></div>
 <div id="apS" role="group" aria-label="Leistung"></div>
@@ -1141,7 +1142,7 @@ function row(p,i){
       if(!p.ap&&wishL().length)xtra+=b('wm','Zu wem?','Wunsch ändern: zu einer bestimmten Person oder egal');
       xtra+=b('remove','Entfernen')}}
   }
-  return `<li class="${p.status}${p.sos?' sos':''}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>${p.ap?'Termin':`seit ${mins(S.t-p.joined)} Min.`}</small></div><div class="wt"><div class="who"><button type="button" class="del" data-a="remove" data-id="${p.id}" data-k="del-${p.id}" title="Entfernen" aria-label="${esc(p.no)} ${esc(p.name)} entfernen"><svg viewBox="3 3 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button><b>${esc(p.name)}</b>${tag}${sv}</div>${tm}</div><div class="acts${pick?' pick2':''}">${acts}</div>${xtra?`<div class="acts xtra" role="group" aria-label="Mehr Möglichkeiten">${xtra}</div>`:''}${p.nophone?`<button type="button" class="qrmini prmini" data-a="print" data-id="${p.id}" data-k="print-${p.id}" title="Wartezettel drucken" aria-label="Wartezettel für ${esc(p.no)} drucken"><span class="pri" aria-hidden="true">🖨️</span><span class="prt">Zettel<br>drucken</span></button>`:`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
+  return `<li class="${p.status}${p.sos?' sos':''}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>${p.ap?'Termin':`seit ${mins(S.t-p.joined)} Min.`}</small></div><div class="wt"><div class="who"><button type="button" class="del" data-a="remove" data-id="${p.id}" data-k="del-${p.id}" title="Entfernen" aria-label="${esc(p.no)} ${esc(p.name)} entfernen"><svg viewBox="3 3 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>${taE(p)}<b>${esc(p.name)}</b>${taOf(p)?`<span class="tan"> · ${esc(taOf(p).n)}</span>`:''}${tag}${sv}</div>${tm}</div><div class="acts${pick?' pick2':''}">${acts}</div>${xtra?`<div class="acts xtra" role="group" aria-label="Mehr Möglichkeiten">${xtra}</div>`:''}${p.nophone?`<button type="button" class="qrmini prmini" data-a="print" data-id="${p.id}" data-k="print-${p.id}" title="Wartezettel drucken" aria-label="Wartezettel für ${esc(p.no)} drucken"><span class="pri" aria-hidden="true">🖨️</span><span class="prt">Zettel<br>drucken</span></button>`:`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
 }
 
 // Erinnerung: Die nächste Person ist da und ihre Zeit ist erreicht, aber niemand hat „Nächster bitte“ gedrückt
@@ -1185,7 +1186,7 @@ function renderPraxis(){{const e=$('#addPet'),n=$('#addName'),x=isPet();if(e.hid
   {const dy=new Date(bizT()).toDateString();if(!S.day||Date.parse(dy)>Date.parse(S.day)){if(S.day){if(S.list.length)stAdd('x',S.list.length,Date.parse(S.day)+12*3600e3);S.list.forEach(p=>{if(p.pin)try{fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{})}catch(e){}});S.list=[];S.cur=null;S.desks={};S.l2=[];S.rdy=[];S.r2=0;S.ov=[];S.os='';S.calls=[];S.served=[];S.seq=0;S.pause=null}S.day=dy;save()}} // neuer Tag (0 Uhr, bei Betrieb über Mitternacht erst zum Feierabend): Liste leeren, Ø-Wartezeit von vorne, Nummern wieder ab 1
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
   document.body.classList.toggle('amt',deskMode());$('#cAvgT').textContent=fest()?'Dauer pro Person an der Kasse (Min.)':S.cfg.kind==='restaurant'?'Dauer pro Gast, z. B. fürs Platzieren (Min., 0 = keine)':'Durchschnittliche Dauer pro Person (Min.)';$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt()||ohne('plaetze');$('#svBox').hidden=ohne('leistungen');document.querySelectorAll('#plan button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='basis')===(S.cfg.plan==='basis')));$('#cDesksT').textContent='Anzahl der '+(DK[S.cfg.kind]||DK.amt)[1]+' (0 = '+(isDoc()?'ohne Zimmernummer':'ohne '+(DK[S.cfg.kind]||DK.amt)[1])+')';if(document.activeElement!==$('#cDesks'))$('#cDesks').value=nDesks();
-  if(deskMode()){const D=S.desks||{},sf=stfOn();const h=stBar()+Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d),ls=!!(S.cfg.locked||{})[d],u=sf&&uAt(d);return `<div class="${ls?'lk':''}${c&&!paused()&&isOver(c)?' over':''}" data-dz="${d}"><p class="dhd"><span title="${esc(dName(d))}">${u?`<b class="dpn" data-st="${u}" title="Ziehen: anderer Platz oder herausnehmen">${esc(uName(u))}</b><small>${esc(dName(d))}</small>`:esc(dName(d))}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!ls}" aria-label="${esc(dName(d))} ${ls?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${ls?'zu':'offen'}</em></button></p>${c?`<p class="nmrow"><span class="dn"><strong>${esc(c.no)} · ${esc(c.name)}</strong>${leftH(c)}</span><button type="button" class="xbtn" data-x="${d}" aria-label="${esc(dName(d))} freigeben" title="Fertig – ${esc(dName(d))} freigeben">×</button></p>`:`<div class="dn"><strong>${ls?'gesperrt':'frei'}</strong>${dsv(null)}</div>`}${ls?'':lk?'<p class="nost">'+(c?'Ohne Mitarbeiter':'Ohne Mitarbeiter – Person hierher ziehen')+'</p>':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
+  if(deskMode()){const D=S.desks||{},sf=stfOn();const h=stBar()+Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d),ls=!!(S.cfg.locked||{})[d],u=sf&&uAt(d);return `<div class="${ls?'lk':''}${c&&!paused()&&isOver(c)?' over':''}" data-dz="${d}"><p class="dhd"><span title="${esc(dName(d))}">${u?`<b class="dpn" data-st="${u}" title="Ziehen: anderer Platz oder herausnehmen">${esc(uName(u))}</b><small>${esc(dName(d))}</small>`:esc(dName(d))}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!ls}" aria-label="${esc(dName(d))} ${ls?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${ls?'zu':'offen'}</em></button></p>${c?`<p class="nmrow"><span class="dn"><strong>${esc(c.no)} · ${taE(c)}${esc(c.name)}</strong>${leftH(c)}</span><button type="button" class="xbtn" data-x="${d}" aria-label="${esc(dName(d))} freigeben" title="Fertig – ${esc(dName(d))} freigeben">×</button></p>`:`<div class="dn"><strong>${ls?'gesperrt':'frei'}</strong>${dsv(null)}</div>`}${ls?'':lk?'<p class="nost">'+(c?'Ohne Mitarbeiter':'Ohne Mitarbeiter – Person hierher ziehen')+'</p>':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
   $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';{const v=S.cur?leftTx(S.cur):'';$('#curSv').textContent=v;$('#curSv').hidden=!v}$('#curX').hidden=!S.cur;$('#curX').setAttribute('aria-label','Fertig: '+(S.cur?S.cur.no+' ':'')+'entfernen');
   $('#next').disabled=!S.list.length||paused();
   const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);$('#pauseB').textContent=pz?'Pause läuft':'Pause';if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
@@ -1210,7 +1211,7 @@ const SK=/^[a-z0-9]{1,8}$/.test(HP.get('k')||'')?'-'+HP.get('k'):'';
 const qrSlot=t=>{const m=S.cfg.qrMode||'2m',d=new Date(t);return m==='fix'?7:m==='day'?d.getFullYear()*400+d.getMonth()*32+d.getDate():Math.floor(t/120000)};
 const qrCodeOf=sl=>1000+sl*7919%9000;
 const ST={wait:'w',notified:'n',here:'h',late:'l'},TS={w:'wait',n:'notified',h:'here',l:'late'};
-function compact(){const c=S.cfg;return{v:1,n:c.name,k:c.kind,d:c.dest,c:c.come,b:nvl(c.buf,()=>(2)),a:c.avg,q:c.qr,wn:wishL(1).length?wishL(1):undefined,us:stfOn()?units():undefined,uw:stfOn()?Object.fromEntries(units().map(d=>[d,uWin(d)]).filter(x=>x[1])):undefined,ds:ohne('plaetze')?0:c.desks,lk:stfOn()?Object.fromEntries(uAll().filter(d=>!uOk(d)).map(d=>[d,true])):c.locked||{},sp:S.speed,p:S.pause?S.pause.until:0,lp:lunchNext()||undefined,oh:ohNow()||undefined,sv:svs().length?svs().map(x=>svFood()?[x.id,x.n,x.m,x.e||0,x.o||0]:[x.id,x.n,x.m]):undefined,rest:S.list.length>40?S.list.slice(40).reduce((a,q)=>[a[0]+1,a[1]+dur(q)],[0,0]):undefined,
+function compact(){const c=S.cfg;return{v:1,ta:taL().length?taL().map(x=>[x.id,x.n,x.i]):undefined,n:c.name,k:c.kind,d:c.dest,c:c.come,b:nvl(c.buf,()=>(2)),a:c.avg,q:c.qr,wn:wishL(1).length?wishL(1):undefined,us:stfOn()?units():undefined,uw:stfOn()?Object.fromEntries(units().map(d=>[d,uWin(d)]).filter(x=>x[1])):undefined,ds:ohne('plaetze')?0:c.desks,lk:stfOn()?Object.fromEntries(uAll().filter(d=>!uOk(d)).map(d=>[d,true])):c.locked||{},sp:S.speed,p:S.pause?S.pause.until:0,lp:lunchNext()||undefined,oh:ohNow()||undefined,sv:svs().length?svs().map(x=>svFood()?[x.id,x.n,x.m,x.e||0,x.o||0]:[x.id,x.n,x.m]):undefined,rest:S.list.length>40?S.list.slice(40).reduce((a,q)=>[a[0]+1,a[1]+dur(q)],[0,0]):undefined,
   bk:bkOn()?bkData():undefined,rq:rqPub(),to:(S.timedOut||[]).slice(-30),tb:apOn()?apL().filter(a=>!a.q).slice(0,200).map(a=>apWb(a)?[a.id,a.t,apWb(a)]:[a.id,a.t]):undefined, // kommende Termine: nur Kennung und Uhrzeit, keine Namen
   ov:svFood()&&S.ov&&S.ov.length?S.ov.map(r=>[r.i,r.u,+r.w.toFixed(4)]):undefined,
   x2:fest()?{a:S.cfg.avg2,t:S.r2||0,l:(S.l2||[]).slice(0,120).map(p=>[p.id,p.no,p.paid,svClean(p.sv),p.fo||0]),r:(S.rdy||[]).map(p=>[p.id,p.no,p.t,svClean(p.sv)])}:undefined,
@@ -1266,7 +1267,7 @@ function praxisLive(){
     if(o.a==='hello'){if(Date.now()-pubLast>15000)pub();return}
     if(o.a==='join'){if(S.cfg.qr===false||paused()||zu())return;
       const jq=String(o.q||''),ok=!!jq&&(jq===S.cfg.jc||(jq===S.cfg.jp&&S.t<(S.cfg.jpx||0)));if(!ok||!o.cid||S.list.some(p=>p.cid===o.cid)||called().some(c=>c&&c.cid===o.cid)||(fest()&&(S.l2||[]).some(c=>c.cid===o.cid)))return; // ein Handy = eine Nummer, auch während es gerade dran ist
-      snap();const nm=String(o.nm||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,64);const p=addPerson(nm||'per QR-Code');p.cid=String(o.cid).slice(0,20);{const v=svClean(o.sv);if(v)p.sv=v}if(wOk(+o.dk))p.dk=+o.dk;if(PTM.includes(+o.tm))comeIn(p,+o.tm);else nowHere(p);if(jq===S.cfg.jp)S.cfg.jp=null;if(JMODE()==='5m'&&jq===S.cfg.jc)newJ('use');check();render();return}
+      snap();const nm=String(o.nm||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,64);const p=addPerson(nm||'per QR-Code');p.cid=String(o.cid).slice(0,20);{const v=svClean(o.sv);if(v)p.sv=v}if(wOk(+o.dk))p.dk=+o.dk;if(taOk(o.pa))p.pa=o.pa;if(PTM.includes(+o.tm))comeIn(p,+o.tm);else nowHere(p);if(jq===S.cfg.jp)S.cfg.jp=null;if(JMODE()==='5m'&&jq===S.cfg.jc)newJ('use');check();render();return}
     const i=S.list.findIndex(p=>p.id===+o.id);if(i<0){const a=o.a==='push'&&apL().find(x=>x.id===+o.id);if(a&&typeof o.e==='string'&&/^https:\/\//.test(o.e)&&o.e.length<480){a.pe=o.e;save()}return}
     if(o.a==='push'){if(typeof o.e==='string'&&/^https:\/\//.test(o.e)&&o.e.length<480){S.list[i].pe=o.e;save()}return}
     if(o.a==='leave'){snap();S.list.splice(i,1);stAdd('x');check();render()}
@@ -1554,7 +1555,7 @@ const needName=()=>{const n=pNameVal.trim();if(n.length<2){const er=$('#pnErr');
 function render(){
   if(PAT)return renderPhone();
   const k=opt(opt(document.activeElement,v6_=>v6_.dataset),v5_=>v5_.k);
-  svBar();dnRender();stfCfg();renderPraxis();renderQr();qbSync();renderPhone();renderTv();
+  svBar();dnRender();stfCfg();taCfg();renderPraxis();renderQr();qbSync();renderPhone();renderTv();
   if(k){const e=document.querySelector(`[data-k="${k}"]`);if(e)e.focus()}
   save();maybePub();
 }
@@ -1633,7 +1634,7 @@ const aDk=a=>a.dk&&apMulti()&&uAll().includes(a.dk)?a.dk:0;
 const apWb=p=>PAT?p.wb||'':aDk(p)?uName(p.dk):'';
 // ---- Wunsch ohne Termin („zu Steffi“): nur beim Friseur in Plus, sobald die Stühle eigene Namen haben. ----
 // Liste [Nummer, Name]; alle=1 auch gesperrte (die Handys kennen die Sperren selbst)
-function wishL(alle){const l=PAT?S.cfg.wn||[]:(S.cfg.kind==='friseur'||S.cfg.kind==='tier'&&stfOn())&&apMulti()?uAll().map(d=>[d,stfOn()?uName(d):dCust(d)]).filter(x=>x[1]):[];return alle?l:l.filter(x=>uOk(x[0]))}
+function wishL(alle){const l=!PAT&&stfNw()?[]:PAT?S.cfg.wn||[]:(S.cfg.kind==='friseur'||S.cfg.kind==='tier'&&stfOn())&&apMulti()?uAll().map(d=>[d,stfOn()?uName(d):dCust(d)]).filter(x=>x[1]):[];return alle?l:l.filter(x=>uOk(x[0]))}
 const wOk=d=>d&&wishL().some(x=>x[0]===d)?d:0;
 const wName=d=>(wishL(1).find(x=>x[0]===d)||[0,''])[1];
 // Wie viele sind auf demselben Stuhl vorher dran?
@@ -1644,7 +1645,7 @@ let pDk=0;
 function wmAsk(){const l=wishL();if(!l.length)return'';const sel=wOk(pDk),v=pSvVal(),sv=v&&v!=='-'?v:undefined;
   return`<fieldset class="psv pwm"><legend>${T('wmQ')}</legend>${[[0,T('wmE')],...l].map(([d,n])=>{const x=wEx(sv,pTm,d),m=Math.ceil(x-.05);if(d&&d!==sel&&S.t+x*MIN>=uEnd(d))return'';return`<button type="button" data-p="wm" data-w="${d}" data-k="p-wm-${d}" aria-pressed="${sel===d}"><span>${esc(n)}</span><small>${m<=1?T('wmS'):m>LONG?T('wmU',{t:inUhr(x)}):T('wmN',{n:m})}</small></button>`}).join('')}</fieldset>`}
 // Dieselbe Auswahl am Tresen
-function dkBar(){const b=$('#dkBar'),l=wishL();b.hidden=!l.length;if(!l.length){addDk=0;return}
+function dkBar(){taBar();const b=$('#dkBar'),l=wishL();b.hidden=!l.length;if(!l.length){addDk=0;return}
   addDk=wOk(addDk);const e=$('#addDkS');if(e&&document.activeElement===e)return; // offene Auswahl nicht neu zeichnen
   const h='<label for="addDkS">Zu wem?</label><select id="addDkS">'+[[0,'Egal'],...l].map(([d,n])=>{const x=wEx(addSv||undefined,addM,d),m=Math.ceil(x-.05);if(d&&d!==addDk&&S.t+x*MIN>=uEnd(d))return'';return`<option value="${d}">${esc(n)} · ${m<=1?'gleich dran':m>LONG?'ca. '+inUhr(x)+' Uhr dran':'in ca. '+m+' Min. dran'}</option>`}).join('')+'</select>';
   if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}$('#addDkS').value=addDk}
@@ -1692,7 +1693,7 @@ function apSync(){if(apCan()&&!apOn()){apOut();return}if(PAT||!S.appts||!apOn()|
   apL().filter(a=>!a.q&&a.t<a1).sort((a,b)=>a.t-b.t).forEach(a=>{a.q=1;if(S.t>a.t+Math.max(APGRACE,a.m)*MIN)return;
     if(!a.no){S.seq++;const pre=nvl(S.cfg.pre,()=>('A'));a.no=(pre?pre+'-':'')+String(S.seq).padStart(3,'0');stAdd('j',1,a.t)}
     const p={id:a.id,no:a.no,name:a.name||'Ohne Namen',joined:S.t,status:'wait',ready:a.t,ap:a.m};
-    if(a.pn)p.pn=a.pn;if(aDk(a))p.dk=a.dk;if(a.sv)p.sv=a.sv;if(a.nophone)p.nophone=true;if(a.pe)p.pe=a.pe;if(a.pin){p.pin=a.pin;p.pinx=a.pinx}S.list.push(p)})}
+    if(a.pn)p.pn=a.pn;if(aDk(a))p.dk=a.dk;if(a.sv)p.sv=a.sv;if(a.pa)p.pa=a.pa;if(a.nophone)p.nophone=true;if(a.pe)p.pe=a.pe;if(a.pin){p.pin=a.pin;p.pinx=a.pinx}S.list.push(p)})}
 let apMT=null;
 function apSay(t){const e=$('#apMsg');clearTimeout(apMT);e.textContent=t;e.hidden=!t;if(t)apMT=setTimeout(()=>{e.hidden=true},12000)}
 let apDy=0,apEd=0,apSv='',apDk=0,apForce=false,apTok=0;
@@ -1743,7 +1744,7 @@ function apDay(){const l=apL().filter(a=>day0(a.t)===apDy).sort((a,b)=>a.t-b.t);
     return`<div class="apr${on?'':' old'}"><b>${hhmm(a.t)}${apFree()?'':`<small>bis ${hhmm(a.t+a.m*MIN)}</small>`}</b><span><strong>${esc(a.name||'Ohne Namen')}</strong><small>${[esc(apWb(a)),a.pn?a.pn+(a.pn===1?' Person':' Personen'):'',v?esc(v.n):'',a.nophone?'ohne Handy':'',!on?'erledigt':''].filter(Boolean).join(' · ')}</small></span>${on?`<span class="apa">${a.nophone?'':`<button type="button" data-c="${a.id}" aria-label="Code für ${esc(a.name)}">Code</button>`}<button type="button" data-e="${a.id}" aria-label="Termin von ${esc(a.name)} ändern">Ändern</button><button type="button" data-d="${a.id}" aria-label="Termin von ${esc(a.name)} löschen">Löschen</button></span>`:''}</div>`}).join(''):'<p class="stempty">Noch keine Termine an diesem Tag.</p>'}
 function apForm(a){apEd=a?a.id:0;apSv=a&&a.sv||'';apDk=a?aDk(a):0;apForce=false;
   $('#apFT').textContent=a?'Termin ändern':'Neuer Termin';$('#apOk').textContent=a?'Änderung speichern':'Termin eintragen';$('#apC').hidden=!a;
-  $('#apTi').value=a?hhmm(a.t).padStart(5,'0'):'';{const x=a?petS(a.name):['',''];$('#apPet').value=x[0];$('#apN').value=x[1];$('#apPetL').hidden=!isPet()}$('#apP').value=a&&a.pn||2;$('#apPL').hidden=!apRest();
+  $('#apTi').value=a?hhmm(a.t).padStart(5,'0'):'';{const x=a?petS(a.name):['',''];$('#apPet').value=x[0];$('#apN').value=x[1];$('#apPetL').hidden=!isPet();$('#apTaL').hidden=!taL().length;$('#apTa').innerHTML=taOpt();$('#apTa').value=a&&taOk(a.pa)||''}$('#apP').value=a&&a.pn||2;$('#apPL').hidden=!apRest();
   $('#apNo').checked=!!(a&&a.nophone);$('#apM').value=a?a.m:apDef();$('#apMT').textContent=apRest()?'Tisch belegt (Min.)':'Dauer (Min.)';$('#apE').textContent='';apSvs();apDks();
   $('#apM').parentElement.hidden=apFree();
   $('#apI').textContent=apFree()?'Tipp: Damit Tische geblockt werden, in Plus unter „Einstellungen“ die Anzahl der Tische eintragen. Bis dahin steht die Reservierung nur mit Uhrzeit in der Schlange.':''}
@@ -1798,7 +1799,7 @@ $('#apF').addEventListener('submit',e=>{e.preventDefault();
   if(!apFree()&&!apForce&&apFull(t,mi,apEd)){const n=apSeats();apErr((stfOn()?(stCap(t,mi)?'In dieser Zeit sind schon alle vergeben, die arbeiten.':'In dieser Zeit arbeitet niemand.'):n===1?'In dieser Zeit liegt schon ein anderer Termin.':'In dieser Zeit sind schon alle '+n+' '+DK[S.cfg.kind||'arzt'][1]+' vergeben.')+pz);apForce=true;$('#apOk').textContent='Trotzdem eintragen';return}
   if(pz){apErr(pz.trim());apForce=true;$('#apOk').textContent='Trotzdem eintragen';return}
   snap();let a=apEd&&apL().find(x=>x.id===apEd);const neu=!a;if(!a){a={id:S.nextId++};apL().push(a)}
-  const mv=!neu&&a.t!==t;a.t=t;a.m=mi;if(mv&&a.pe)setTimeout(()=>sendPush(a),2500);a.name=petN($('#apPet').value,$('#apN').value)||'Ohne Namen';a.nophone=$('#apNo').checked;
+  const mv=!neu&&a.t!==t;a.t=t;a.m=mi;if(mv&&a.pe)setTimeout(()=>sendPush(a),2500);a.name=petN($('#apPet').value,$('#apN').value)||'Ohne Namen';if(taL().length){if($('#apTa').value)a.pa=$('#apTa').value;else delete a.pa}a.nophone=$('#apNo').checked;
   if(apSv)a.sv=apSv;else delete a.sv;if(apDk)a.dk=apDk;else delete a.dk;if(apRest())a.pn=Math.max(1,Math.min(99,Math.round(+$('#apP').value)||1));else delete a.pn;
   const i=find(a.id);if(i>=0){if(S.list[i].pe)a.pe=S.list[i].pe;S.list.splice(i,1)}a.q=0;
   check();render();apForm();apShow();if(neu&&!a.nophone)apCode(a);else $('#apQ').hidden=true});
@@ -1897,7 +1898,7 @@ const stBad=()=>stfOn()&&apOn()?apL().filter(a=>a.t>S.t&&!(a.q&&find(a.id)<0)&&a
 // ---- Einstellungen ----
 function stfCfg(){const b=$('#stfBox'),on=stfCan();b.hidden=!on;if(!on)return;const c=stfC(),t=$('#stfTog');t.setAttribute('aria-checked',!!c.on);t.querySelector('em').textContent=c.on?'an':'aus';
   $('#stfT').textContent=c.on?'Wer einen Stammplatz hat, sitzt morgens automatisch dort. Alle anderen ziehen Sie selbst auf einen Platz. Termine und Wünsche gehören zur Person, egal wo sie arbeitet.':'Aus: Es zählen nur die '+DK[stfKey()][1]+'. An: Sie tragen Ihre Mitarbeiter ein und legen im Arbeitsplan fest, wer wann da ist.';
-  $('#stfAdd').hidden=$('#stfPl').hidden=$('#stfLi').hidden=!c.on;$('#stfPl').disabled=!stfL().length;
+  $('#stfWl').hidden=!c.on||!['friseur','tier'].includes(S.cfg.kind);$('#stfWi').checked=!c.nw;$('#stfAdd').hidden=$('#stfPl').hidden=$('#stfLi').hidden=!c.on;$('#stfPl').disabled=!stfL().length;
   const sig=stfKey()+nDesks()+c.on+c.l.map(m=>m.id).join();if($('#stfLi').dataset.s===sig)return;$('#stfLi').dataset.s=sig;
   $('#stfLi').innerHTML=c.l.map(m=>`<div class="stfe" data-id="${m.id}"><label>Name<input data-f="n" maxlength="30" autocomplete="off" value="${esc(m.n)}" placeholder="z. B. Sabine"></label><label>Stammplatz<select data-f="seat"><option value="0">keiner</option>${Array.from({length:nDesks()},(_,k)=>`<option value="${k+1}"${m.seat===k+1?' selected':''}>${esc(dName(k+1))}</option>`).join('')}</select></label><button type="button" class="svx" aria-label="${esc(m.n||'Mitarbeiter')} löschen">×</button></div>`).join('')}
 const stfE=()=>{const k=stfKey();S.cfg.stf=S.cfg.stf||{};return S.cfg.stf[k]=S.cfg.stf[k]||{on:false,n:20,l:[]}};
@@ -1995,7 +1996,7 @@ async function bkKey(){if(S.cfg.bkk||bkKeyB||!(window.crypto&&crypto.subtle))ret
   S.cfg.bkk={p:b64e(await crypto.subtle.exportKey('raw',k.publicKey)),j:await crypto.subtle.exportKey('jwk',k.privateKey)};save();render()}finally{bkKeyB=false}}
 const bkWant=()=>apOn()&&!!(S.cfg.bkq||{})[stfKey()];
 const bkOn=()=>bkWant()&&wtOn()&&!!S.cfg.bkk;
-const bkNamed=()=>stfOn()||wishL(1).length>0;
+const bkNamed=()=>!stfNw()&&(stfOn()||wishL(1).length>0);
 // Freie Zeiten für die Handys: je Tag Zeiträume in Minuten ab Mitternacht. Ohne Namen, nur frei oder nicht.
 let bkC={k:'',v:null};
 function bkData(){const key=JSON.stringify([dKey(S.t),apL().map(a=>[a.id,a.t,a.m,a.dk]),S.cfg.wt,stfC(),nDesks(),S.cfg.avg,S.cfg.kind,bkNamed()]);if(bkC.k===key)return bkC.v;
@@ -2020,7 +2021,7 @@ async function bkIn(o){const k=await bkHash(String(o.s||''));S.rq=S.rq||[];const
   if(o.a==='apx'){if(!r||r.st==='x'||r.st==='no')return;const a=rqA(r);if(r.st==='ok'&&a){dropPin(a);const i=find(a.id);if(i>=0){S.list.splice(i,1);stAdd('x')}S.appts[r.kd]=S.appts[r.kd].filter(x=>x.id!==a.id);r.t=a.t;r.nw=1}r.st='x';save();check();render();return}
   if(r||!bkWant()||S.rq.filter(x=>x.st==='n').length>=60||String(o.s).length<16)return;const t=Math.round(+o.t/MIN)*MIN;if(!(t>S.t&&t<S.t+(BKD+7)*864e5))return;
   let nm='';try{nm=await bkUnseal(o.x)}catch(e){}nm=nm.replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,64);if(S.rq.some(x=>x.k===k))return;
-  const q={k,kd:stfKey(),t,nm:nm||'Name nicht lesbar',at:S.t,st:'n'},sv=svClean(o.sv);if(sv)q.sv=sv;if(bkNamed()&&uAll().includes(+o.dk))q.dk=+o.dk;if(apRest())q.pn=Math.max(1,Math.min(99,Math.round(+o.pn)||2));
+  const q={k,kd:stfKey(),t,nm:nm||'Name nicht lesbar',at:S.t,st:'n'},sv=svClean(o.sv);if(sv)q.sv=sv;if(taOk(o.pa))q.pa=o.pa;if(bkNamed()&&uAll().includes(+o.dk))q.dk=+o.dk;if(apRest())q.pn=Math.max(1,Math.min(99,Math.round(+o.pn)||2));
   const v=svOf(q);q.m=Math.max(5,Math.round(v?v.m:bkData0()));S.rq.push(q);save();gong('soon','Neue Terminanfrage');render()}
 const bkData0=()=>apRest()?(S.cfg.avg>=30?S.cfg.avg:120):S.cfg.avg||15;
 // Passt die Anfrage? Gibt sonst den Hinweis zurück
@@ -2031,14 +2032,14 @@ const rqWhen=t=>new Date(t).toLocaleDateString('de-DE',{weekday:'short',day:'num
 function rqRender(){const l=rqNew(),n=l.length,b=$('#apB'),bt='📅 Termine'+(n?' ('+n+')':'');if(b.textContent!==bt)b.textContent=bt;b.classList.toggle('rqn',n>0);
   const e=$('#rqBar'),q=l.filter(r=>r.st==='n').length,tx=n?(q?(q===1?'1 neue Terminanfrage':q+' neue Terminanfragen'):n===1?'Ein Termin wurde abgesagt':n+' Termine wurden abgesagt'):'';e.hidden=!n||!apOn();if(e.dataset.t!==tx){e.dataset.t=tx;e.innerHTML=`<span>📅 ${tx}</span><button type="button">Ansehen</button>`}
   const x=$('#apRq'),h=l.map(r=>{const v=svOf(r),w=r.st==='n'?rqBad(r):'',u=r.dk&&uAll().includes(r.dk)?uName(r.dk):'';
-    return`<div class="rq1${r.st==='x'?' ab':''}"><span><strong>${esc(r.nm)}${r.st==='x'?' hat abgesagt':''}</strong><b>${rqWhen(r.t)}${apFree()?'':' bis '+hhmm(r.t+r.m*MIN)}</b><small>${[r.pn?r.pn+(r.pn===1?' Person':' Personen'):'',v?esc(v.n):'',u?'bei '+esc(u):bkNamed()?'egal bei wem':''].filter(Boolean).join(' · ')}</small>${w?`<em>${esc(w)}</em>`:''}</span><span class="rqa">${r.st==='x'?`<button type="button" data-q="ok" data-i="${r.k}">Gesehen</button>`:`<button type="button" class="ok" data-q="ja" data-i="${r.k}">${w?'Trotzdem bestätigen':'Bestätigen'}</button><button type="button" data-q="nein" data-i="${r.k}">Ablehnen</button>`}</span></div>`}).join('');
+    return`<div class="rq1${r.st==='x'?' ab':''}"><span><strong>${taE(r)}${esc(r.nm)}${r.st==='x'?' hat abgesagt':''}</strong><b>${rqWhen(r.t)}${apFree()?'':' bis '+hhmm(r.t+r.m*MIN)}</b><small>${[r.pn?r.pn+(r.pn===1?' Person':' Personen'):'',v?esc(v.n):'',u?'bei '+esc(u):bkNamed()?'egal bei wem':''].filter(Boolean).join(' · ')}</small>${w?`<em>${esc(w)}</em>`:''}</span><span class="rqa">${r.st==='x'?`<button type="button" data-q="ok" data-i="${r.k}">Gesehen</button>`:`<button type="button" class="ok" data-q="ja" data-i="${r.k}">${w?'Trotzdem bestätigen':'Bestätigen'}</button><button type="button" data-q="nein" data-i="${r.k}">Ablehnen</button>`}</span></div>`}).join('');
   x.hidden=!h;const hh=h?`<h3>${q?'Anfragen von Kunden':'Absagen'}</h3>`+h:'';if(x.dataset.h!==hh){x.innerHTML=hh;x.dataset.h=hh}}
 $('#rqBar').addEventListener('click',e=>{if(e.target.closest('button'))$('#apB').click()});
 $('#apRq').addEventListener('click',e=>{const b=e.target.closest('button[data-q]'),r=b&&(S.rq||[]).find(x=>x.k===b.dataset.i);if(!r)return;const q=b.dataset.q;
   if(q==='ok')delete r.nw;
   else if(r.st!=='n')return;
   else if(q==='nein'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich?';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='Ablehnen'}},4000);return}r.st='no';sendPush(r)}
-  else{if(r.t<=S.t)return;snap();const a={id:S.nextId++,t:r.t,m:r.m,name:r.nm,nophone:false};if(r.sv)a.sv=r.sv;if(r.dk&&uAll().includes(r.dk))a.dk=r.dk;if(r.pn)a.pn=r.pn;if(r.pe)a.pe=r.pe;apL().push(a);r.st='ok';r.aid=a.id;apDy=day0(a.t);setTimeout(()=>sendPush(a),2500)}
+  else{if(r.t<=S.t)return;snap();const a={id:S.nextId++,t:r.t,m:r.m,name:r.nm,nophone:false};if(r.sv)a.sv=r.sv;if(r.pa)a.pa=r.pa;if(r.dk&&uAll().includes(r.dk))a.dk=r.dk;if(r.pn)a.pn=r.pn;if(r.pe)a.pe=r.pe;apL().push(a);r.st='ok';r.aid=a.id;apDy=day0(a.t);setTimeout(()=>sendPush(a),2500)}
   save();check();render();apShow()});
 // Einstellungen
 const bkUrl=()=>BASE+'#h='+TOPIC+'&b=1';
@@ -2085,7 +2086,7 @@ const bkSave=o=>{bkMe=o;bSure=false;try{o?localStorage.setItem('wf-rq-'+TOPIC,JS
 const bkPost=o=>{o.ts=Date.now()-ckOff();return fetch(DB+TOPIC+'/a.json',{method:'POST',body:JSON.stringify(JSON.stringify(o))}).then(r=>{if(!r.ok)throw 0})};
 async function bkSend(){const nm=needName();if(!nm||bBusy)return;bBusy=true;bErr='';renderPhone();
   try{const s=b64e(crypto.getRandomValues(new Uint8Array(15))),k=await bkHash(s),v=pSvVal(),t=bT;
-    await bkPost({a:'apq',s,t,x:await bkSeal(nm,snapS.bk.p),sv:v&&v!=='-'?v:undefined,dk:bDk||undefined,pn:snapS.bk.r?bPn:undefined});bkSave({s,k,t});bT=0;scrollTo(0,0)}
+    await bkPost({a:'apq',s,t,x:await bkSeal(nm,snapS.bk.p),sv:v&&v!=='-'?v:undefined,dk:bDk||undefined,pa:taOk(pTa)||undefined,pn:snapS.bk.r?bPn:undefined});bkSave({s,k,t});bT=0;scrollTo(0,0)}
   catch(e){bErr=T('cdNet')}bBusy=false;renderPhone()}
 // Tippen in der Kundenansicht; true = erledigt
 function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,k=b.dataset.k;
@@ -2102,13 +2103,44 @@ const petN=(pet,own)=>{const a=petC(pet),o=String(own||'').trim();return isPet()
 const petS=n=>{const m=isPet()&&/^([^()]{1,20}) \((.*)\)$/.exec(n||'');return m?[m[1],m[2]]:['',n==='Ohne Namen'&&isPet()?'':n||'']}; // [Tier, Halter]
 const petOf=c=>c?petS(c.name)[0]:'';
 let pPetVal='';
-const petAsk=()=>isPet()?`<label class="pname" for="pPet">${T('petQ')}<input id="pPet" data-k="p-pet" autocomplete="off" maxlength="20" placeholder="Bello"></label>`:'';
+const petAsk=()=>isPet()?`<label class="pname" for="pPet">${T('petQ')}<input id="pPet" data-k="p-pet" autocomplete="off" maxlength="20" placeholder="Bello"></label>`+taAsk():'';
 document.addEventListener('input',e=>{if(e.target.id==='pPet')pPetVal=e.target.value});
+// ===== Tierart (nur Tierpraxis, freiwillig, in den Einstellungen einschaltbar) =====
+const TAD=[['h','Hund','🐶'],['k','Katze','🐱'],['n','Kleintier','🐰'],['v','Vogel','🦜'],['r','Reptil','🐢'],['a','Anderes','🐾']].map(([id,n,i])=>({id,n,i}));
+const TAI=['🐶','🐱','🐰','🐹','🦜','🐔','🐢','🐍','🐴','🐮','🐷','🐑','🐐','🦔','🐠','🐾'];
+const TAT={en:['Dog','Cat','Small pet','Bird','Reptile','Other','What kind of animal? (optional)'],tr:['Köpek','Kedi','Küçük hayvan','Kuş','Sürüngen','Diğer','Hangi hayvan? (isteğe bağlı)'],ar:['كلب','قطة','حيوان صغير','طائر','زاحف','آخر','ما نوع الحيوان؟ (اختياري)'],ru:['Собака','Кошка','Мелкое животное','Птица','Рептилия','Другое','Какое животное? (по желанию)'],pl:['Pies','Kot','Małe zwierzę','Ptak','Gad','Inne','Jakie zwierzę? (opcjonalnie)'],uk:['Собака','Кіт','Дрібна тварина','Птах','Рептилія','Інше','Яка тварина? (за бажанням)'],de:[0,0,0,0,0,0,'Tierart (freiwillig)']};
+const taC=()=>S.cfg.ta||{on:false,l:TAD};
+const taL=()=>!isPet()?[]:PAT?S.cfg.tal||[]:taC().on?taC().l.filter(x=>x.n):[];
+const taOf=c=>c&&c.pa&&taL().find(x=>x.id===c.pa)||null,taOk=id=>taL().some(x=>x.id===id)?id:'';
+const taE=c=>{const x=taOf(c);return x?`<span class="tai" title="${esc(x.n)}">${esc(x.i)}</span> `:''};
+const taNm=x=>{const k=TAD.findIndex(d=>d.id===x.id&&d.n===x.n);return k>=0&&TAT[LANG]&&TAT[LANG][k]||x.n};
+let pTa='',addTa='',apTa='';
+const taAsk=()=>taL().length?`<fieldset class="psv pta"><legend>${(TAT[LANG]||TAT.de)[6]}</legend>${taL().map(x=>`<button type="button" data-p="ta" data-ta="${x.id}" data-k="p-ta-${x.id}" aria-pressed="${pTa===x.id}"><b aria-hidden="true">${esc(x.i)}</b><span>${esc(taNm(x))}</span></button>`).join('')}</fieldset>`:'';
+const taOpt=()=>'<option value="">keine Angabe</option>'+taL().map(x=>`<option value="${x.id}">${esc(x.i+' '+x.n)}</option>`).join('');
+// Auswahl am Tresen, neben „Zu wem?“
+function taBar(){const b=$('#taBar'),l=taL();b.hidden=!l.length;if(!l.length){addTa='';return}addTa=taOk(addTa);const e=$('#addTaS');if(e&&document.activeElement===e)return;
+  const h='<label for="addTaS">Tierart</label><select id="addTaS">'+taOpt()+'</select>';if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}$('#addTaS').value=addTa}
+$('#taBar').addEventListener('change',e=>{addTa=e.target.value;e.target.blur()});
+const taSet=p=>{if(taOk(addTa))p.pa=addTa;addTa=''};
+// Einstellungen
+const taEd=()=>S.cfg.ta=S.cfg.ta||{on:false,l:TAD.map(x=>({...x}))};
+function taCfg(){const b=$('#taBox'),on=isPet()&&!PAT;b.hidden=!on;if(!on)return;const c=taC(),t=$('#taTog');t.setAttribute('aria-checked',!!c.on);t.querySelector('em').textContent=c.on?'an':'aus';
+  $('#taT').textContent=c.on?'Freiwillige Auswahl beim Einreihen und auf dem Kundenhandy. In der Warteschlange steht dann ein kleines Bild vor dem Namen.':'Aus: Nach der Tierart wird nicht gefragt. Einschalten, wenn Sie in der Warteschlange sehen möchten, ob ein Hund oder eine Katze kommt.';
+  $('#taAdd').hidden=!c.on||c.l.length>=12;const sig=c.on+c.l.map(x=>x.id).join();if($('#taLi').dataset.s===sig)return;$('#taLi').dataset.s=sig;
+  $('#taLi').innerHTML=c.on?c.l.map(x=>`<div class="tar" data-id="${x.id}"><select data-f="i" aria-label="Bild">${TAI.map(i=>`<option${i===x.i?' selected':''}>${i}</option>`).join('')}</select><input data-f="n" maxlength="20" autocomplete="off" value="${esc(x.n)}" placeholder="z. B. Pferd" aria-label="Tierart"><button type="button" class="svx" aria-label="${esc(x.n||'Tierart')} löschen" title="Löschen">×</button></div>`).join(''):''}
+$('#taTog').addEventListener('click',()=>{const c=taEd();c.on=!c.on;render()});
+$('#taAdd').addEventListener('click',()=>{const c=taEd();c.l.push({id:Math.random().toString(36).slice(2,7),n:'',i:'🐾'});render();const e=[...document.querySelectorAll('#taLi input')].pop();if(e)e.focus()});
+const taEv=e=>{const r=e.target.closest('.tar'),f=e.target.dataset.f;if(!r||!f)return;const x=taEd().l.find(q=>q.id===r.dataset.id);if(!x)return;x[f]=f==='n'?e.target.value.replace(/[<>\s]+/g,' ').trim():e.target.value;render()};
+$('#taLi').addEventListener('input',taEv);
+$('#taLi').addEventListener('click',e=>{const b=e.target.closest('.svx');if(!b)return;const c=taEd();c.l=c.l.filter(x=>x.id!==b.closest('.tar').dataset.id);render();$('#taAdd').focus()});
+// „Zu wem?“ lässt sich abschalten
+const stfNw=()=>stfOn()&&!!stfC().nw;
+$('#stfWi').addEventListener('change',e=>{stfE().nw=!e.target.checked;check();render()});
 // Einstellungen in die Felder schreiben
 function cfgFill(){
   const c=S.cfg;wtRender();$('#cName').value=c.name;setCome();$('#cAhead').value=String(nvl(c.buf,()=>(2)));$('#cAvg').value=fmM(c.avg);$('#cSpeed').value=S.speed;$('#cPre').value=nvl(c.pre,()=>('A'));$('#cKind').value=c.kind||'arzt';$('#cDesks').value=nDesks();$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;lunchBtn()}
 // Jede Art der Einrichtung merkt sich ihre eigenen Einstellungen (Zimmernamen und Leistungen liegen ohnehin je Art in dn und sv)
-const KCFG=['name','dest','desks','avg','come','buf','pre','wt','locked','avg2'];
+const KCFG=['ta','name','dest','desks','avg','come','buf','pre','wt','locked','avg2'];
 function kindTo(nk){const c=S.cfg,ok=c.kind||'arzt';if(nk===c.kind)return;
   apOut();
   c.pk=c.pk||{};c.pk[ok]=Object.fromEntries(KCFG.filter(f=>c[f]!==undefined).map(f=>[f,c[f]]));
@@ -2181,7 +2213,7 @@ function callNext(desk,id){
     apSay(a.status==='late'?'Es wartet nur noch '+a.no+' · '+a.name+' (Termin um '+hhmm(a.ready)+' Uhr, noch nicht da).':'Der nächste Termin ist um '+hhmm(a.ready)+' Uhr ('+a.name+'). Vorher passt gerade niemand mehr dazwischen. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}}
   apSay('');
   const p=S.list.splice(k,1)[0],wt=p.ap?mins(S.t-Math.min(S.t,p.ready||S.t)):mins(S.t-p.joined);sendPush(p);S.served.push(wt);stAdd('s',wt);if(p.sv&&!fest())svCnt(p.sv)
-  const c={id:p.id,no:p.no,name:p.name,t:S.t};if(p.sv)c.sv=p.sv;if(p.ap)c.ap=p.ap;if(fest()){c.cid=p.cid;c.pe=p.pe;c.nophone=p.nophone;c.dest=dest()}if(desk){c.desk=desk;c.dest=dTo(desk);if(stfOn()&&uAt(desk)){c.mk=uAt(desk);if(['friseur','tier'].includes(S.cfg.kind))c.dest+=' ('+uName(c.mk)+')'}(S.desks=S.desks||{})[desk]=c}
+  const c={id:p.id,no:p.no,name:p.name,t:S.t};if(p.sv)c.sv=p.sv;if(p.pa)c.pa=p.pa;if(p.ap)c.ap=p.ap;if(fest()){c.cid=p.cid;c.pe=p.pe;c.nophone=p.nophone;c.dest=dest()}if(desk){c.desk=desk;c.dest=dTo(desk);if(stfOn()&&uAt(desk)){c.mk=uAt(desk);if(['friseur','tier'].includes(S.cfg.kind))c.dest+=' ('+uName(c.mk)+')'}(S.desks=S.desks||{})[desk]=c}
   if(ohne('plaetze')&&S.cur&&S.cur.desk&&S.desks)delete S.desks[S.cur.desk]; // Basis: Der Vorige ist fertig, sein Platz in Plus wird frei
   S.cur=c;(S.calls=S.calls||[]).push({no:p.no,t:S.t,desk:desk||undefined});gong(undefined,'Aufruf: '+p.no);announce(c);
 }
@@ -2238,7 +2270,7 @@ $('#svList').addEventListener('change',e=>{const r=e.target.closest('.svr'),x=r&
 $('#svList').addEventListener('click',e=>{const b=e.target.closest('.svx');if(!b)return;svEdit().l.splice(+b.closest('.svr').dataset.i,1);svRender();check();render();$('#svAdd').focus()});
 const setAddM=m=>{addM=m;document.querySelectorAll('.addt button[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));if(S)svBar()};
 document.querySelector('.addt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAddM(+b.dataset.m)});
-$('#addF').addEventListener('submit',e=>{e.preventDefault();const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(petN($('#addPet').value,n.value));$('#addPet').value='';if(addSv)p.sv=addSv;if(wOk(addDk))p.dk=addDk;addDk=0;   // ohne Namen erlaubt: dann nur Nummer
+$('#addF').addEventListener('submit',e=>{e.preventDefault();const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(petN($('#addPet').value,n.value));$('#addPet').value='';taSet(p);if(addSv)p.sv=addSv;if(wOk(addDk))p.dk=addDk;addDk=0;   // ohne Namen erlaubt: dann nur Nummer
   if(addM)comeIn(p,addM);
   else{ // ohne feste Zeit: vor alle, die erst später fertig sind
     S.list.pop();let at=S.list.findIndex((q,i)=>q.ready&&q.status==='wait'&&q.ready>S.t+off(i)*MIN);if(at<0)at=S.list.length;S.list.splice(at,0,p)}
@@ -2258,7 +2290,7 @@ $('#tv').addEventListener('dblclick',()=>fsToggle($('#tv')));
 const fsSync=()=>{const fe=document.fullscreenElement||document.webkitFullscreenElement;$('#fsApp').setAttribute('aria-checked',fe===document.documentElement);$('#tvFs').textContent=fe===$('#tv')?'Vollbild beenden':'Fernseher-Vollbild';$('#phFs').textContent=fe===$('.phone')?'Vollbild beenden':'Kundenansicht im Vollbild';keepAwake(!!fe)};
 document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(document.fullscreenElement||document.webkitFullscreenElement))keepAwake(true)});
-$('#addSos').addEventListener('click',()=>{const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(petN($('#addPet').value,n.value));$('#addPet').value='';if(addSv)p.sv=addSv;if(wOk(addDk))p.dk=addDk;addDk=0;S.list.pop();p.sos=true;p.status='here';if(x.checked)p.nophone=true;else S.view=p.id;
+$('#addSos').addEventListener('click',()=>{const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(petN($('#addPet').value,n.value));$('#addPet').value='';taSet(p);if(addSv)p.sv=addSv;if(wOk(addDk))p.dk=addDk;addDk=0;S.list.pop();p.sos=true;p.status='here';if(x.checked)p.nophone=true;else S.view=p.id;
   S.list.splice(S.list.filter(q=>q.sos).length,0,p);n.value='';x.checked=false;setAddM(0);addSv='';check();render()});
 $('#view').addEventListener('change',e=>{S.view=+e.target.value;render()});
 function showPQ(p){cd.v='';cd.e='';cdSync();$('#pqH').textContent='Handy-QR für '+p.no;$('#pqT').textContent=p.name+' scannt diesen Code und sieht dann seinen Platz live auf dem eigenen Handy.';
@@ -2284,6 +2316,7 @@ $('#app').addEventListener('click',e=>{
   if(bkTap(a,b))return;
   if(PAT&&a==='snd'){sndToggle(b.getAttribute('aria-pressed')==='true');return}
   if(PAT&&a==='push'){sndUnlock();if(pushOK())pushOn();else{if(isIOS&&!isStandalone())iosHelp=true;renderPhone()}return}
+  if(a==='ta'){const v=b.dataset.ta;pTa=pTa===v?'':v;renderPhone();const nb=document.querySelector(`#app button[data-ta="${v}"]`);if(nb)nb.focus();return}
   if(a==='wm'){pDk=+b.dataset.w;renderPhone();const nb=document.querySelector(`#app button[data-w="${pDk}"]`);if(nb)nb.focus();return}
   if(a==='tm'){pTm=+b.dataset.tm;renderPhone();const nb=document.querySelector(`#app button[data-tm="${pTm}"]`);if(nb)nb.focus();return}
   if(a==='svm'){const v=b.dataset.sv;pSv=svPlus(pSv,v,-1);renderPhone();const nb=document.querySelector(`#app [data-p=svm][data-sv="${v}"]`)||document.querySelector(`#app button[data-sv="${v}"]`);if(nb)nb.focus();return}
@@ -2292,11 +2325,11 @@ $('#app').addEventListener('click',e=>{
   if(a==='cfback'){pCf=false;renderPhone();const e=document.querySelector('#app [data-p=scan]');if(e)e.focus();return}
   if(a==='scan'&&!pCf){if(!needName()||!needSv())return;pCf=true;renderPhone();const e=$('#pvH');if(e){e.focus({preventScroll:true});if(PAT)scrollTo(0,0)}return}
   if(a==='scan'&&pSent||a==='scan'&&zu())return;
-  if(PAT){if(a==='scan'){const nm=needName();if(!nm||!needSv())return;myCid=myCid||Math.random().toString(36).slice(2,10);try{localStorage.setItem('wf-cid-'+TOPIC+SK,myCid)}catch(x){}pSent=true;sendAct({a:'join',cid:myCid,q:HP.get('q'),nm,sv:pSvVal()&&pSv!=='-'?pSvVal():undefined,tm:pTm||undefined,dk:wOk(pDk)||undefined});b.disabled=true;b.textContent=T('fetching');
+  if(PAT){if(a==='scan'){const nm=needName();if(!nm||!needSv())return;myCid=myCid||Math.random().toString(36).slice(2,10);try{localStorage.setItem('wf-cid-'+TOPIC+SK,myCid)}catch(x){}pSent=true;sendAct({a:'join',cid:myCid,q:HP.get('q'),nm,sv:pSvVal()&&pSv!=='-'?pSvVal():undefined,tm:pTm||undefined,dk:wOk(pDk)||undefined,pa:taOk(pTa)||undefined});b.disabled=true;b.textContent=T('fetching');
       setTimeout(()=>{if(S.view)return;location.replace(location.pathname+'?h='+TOPIC+'#h='+TOPIC+'&e=1'+(SK?'&k='+SK.slice(1):''))},12000);return}
     if(a==='leave'){if(!confirmLeave){confirmLeave=1;b.textContent=T('confirmLeave');return}sendAct({a:'leave',id:S.view});try{localStorage.removeItem('wf-id-'+TOPIC+SK);localStorage.removeItem('wf-cid-'+TOPIC+SK)}catch(x){}myCid='';S.view=0;renderPhone();return}
     sendAct({a,id:S.view});b.disabled=true;return}
-  if(a==='scan'){const nm=needName();if(!nm||!needSv())return;snap();const p=addPerson(nm);if(pSvVal()&&pSv!=='-')p.sv=pSv;if(wOk(pDk))p.dk=pDk;pDk=0;if(pTm)comeIn(p,pTm);else nowHere(p);pTm=0;pNameVal='';pSv='';pCf=false;S.view=p.id;check();render();return}
+  if(a==='scan'){const nm=needName();if(!nm||!needSv())return;snap();const p=addPerson(nm);if(pSvVal()&&pSv!=='-')p.sv=pSv;if(wOk(pDk))p.dk=pDk;pDk=0;if(taOk(pTa))p.pa=pTa;pTa='';if(pTm)comeIn(p,pTm);else nowHere(p);pTm=0;pNameVal='';pSv='';pCf=false;S.view=p.id;check();render();return}
   if(a==='leave'){const i=find(S.view);if(i>=0){snap();S.list.splice(i,1)}S.view=0;check();render()}
   else act(a,S.view);
 });
@@ -2454,7 +2487,7 @@ function patStart(){
   ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,audioUnlock,{capture:true,passive:true}));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')try{ac.resume()}catch(e){}});
   const apply=o=>{if(!o||o.v!==1)return;snapS=o;
-    S.cfg={name:o.n,kind:o.k,dest:o.d,come:o.c,buf:nvl(o.b,()=>(2)),avg:o.a,qr:o.q,ahead:1,wn:o.wn,us:o.us,uw:o.uw,desks:o.ds,locked:o.lk||{},svl:(o.sv||[]).map(x=>({id:x[0],n:x[1],m:x[2],e:x[3],o:x[4]})),rest:o.rest};if(o.x2){S.cfg.avg2=o.x2.a;S.r2=o.x2.t;S.l2=o.x2.l.map(x=>({id:x[0],no:x[1],paid:x[2],sv:x[3]||undefined,fo:x[4]}));S.rdy=o.x2.r.map(x=>({id:x[0],no:x[1],t:x[2],sv:x[3]||undefined,dest:AUSG}))}else{S.l2=[];S.rdy=[]}
+    S.cfg={tal:(o.ta||[]).map(x=>({id:x[0],n:x[1],i:x[2]})),name:o.n,kind:o.k,dest:o.d,come:o.c,buf:nvl(o.b,()=>(2)),avg:o.a,qr:o.q,ahead:1,wn:o.wn,us:o.us,uw:o.uw,desks:o.ds,locked:o.lk||{},svl:(o.sv||[]).map(x=>({id:x[0],n:x[1],m:x[2],e:x[3],o:x[4]})),rest:o.rest};if(o.x2){S.cfg.avg2=o.x2.a;S.r2=o.x2.t;S.l2=o.x2.l.map(x=>({id:x[0],no:x[1],paid:x[2],sv:x[3]||undefined,fo:x[4]}));S.rdy=o.x2.r.map(x=>({id:x[0],no:x[1],t:x[2],sv:x[3]||undefined,dest:AUSG}))}else{S.l2=[];S.rdy=[]}
     S.ov=(o.ov||[]).map(x=>({i:x[0],u:x[1],w:x[2]}));S.lp=o.lp||null;S.oh=o.oh||null;S.timedOut=o.to||[];S.tb=o.tb||[];S.speed=o.sp||1;S.pause=o.p?{until:o.p}:null;S.kp=o.kp||0;
     S.list=o.l.map(x=>({id:x.i,no:x.n,name:'',status:TS[x.s],joined:x.j,notifiedAt:x.na||undefined,tt:x.tt,extra:x.x,ready:x.r||undefined,more:!!x.m,ext:x.e||0,rk:x.k?'ext':undefined,delay:x.dl,nophone:!!x.h,cid:x.c,sos:!!x.o,away:!!x.w,ap:x.ap,dk:x.dk,wb:x.wb,du:x.du,fb:x.fb}));
     const cc=o.cur.map(x=>({id:x.i,no:x.n,name:'',dest:x.d,t:x.t||undefined,desk:x.dk||undefined,du:x.du}));S.cur=cc[0]||null;S.desks={};cc.slice(1).forEach((x,k)=>S.desks[k+1]=x);
@@ -2749,6 +2782,21 @@ body.drags{cursor:grabbing}body.drags #desks>div{outline:3px dashed var(--blue);
 form.add #addPet{flex:1 1 120px;min-width:0;text-overflow:ellipsis}form.add #addPet[hidden],#apD #apPetL[hidden]{display:none}
 
 #desks:has(.stfr){grid-template-columns:repeat(auto-fit,minmax(min(100%,max(238px,calc((100% - (var(--dn,1) - 1)*10px)/var(--dn,1) - 1px))),1fr))!important}
+#taBox{margin:4px 0 14px;padding-top:14px;border-top:1px solid var(--line)}#taBox[hidden],body.fpmode #taBox,#taBar[hidden]{display:none}
+#taBox .svh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#taBox .svh strong{font-size:15px}#taBox p{margin:2px 0 12px;color:var(--mut);font-size:14px;max-width:70ch}
+#taBox .svtog{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font-weight:600;padding:0 4px;min-height:44px;cursor:pointer}#taBox .svtog i{font-style:normal;display:block}
+#taBox .trk{position:relative;width:44px;height:26px;border-radius:99px;background:#9aa5b4;transition:background .2s}#taBox .knb{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#taBox [aria-checked=true] .trk{background:#1e9e52}#taBox [aria-checked=true] .knb{transform:translateX(18px)}
+#taLi{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 16px;margin-bottom:10px}#taLi .tar{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:8px}
+#taLi input,#taLi select{width:100%;box-sizing:border-box;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}#taLi select{font-size:20px;padding:0 6px}
+#taLi .svx{min-height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:20px}
+#stfWl{display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0 8px;font-size:15px}#stfWl[hidden]{display:none}#stfWl input{width:20px;height:20px;flex:none;accent-color:var(--blue)}
+.pta{grid-template-columns:repeat(3,1fr)}.pta legend{grid-column:1/-1}.pta button{display:grid;justify-items:center;gap:2px;width:auto;margin:0;padding:8px 4px;font-size:15px;text-align:center;line-height:1.25}.pta button b{font-size:26px;line-height:1.2;font-weight:400}.pta button[aria-pressed=true]{background:#e8ecff;background:light-dark(#e8ecff,#26305e);color:var(--ink)}
+#q .tai{font-size:1.2em;margin-right:4px}#q .tan{font-size:15px;color:var(--mut);font-weight:500}#apTaL[hidden]{display:none}
+#desks .tai{font-size:inherit}
+form.add:has(#taBar:not([hidden])) #dkBar,form.add #taBar{flex:0 1 auto;width:auto;margin-right:12px}
+@media(max-width:620px){form.add:has(#taBar:not([hidden])) #dkBar,form.add #taBar{flex:1 1 100%;margin-right:0}}
+form.add #taBar select{flex:0 0 200px}form.add #taBar{flex-wrap:nowrap;align-items:center}
 #stD .sthd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 #stD h2{margin:0;font-size:24px}
 #stD .stx{border:0;background:#eef1f8;border-radius:50%;width:36px;height:36px;min-height:0;font-size:16px;cursor:pointer;color:#1a2233}
