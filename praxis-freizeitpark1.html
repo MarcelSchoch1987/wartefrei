@@ -361,7 +361,7 @@ body.xmas .moon{display:block}
     <li><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M12 20h26v14a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10z" fill="#fff"/><path d="M38 23h3a5 5 0 0 1 0 10h-3" fill="none" stroke="#fff" stroke-width="4"/><path d="M19 8c-3 4 3 5 0 9M27 8c-3 4 3 5 0 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg><b>Zeit nutzen</b><span>Einkaufen, Kaffee trinken, spazieren gehen. Niemand muss vor Ort warten.</span></li>
     <li><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="15" y="4" width="24" height="46" rx="6" fill="#fff"/><rect x="18" y="10" width="18" height="10" rx="3" fill="var(--coral)"/><circle cx="27" cy="42" r="3" fill="var(--blue)"/><path d="M42 12a9 9 0 0 1 0 14M46 8a15 15 0 0 1 0 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><b>Nachricht kommt</b><span>„Sie sind gleich dran!“ – mit Countdown, damit Sie rechtzeitig da sind.</span></li>
   </ol>
-  <div class="for" id="exB"><em>Für:</em><button type="button" data-x="amt" aria-expanded="false" aria-controls="exP">🏛️ Ämter</button><button type="button" data-x="friseur" aria-expanded="false" aria-controls="exP">✂️ Friseure</button><button type="button" data-x="arzt" aria-expanded="false" aria-controls="exP">🏥 Arztpraxen</button><button type="button" data-x="werkstatt" aria-expanded="false" aria-controls="exP">🔧 Werkstätten</button><button type="button" data-x="imbiss" aria-expanded="false" aria-controls="exP">🍔 Imbisse</button><button type="button" data-x="restaurant" aria-expanded="false" aria-controls="exP">🍽️ Restaurants</button><button type="button" data-x="service" aria-expanded="false" aria-controls="exP">📞 Kundenservice</button><span>➕ und viele mehr</span><small class="exh">Antippen und Beispiel ansehen</small></div>
+  <div class="for" id="exB"><em>Für:</em><button type="button" data-x="amt" aria-expanded="false" aria-controls="exP">🏛️ Ämter</button><button type="button" data-x="friseur" aria-expanded="false" aria-controls="exP">✂️ Friseure</button><button type="button" data-x="arzt" aria-expanded="false" aria-controls="exP">🏥 Arztpraxen</button><button type="button" data-x="tier" aria-expanded="false" aria-controls="exP">🐾 Tierpraxen</button><button type="button" data-x="werkstatt" aria-expanded="false" aria-controls="exP">🔧 Werkstätten</button><button type="button" data-x="imbiss" aria-expanded="false" aria-controls="exP">🍔 Imbisse</button><button type="button" data-x="restaurant" aria-expanded="false" aria-controls="exP">🍽️ Restaurants</button><button type="button" data-x="service" aria-expanded="false" aria-controls="exP">📞 Kundenservice</button><span>➕ und viele mehr</span><small class="exh">Antippen und Beispiel ansehen</small></div>
   <figure id="exP" hidden></figure>
 <style>
 /* Beispielbilder je Branche: nur zum Anschauen, nichts darin ist bedienbar */
@@ -401,6 +401,9 @@ friseur:{i:'✂️',t:'Salon Schnittpunkt',c:'So kann es beim Friseur aussehen: 
 arzt:{i:'🏥',t:'Praxis Lindenhof',c:'So kann es in der Arztpraxis aussehen: Alle Zimmer auf einen Blick, und im Wartezimmer wird es ruhiger.',
  d:[['Behandlungszimmer 1','A-21','Sprechstunde'],['Röntgen','A-19','Röntgen'],['Blutabnahme','','']],
  q:[['A-22','K. Winter','Blutabnahme','09:10','da'],['A-23','R. Aydin','Sprechstunde','09:20','weg'],['A-24','G. Sommer','Impfung','09:35','zettel'],['A-25','P. Franke','Sprechstunde','09:45','weg']]},
+tier:{i:'🐾',t:'Tierpraxis Wiesengrund',c:'So kann es in der Tierpraxis aussehen: Hund und Katze warten draußen oder im Auto statt dicht an dicht im Wartezimmer.',
+ d:[['Behandlungszimmer 1','A-11','Impfung'],['Behandlungszimmer 2','A-12','Untersuchung'],['Röntgen','','']],
+ q:[['A-13','Bello (Weber)','Impfung','10:10','da'],['A-14','Mia (Aksoy)','Untersuchung','10:20','weg'],['A-15','Krümel (Huber)','Krallen schneiden','10:35','weg'],['A-16','Rocky (Frey)','Nachsorge','10:45','zettel']]},
 werkstatt:{i:'🔧',t:'Autowerkstatt Kolbe',c:'So kann es in der Werkstatt aussehen: Ihre Kunden kommen erst zurück, wenn das Auto an der Reihe ist.',
  d:[['Bühne 1','A-03','Reifenwechsel'],['Bühne 2','A-04','Ölwechsel'],['Annahme','','']],
  q:[['A-05','D. Schuster','Reifenwechsel','11:15','da'],['A-06','N. Demir','Bremsen prüfen','11:45','weg'],['A-07','F. Engel','Ölwechsel','12:15','weg'],['A-08','I. Pohl','Lichttest','12:30','zettel']]},
@@ -571,10 +574,11 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
     </div>
   <p class="note">Personen, die zu spät kommen: Mit Handy verfällt die Nummer nach Ablauf der Zeit automatisch; Leute mit Zettel kann die Praxis mit den Pfeilen verschieben, verlängern oder entfernen.</p>
   <div id="dnBox" hidden><strong id="dnT"></strong><p>Freiwillig: Wer nichts einträgt, behält den vorgeschlagenen Namen. Der Name steht auch auf der Anzeige und auf dem Kundenhandy.</p><div id="dnList"></div></div>
+  <div id="stfBox" hidden><div class="svh"><strong>Mitarbeiter und Arbeitsplan</strong><button type="button" id="stfTog" class="svtog" role="switch" aria-checked="false" aria-label="Mitarbeiter und Arbeitsplan"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="stfT"></p><div id="stfLi"></div><div class="stfb"><button type="button" id="stfAdd">+ Mitarbeiter</button><button type="button" id="stfPl">Arbeitsplan öffnen</button></div></div>
   <div id="svBox"><div class="svh"><strong>Leistungen mit eigener Dauer</strong><button type="button" id="svTog" class="svtog" role="switch" aria-checked="false"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div>
     <p id="svTxt"></p><div id="svList"></div><button type="button" id="svAdd" hidden>+ Leistung hinzufügen</button></div>
   <div id="luBox"><div class="svh"><strong>Arbeitszeiten</strong><button type="button" id="luTog" class="svtog" role="switch" aria-checked="false" aria-label="Arbeitszeiten"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="luT"></p><div id="wtL"></div><button type="button" id="wtCp">Montag für alle Tage übernehmen</button></div>
-  <div id="apBox"><div class="svh"><strong>Termine</strong><button type="button" id="apTog" class="svtog" role="switch" aria-checked="true" aria-label="Termine"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">an</em></button></div><p id="apBT"></p></div>
+  <div id="apBox"><div class="svh"><strong>Termine</strong><button type="button" id="apTog" class="svtog" role="switch" aria-checked="true" aria-label="Termine"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">an</em></button></div><p id="apBT"></p><div id="bkBox" hidden><div class="svh"><strong>Terminanfragen von Kunden</strong><button type="button" id="bkTog" class="svtog" role="switch" aria-checked="false" aria-label="Terminanfragen von Kunden"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="bkT"></p><div id="bkL" hidden><svg id="bkQ" role="img" aria-label="QR-Code für Terminanfragen"></svg><div><input id="bkU" readonly aria-label="Link für Terminanfragen"><button type="button" id="bkCp">Link kopieren</button><button type="button" id="bkGo">Kundenansicht öffnen</button></div></div></div></div>
   <div id="fpCfgBox"><strong>Fahrgeschäfte</strong><div class="cfrow h"><span>Fahrgeschäft</span><span>Buchstabe</span><span>Nächste Nummer</span><span>Plätze pro Fahrt</span><span>Davon Fastlane</span><span>Fahrt dauert (Min:Sek)</span><span>Zeitfenster-Plätze je 15 Min.</span><span></span></div><div id="fpRides"></div><button type="button" id="fpAdd">+ Fahrgeschäft hinzufügen</button></div><p style="margin:16px 0 10px;padding-top:14px;border-top:1px solid #e3e8ef"><strong style="display:block;font-size:15px;margin-bottom:8px">Technik</strong><button type="button" id="netTest" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Verbindung testen</button> <button type="button" id="pinForget" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">PIN auf diesem Gerät vergessen</button> <button type="button" id="tonB" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Letzte Töne anzeigen</button></p>
   <pre id="tonOut" hidden style="white-space:pre-wrap;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f1f4f8;color:#12151c;font:14px/1.6 system-ui"></pre>
   <pre id="netOut" hidden style="white-space:pre-wrap;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f1f4f8;font:14px/1.5 system-ui"></pre>
@@ -582,7 +586,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
   <div class="now"><div><span id="lNow">Jetzt im Behandlungszimmer</span><p class="nmrow"><strong id="cur">–</strong><button type="button" id="curX" class="xbtn" aria-label="Fertig: aus dem Behandlungszimmer entfernen" title="Fertig – entfernen" hidden>×</button></p><em id="curSv" hidden></em></div><button id="next" type="button">Nächster bitte</button></div>
   <div id="desks" aria-label="Schalter"></div>
   <div id="fest" aria-label="Kasse und Ausgabe" hidden></div>
-  <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true" title="Person ist schon da und wartet vor Ort">sofort · ist da</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button><button type="button" data-m="60" aria-pressed="false">in 60 Min.</button></div><div class="addt svpick" id="svPickBar" role="group" aria-label="Welche Leistung?" hidden></div><div class="addt svpick" id="dkBar" role="group" aria-label="Zu wem?" hidden></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button><button type="button" id="addSos" title="Akuter Fall: kommt sofort ganz nach vorne">🚨 Notfall einreihen</button></form>
+  <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><input id="addPet" placeholder="Name des Tieres, z. B. Bello" autocomplete="off" maxlength="20" aria-label="Name des Tieres" hidden><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true" title="Person ist schon da und wartet vor Ort">sofort · ist da</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button><button type="button" data-m="60" aria-pressed="false">in 60 Min.</button></div><div class="addt svpick" id="svPickBar" role="group" aria-label="Welche Leistung?" hidden></div><div class="addt svpick" id="dkBar" role="group" aria-label="Zu wem?" hidden></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button><button type="button" id="addSos" title="Akuter Fall: kommt sofort ganz nach vorne">🚨 Notfall einreihen</button></form>
   <p id="liveWarn" role="status" hidden style="margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Live-Verbindung inaktiv.</p>
   <p id="quota" hidden style="margin:-6px 0 12px;font-size:14px;font-weight:600;color:#3d4a5c"></p>
   <div class="stats">
@@ -590,7 +594,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
     <div><b id="sHere">0</b><span id="lHere">sitzen im Wartezimmer</span></div>
     <div><b id="sAvg">–</b><span>Ø Wartezeit heute</span></div>
   </div>
-  <p id="apMsg" role="status" hidden></p><ol id="q"></ol>
+  <div id="rqBar" role="status" hidden></div><p id="apMsg" role="status" hidden></p><ol id="q"></ol>
   <div class="qr"><svg id="qrSvg" viewBox="0 0 25 25" aria-label="QR-Code am Tresen" role="img"></svg>
     <div><h3>QR-Code am Tresen</h3><span id="qrCode"></span><form class="cdf cdb" id="cdTf" novalidate><label for="cdT">Code hier eingeben:</label><div class="cdr"><input class="cdi" id="cdT" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123 456" dir="ltr"><button type="submit">Weiter</button></div><p class="cde" role="alert" hidden></p></form>
     <details class="qrmore"><summary>QR-Code einstellen</summary><p id="qrTxt"></p><div class="seg qseg" role="group" aria-label="Wie oft wechselt der Code"><span>Code wechselt</span><div id="qrMode"><button type="button" data-q="5m">alle 5 Min.</button><button type="button" data-q="day">täglich</button><button type="button" data-q="fix">nie</button></div></div><button type="button" id="qrTog" aria-pressed="true">Nummer ziehen per QR: an</button></details></div></div>
@@ -710,16 +714,21 @@ body[data-v=patient] main{display:block;padding:12px}body[data-v=patient] aside{
 <label class="pinrem"><input type="checkbox" id="pinRem"> Auf diesem Gerät merken</label>
 <div class="pinbtns"><button type="button" id="pinX">Abbrechen</button><button type="submit" class="ok">Weiter</button></div></form></dialog>
 <dialog id="apD" aria-labelledby="apH"><div class="sthd"><h2 id="apH">📅 Termine</h2><div class="apvw" role="group" aria-label="Ansicht"><button type="button" id="apVw" aria-pressed="true">Woche</button><button type="button" id="apV1" aria-pressed="false">Tag</button></div><button type="button" class="stx" id="apX" aria-label="Schließen">✕</button></div>
-<div class="apnav"><button type="button" id="apPrev" aria-label="Einen Tag zurück">‹</button><input type="date" id="apDay" aria-label="Tag"><button type="button" id="apNext" aria-label="Einen Tag weiter">›</button><button type="button" id="apT0">Heute</button><button type="button" id="apT1">Morgen</button></div>
+<div id="apRq" hidden></div><div class="apnav"><button type="button" id="apPrev" aria-label="Einen Tag zurück">‹</button><input type="date" id="apDay" aria-label="Tag"><button type="button" id="apNext" aria-label="Einen Tag weiter">›</button><button type="button" id="apT0">Heute</button><button type="button" id="apT1">Morgen</button></div>
 <h3 id="apDT"></h3><div id="apCal"></div><button type="button" id="apNew" class="ok">+ Neuer Termin</button><div id="apL"></div><div id="apQ" hidden></div>
 <form id="apF" autocomplete="off" novalidate><h3 id="apFT">Neuer Termin</h3><div class="apg">
-<label>Uhrzeit<input type="time" id="apTi" required></label><label class="w">Name<input id="apN" maxlength="40" placeholder="z. B. Familie Müller"></label>
+<label>Uhrzeit<input type="time" id="apTi" required></label><label class="w">Name<input id="apN" maxlength="40" placeholder="z. B. Familie Müller"></label><label class="w" id="apPetL" hidden>Name des Tieres<input id="apPet" maxlength="20" placeholder="z. B. Bello"></label>
 <label id="apPL">Personen<input id="apP" type="number" min="1" max="99" inputmode="numeric" value="2"></label><label><span id="apMT">Dauer (Min.)</span><input id="apM" type="number" min="1" max="720" inputmode="numeric"></label></div>
 <div id="apK" role="group" aria-labelledby="apKT" hidden></div>
 <div id="apS" role="group" aria-label="Leistung"></div>
 <label class="apno"><input type="checkbox" id="apNo"> ohne Handy (bekommt keine Nachricht)</label>
 <p id="apE" role="alert"></p><p id="apI" class="stnote"></p>
 <div class="stbtns"><button type="button" id="apC" hidden>Abbrechen</button><button type="submit" class="ok" id="apOk">Termin eintragen</button></div></form></dialog>
+<dialog id="spD" aria-labelledby="spH"><div class="sthd"><h2 id="spH">Arbeitsplan</h2><button type="button" class="stx" id="spX_" aria-label="Schließen">✕</button></div>
+<div class="spnav"><button type="button" id="spP" aria-label="Eine Woche zurück">‹</button><strong id="spN"></strong><button type="button" id="spQ" aria-label="Eine Woche weiter">›</button></div>
+<p class="spi">Ein Feld antippen, um Uhrzeiten einzutragen. Freie Tage und Urlaub klicken Sie unten an. Der Strich unten im Feld heißt: gilt nur an diesem Tag.</p>
+<div id="spX" role="alert" hidden></div><div class="spw"><div id="spG"></div></div><div id="spE" hidden></div><p id="spM" role="status"></p>
+<section id="spF"><h3>Tage anklicken</h3><div id="spWho" role="group" aria-label="Mitarbeiter auswählen"></div><p class="spq" id="spDt"></p><div id="spDs" role="group"></div><p class="spq" id="spOt"></p><div class="spnav"><button type="button" id="spMp" aria-label="Einen Monat zurück">‹</button><strong id="spMn"></strong><button type="button" id="spMq" aria-label="Einen Monat weiter">›</button></div><div id="spCal"></div></section><ul id="spL"></ul></dialog>
 <dialog id="stD" aria-labelledby="stH"><div class="sthd"><h2 id="stH">📊 Statistik</h2><button type="button" class="stx" id="stX" aria-label="Schließen">✕</button></div>
 <label class="stsel">Zeitraum <select id="stSel"></select></label>
 <div id="stBody"></div>
@@ -743,6 +752,7 @@ const KINDS={
   amt:{icon:'🏛️',label:'Amt oder Behörde',name:'Bürgerbüro',dest:'zu Schalter 3',now:'Jetzt am Schalter',here:'warten vor Ort',at:'im Amt',org:'Das Amt',sit:'Bitte warten Sie im Wartebereich.'},
   friseur:{icon:'✂️',label:'Friseur oder Barbershop',name:'Friseur am Eck',dest:'in den Salon – Sie sind dran',now:'Jetzt dran',here:'warten im Salon',at:'im Salon',org:'Der Salon',sit:'Bitte nehmen Sie kurz Platz.'},
   arzt:{icon:'🏥',label:'Arztpraxis',name:'Praxis am Markt',dest:'ins Behandlungszimmer',now:'Jetzt im Behandlungszimmer',here:'sitzen im Wartezimmer',at:'in der Praxis',org:'Die Praxis',sit:'Bitte nehmen Sie im Wartezimmer Platz.'},
+  tier:{icon:'🐾',label:'Tierpraxis',name:'Tierpraxis am Park',dest:'ins Behandlungszimmer',now:'Jetzt im Behandlungszimmer',here:'warten vor Ort',at:'in der Tierpraxis',org:'Die Tierpraxis',sit:'Sie können gern mit Ihrem Tier draußen warten.'},
   werkstatt:{icon:'🔧',label:'Werkstatt',name:'Autowerkstatt am Ring',dest:'zur Anmeldung',now:'Jetzt an der Anmeldung',here:'warten an der Anmeldung',at:'in der Werkstatt',org:'Die Werkstatt',sit:'Bitte warten Sie an der Anmeldung.'},
   imbiss:{icon:'🍔',label:'Imbiss',name:'Döner-Imbiss',dest:'zur Ausgabe – Ihre Bestellung ist fertig',now:'Jetzt an der Ausgabe',here:'warten im Laden',at:'an der Theke',org:'Der Imbiss',sit:'Bitte warten Sie kurz an der Theke.'},
   restaurant:{icon:'🍽️',label:'Restaurant / Gastro',name:'Trattoria am Platz',dest:'zum Empfang – Ihr Tisch ist bereit',now:'Jetzt am Tisch',here:'warten am Eingang',at:'am Eingang',org:'Das Restaurant',sit:'Bitte warten Sie kurz am Eingang.'},
@@ -752,7 +762,7 @@ const KINDS={
   sonstige:{icon:'📍',label:'Sonstige',name:'Meine Warteschlange',dest:'nach vorne – Sie sind dran',now:'Jetzt dran',here:'warten vor Ort',at:'vor Ort',org:'Der Betreiber',sit:'Bitte warten Sie kurz vor Ort.'}};
 const K=()=>{const k=KINDS[S.cfg.kind]||KINDS.arzt;return S.cfg.kind==='amt'&&nDesks()===0?{...k,now:'Jetzt aufgerufen',dest:'zur Anmeldung'}:k};
 // Plätze je Art: Einzahl, Mehrzahl, Aufruf, Anzahl am Anfang (0 = ohne Plätze, nur „Jetzt dran“)
-const DK={amt:['Schalter','Schalter','zu Schalter',3],friseur:['Friseurstuhl','Friseurstühle','zu Friseurstuhl',2],arzt:['Behandlungszimmer','Behandlungszimmer','ins Behandlungszimmer',2],werkstatt:['Bühne','Bühnen','zur Bühne',2],
+const DK={amt:['Schalter','Schalter','zu Schalter',3],friseur:['Friseurstuhl','Friseurstühle','zu Friseurstuhl',2],arzt:['Behandlungszimmer','Behandlungszimmer','ins Behandlungszimmer',2],tier:['Behandlungszimmer','Behandlungszimmer','ins Behandlungszimmer',2],werkstatt:['Bühne','Bühnen','zur Bühne',2],
   imbiss:['Ausgabe','Ausgaben','zur Ausgabe',0],restaurant:['Tisch','Tische','zu Tisch',0],service:['Beratungsplatz','Beratungsplätze','zu Beratungsplatz',0],sonstige:['Platz','Plätze','zu Platz',0]};
 const isAmt=()=>!!DK[S.cfg.kind];
 const DW=()=>(DK[S.cfg.kind]||DK.amt)[0];
@@ -767,7 +777,7 @@ function dTo(d){const n=dCust(d);if(!n)return DWto()+' '+d;const m=/^([^\s]+)( (
   if(/(röntgen|ultraschall|ekg|mrt|empfang|raum|saal|schalter|platz|service|stuhl|tisch)$/i.test(w))return (m[2]?'zu ':'zum ')+n;
   return (S.cfg.kind==='friseur'&&!m[2]?'zu ':'zu: ')+n}
 const DWto=()=>(DK[S.cfg.kind]||DK.amt)[2];
-const isDoc=()=>(S.cfg.kind||'arzt')==='arzt', sosW=()=>isDoc()?'Notfall':'Ganz vorne', sosI=()=>isDoc()?'🚨 ':'';
+const isDoc=()=>['arzt','tier'].includes(S.cfg.kind||'arzt'), sosW=()=>isDoc()?'Notfall':'Ganz vorne', sosI=()=>isDoc()?'🚨 ':'';
 // ---- Versionen Basis und Plus: Hier steht, was es nur in Plus gibt. Auf false gesetzt, ist es auch in Basis dabei. ----
 const NUR_PLUS={plaetze:true,leistungen:true};   // plaetze = Schalter/Zimmer/Stühle/Bühnen, leistungen = Leistungen bzw. Gerichte
 const isBasis=()=>!PAT&&S.cfg.plan==='basis'&&S.cfg.kind!=='freizeitpark'&&!fest();
@@ -807,8 +817,8 @@ function renderFest(){const on=fest();document.body.classList.toggle('festmode',
     <h4>In Arbeit${l.length?' ('+l.length+')':''}</h4>${l.length?`<ul class="fpr">${l.map((p,i)=>`<li><span><strong>${esc(p.no)}${nm(p)}</strong>${od(p)}<small>fertig ca. ${hhmm(rMin(est2(i)))} Uhr${p.nophone?' · ohne Handy':''}</small></span><button type="button" class="xbtn" data-f="del" data-id="${p.id}" data-k="f-del-${p.id}" aria-label="${esc(p.no)} entfernen" title="Entfernen">×</button><button type="button" class="frt" data-f="rdy" data-id="${p.id}" data-k="f-rdy-${p.id}" aria-label="${esc(p.no)} ist fertig, aufrufen">Fertig</button></li>`).join('')}</ul>`:'<p class="fe">Noch keine bezahlte Bestellung.</p>'}</div>`;
   const e=$('#fest');if(e.dataset.h!==h){const u=e.querySelector('.fpr'),y=u?u.scrollTop:0;e.innerHTML=h;e.dataset.h=h;const n=e.querySelector('.fpr');if(n)n.scrollTop=y}}
 // Geschätzte Minuten, bis Platz i dran ist: Leute davor × Dauer (verteilt auf Schalter) + Restzeit der Person, die gerade dran ist
-const isLk=d=>!!(S.cfg.locked&&S.cfg.locked[d]);   // gesperrte Schalter/Bühnen (z. B. kein Internet, Bühne kaputt)
-const openDesks=()=>{let n=0;for(let d=1;d<=nDesks();d++)if(!isLk(d))n++;return n};
+const isLk=d=>!!(S.cfg.locked&&S.cfg.locked[d])||stfOn()&&!uAt(d);   // gesperrte Schalter/Bühnen (z. B. kein Internet, Bühne kaputt)
+const openDesks=()=>units().length;
 const slots=()=>deskMode()&&S.cfg.kind!=='imbiss'?Math.max(1,openDesks()):1;
 // ---- Leistungen mit eigener Dauer (freiwillig, je Art der Einrichtung). Ohne Leistungen gilt für alle die eine Dauer wie bisher. ----
 // Es ist nichts vorgegeben: Jeder Betrieb trägt seine Leistungen bzw. Gerichte selbst ein. Zum Start gibt es eine leere Zeile.
@@ -867,7 +877,7 @@ const apFree=()=>S.cfg.kind==='restaurant'&&!deskMode();
 const apFix=p=>!!(p.ap&&p.ready&&!p.sos);                 // fester Termin mit Uhrzeit
 // ---- Arbeitszeiten (Einstellungen): je Wochentag Öffnungszeit und Pause. c.wt={on,d:{0..6:{o,a,b,p,pa,pb}}}, 0 = Sonntag ----
 function wtDef(){const k=S.cfg.kind||'arzt',f=(a,b,p,pa,pb,zu)=>Object.fromEntries([0,1,2,3,4,5,6].map(d=>[d,{o:zu.includes(d)?0:1,a,b,p,pa,pb}]));
-  return k==='restaurant'?f('11:00','22:00',1,'14:00','17:00',[]):k==='imbiss'||k==='fest'?f('11:00','22:00',0,'14:00','15:00',[]):k==='arzt'||k==='amt'?f('08:00','17:00',1,'12:00','14:00',[0,6]):f('09:00','18:00',0,'12:00','13:00',[0])}
+  return k==='restaurant'?f('11:00','22:00',1,'14:00','17:00',[]):k==='imbiss'||k==='fest'?f('11:00','22:00',0,'14:00','15:00',[]):k==='arzt'||k==='tier'||k==='amt'?f('08:00','17:00',1,'12:00','14:00',[0,6]):f('09:00','18:00',0,'12:00','13:00',[0])}
 const wtOn=()=>!PAT&&!!(S.cfg.wt&&S.cfg.wt.on)&&S.cfg.kind!=='freizeitpark';
 const wtAt=(t,v,n)=>{const d=new Date(t),[h,m]=v.split(':').map(Number);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+(n||0),h,m).getTime()};
 // Öffnungszeit eines Tages: null = keine Arbeitszeiten eingestellt, false = geschlossen, sonst [auf, zu]. „bis 1:00“ heißt: am nächsten Morgen.
@@ -887,7 +897,7 @@ function pauseSet(until,auto){const len=until-S.t;S.list.forEach(p=>{if(p.status
 function lunchSync(){const v=lunchOf(S.t),on=v&&S.t>=v[0]&&S.t<v[1]&&S.lunchSkip!==dKey(S.t);
   if(on){if(!S.pause||S.pause.until<v[1]||S.pause.auto&&S.pause.until!==v[1])pauseSet(v[1],1)}
   else if(S.pause&&S.pause.auto&&S.t<S.pause.until)S.pause=null} // Pause in den Einstellungen geändert oder ausgeschaltet
-const apAny=()=>S.list.some(p=>apFix(p)||p.dk)||!svKit()&&(!!lunchNext()||!!paused());              // Termine oder Wünsche („zu Steffi“) in der Liste
+const apAny=()=>!!(PAT?S.cfg.us:stfOn())||S.list.some(p=>apFix(p)||p.dk)||!svKit()&&(!!lunchNext()||!!paused());              // Termine oder Wünsche („zu Steffi“) in der Liste
 const apFar=p=>apFix(p)&&p.status==='wait'&&p.ready-S.t>60*MIN; // Termin erst später am Tag
 const WMAX=45;
 const APGRACE=15;                                          // so lange nach der Uhrzeit gilt ein Termin noch nicht als zu spät
@@ -897,15 +907,17 @@ function apPlan(){
   const base=paused()?S.pause.until:S.t,sh=pauseRem()*MIN,sl=slots(),rest=S.cfg.kind==='restaurant'&&deskMode()&&S.list.some(apFix),br=lunchNext(),so=S.cfg.kind==='restaurant';
   const len=p=>p.ap&&!apFree()?p.ap:rest?(S.cfg.avg>=30?S.cfg.avg:120):dur(p); // Restaurant mit Tischen: Gäste bleiben etwa 2 Stunden
   const mk=c=>{const b=[[0,base+Math.max(0,len(c)*MIN-(S.t-(c.t||S.t)))]];b.g=!c.ap;return b};
-  const occ=[...new Map(atDesk().map(c=>[c.id,c])).values()].filter(c=>!(c.desk&&isLk(c.desk)));let seat;
+  const occ=[...new Map(atDesk().map(c=>[c.id,c])).values()].filter(c=>!(c.desk&&!uOk(unitOf(c))));let seat;
   if(deskMode()&&openDesks()){ // jeder Platz mit seiner Nummer, damit Termine zu ihrem Platz finden
-    const fr=occ.filter(c=>!c.desk);seat=[];for(let d=1;d<=nDesks();d++)if(!isLk(d)){const c=occ.find(x=>x.desk===d),b=c?mk(c):[];b.d=d;seat.push(b)}
+    const fr=occ.filter(c=>!c.desk);seat=units().map(d=>{const c=occ.find(x=>x.desk&&unitOf(x)===d),b=c?mk(c):[];b.d=d;b.w=uWin(d);return b});
     fr.forEach(c=>{const b=seat.find(x=>!x.length);if(b){const n=mk(c);b.push(n[0]);b.g=n.g}})}
   else{seat=occ.map(mk);seat.sort((a,b)=>a[0][1]-b[0][1]);while(seat.length<sl)seat.push([]);seat.length=sl}
   const fit=(b,t,need)=>{for(const [x,y] of b){if(y<=t)continue;if(x>t&&x-t>=need)break;t=y}
     const n=b.find(z=>z[0]>=t&&z[1]>t);return{t,gap:n?n[0]-t:Infinity,idle:t-b.reduce((a,z)=>z[1]<=t?Math.max(a,z[1]):a,Math.min(base,t))}};
   // Vor der festen Pause nur, was noch hineinpasst; im Restaurant reicht es, vorher anzukommen
   const fitB=(b,t,need)=>{const f=fit(b,t,need);return br&&f.t<br[1]&&(so?f.t>=br[0]:f.t+Math.max(need,1)>br[0])?fit(b,br[1],need):f};
+  // Arbeitszeit einer Person: davor und danach ist sie belegt. s = Feierabend nicht beachten (wer ausdrücklich zu ihr will, wird noch drangenommen)
+  const NIE=1e15,wb=(b,s)=>b.w?[...b,[0,b.w[0]],...(s?[]:[[b.w[1],NIE]])].sort((x,y)=>x[0]-y[0]):b;
   const put=(b,t,m)=>{if(m>0){b.push([t,t+m]);b.sort((x,y)=>x[0]-y[0])}};
   const wq={};if(openDesks()>1)S.list.forEach(p=>{if(p.dk&&!apFix(p))wq[p.dk]=1}); // auf wen wartet gerade jemand ausdrücklich?
   const out=Array(S.list.length),at=[],nd=[],fx={};
@@ -913,7 +925,7 @@ function apPlan(){
     if(!A){out[i]=t0;return}
     const own=p.dk&&seat.filter(b=>b.d===p.dk),al=own&&own.length?own:seat; // Wunschplatz; ist er gesperrt, geht jeder andere
     // Bei Gleichstand in die kleinste freie Lücke, damit große Lücken für andere bleiben
-    let w=null;al.forEach(b=>{const f=fit(b,t0,A);if(!w||f.t<w.t||f.t===w.t&&(wq[b.d]||0)<=(wq[w.b.d]||0)&&((wq[b.d]||0)<(wq[w.b.d]||0)||f.gap+f.idle<w.gap+w.idle||f.gap+f.idle===w.gap+w.idle&&f.idle<w.idle))w={...f,b}});
+    let w=null;const ow=al!==own&&al.some(b=>b.w)&&al.some(b=>fit(wb(b),t0,A).t<NIE);al.forEach(b=>{const f=fit(ow?wb(b):b,t0,A);if(f.t>=NIE)return;if(!w||f.t<w.t||f.t===w.t&&(wq[b.d]||0)<=(wq[w.b.d]||0)&&((wq[b.d]||0)<(wq[w.b.d]||0)||f.gap+f.idle<w.gap+w.idle||f.gap+f.idle===w.gap+w.idle&&f.idle<w.idle))w={...f,b}});
     // Restaurant: Wer ohne Reservierung am Tisch sitzt, muss bis dahin fertig sein
     if(rest&&w.t>t0){const c=al.find(b=>b.g&&b[0][1]>t0&&b.every((z,k)=>!k||z[0]>=t0+A));if(c){c[0][1]=t0;w={t:t0,b:c}}}
     put(w.b,w.t,A);out[i]=w.t;at[i]=w.b.d;nd[i]=A;if(w.b.d)(fx[w.b.d]=fx[w.b.d]||[]).push([w.t,i])});
@@ -926,7 +938,8 @@ function apPlan(){
     const av=Math.max(base,p.status==='notified'||p.status==='late'?arr(p):p.status==='wait'&&p.ready?p.ready:0);
     const own=p.dk&&seat.filter(b=>b.d===p.dk);
     let w=null;
-    (own&&own.length?own:seat).forEach(b=>{const f=fitB(b,av,need);f.full=f.gap>=A;if(!w||f.t<w.t||f.t===w.t&&(f.full!==w.full?f.full:f.gap<w.gap))w={...f,b}});
+    const me=own&&own.length,pool=me?own:seat,ok=!me&&pool.some(b=>fitB(wb(b),av,need).t<NIE),last=Math.max(...pool.map(b=>b.w?b.w[1]:NIE)); // reicht heute niemandes Arbeitszeit mehr: zu dem, der am längsten da ist
+    pool.forEach(b=>{if(!ok&&!me&&(b.w?b.w[1]:NIE)<last)return;const f=fitB(wb(b,!ok),av,need);if(f.t>=NIE)return;f.full=f.gap>=A;if(!w||f.t<w.t||f.t===w.t&&(f.full!==w.full?f.full:f.gap<w.gap))w={...f,b}});
     put(w.b,w.t,Math.min(A,w.gap));out[i]=w.t;at[i]=w.b.d;nd[i]=need});
   const r=out.map(t=>t-sh);r.at=at;r.nd=nd;r.fx=fx;return r}
 // Liste nach dem Plan sortieren (nur wenn heute Termine drin sind)
@@ -940,12 +953,12 @@ function apTight(sel,tm,dk){const l=svs(),o={};if(!l.length||svFood()||!apAny())
   const ref=Math.min(...l.map(x=>apStart(x.id,tm,dk)));
   l.forEach(x=>{if(svHas(sel,x.id))return;const t=apStart(svMulti()&&sel&&sel!=='-'?svTog1(sel,x.id):x.id,tm,dk);if(t>ref+MIN)o[x.id]=t});return o}
 // „Nächster bitte“ mit Terminen: der Erste, der jetzt wirklich passt. -1 = gerade passt niemand vor den nächsten Termin
-function apNext(desk){const sc=S.cur,sd=S.desks;let t;
+function apNext(desk){const sc=S.cur,sd=S.desks,u=desk?uAt(desk):0;let t;
   try{ // wer bisher auf dem Platz sitzt, ist damit fertig
     if(desk){S.desks={...sd};const c=S.desks[desk];delete S.desks[desk];if(sc&&(!sc.desk||c&&c.id===sc.id))S.cur=null}else S.cur=null;t=apPlan()}finally{S.cur=sc;S.desks=sd}
   // Passt jemand auf genau diesen Platz? Nicht, wenn er zu jemand anderem will oder dort gleich ein Termin beginnt
-  const L=S.list,ok=L.map((p,i)=>!(p.ap&&p.status==='late')&&(!desk||!(p.dk&&p.dk!==desk&&p.dk<=nDesks()&&!isLk(p.dk))&&(t.at[i]===desk&&t[i]<=S.t+MIN||!(t.fx[desk]||[]).some(([s,j])=>j!==i&&s<S.t+t.nd[i]))));
-  let k=desk?L.findIndex((p,i)=>ok[i]&&p.dk===desk&&t[i]<=S.t+MIN):-1; // zuerst, wer genau hierher will
+  const L=S.list,ok=L.map((p,i)=>!(p.ap&&p.status==='late')&&(!desk||!(p.dk&&p.dk!==u&&uOk(p.dk))&&(t.at[i]===u&&t[i]<=S.t+MIN||!(t.fx[u]||[]).some(([s,j])=>j!==i&&s<S.t+t.nd[i]))));
+  let k=desk?L.findIndex((p,i)=>ok[i]&&p.dk===u&&t[i]<=S.t+MIN):-1; // zuerst, wer genau hierher will
   if(k<0)k=L.findIndex((p,i)=>ok[i]&&t[i]<=S.t+MIN);
   if(k<0)k=L.findIndex((p,i)=>ok[i]&&p.ap&&p.status==='here');
   if(k<0)k=L.findIndex((p,i)=>ok[i]&&!p.ap&&p.status==='wait'&&p.ready&&t[i]<=p.ready+MIN);
@@ -969,7 +982,7 @@ function estAt(i){if(!svKit()&&apAny()&&S.list[i])return apPlan()[i];if(svKit()&
   if(gastro){ // Imbiss/Restaurant: Ausgabe = Essen fertig. Die Küche ist frei, seit der letzte Kunde in die Ausgabe kam.
     const last=Math.max(0,...called().map(c=>c&&c.t||0));f=Array(sl).fill(last)}
   else{ // jeder Platz wird frei, wenn der aktuelle Kunde fertig ist (frei = jetzt)
-    f=[...new Map(atDesk().map(c=>[c.id,c])).values()].filter(c=>!(c.desk&&isLk(c.desk))).map(c=>{if(c&&!c.t)c.t=S.t; // ohne Startzeit (z. B. aus älterer Version): ab jetzt zählen
+    f=[...new Map(atDesk().map(c=>[c.id,c])).values()].filter(c=>!(c.desk&&!uOk(unitOf(c)))).map(c=>{if(c&&!c.t)c.t=S.t; // ohne Startzeit (z. B. aus älterer Version): ab jetzt zählen
       return S.t+Math.max(0,dur(c)*MIN-(S.t-c.t))});while(f.length<sl)f.push(S.t);f.sort((a,b)=>a-b);f.length=sl}
   let st=S.t;for(let k=0;k<=i&&k<S.list.length;k++){const q=S.list[k];A=dur(q)*MIN;
     const av=gastro?Math.max(q.joined||0,q.status==='wait'&&q.ready?q.ready-A:0)
@@ -996,14 +1009,17 @@ Object.entries({"de": {"alm1": "Fast geschafft!", "alm2": "Bitte kurz ausfüllen
 Object.entries({"de": ["Zu wem möchten Sie?", "Egal", "in ca. {n} Min. dran", "gleich dran"], "en": ["Who would you like to see?", "No preference", "your turn in approx. {n} min", "your turn shortly"], "tr": ["Kime gitmek istersiniz?", "Fark etmez", "yakl. {n} dk. sonra sıra sizde", "sıra birazdan sizde"], "ar": ["عند من تفضّل؟", "لا يهم", "دورك بعد حوالي {n} دقيقة", "دورك قريبًا"], "ru": ["К кому вы хотите?", "Не важно", "ваша очередь прим. через {n} мин.", "ваша очередь скоро"], "pl": ["Do kogo?", "Obojętnie", "Państwa kolej za ok. {n} min", "zaraz Państwa kolej"], "uk": ["До кого ви хочете?", "Байдуже", "ваша черга прибл. через {n} хв", "ваша черга незабаром"]}).forEach(([l,a])=>['wmQ','wmE','wmN','wmS'].forEach((k,i)=>{I18N[l][k]=a[i]}));
 Object.entries({"de": ["Gerade geschlossen", "Nummern gibt es wieder: {d} Uhr", "Heute klappt es leider nicht mehr", "Wir schließen um {t} Uhr, so spät kommen Sie nicht mehr dran."], "en": ["Currently closed", "Numbers are available again: {d}", "Unfortunately not possible today", "We close at {t}, so your turn would come too late."], "tr": ["Şu anda kapalı", "Numaralar yeniden verilecek: {d}", "Bugün maalesef artık mümkün değil", "Saat {t} itibarıyla kapatıyoruz, sıranız daha geç gelirdi."], "ar": ["مغلق حاليًا", "تتوفر الأرقام مجددًا: {d}", "للأسف لم يعد ذلك ممكنًا اليوم", "نغلق الساعة {t}، ودورك سيحين بعد ذلك."], "ru": ["Сейчас закрыто", "Номера снова будут выдаваться: {d}", "К сожалению, сегодня уже не получится", "Мы закрываемся в {t}, ваша очередь подошла бы позже."], "pl": ["Obecnie zamknięte", "Numery znów dostępne: {d}", "Dziś niestety już się nie uda", "Zamykamy o {t}, Państwa kolej wypadłaby później."], "uk": ["Зараз зачинено", "Номери знову видаватимуть: {d}", "На жаль, сьогодні вже не вийде", "Ми зачиняємося о {t}, ваша черга підійшла б пізніше."]}).forEach(([l,a])=>['clH','clT','clL','clE'].forEach((k,i)=>{I18N[l][k]=a[i]}));
 Object.entries({"de": "Ihre Zeit ist um, wir warten noch kurz auf Sie:", "en": "Your time is up, we will wait a little longer:", "tr": "Süreniz doldu, sizi kısa bir süre daha bekliyoruz:", "ar": "انتهى وقتك، سننتظرك قليلًا بعد:", "ru": "Ваше время вышло, мы ещё немного подождём:", "pl": "Państwa czas minął, jeszcze chwilę czekamy:", "uk": "Ваш час минув, ми ще трохи зачекаємо:"}).forEach(([l,a])=>{I18N[l].ovT=a});
-const wbT=(w,ap)=>ap&&LANG==='de'&&S.cfg.kind==='friseur'?'Ihr Termin bei '+esc(w):esc(T(ap?'wbA':'wbW',{w}));
+const wbT=(w,ap)=>ap&&LANG==='de'&&['friseur','tier'].includes(S.cfg.kind)?'Ihr Termin bei '+esc(w):esc(T(ap?'wbA':'wbW',{w}));
 Object.entries({"de": ["Sie sind bei {w} eingereiht", "Ihr Termin: {w}"], "en": ["You are in line for {w}", "Your appointment: {w}"], "tr": ["Sırada olduğunuz kişi: {w}", "Randevunuz: {w}"], "ar": ["أنت في قائمة انتظار: {w}", "موعدك: {w}"], "ru": ["Вы в очереди к мастеру: {w}", "Ваша запись: {w}"], "pl": ["Czekają Państwo do: {w}", "Państwa termin: {w}"], "uk": ["Ви в черзі до майстра: {w}", "Ваш запис: {w}"]}).forEach(([l,a])=>{I18N[l].wbW=a[0];I18N[l].wbA=a[1]});
 Object.entries({"de": "ca. {t} Uhr dran", "en": "your turn at about {t}", "tr": "sıra yaklaşık {t} itibarıyla sizde", "ar": "دورك حوالي الساعة {t}", "ru": "ваша очередь примерно в {t}", "pl": "Państwa kolej ok. {t}", "uk": "ваша черга приблизно о {t}"}).forEach(([l,a])=>{I18N[l].wmU=a});
+Object.entries({"de": ["Termin anfragen", "Der Termin gilt erst, wenn er bestätigt ist.", "Welcher Tag?", "Welche Uhrzeit?", "Wie viele Personen?", "Ihre Anfrage ist gesendet", "Die Antwort sehen Sie hier. Sie können die Seite schließen und später wieder öffnen.", "Zu dieser Zeit klappt es leider nicht.", "Dieser Termin wurde abgesagt.", "Andere Zeit aussuchen", "Anfrage zurückziehen", "Termin absagen", "Dafür ist gerade nichts frei. Bitte wählen Sie etwas anderes oder rufen Sie an.", "Online-Anfragen sind gerade nicht möglich. Bitte rufen Sie an.", "Weitere Tage", "Bitte geben Sie Ihren Namen ein.", "Wirklich? Bitte nochmal tippen", "✓ Ihr Termin ist bestätigt"], "en": ["Request an appointment", "The appointment is only valid once it has been confirmed.", "Which day?", "What time?", "How many people?", "Your request has been sent", "You will see the answer here. You can close this page and open it again later.", "Unfortunately this time is not possible.", "This appointment has been cancelled.", "Choose another time", "Withdraw request", "Cancel appointment", "Nothing is free for this right now. Please choose something else or call us.", "Online requests are not possible right now. Please call us.", "More days", "Please enter your name.", "Really? Tap again", "✓ Your appointment is confirmed"], "tr": ["Randevu iste", "Randevu ancak onaylandığında geçerlidir.", "Hangi gün?", "Saat kaçta?", "Kaç kişi?", "Talebiniz gönderildi", "Yanıtı burada göreceksiniz. Sayfayı kapatıp daha sonra tekrar açabilirsiniz.", "Maalesef bu saat uygun değil.", "Bu randevu iptal edildi.", "Başka bir saat seç", "Talebi geri çek", "Randevuyu iptal et", "Bunun için şu anda boş yer yok. Lütfen başka bir seçim yapın veya arayın.", "Şu anda çevrim içi talep mümkün değil. Lütfen arayın.", "Diğer günler", "Lütfen adınızı girin.", "Emin misiniz? Tekrar dokunun", "✓ Randevunuz onaylandı"], "ar": ["طلب موعد", "لا يصبح الموعد ساريًا إلا بعد تأكيده.", "أي يوم؟", "أي ساعة؟", "كم عدد الأشخاص؟", "تم إرسال طلبك", "سترى الرد هنا. يمكنك إغلاق الصفحة وفتحها لاحقًا.", "للأسف هذا الوقت غير ممكن.", "تم إلغاء هذا الموعد.", "اختيار وقت آخر", "سحب الطلب", "إلغاء الموعد", "لا يوجد وقت متاح لهذا حاليًا. يرجى اختيار شيء آخر أو الاتصال.", "الطلبات عبر الإنترنت غير متاحة حاليًا. يرجى الاتصال.", "أيام أخرى", "يرجى إدخال اسمك.", "متأكد؟ اضغط مرة أخرى", "✓ تم تأكيد موعدك"], "ru": ["Запросить запись", "Запись действительна только после подтверждения.", "В какой день?", "В какое время?", "Сколько человек?", "Ваш запрос отправлен", "Ответ появится здесь. Страницу можно закрыть и открыть позже.", "К сожалению, это время не подходит.", "Эта запись отменена.", "Выбрать другое время", "Отозвать запрос", "Отменить запись", "Сейчас на это нет свободного времени. Выберите что-то другое или позвоните.", "Онлайн-запросы сейчас недоступны. Пожалуйста, позвоните.", "Другие дни", "Пожалуйста, введите ваше имя.", "Точно? Нажмите ещё раз", "✓ Ваша запись подтверждена"], "pl": ["Zapytaj o termin", "Termin jest ważny dopiero po potwierdzeniu.", "Który dzień?", "O której godzinie?", "Ile osób?", "Zapytanie zostało wysłane", "Odpowiedź pojawi się tutaj. Stronę można zamknąć i otworzyć później.", "Niestety ten termin nie jest możliwy.", "Ten termin został odwołany.", "Wybierz inną godzinę", "Wycofaj zapytanie", "Odwołaj termin", "Na to nie ma teraz wolnych terminów. Prosimy wybrać coś innego lub zadzwonić.", "Zapytania online są teraz niedostępne. Prosimy zadzwonić.", "Więcej dni", "Prosimy podać imię i nazwisko.", "Na pewno? Proszę dotknąć ponownie", "✓ Państwa termin jest potwierdzony"], "uk": ["Запитати запис", "Запис дійсний лише після підтвердження.", "Який день?", "О котрій годині?", "Скільки осіб?", "Ваш запит надіслано", "Відповідь з’явиться тут. Сторінку можна закрити й відкрити пізніше.", "На жаль, цей час не підходить.", "Цей запис скасовано.", "Вибрати інший час", "Відкликати запит", "Скасувати запис", "Зараз на це немає вільного часу. Виберіть щось інше або зателефонуйте.", "Онлайн-запити зараз недоступні. Будь ласка, зателефонуйте.", "Інші дні", "Будь ласка, введіть ваше ім’я.", "Точно? Торкніться ще раз", "✓ Ваш запис підтверджено"]}).forEach(([l,a])=>['bkH','bkN','bkD','bkT','bkP','bkS','bkS2','bkNo','bkX','bkA','bkW','bkC','bkE','bkOff','bkMo','bkNm','bkY','bkB'].forEach((k,i)=>{I18N[l][k]=a[i]}));
+Object.entries({"de": ["Name des Tieres (freiwillig)", "in der Tierpraxis", "Sie können gern mit Ihrem Tier draußen warten.", "Behandlungszimmer"], "en": ["Your pet’s name (optional)", "at the vet practice", "You are welcome to wait outside with your pet.", "Treatment room"], "tr": ["Hayvanınızın adı (isteğe bağlı)", "veteriner kliniğinde", "Hayvanınızla dışarıda bekleyebilirsiniz.", "Muayene odası"], "ar": ["اسم الحيوان (اختياري)", "في العيادة البيطرية", "يمكنك الانتظار في الخارج مع حيوانك.", "غرفة الفحص"], "ru": ["Кличка животного (по желанию)", "в ветклинике", "Вы можете подождать с питомцем на улице.", "Кабинет врача"], "pl": ["Imię zwierzęcia (opcjonalnie)", "w przychodni weterynaryjnej", "Mogą Państwo poczekać ze zwierzęciem na zewnątrz.", "Gabinet"], "uk": ["Кличка тварини (за бажанням)", "у ветклініці", "Ви можете почекати з твариною надворі.", "Кабінет лікаря"]}).forEach(([l,a])=>{I18N[l].petQ=a[0]});
 Object.entries({"de": ["Ihr Termin", "Ihr Termin ist um {t} Uhr", "Am Tag des Termins sehen Sie hier live, wann Sie dran sind.", "Graue Leistungen passen zeitlich gerade nicht dazwischen.", "Ihr Tisch ist gleich bereit!"], "en": ["Your appointment", "Your appointment is at {t}", "On the day of your appointment you can see live here when it is your turn.", "Greyed-out services do not fit into the free time right now.", "Your table is almost ready!"], "tr": ["Randevunuz", "Randevunuz saat {t}", "Randevu günü sıranızın ne zaman geleceğini burada canlı görürsünüz.", "Gri hizmetler şu anki boş zamana sığmıyor.", "Masanız birazdan hazır!"], "ar": ["موعدك", "موعدك الساعة {t}", "في يوم الموعد سترى هنا مباشرةً متى يحين دورك.", "الخدمات الرمادية لا يتسع لها الوقت المتاح حاليًا.", "طاولتك جاهزة بعد قليل!"], "ru": ["Ваша запись", "Вы записаны на {t}", "В день записи здесь будет видно, когда подойдёт ваша очередь.", "На серые услуги сейчас не хватает свободного времени.", "Ваш стол скоро будет готов!"], "pl": ["Państwa termin", "Państwa termin jest o {t}", "W dniu wizyty zobaczą tu Państwo na żywo, kiedy będzie Państwa kolej.", "Szare usługi nie mieszczą się teraz w wolnym czasie.", "Stolik zaraz będzie gotowy!"], "uk": ["Ваш запис", "Ви записані на {t}", "У день запису тут буде видно, коли підійде ваша черга.", "На сірі послуги зараз бракує вільного часу.", "Ваш стіл скоро буде готовий!"]}).forEach(([l,a])=>['apH','apAt','apN','apG','tblH'].forEach((k,i)=>{I18N[l][k]=a[i]}));
 const KT={"en": {"amt": ["at the office", "Please wait in the waiting area.", "Counter 3"], "friseur": ["at the salon", "Please take a seat for a moment.", "Salon – it’s your turn"], "arzt": ["at the practice", "Please take a seat in the waiting room.", "Treatment room"], "werkstatt": ["at the garage", "Please wait at reception.", "Reception"], "imbiss": ["at the counter", "Please wait briefly at the counter.", "Pick-up counter – your order is ready"], "restaurant": ["at the entrance", "Please wait briefly at the entrance.", "Host stand – your table is ready"], "service": ["in the shop", "Please wait in the waiting area.", "Service desk 2"], "sonstige": ["on site", "Please wait briefly on site.", "Front – it’s your turn"]}, "tr": {"amt": ["kurumda", "Lütfen bekleme alanında bekleyin.", "Gişe 3"], "friseur": ["salonda", "Lütfen biraz oturun.", "Salon – sıra sizde"], "arzt": ["muayenehanede", "Lütfen bekleme salonunda oturun.", "Muayene odası"], "werkstatt": ["serviste", "Lütfen danışmada bekleyin.", "Danışma"], "imbiss": ["tezgâhta", "Lütfen tezgâhta kısa bir süre bekleyin.", "Teslim tezgâhı – siparişiniz hazır"], "restaurant": ["girişte", "Lütfen girişte kısa bir süre bekleyin.", "Karşılama – masanız hazır"], "service": ["mağazada", "Lütfen bekleme alanında bekleyin.", "Danışma masası 2"], "sonstige": ["yerinde", "Lütfen kısa bir süre yerinde bekleyin.", "Öne – sıra sizde"]}, "ar": {"amt": ["في الدائرة", "يرجى الانتظار في منطقة الانتظار.", "الشباك 3"], "friseur": ["في الصالون", "تفضل بالجلوس قليلًا.", "الصالون – حان دورك"], "arzt": ["في العيادة", "تفضل بالجلوس في غرفة الانتظار.", "غرفة الفحص"], "werkstatt": ["في الورشة", "يرجى الانتظار عند الاستقبال.", "الاستقبال"], "imbiss": ["عند الكاونتر", "يرجى الانتظار قليلًا عند الكاونتر.", "نقطة الاستلام – طلبك جاهز"], "restaurant": ["عند المدخل", "يرجى الانتظار قليلًا عند المدخل.", "الاستقبال – طاولتك جاهزة"], "service": ["في المتجر", "يرجى الانتظار في منطقة الانتظار.", "مكتب الخدمة 2"], "sonstige": ["في المكان", "يرجى الانتظار قليلًا في المكان.", "إلى الأمام – حان دورك"]}, "pl": {"amt": ["w urzędzie", "Prosimy czekać w poczekalni.", "Okienko 3"], "friseur": ["w salonie", "Prosimy chwilę usiąść.", "Salon – Państwa kolej"], "arzt": ["w przychodni", "Prosimy zająć miejsce w poczekalni.", "Gabinet"], "werkstatt": ["w warsztacie", "Prosimy czekać przy recepcji.", "Recepcja"], "imbiss": ["przy ladzie", "Prosimy chwilę poczekać przy ladzie.", "Wydawka – zamówienie gotowe"], "restaurant": ["przy wejściu", "Prosimy chwilę poczekać przy wejściu.", "Recepcja – stolik gotowy"], "service": ["w sklepie", "Prosimy czekać w poczekalni.", "Stanowisko obsługi 2"], "sonstige": ["na miejscu", "Prosimy chwilę poczekać na miejscu.", "Do przodu – Państwa kolej"]}, "ru": {"amt": ["в учреждении", "Пожалуйста, подождите в зоне ожидания.", "Окно 3"], "friseur": ["в салоне", "Пожалуйста, присядьте на минутку.", "Салон – ваша очередь"], "arzt": ["у врача", "Пожалуйста, займите место в зале ожидания.", "Кабинет врача"], "werkstatt": ["в автосервисе", "Пожалуйста, подождите у регистрации.", "Регистрация"], "imbiss": ["у прилавка", "Пожалуйста, подождите у прилавка.", "Выдача – ваш заказ готов"], "restaurant": ["у входа", "Пожалуйста, подождите у входа.", "Встреча гостей – ваш стол готов"], "service": ["в магазине", "Пожалуйста, подождите в зоне ожидания.", "Место консультации 2"], "sonstige": ["на месте", "Пожалуйста, подождите на месте.", "Вперёд – ваша очередь"]}, "uk": {"amt": ["в установі", "Будь ласка, зачекайте в зоні очікування.", "Віконце 3"], "friseur": ["в салоні", "Будь ласка, присядьте на хвилинку.", "Салон – ваша черга"], "arzt": ["у лікаря", "Будь ласка, займіть місце в залі очікування.", "Кабінет лікаря"], "werkstatt": ["в автосервісі", "Будь ласка, зачекайте біля реєстрації.", "Реєстрація"], "imbiss": ["біля прилавка", "Будь ласка, зачекайте біля прилавка.", "Видача – ваше замовлення готове"], "restaurant": ["біля входу", "Будь ласка, зачекайте біля входу.", "Зустріч гостей – ваш стіл готовий"], "service": ["у магазині", "Будь ласка, зачекайте в зоні очікування.", "Місце консультації 2"], "sonstige": ["на місці", "Будь ласка, зачекайте на місці.", "Уперед – ваша черга"]}};
 const FLAGS={"de": "<svg preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 5 3\" aria-hidden=\"true\"><rect width=\"5\" height=\"3\" fill=\"#FFCE00\"/><rect width=\"5\" height=\"2\" fill=\"#DD0000\"/><rect width=\"5\" height=\"1\" fill=\"#000\"/></svg>", "en": "<svg preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 60 30\" aria-hidden=\"true\"><clipPath id=\"ukc\"><rect width=\"60\" height=\"30\"/></clipPath><g clip-path=\"url(#ukc)\"><rect width=\"60\" height=\"30\" fill=\"#012169\"/><path d=\"M0 0L60 30M60 0L0 30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M0 0L60 30M60 0L0 30\" stroke=\"#C8102E\" stroke-width=\"2.4\"/><path d=\"M30 0V30M0 15H60\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M30 0V30M0 15H60\" stroke=\"#C8102E\" stroke-width=\"6\"/></g></svg>", "tr": "<svg preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#E30A17\"/><circle cx=\"11\" cy=\"10\" r=\"5\" fill=\"#fff\"/><circle cx=\"12.25\" cy=\"10\" r=\"4\" fill=\"#E30A17\"/><polygon points=\"14.50,10.00 16.19,9.41 16.23,7.62 17.31,9.05 19.02,8.53 18.00,10.00 19.02,11.47 17.31,10.95 16.23,12.38 16.19,10.59\" fill=\"#fff\"/></svg>", "ar": "<svg preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#1E8449\"/><text x=\"15\" y=\"13.2\" text-anchor=\"middle\" direction=\"rtl\" font-size=\"8.2\" font-weight=\"700\" fill=\"#fff\" font-family=\"Tahoma,Arial,sans-serif\">العربية</text></svg>", "pl": "<svg preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 8 5\" aria-hidden=\"true\"><rect width=\"8\" height=\"5\" fill=\"#DC143C\"/><rect width=\"8\" height=\"2.5\" fill=\"#fff\"/></svg>", "ru": "<svg preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 9 6\" aria-hidden=\"true\"><rect width=\"9\" height=\"6\" fill=\"#D52B1E\"/><rect width=\"9\" height=\"4\" fill=\"#0039A6\"/><rect width=\"9\" height=\"2\" fill=\"#fff\"/></svg>", "uk": "<svg preserveAspectRatio=\"xMidYMid slice\" viewBox=\"0 0 3 2\" aria-hidden=\"true\"><rect width=\"3\" height=\"2\" fill=\"#FFD700\"/><rect width=\"3\" height=\"1\" fill=\"#0057B7\"/></svg>"},LNAMES={"de": "Deutsch", "en": "English", "tr": "Türkçe", "ar": "العربية", "ru": "Русский", "pl": "Polski", "uk": "Українська"};
 let LANG=(()=>{try{const v=localStorage.getItem('waitimo-lang');if(LANGS.includes(v))return v}catch(e){}const n=((navigator.language||'de')+'').slice(0,2).toLowerCase();return LANGS.includes(n)?n:'de'})();
 const T=(k,v={})=>(nvl((I18N[LANG]||I18N.de)[k],()=>(I18N.de[k]))).replace(/\{(\w+)\}/g,(_,x)=>nvl(v[x],()=>('')));
+Object.entries({"de": ["Name des Tieres (freiwillig)", "in der Tierpraxis", "Sie können gern mit Ihrem Tier draußen warten.", "Behandlungszimmer"], "en": ["Your pet’s name (optional)", "at the vet practice", "You are welcome to wait outside with your pet.", "Treatment room"], "tr": ["Hayvanınızın adı (isteğe bağlı)", "veteriner kliniğinde", "Hayvanınızla dışarıda bekleyebilirsiniz.", "Muayene odası"], "ar": ["اسم الحيوان (اختياري)", "في العيادة البيطرية", "يمكنك الانتظار في الخارج مع حيوانك.", "غرفة الفحص"], "ru": ["Кличка животного (по желанию)", "в ветклинике", "Вы можете подождать с питомцем на улице.", "Кабинет врача"], "pl": ["Imię zwierzęcia (opcjonalnie)", "w przychodni weterynaryjnej", "Mogą Państwo poczekać ze zwierzęciem na zewnątrz.", "Gabinet"], "uk": ["Кличка тварини (за бажанням)", "у ветклініці", "Ви можете почекати з твариною надворі.", "Кабінет лікаря"]}).forEach(([l,a])=>{if(KT[l])KT[l].tier=a.slice(1)});
 const kTxt=i=>LANG==='de'?null:((KT[LANG]||{})[S.cfg.kind]||(KT[LANG]||{}).arzt||[])[i];
 const kAt=()=>nvl(kTxt(0),()=>(K().at)), kSit=()=>nvl(kTxt(1),()=>(K().sit));
 function trDest(s){if(LANG==='de'||!s)return s;const m=/^(zu Schalter|zur Bühne|ins Behandlungszimmer) (\d+)$/.exec(s);if(m)return T(m[1]==='zur Bühne'?'toBay':m[1]==='ins Behandlungszimmer'?'toRoom':'toDesk',{n:m[2]});
@@ -1053,7 +1069,7 @@ const hhmm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()
 function check(){
   {const a=S.list.filter(p=>p.sos);if(a.length&&S.list.slice(0,a.length).some(p=>!p.sos))S.list=a.concat(S.list.filter(p=>!p.sos))}
   if(S.pause&&S.t>=S.pause.until){S.pause=null;if(find(S.view)>=0)pushMsg(T('pushPauseEnd'))}
-  lunchSync();apSync();kitchen();apSort();const pr=pauseRem(); // in der Pause wird rechtzeitig vor dem Ende benachrichtigt
+  stSync();lunchSync();apSync();kitchen();apSort();const pr=pauseRem(); // in der Pause wird rechtzeitig vor dem Ende benachrichtigt
   S.list.forEach((p,i)=>{
     if(apFix(p)&&p.status!=='here'&&S.t>dl(p))p.status='late';
     if(p.nophone)return;
@@ -1092,14 +1108,14 @@ function row(p,i){
   const st=gone?'kurz weg · '+(wegM>LONG?'bis ca. '+hhmm(rMin(backAt(p,i)))+' Uhr':wegM>0?'noch '+wegM+' Min.':'müsste zurück sein'):p.status==='wait'?'wartend':p.status==='here'?'vor Ort':over(p)?'sollte da sein · gilt noch '+mmss(dl(p)-S.t):LBL[p.status]+(p.status==='notified'?' · noch '+mmss(cdEnd(p)-S.t):'');
   const tm=`<div class="tm"><b>${at} Uhr</b> <span class="st ${gone?'away':p.status}">${st}</span>${p.nophone?'<span class="st nh">ohne Handy</span>':''}</div>`;
   if(p.sos)tag+=`<span class="tag sos">${sosI()}${isDoc()?'Notfall':'vorgezogen'}</span>`;
-  if(!p.ap&&apWb(p))tag+=`<span class="tag apt">zu ${esc(apWb(p))}</span>`;
-  if(p.ap)tag+=`<span class="tag apt">📅 Termin${p.ready?' '+hhmm(p.ready):''}${p.pn?' · '+p.pn+(p.pn===1?' Person':' Personen'):''}${apWb(p)?' · '+esc(apWb(p)):''}</span>`;
+  if(!p.ap&&apWb(p))tag+=`<span class="tag apt">zu ${esc(apWb(p))}${uOk(p.dk)?'':' (nicht da)'}</span>`;
+  if(p.ap)tag+=`<span class="tag apt">📅 Termin${p.ready?' '+hhmm(p.ready):''}${p.pn?' · '+p.pn+(p.pn===1?' Person':' Personen'):''}${apWb(p)?' · '+esc(apWb(p))+(uOk(p.dk)?'':' (nicht da)'):''}</span>`;
   if(p.ext)tag+=`<span class="tag more">verlängert ${p.ext}×</span>`;
   if(p.more&&p.status!=='here')tag+='<span class="tag more">bittet um mehr Zeit</span>';
   if(svs().length){const v=svOf(p);sv=`<button type="button" class="svl${v?'':' none'}" data-a="sv" data-id="${p.id}" data-k="sv-${p.id}" title="Leistung ändern">${v?esc(v.n)+' · '+fmM(v.m)+' Min.':(fest()?'+ Bestellung':svKit()?'+ Gericht wählen':'+ Leistung wählen')}</button>`}
   const b=(a,t,l)=>`<button type="button" data-a="${a}" data-id="${p.id}" data-k="${a}-${p.id}"${l?` title="${l}" aria-label="${l}"`:''}>${t}</button>`;
   let acts='',xtra='';const pick=(wmPick===p.id&&wishL().length)||(callPick===p.id&&deskMode()&&!paused())||(svPick===p.id&&svs().length)||(awayPick===p.id&&p.status!=='late');
-  if(callPick===p.id&&deskMode()&&!paused())acts='<span class="awq">Wohin?</span>'+Array.from({length:nDesks()},(_,k)=>k+1).filter(d=>!isLk(d)).map(d=>b('cd'+d,(p.dk===d?'★ ':'')+esc(dName(d))+((S.desks||{})[d]?' (besetzt)':''))).join('')+b('cdx','Abbrechen');
+  if(callPick===p.id&&deskMode()&&!paused())acts='<span class="awq">Wohin?</span>'+Array.from({length:nDesks()},(_,k)=>k+1).filter(d=>!isLk(d)).map(d=>b('cd'+d,(p.dk&&p.dk===uAt(d)?'★ ':'')+esc(dLab(d))+((S.desks||{})[d]?' (besetzt)':''))).join('')+b('cdx','Abbrechen');
   else if(svPick===p.id&&svs().length)acts=`<label class="awq" for="svSel">${svFood()?'Gericht dazu oder weg:':svMulti()?'Leistung dazu oder weg:':'Welche Leistung?'}</label><select id="svSel" data-id="${p.id}">${svMulti()?'<option value="" selected disabled>Bitte wählen</option><option value="-">Alle entfernen</option>':'<option value="">Keine Auswahl</option>'}${svs().map(x=>`<option value="${x.id}"${!svMulti()&&p.sv===x.id?' selected':''}>${svFood()?'+ ':svMulti()&&svHas(p.sv,x.id)?'✓ ':''}${esc(x.n)} · ${fmM(x.m)} Min.</option>`).join('')}${svFood()?svs().filter(x=>svHas(p.sv,x.id)).map(x=>`<option value="-${x.id}">− ${esc(x.n)} (eins weniger)</option>`).join(''):''}</select>`+b('svx','Abbrechen');
   else if(wmPick===p.id&&wishL().length)acts='<span class="awq">Zu wem?</span>'+b('wk0','Egal')+wishL().map(([d,n])=>b('wk'+d,esc(n))).join('')+b('wmx','Abbrechen');
   else if(p.status==='late')acts=(p.ap?b('here','Ist da'):'')+b('plus','+10 Min.')+b('remove','Entfernen');
@@ -1134,14 +1150,14 @@ function dueCheck(){
   const pl=apAny()?apPlan():null,k=S.list.findIndex((q,j)=>pl?!(q.ap&&q.status==='late')&&pl[j]<=S.t+MIN:!(q.ready&&q.status==='wait'&&S.t<q.ready)),f=S.list[k];
   let cond=false,from=S.t;
   if(f&&f.status==='here'&&!paused()&&S.cfg.kind!=='imbiss'&&S.cfg.kind!=='freizeitpark'){
-    const busy=[...new Map(atDesk().map(c=>[c.id,c])).values()].filter(c=>!(c.desk&&isLk(c.desk)));
+    const busy=[...new Map(atDesk().map(c=>[c.id,c])).values()].filter(c=>!(c.desk&&!uOk(unitOf(c))));
     const freeAt=busy.length<slots()?S.t:Math.min(...busy.map(c=>(c.t||S.t)+dur(c)*MIN));
     cond=freeAt<=S.t;if(cond)from=busy.length<slots()?(dueSince||S.t):freeAt}
   if(cond&&!dueSince)dueSince=from;if(!cond)dueSince=0;
   const due=cond&&S.t-dueSince>=60000;
   const who=S.cfg.kind==='arzt'?'Patient':'Kunde';
   // Wer wartet, geht vor. Sonst: Zeit seit mindestens OVMIN Minuten um und der Platz ist noch belegt
-  const ov=due?[]:ovList(),ovT=ov.length?'⏰ Zeit ist um – bitte Platz freigeben: '+ov.map(c=>c.desk?dName(c.desk)+' ('+(c.name&&c.name!=='Ohne Namen'?c.name:c.no)+')':c.no+(c.name&&c.name!=='Ohne Namen'?' · '+c.name:'')).join(', '):'';
+  const ov=due?[]:ovList(),ovT=ov.length?'⏰ Zeit ist um – bitte Platz freigeben: '+ov.map(c=>c.desk?dLab(c.desk)+' ('+(c.name&&c.name!=='Ohne Namen'?c.name:c.no)+')':c.no+(c.name&&c.name!=='Ohne Namen'?' · '+c.name:'')).join(', '):'';
   const bar=$('#dueBar');if(bar){bar.classList.toggle('ovb',!!ovT);bar.title=ovT?'Noch nicht fertig? Antippen, dann kommt die Meldung in 10 Minuten wieder.':'';bar.hidden=!due&&!ovT;const bt=ovT||(due?`⏰ ${who} wartet – bitte aufrufen: ${f.no}${f.name&&f.name!=='Ohne Namen'?' · '+f.name:''}`:'');if(bar.textContent!==bt)bar.textContent=bt}
   document.querySelectorAll('.now,#desks,#fest').forEach(e=>e.classList.toggle('due',due||!!ovT&&e.classList.contains('now')));
   if(document.body.dataset.v!=='app')dueOpen=0;else if(!dueOpen)dueOpen=S.t;
@@ -1161,15 +1177,15 @@ const seqTxt=()=>String(S.seq+1).padStart(3,'0');
 // Leistung der aufgerufenen Person; bei freien Plätzen bleibt die Zeile leer stehen, damit beim Aufrufen nichts springt
 const svTxt=c=>{const v=svOf(c);return v?v.n+' · '+fmM(v.m)+' Min.':''};
 const dsv=c=>svs().length?`<em class="dsv">${esc(svTxt(c))||'&nbsp;'}</em>`:'';
-function renderPraxis(){document.body.classList.toggle('prio',!isDoc());{const b=$('#addSos'),t=isDoc()?'🚨 Notfall einreihen':'Vorne einreihen';if(b.textContent!==t){b.textContent=t;b.title=(isDoc()?'Akuter Fall: ':'')+'Kommt sofort ganz nach vorne'}}fpMode();
+function renderPraxis(){{const e=$('#addPet'),n=$('#addName'),x=isPet();if(e.hidden===x){e.hidden=!x;n.placeholder=x?'Name des Halters, z. B. A. Meier':'Name (freiwillig), z. B. A. Meier'}}document.body.classList.toggle('prio',!isDoc());{const b=$('#addSos'),t=isDoc()?'🚨 Notfall einreihen':'Vorne einreihen';if(b.textContent!==t){b.textContent=t;b.title=(isDoc()?'Akuter Fall: ':'')+'Kommt sofort ganz nach vorne'}}fpMode();
   $('#pname').textContent=S.cfg.name;$('#pname').dataset.icon=K().icon||'';$('#lHere').textContent=K().here;$('#lNow').textContent=K().now;
-  $('#sWait').textContent=S.list.filter(p=>!apFar(p)).length;$('#apB').hidden=!apOn();apCfg();luCfg();renderFest();
+  $('#sWait').textContent=S.list.filter(p=>!apFar(p)).length;$('#apB').hidden=!apOn();apCfg();luCfg();rqClean();rqRender();bkCfg();renderFest();
   dueCheck();
   $('#sHere').textContent=S.list.filter(p=>p.status==='here').length;
   {const dy=new Date(bizT()).toDateString();if(!S.day||Date.parse(dy)>Date.parse(S.day)){if(S.day){if(S.list.length)stAdd('x',S.list.length,Date.parse(S.day)+12*3600e3);S.list.forEach(p=>{if(p.pin)try{fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{})}catch(e){}});S.list=[];S.cur=null;S.desks={};S.l2=[];S.rdy=[];S.r2=0;S.ov=[];S.os='';S.calls=[];S.served=[];S.seq=0;S.pause=null}S.day=dy;save()}} // neuer Tag (0 Uhr, bei Betrieb über Mitternacht erst zum Feierabend): Liste leeren, Ø-Wartezeit von vorne, Nummern wieder ab 1
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
-  document.body.classList.toggle('amt',deskMode());$('#cAvgT').textContent=fest()?'Dauer pro Person an der Kasse (Min.)':S.cfg.kind==='restaurant'?'Dauer pro Gast, z. B. fürs Platzieren (Min., 0 = keine)':'Durchschnittliche Dauer pro Person (Min.)';$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt()||ohne('plaetze');$('#svBox').hidden=ohne('leistungen');document.querySelectorAll('#plan button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='basis')===(S.cfg.plan==='basis')));$('#cDesksT').textContent='Anzahl der '+(DK[S.cfg.kind]||DK.amt)[1]+' (0 = '+(S.cfg.kind==='arzt'?'ohne Zimmernummer':'ohne '+(DK[S.cfg.kind]||DK.amt)[1])+')';if(document.activeElement!==$('#cDesks'))$('#cDesks').value=nDesks();
-  if(deskMode()){const D=S.desks||{};const h=Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d);return `<div class="${lk?'lk':''}${c&&!paused()&&isOver(c)?' over':''}" data-dz="${d}"><p class="dhd"><span title="${esc(dName(d))}">${esc(dName(d))}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!lk}" aria-label="${esc(dName(d))} ${lk?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${lk?'zu':'offen'}</em></button></p>${c?`<p class="nmrow"><span class="dn"><strong>${esc(c.no)} · ${esc(c.name)}</strong>${leftH(c)}</span><button type="button" class="xbtn" data-x="${d}" aria-label="${esc(dName(d))} freigeben" title="Fertig – ${esc(dName(d))} freigeben">×</button></p>`:`<div class="dn"><strong>${lk?'gesperrt':'frei'}</strong>${dsv(null)}</div>`}${lk?'':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
+  document.body.classList.toggle('amt',deskMode());$('#cAvgT').textContent=fest()?'Dauer pro Person an der Kasse (Min.)':S.cfg.kind==='restaurant'?'Dauer pro Gast, z. B. fürs Platzieren (Min., 0 = keine)':'Durchschnittliche Dauer pro Person (Min.)';$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt()||ohne('plaetze');$('#svBox').hidden=ohne('leistungen');document.querySelectorAll('#plan button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='basis')===(S.cfg.plan==='basis')));$('#cDesksT').textContent='Anzahl der '+(DK[S.cfg.kind]||DK.amt)[1]+' (0 = '+(isDoc()?'ohne Zimmernummer':'ohne '+(DK[S.cfg.kind]||DK.amt)[1])+')';if(document.activeElement!==$('#cDesks'))$('#cDesks').value=nDesks();
+  if(deskMode()){const D=S.desks||{},sf=stfOn();const h=stBar()+Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d),ls=!!(S.cfg.locked||{})[d],u=sf&&uAt(d);return `<div class="${lk?'lk':''}${c&&!paused()&&isOver(c)?' over':''}" data-dz="${d}"><p class="dhd"><span title="${esc(dName(d))}">${u?`<b class="dpn"><i class="apdt k${uCol(u)}"></i>${esc(uName(u))}</b><small>${esc(dName(d))}</small>`:esc(dName(d))}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!ls}" aria-label="${esc(dName(d))} ${ls?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${ls?'zu':'offen'}</em></button></p>${c?`<p class="nmrow"><span class="dn"><strong>${esc(c.no)} · ${esc(c.name)}</strong>${leftH(c)}</span><button type="button" class="xbtn" data-x="${d}" aria-label="${esc(dName(d))} freigeben" title="Fertig – ${esc(dName(d))} freigeben">×</button></p>`:`<div class="dn"><strong>${ls?'gesperrt':lk?'nicht besetzt':'frei'}</strong>${dsv(null)}</div>`}${lk?'':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
   $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';{const v=S.cur?leftTx(S.cur):'';$('#curSv').textContent=v;$('#curSv').hidden=!v}$('#curX').hidden=!S.cur;$('#curX').setAttribute('aria-label','Fertig: '+(S.cur?S.cur.no+' ':'')+'entfernen');
   $('#next').disabled=!S.list.length||paused();
   const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);$('#pauseB').textContent=pz?'Pause läuft':'Pause';if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
@@ -1194,12 +1210,12 @@ const SK=/^[a-z0-9]{1,8}$/.test(HP.get('k')||'')?'-'+HP.get('k'):'';
 const qrSlot=t=>{const m=S.cfg.qrMode||'2m',d=new Date(t);return m==='fix'?7:m==='day'?d.getFullYear()*400+d.getMonth()*32+d.getDate():Math.floor(t/120000)};
 const qrCodeOf=sl=>1000+sl*7919%9000;
 const ST={wait:'w',notified:'n',here:'h',late:'l'},TS={w:'wait',n:'notified',h:'here',l:'late'};
-function compact(){const c=S.cfg;return{v:1,n:c.name,k:c.kind,d:c.dest,c:c.come,b:nvl(c.buf,()=>(2)),a:c.avg,q:c.qr,wn:wishL(1).length?wishL(1):undefined,ds:ohne('plaetze')?0:c.desks,lk:c.locked||{},sp:S.speed,p:S.pause?S.pause.until:0,lp:lunchNext()||undefined,oh:ohNow()||undefined,sv:svs().length?svs().map(x=>svFood()?[x.id,x.n,x.m,x.e||0,x.o||0]:[x.id,x.n,x.m]):undefined,rest:S.list.length>40?S.list.slice(40).reduce((a,q)=>[a[0]+1,a[1]+dur(q)],[0,0]):undefined,
-  to:(S.timedOut||[]).slice(-30),tb:apOn()?apL().filter(a=>!a.q).slice(0,200).map(a=>apWb(a)?[a.id,a.t,apWb(a)]:[a.id,a.t]):undefined, // kommende Termine: nur Kennung und Uhrzeit, keine Namen
+function compact(){const c=S.cfg;return{v:1,n:c.name,k:c.kind,d:c.dest,c:c.come,b:nvl(c.buf,()=>(2)),a:c.avg,q:c.qr,wn:wishL(1).length?wishL(1):undefined,us:stfOn()?units():undefined,uw:stfOn()?Object.fromEntries(units().map(d=>[d,uWin(d)]).filter(x=>x[1])):undefined,ds:ohne('plaetze')?0:c.desks,lk:stfOn()?Object.fromEntries(uAll().filter(d=>!uOk(d)).map(d=>[d,true])):c.locked||{},sp:S.speed,p:S.pause?S.pause.until:0,lp:lunchNext()||undefined,oh:ohNow()||undefined,sv:svs().length?svs().map(x=>svFood()?[x.id,x.n,x.m,x.e||0,x.o||0]:[x.id,x.n,x.m]):undefined,rest:S.list.length>40?S.list.slice(40).reduce((a,q)=>[a[0]+1,a[1]+dur(q)],[0,0]):undefined,
+  bk:bkOn()?bkData():undefined,rq:rqPub(),to:(S.timedOut||[]).slice(-30),tb:apOn()?apL().filter(a=>!a.q).slice(0,200).map(a=>apWb(a)?[a.id,a.t,apWb(a)]:[a.id,a.t]):undefined, // kommende Termine: nur Kennung und Uhrzeit, keine Namen
   ov:svFood()&&S.ov&&S.ov.length?S.ov.map(r=>[r.i,r.u,+r.w.toFixed(4)]):undefined,
   x2:fest()?{a:S.cfg.avg2,t:S.r2||0,l:(S.l2||[]).slice(0,120).map(p=>[p.id,p.no,p.paid,svClean(p.sv),p.fo||0]),r:(S.rdy||[]).map(p=>[p.id,p.no,p.t,svClean(p.sv)])}:undefined,
-  cur:atDesk().map(x=>({i:x.id,n:x.no,d:x.dest||'',t:x.t||0,dk:x.desk||0,du:x.ap&&!apFree()?x.ap:(svOf(x)||{}).m})),
-  l:S.list.slice(0,40).map(p=>({i:p.id,n:p.no,s:ST[p.status],j:p.joined,na:p.notifiedAt||0,tt:p.tt?Math.round(p.tt):undefined,x:p.extra||0,r:p.ready||0,m:p.more?1:0,e:p.ext||0,k:p.rk==='ext'?1:0,dl:p.delay||0,h:p.nophone?1:0,c:p.cid||'',o:p.sos?1:0,w:p.away?1:0,ap:p.ap,dk:p.dk,wb:apWb(p)||undefined,du:(svOf(p)||{}).m,fb:svKit()?Math.max(p.fb||0,p.fo||0):undefined})),kp:svKit()&&S.kp||undefined}}
+  cur:atDesk().map(x=>({i:x.id,n:x.no,d:x.dest||'',t:x.t||0,dk:x.desk&&unitOf(x)||0,du:x.ap&&!apFree()?x.ap:(svOf(x)||{}).m})),
+  l:S.list.slice(0,40).map(p=>({i:p.id,n:p.no,s:ST[p.status],j:p.joined,na:p.notifiedAt||0,tt:p.tt?Math.round(p.tt):undefined,x:p.extra||0,r:p.ready||0,m:p.more?1:0,e:p.ext||0,k:p.rk==='ext'?1:0,dl:p.delay||0,h:p.nophone?1:0,c:p.cid||'',o:p.sos?1:0,w:p.away?1:0,ap:p.ap,dk:p.dk,wb:uOk(p.dk)&&apWb(p)||undefined,du:(svOf(p)||{}).m,fb:svKit()?Math.max(p.fb||0,p.fo||0):undefined})),kp:svKit()&&S.kp||undefined}}
 let lastPub='',pubT=null;
 function maybePub(){if(PAT)return;const k=JSON.stringify(compact());if(k===lastPub)return;lastPub=k;clearTimeout(pubT);pubT=setTimeout(pub,700)}
 // Liste speichern: Die Praxis schreibt die aktuelle Liste nach q/<Thema>/s, die Handys lesen dort live mit.
@@ -1245,12 +1261,12 @@ function listen(path,fn){try{const es=new EventSource(DB+path+'.json');
 function listenState(topic,fn){return listen(topic+'/s',(path,d)=>{if(path==='/'&&typeof d==='string'){try{fn(JSON.parse(d))}catch(x){}}})}
 function praxisLive(){
   {const b=$('#netTest');if(b)b.onclick=netTest}
-  fetch(DB+TOPIC+'/a.json',{method:'DELETE'}).catch(()=>{}); // alte Meldungen aufräumen
-  const onAct=o=>{if(!o||o.a!=='hello'&&Date.now()-(o.ts||0)>120000)return;
+  // Alte Meldungen räumt das Mithören unten auf. Terminanfragen gelten auch, wenn der Betrieb erst später öffnet.
+  const onAct=o=>{if(o&&(o.a==='apq'||o.a==='apx'||o.a==='push'&&o.s)){bkIn(o).catch(()=>{});return}if(!o||o.a!=='hello'&&Date.now()-(o.ts||0)>120000)return;
     if(o.a==='hello'){if(Date.now()-pubLast>15000)pub();return}
     if(o.a==='join'){if(S.cfg.qr===false||paused()||zu())return;
       const jq=String(o.q||''),ok=!!jq&&(jq===S.cfg.jc||(jq===S.cfg.jp&&S.t<(S.cfg.jpx||0)));if(!ok||!o.cid||S.list.some(p=>p.cid===o.cid)||called().some(c=>c&&c.cid===o.cid)||(fest()&&(S.l2||[]).some(c=>c.cid===o.cid)))return; // ein Handy = eine Nummer, auch während es gerade dran ist
-      snap();const nm=String(o.nm||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,40);const p=addPerson(nm||'per QR-Code');p.cid=String(o.cid).slice(0,20);{const v=svClean(o.sv);if(v)p.sv=v}if(wOk(+o.dk))p.dk=+o.dk;if(PTM.includes(+o.tm))comeIn(p,+o.tm);else nowHere(p);if(jq===S.cfg.jp)S.cfg.jp=null;if(JMODE()==='5m'&&jq===S.cfg.jc)newJ('use');check();render();return}
+      snap();const nm=String(o.nm||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,64);const p=addPerson(nm||'per QR-Code');p.cid=String(o.cid).slice(0,20);{const v=svClean(o.sv);if(v)p.sv=v}if(wOk(+o.dk))p.dk=+o.dk;if(PTM.includes(+o.tm))comeIn(p,+o.tm);else nowHere(p);if(jq===S.cfg.jp)S.cfg.jp=null;if(JMODE()==='5m'&&jq===S.cfg.jc)newJ('use');check();render();return}
     const i=S.list.findIndex(p=>p.id===+o.id);if(i<0){const a=o.a==='push'&&apL().find(x=>x.id===+o.id);if(a&&typeof o.e==='string'&&/^https:\/\//.test(o.e)&&o.e.length<480){a.pe=o.e;save()}return}
     if(o.a==='push'){if(typeof o.e==='string'&&/^https:\/\//.test(o.e)&&o.e.length<480){S.list[i].pe=o.e;save()}return}
     if(o.a==='leave'){snap();S.list.splice(i,1);stAdd('x');check();render()}
@@ -1312,7 +1328,7 @@ const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notific
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 let pushMsgTxt='',pushBusy=false;
-const pushIsOn=()=>{try{return localStorage.getItem('wf-push-'+TOPIC+'-'+S.view)==='1'&&Notification.permission==='granted'}catch(e){return false}};
+const pushIsOn=()=>{try{return localStorage.getItem('wf-push-'+TOPIC+'-'+pvId())==='1'&&Notification.permission==='granted'}catch(e){return false}};
 function b64uToU8(v){v=v.replace(/-/g,'+').replace(/_/g,'/');const r=atob(v+'==='.slice((v.length+3)%4));return Uint8Array.from(r,c=>c.charCodeAt(0))}
 async function pushOn(){if(pushBusy)return;pushBusy=true;pushMsgTxt='';
   try{const permP=Notification.requestPermission();   // muss direkt beim Antippen passieren (iPhone)
@@ -1321,9 +1337,9 @@ async function pushOn(){if(pushBusy)return;pushBusy=true;pushMsgTxt='';
     await navigator.serviceWorker.ready;
     let sub=await reg.pushManager.getSubscription();
     if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToU8(VAPID_PUB)});
-    const c=await caches.open('waitimo');await c.put(new URL('__me',location.href).href,new Response(JSON.stringify({t:TOPIC,id:S.view,lang:LANG,url:location.href})));
-    sendAct({a:'push',id:S.view,e:sub.endpoint});
-    try{localStorage.setItem('wf-push-'+TOPIC+'-'+S.view,'1')}catch(e){}
+    const c=await caches.open('waitimo');await c.put(new URL('__me',location.href).href,new Response(JSON.stringify({t:TOPIC,id:S.view,rq:bkM()&&bkMe?bkMe.k:undefined,lang:LANG,url:location.href})));
+    if(bkM()&&bkMe)await bkPost({a:'push',s:bkMe.s,e:sub.endpoint});else sendAct({a:'push',id:S.view,e:sub.endpoint});
+    try{localStorage.setItem('wf-push-'+TOPIC+'-'+pvId(),'1')}catch(e){}
   }catch(e){pushMsgTxt=T('pushFail')}finally{pushBusy=false;renderPhone()}}
 function sendPush(p){if(!PUSH_URL||!p||!p.pe||PAT)return;
   fetch(PUSH_URL,{method:'POST',body:JSON.stringify({e:p.pe})}).then(r=>{if(r.status===410)delete p.pe}).catch(()=>{})}
@@ -1335,7 +1351,7 @@ const SPK_OFF='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true">'+SPK+'<g
 function sndBtn(){const o=sndActive();return`<button type="button" class="sndt" data-p="snd" data-k="p-snd" aria-pressed="${o}">${o?SPK_ON+T('sndOnL'):SPK_OFF+T('sndOffL')}</button>`}
 function sndToggle(wasOn){if(wasOn)sndMute=true;else{sndMute=false;sndUnlock(true)}try{localStorage.setItem('wf-mute',sndMute?'1':'0')}catch(e){}renderPhone();setTimeout(renderPhone,400)}
 function sndUnlock(quiet){if(quiet){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();g.gain.value=0;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.05)}catch(e){}}else{const g=S.cfg.gong;S.cfg.gong=true;gong(undefined,'Kundenansicht: Ton eingeschaltet');S.cfg.gong=g;try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}sndOn=true;sndMute=false;try{localStorage.setItem('wf-mute','0')}catch(e){}}
-function pushBox(){if(!PAT||!S.view)return'';
+function pushBox(){if(!PAT||!S.view&&!(bkM()&&bkMe))return'';
   if(pushIsOn())return`<p class="tip pushok">${T('pushOn')}</p>`;
   const btn=`<button type="button" class="pushb" data-p="push" data-k="p-push">${T('pushBtn')}</button>`;
   if(isIOS&&!isStandalone()&&!pushOK()&&!iosHelp)return btn;
@@ -1412,7 +1428,7 @@ function gong(kind,why){
 // Ansage: Der Bildschirm im Wartebereich sagt die Nummer laut an (Sprachausgabe des Browsers, kostenlos)
 function announce(c){if(S.cfg.say===false||!c||!window.speechSynthesis)return;
   try{const no=String(c.no).replace(/[-_]/g,' ').replace(/\d+/g,d=>String(+d)),where=String(c.dest||dest()).split(/\s+[–-]\s+/)[0];
-    const u=new SpeechSynthesisUtterance('Nummer '+no+', bitte '+where+'.');u.lang='de-DE';u.rate=.92;
+    const u=new SpeechSynthesisUtterance('Nummer '+no+(petOf(c)?', '+petOf(c):'')+', bitte '+where+'.');u.lang='de-DE';u.rate=.92;
     const v=speechSynthesis.getVoices().find(x=>/^de/i.test(x.lang));if(v)u.voice=v;
     if(!fest())speechSynthesis.cancel(); // beim Fest rufen Kasse und Ausgabe: nacheinander ansagen, nicht abschneiden
     setTimeout(()=>{speechSynthesis.speak(u);setTimeout(()=>{const w=new SpeechSynthesisUtterance(u.text);w.lang=u.lang;w.rate=u.rate;if(v)w.voice=v;speechSynthesis.speak(w)},400)},S.cfg.gong===false?0:1500)}catch(e){}}
@@ -1427,7 +1443,7 @@ function tvStd(){
   const calls=S.calls||[],cur=S.cur;
   const next=S.list.filter(p=>!apFar(p)).slice(0,3).map(p=>`<li${p.sos&&isDoc()?' class="sos"':''}>${p.sos&&isDoc()?'🚨 ':''}${esc(p.no)}</li>`).join('')||'<li class="old">–</li>';
   const old=calls.slice(0,-1).slice(-3).reverse().map(c=>`<li class="old">${esc(c.no)}${c.desk?`<small class="tvd">${esc(dName(c.desk))}</small>`:''}</li>`).join('')||'<li class="old">–</li>';
-  $('#tv').innerHTML=`<div class="main">${paused()?`<div class="lab">Kurze Pause</div><div class="num" style="font-size:clamp(40px,8vw,110px)">bis ${hhmm(S.pause.until)}</div><div class="room">Ihre Nummer bleibt reserviert</div>`:cur?`<div class="lab">Bitte jetzt</div><div class="num">${esc(cur.no)}</div><div class="room">${esc(cur.dest||dest())}</div>`:'<div class="lab">Willkommen</div><div class="room">Sie werden gleich aufgerufen</div>'}</div>
+  $('#tv').innerHTML=`<div class="main">${paused()?`<div class="lab">Kurze Pause</div><div class="num" style="font-size:clamp(40px,8vw,110px)">bis ${hhmm(S.pause.until)}</div><div class="room">Ihre Nummer bleibt reserviert</div>`:cur?`<div class="lab">Bitte jetzt</div><div class="num">${esc(cur.no)}</div>${petOf(cur)?`<div class="room">${esc(petOf(cur))}</div>`:''}<div class="room">${esc(cur.dest||dest())}</div>`:'<div class="lab">Willkommen</div><div class="room">Sie werden gleich aufgerufen</div>'}</div>
     <div class="side"><div><h4>Als Nächstes</h4><ul>${next}</ul></div><div><h4>Zuvor aufgerufen</h4><ul>${old}</ul></div><div class="clk">${esc(S.cfg.name)} · ${hhmm(S.t)}</div></div>`;
   const key=cur?cur.id+cur.no:null;
   if(lastCall!==null&&key!==lastCall&&cur){$('#tv').classList.add('flash');clearTimeout(flashT);flashT=setTimeout(()=>$('#tv').classList.remove('flash'),3500)}
@@ -1462,13 +1478,14 @@ function renderPhone(){
     h=`<div class="alert"><h3>${T('expH')}</h3><div>${T('expT')}</div></div>`+(PAT?scanBox():'');
   }else if(!p&&!me&&(S.tb||[]).some(x=>x[0]===S.view)){
     const t=(S.tb||[]).find(x=>x[0]===S.view)[1];
-    h=`<div class="tk"><small>${T('apH')}</small><div class="ahead" style="margin:8px 0;font-size:24px">${new Date(t).toLocaleDateString(LANG==='ar'?'ar-u-nu-latn':LANG,{weekday:'long',day:'numeric',month:'long'})}</div><div class="big">${hhmm(t)}</div>${(S.tb.find(x=>x[0]===S.view)[2])?`<div class="ahead" style="margin:0 0 8px">${wbT(S.tb.find(x=>x[0]===S.view)[2],1)}</div>`:''}<small>${T('apN')}</small></div>`+pushBox();
+    h=(bkAid()===S.view&&S.view?`<div class="okbox"><b>${T('bkB')}</b></div>`:'')+`<div class="tk"><small>${T('apH')}</small><div class="ahead" style="margin:8px 0;font-size:24px">${new Date(t).toLocaleDateString(LANG==='ar'?'ar-u-nu-latn':LANG,{weekday:'long',day:'numeric',month:'long'})}</div><div class="big">${hhmm(t)}</div>${(S.tb.find(x=>x[0]===S.view)[2])?`<div class="ahead" style="margin:0 0 8px">${wbT(S.tb.find(x=>x[0]===S.view)[2],1)}</div>`:''}<small>${T('apN')}</small></div>`+pushBox()+(bkAid()===S.view&&S.view?bkSure('x','bkC'):'');
+  }else if(!p&&!me&&bkM()){h=snapS?bkView():'';
   }else if(me&&!p){
     const at2=fest()&&(S.rdy||[]).some(c=>c.id===me.id);
     h=(fest()?steps(at2?2:1)+`<div class="tk"><small>${T('yourNo')}</small><div class="big">${esc(me.no)}</div>${ord(me)}</div>`:'')+`<div class="okbox" style="padding:28px 16px"><div style="font-size:26px;font-weight:800">${T('turn')}</div>${esc(T('goNow',{d:trDest(me.dest||dest())}))}</div>`;
   }else if(!p){
     h=zu()?zuView():pCf&&!paused()&&S.cfg.qr!==false&&(!PAT||HP.get('q'))?confirmView():paused()?`<div class="tk"><small>${T('pauseNow')}</small><div class="ahead" style="margin:6px 0">${T('numbersFrom',{t:hhmm(S.pause.until)})}</div></div>`:S.cfg.qr!==false&&PAT&&!HP.get('q')?`${HP.get('e')?`<p class="tip" role="alert" style="color:var(--coral);font-weight:700">${T('joinErr')}</p>`:''}<div class="tk"><small>${T('noNo')}</small><div class="ahead" style="margin:6px 0">${T('scanOr')}</div></div>${scanBox(false)}<p class="tip">${T('askDesk')}</p>`:S.cfg.qr!==false?`<div class="tk"><small>${T('noNo')}</small><div class="ahead" style="margin:6px 0">${T(PAT?'alm1':'scanQR')}</div><small>${T(PAT?'alm2':'findQR')}</small></div>
-      ${(!PAT||HP.get('q'))?`<label class="pname" for="pName">${T('name')}<input id="pName" data-k="p-name" autocomplete="name" maxlength="40" placeholder="${T('namePh')}"></label><p class="pnerr" id="pnErr" hidden>${T('nameErr')}</p>${svAsk()}${wmAsk()}${tmAsk()}`:''}
+      ${(!PAT||HP.get('q'))?`<label class="pname" for="pName">${T('name')}<input id="pName" data-k="p-name" autocomplete="name" maxlength="40" placeholder="${T('namePh')}"></label>${petAsk()}<p class="pnerr" id="pnErr" hidden>${T('nameErr')}</p>${svAsk()}${wmAsk()}${tmAsk()}`:''}
       ${!PAT?`<button class="pri" type="button" data-p="scan" data-k="p-scan">${T('cdGo')}</button>`:HP.get('q')?`<button class="pri" type="button" data-p="scan" data-k="p-scan">${T('cdGo')}</button>`:''}
       <p class="tip">${T('orDesk')}</p>`
       :`<div class="tk"><small>${T('noNo')}</small><div class="ahead" style="margin:6px 0">${T('atDesk')}</div><small>${T('entered')}</small></div>`;
@@ -1497,9 +1514,10 @@ function renderPhone(){
     h+=`<button class="ghost" type="button" data-p="leave" data-k="p-leave">${T('leave')}</button>`;
   }
   if(p)h=steps(1)+h;
-  const pf=document.activeElement&&document.activeElement.id==='pName',cf=document.activeElement&&document.activeElement.id==='cdP';
+  const pf2=document.activeElement&&document.activeElement.id==='pPet',pf=document.activeElement&&document.activeElement.id==='pName',cf=document.activeElement&&document.activeElement.id==='cdP';
   if($('#app').dataset.h!==org+h){$('#app').innerHTML=org+h;$('#app').dataset.h=org+h}
   cdSync();{const ci=$('#cdP');if(ci&&cf&&document.activeElement!==ci){ci.focus();ci.setSelectionRange(ci.value.length,ci.value.length)}}
+  const pt=$('#pPet');if(pt){if(pt.value!==pPetVal)pt.value=pPetVal;if(pf2&&document.activeElement!==pt){pt.focus();pt.setSelectionRange(pt.value.length,pt.value.length)}}
   const pn=$('#pName');if(pn){if(pn.value!==pNameVal)pn.value=pNameVal;if(pf&&document.activeElement!==pn){pn.focus();pn.setSelectionRange(pn.value.length,pn.value.length)}}
 }
 let pNameVal='';
@@ -1531,12 +1549,12 @@ function svAsk(){const l=svs();if(!l.length)return'';const v=pSvVal(),tg=apTight
   return`<fieldset class="psv psl${l.length%2?' odd':''}"><legend>${svMulti()?T(svFood()?'svQ2':'svQ')+` <span class="mul">${T('svMul')}</span>`:T('svQ')}</legend>${l.map(x=>o(x.id,esc(x.n))).join('')}${o('-',T('svNo'))}</fieldset>${Object.keys(tg).length?`<p class="tip svgt">${T('apG')}</p>`:''}${pSvErr&&!v?`<p class="pnerr" id="svErr" role="alert">${T('svErr')}</p>`:''}`}
 const needSv=()=>{if(!svs().length||pSvVal())return true;pSvErr=true;renderPhone();return false};
 document.addEventListener('input',e=>{if(e.target.id==='pName'){pNameVal=e.target.value;const er=$('#pnErr');if(er)er.hidden=true}});
-const needName=()=>{const n=pNameVal.trim();if(n.length<2){const er=$('#pnErr');if(er)er.hidden=false;const pn=$('#pName');if(pn)pn.focus();return ''}return n};
+const needName=()=>{const n=pNameVal.trim();if(n.length<2){const er=$('#pnErr');if(er)er.hidden=false;const pn=$('#pName');if(pn)pn.focus();return ''}return petN(pPetVal,n)};
 
 function render(){
   if(PAT)return renderPhone();
   const k=opt(opt(document.activeElement,v6_=>v6_.dataset),v5_=>v5_.k);
-  svBar();dnRender();renderPraxis();renderQr();qbSync();renderPhone();renderTv();
+  svBar();dnRender();stfCfg();renderPraxis();renderQr();qbSync();renderPhone();renderTv();
   if(k){const e=document.querySelector(`[data-k="${k}"]`);if(e)e.focus()}
   save();maybePub();
 }
@@ -1567,7 +1585,7 @@ function act(a,id){if(a==='print'){printTicket(id);return}
   if(a==='away'){awayPick=id;svPick=0;callPick=0;render();return}
   if(a==='awx'){awayPick=0;render();return}
   if(a==='sv'){svPick=svPick===id?0:id;awayPick=0;callPick=0;render();const e=$('#svSel');if(e){e.focus();try{e.showPicker()}catch(x){}}return}
-  if(a==='call'){if(paused())return;if(deskMode()&&p.dk&&p.dk<=nDesks()&&!isLk(p.dk)&&!(S.desks||{})[p.dk])callTo(p.dk,id);else if(deskMode()){callPick=callPick===id?0:id;awayPick=0;svPick=0;render()}else callTo(0,id);return}
+  if(a==='call'){if(paused())return;if(deskMode()&&p.dk&&uOk(p.dk)&&seatOf(p.dk)&&!(S.desks||{})[seatOf(p.dk)])callTo(seatOf(p.dk),id);else if(deskMode()){callPick=callPick===id?0:id;awayPick=0;svPick=0;render()}else callTo(0,id);return}
   if(a==='cdx'){callPick=0;render();return}
   if(/^cd\d+$/.test(a)){callTo(+a.slice(2),id);return}
   if(a==='svx'){const e=$('#svSel');if(e)e.blur();svPick=0;render();return}
@@ -1610,12 +1628,12 @@ const apCan=()=>!PAT&&!['imbiss','fest','freizeitpark'].includes(S.cfg.kind);
 // An/aus je Art der Einrichtung (Schalter in den Einstellungen). Aus = Knopf weg, Termine bleiben gespeichert, kommen aber nicht in die Schlange.
 const apOn=()=>apCan()&&!(S.cfg.apx||{})[S.cfg.kind||'arzt'];
 // Termin bei einer bestimmten Person / an einem bestimmten Platz (dk). Nur mit mehreren Plätzen, beim Restaurant nicht.
-const apMulti=()=>deskMode()&&nDesks()>1&&S.cfg.kind!=='restaurant';
-const aDk=a=>a.dk&&apMulti()&&a.dk<=nDesks()?a.dk:0;
-const apWb=p=>PAT?p.wb||'':aDk(p)?dName(p.dk):'';
+const apMulti=()=>stfOn()||deskMode()&&nDesks()>1&&S.cfg.kind!=='restaurant';
+const aDk=a=>a.dk&&apMulti()&&uAll().includes(a.dk)?a.dk:0;
+const apWb=p=>PAT?p.wb||'':aDk(p)?uName(p.dk):'';
 // ---- Wunsch ohne Termin („zu Steffi“): nur beim Friseur in Plus, sobald die Stühle eigene Namen haben. ----
 // Liste [Nummer, Name]; alle=1 auch gesperrte (die Handys kennen die Sperren selbst)
-function wishL(alle){const l=PAT?S.cfg.wn||[]:S.cfg.kind==='friseur'&&apMulti()?Array.from({length:nDesks()},(_,k)=>[k+1,dCust(k+1)]).filter(x=>x[1]):[];return alle?l:l.filter(x=>!isLk(x[0]))}
+function wishL(alle){const l=PAT?S.cfg.wn||[]:(S.cfg.kind==='friseur'||S.cfg.kind==='tier'&&stfOn())&&apMulti()?uAll().map(d=>[d,stfOn()?uName(d):dCust(d)]).filter(x=>x[1]):[];return alle?l:l.filter(x=>uOk(x[0]))}
 const wOk=d=>d&&wishL().some(x=>x[0]===d)?d:0;
 const wName=d=>(wishL(1).find(x=>x[0]===d)||[0,''])[1];
 // Wie viele sind auf demselben Stuhl vorher dran?
@@ -1624,11 +1642,11 @@ const wAhead=i=>{const t=apPlan();let n=0;for(let k=0;k<i;k++)if(t.at[k]===t.at[
 const wEx=(sv,tm,d)=>Math.max(0,(Math.max(apStart(sv,tm,d),d?apStart(sv,tm):0)-S.t)/MIN+pauseRem());
 let pDk=0;
 function wmAsk(){const l=wishL();if(!l.length)return'';const sel=wOk(pDk),v=pSvVal(),sv=v&&v!=='-'?v:undefined;
-  return`<fieldset class="psv pwm"><legend>${T('wmQ')}</legend>${[[0,T('wmE')],...l].map(([d,n])=>{const x=wEx(sv,pTm,d),m=Math.ceil(x-.05);return`<button type="button" data-p="wm" data-w="${d}" data-k="p-wm-${d}" aria-pressed="${sel===d}"><span>${esc(n)}</span><small>${m<=1?T('wmS'):m>LONG?T('wmU',{t:inUhr(x)}):T('wmN',{n:m})}</small></button>`}).join('')}</fieldset>`}
+  return`<fieldset class="psv pwm"><legend>${T('wmQ')}</legend>${[[0,T('wmE')],...l].map(([d,n])=>{const x=wEx(sv,pTm,d),m=Math.ceil(x-.05);if(d&&d!==sel&&S.t+x*MIN>=uEnd(d))return'';return`<button type="button" data-p="wm" data-w="${d}" data-k="p-wm-${d}" aria-pressed="${sel===d}"><span>${esc(n)}</span><small>${m<=1?T('wmS'):m>LONG?T('wmU',{t:inUhr(x)}):T('wmN',{n:m})}</small></button>`}).join('')}</fieldset>`}
 // Dieselbe Auswahl am Tresen
 function dkBar(){const b=$('#dkBar'),l=wishL();b.hidden=!l.length;if(!l.length){addDk=0;return}
   addDk=wOk(addDk);const e=$('#addDkS');if(e&&document.activeElement===e)return; // offene Auswahl nicht neu zeichnen
-  const h='<label for="addDkS">Zu wem?</label><select id="addDkS">'+[[0,'Egal'],...l].map(([d,n])=>{const x=wEx(addSv||undefined,addM,d),m=Math.ceil(x-.05);return`<option value="${d}">${esc(n)} · ${m<=1?'gleich dran':m>LONG?'ca. '+inUhr(x)+' Uhr dran':'in ca. '+m+' Min. dran'}</option>`}).join('')+'</select>';
+  const h='<label for="addDkS">Zu wem?</label><select id="addDkS">'+[[0,'Egal'],...l].map(([d,n])=>{const x=wEx(addSv||undefined,addM,d),m=Math.ceil(x-.05);if(d&&d!==addDk&&S.t+x*MIN>=uEnd(d))return'';return`<option value="${d}">${esc(n)} · ${m<=1?'gleich dran':m>LONG?'ca. '+inUhr(x)+' Uhr dran':'in ca. '+m+' Min. dran'}</option>`}).join('')+'</select>';
   if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}$('#addDkS').value=addDk}
 $('#dkBar').addEventListener('change',e=>{addDk=+e.target.value;e.target.blur();render()});
 // Arbeitszeiten in den Einstellungen
@@ -1688,34 +1706,34 @@ const AH=52; // Höhe einer Stunde in Pixeln
 function apCal(){const w=apView==='w',d0=w?apMon(apDy):apDy,days=Array.from({length:w?7:1},(_,k)=>day0(d0,k)),today=day0(S.t);
   const hr=(t,d)=>{const x=new Date(t);return day0(t)>d?24:x.getHours()+x.getMinutes()/60};
   // Tag mit mehreren Plätzen: eine Spalte je Platz, dazu eine für Termine ohne festen Platz
-  const sp=!w&&apMulti(),C=w?days.map(d=>({d})):sp?[...Array.from({length:nDesks()},(_,k)=>({d:d0,dk:k+1})),...(apL().some(a=>day0(a.t)===d0&&!aDk(a))?[{d:d0,dk:0}]:[])]:[{d:d0}];
+  const sp=!w&&apMulti(),C=w?days.map(d=>({d})):sp?[...uAll().map(k=>({d:d0,dk:k})),...(apL().some(a=>day0(a.t)===d0&&!aDk(a))?[{d:d0,dk:0}]:[])]:[{d:d0}];
   const all=C.map(({d,dk})=>apL().filter(a=>day0(a.t)===d&&(dk===undefined||aDk(a)===dk)).sort((a,b)=>a.t-b.t||aDk(a)-aDk(b)||b.m-a.m).map(a=>({a,s:hr(a.t,d),e:hr(a.t+a.m*MIN,d)})));
-  const od=days.map(d=>wtOpen(d+12*3600e3)).filter(Boolean); // Wochenansicht: von der frühesten Öffnung bis zum spätesten Schluss
+  const od=days.flatMap(d=>[wtOpen(d+12*3600e3),...(stfOn()?stfL().map(m=>stOnD(m,d)):[])]).filter(Boolean); // Wochenansicht: von der frühesten Öffnung bis zum spätesten Schluss
   let h0=od.length?Math.min(...od.map(o=>Math.floor(hr(o[0],day0(o[0]))))):8,h1=od.length?Math.max(...od.map(o=>Math.ceil(hr(o[1],day0(o[0]))))):18;all.flat().forEach(x=>{h0=Math.min(h0,Math.floor(x.s));h1=Math.max(h1,Math.ceil(x.e))});
   const hrs=Array.from({length:h1-h0},(_,k)=>h0+k),H=(h1-h0)*AH;
   const cols=C.map(({d,dk},k)=>{ // Termine, die sich überschneiden, stehen nebeneinander
     const gr=[];all[k].forEach(x=>{x.v=Math.max(x.e,x.s+.45);const g=gr[gr.length-1];if(g&&x.s<g.e-1e-6){g.l.push(x);g.e=Math.max(g.e,x.v)}else gr.push({l:[x],e:x.v})});
     const blk=(x,left,wd)=>{const a=x.a,on=!a.q||find(a.id)>=0,v=svOf(a),tm=hhmm(a.t)+(apFree()?'':'–'+hhmm(a.t+a.m*MIN)),ex=[a.pn?a.pn+(w?' Pers.':a.pn===1?' Person':' Personen'):'',v?v.n:''].filter(Boolean).join(' · '),wb=sp?'':apWb(a),ht=Math.max(22,(x.e-x.s)*AH-3);
-      return`<button type="button" class="apb${on?'':' old'}${ht<40?' sm':''}${aDk(a)?' k'+((aDk(a)-1)%6+1):apMulti()?' k0':''}${w&&wd<34?' xs':''}" data-e="${a.id}" style="top:${((x.s-h0)*AH+1).toFixed(1)}px;height:${ht.toFixed(1)}px;left:${left}%;width:calc(${wd}% - 3px)" title="${esc(tm+' '+a.name+(wb?' · '+wb:'')+(ex?' · '+ex:''))}"${on?'':' disabled'}><b>${w&&wd<100?hhmm(a.t):tm}</b><strong>${esc(a.name)}</strong>${wb&&ht>=50?`<small class="wb">${esc(wb)}</small>`:''}${ex&&ht>=(wb?84:56)?`<small>${esc(ex)}</small>`:''}</button>`};
+      return`<button type="button" class="apb${on?'':' old'}${ht<40?' sm':''}${aDk(a)?' k'+uCol(aDk(a)):apMulti()?' k0':''}${w&&wd<34?' xs':''}" data-e="${a.id}" style="top:${((x.s-h0)*AH+1).toFixed(1)}px;height:${ht.toFixed(1)}px;left:${left}%;width:calc(${wd}% - 3px)" title="${esc(tm+' '+a.name+(wb?' · '+wb:'')+(ex?' · '+ex:''))}"${on?'':' disabled'}><b>${w&&wd<100?hhmm(a.t):tm}</b><strong>${esc(a.name)}</strong>${wb&&ht>=50?`<small class="wb">${esc(wb)}</small>`:''}${ex&&ht>=(wb?84:56)?`<small>${esc(ex)}</small>`:''}</button>`};
     const body=gr.map(g=>{const end=[];g.l.forEach(x=>{let q=end.findIndex(e=>e<=x.s+1e-6);if(q<0)q=end.length;end[q]=x.v;x.q=q});const n=end.length;
       // In der Woche wird es ab vier nebeneinander zu eng: dann ein gemeinsamer Block, der den Tag öffnet
       if(w&&n>3){const s=g.l[0].s;return`<button type="button" class="apb many" data-g="${d}" style="top:${((s-h0)*AH+1).toFixed(1)}px;height:${((Math.min(g.e,h1)-s)*AH-3).toFixed(1)}px;left:0;width:calc(100% - 3px)"><b>ab ${hhmm(g.l[0].a.t)}</b><strong>${g.l.length} Termine</strong><small>Tag ansehen</small></button>`}
       return g.l.map(x=>blk(x,+(x.q*100/n).toFixed(2),+(100/n).toFixed(2))).join('')}).join('');
-    const nowH=d===today?hr(S.t,d):-1,lu=d>=today&&lunchOf(d+12*3600e3),l0=lu?Math.max(h0,hr(lu[0],d)):0,l1=lu?Math.min(h1,hr(lu[1],d)):0,wo=d>=today?wtOpen(d+12*3600e3):null;
+    const nowH=d===today?hr(S.t,d):-1,lu=d>=today&&lunchOf(d+12*3600e3),l0=lu?Math.max(h0,hr(lu[0],d)):0,l1=lu?Math.min(h1,hr(lu[1],d)):0,wo=d>=today?wtOpen(d+12*3600e3):null,sw=dk&&stfOn()&&d>=today?stOnD(stfM(dk),d):null;
     const bd=(a,b,t,c)=>b>a?`<i class="appz${c||''}" style="top:${((a-h0)*AH).toFixed(1)}px;height:${((b-a)*AH).toFixed(1)}px">${t}</i>`:'';
-    return`<div class="apc${d<today?' past':''}${d===today?' tod':''}" data-c0="${d}" data-ck="${dk||0}" style="height:${H}px">${wo===false?bd(h0,h1,'geschlossen',' zu'):wo?bd(h0,hr(wo[0],d),'',' zu')+bd(hr(wo[1],d),h1,'',' zu'):''}${bd(l0,l1,'Pause')}${nowH>=h0&&nowH<h1?`<i class="apw" style="top:${((nowH-h0)*AH).toFixed(1)}px"></i>`:''}${body}</div>`}).join('');
+    return`<div class="apc${d<today?' past':''}${d===today?' tod':''}" data-c0="${d}" data-ck="${dk||0}" style="height:${H}px">${wo===false?bd(h0,h1,'geschlossen',' zu'):wo?bd(h0,hr(wo[0],d),'',' zu')+bd(hr(wo[1],d),h1,'',' zu'):''}${sw===false&&wo!==false?bd(h0,h1,stWhy(stfM(dk),d),' zu'):sw?bd(h0,hr(sw[0],d),'',' zu')+bd(hr(sw[1],d),h1,'',' zu'):''}${sw===false?'':bd(l0,l1,'Pause')}${nowH>=h0&&nowH<h1?`<i class="apw" style="top:${((nowH-h0)*AH).toFixed(1)}px"></i>`:''}${body}</div>`}).join('');
   const e=$('#apCal');e.className=w?'wk':sp?'dy sp':'dy';e.dataset.h0=h0;
-  const h=`<div class="apgr" style="--n:${C.length}"><span class="aph0"></span>${sp?C.map(({dk},k)=>`<span class="aphd nm">${dk?`<i class="apdt k${(dk-1)%6+1}"></i>`:'<i class="apdt k0"></i>'}<b>${dk?esc(dName(dk)):'Egal bei wem'}</b><em>${all[k].length||''}</em></span>`).join(''):''}${w?days.map((d,k)=>`<button type="button" class="aphd${d===today?' tod':''}${d<today?' past':''}" data-g="${d}"${d<today?' disabled':''}><small>${new Date(d).toLocaleDateString('de-DE',{weekday:'short'})}</small><b>${new Date(d).getDate()}.${new Date(d).getMonth()+1}.</b><em>${all[k].length||''}</em></button>`).join(''):''}<div class="aphr" style="height:${H}px">${hrs.map((x,k)=>`<span style="top:${k*AH}px">${x}:00</span>`).join('')}<span class="end">${h1%24}:00</span></div>${cols}</div>`;
+  const h=`<div class="apgr" style="--n:${C.length}"><span class="aph0"></span>${sp?C.map(({dk},k)=>`<span class="aphd nm">${dk?`<i class="apdt k${uCol(dk)}"></i>`:'<i class="apdt k0"></i>'}<b>${dk?esc(uName(dk)):'Egal bei wem'}</b><em>${all[k].length||''}</em></span>`).join(''):''}${w?days.map((d,k)=>`<button type="button" class="aphd${d===today?' tod':''}${d<today?' past':''}" data-g="${d}"${d<today?' disabled':''}><small>${new Date(d).toLocaleDateString('de-DE',{weekday:'short'})}</small><b>${new Date(d).getDate()}.${new Date(d).getMonth()+1}.</b><em>${all[k].length||''}</em></button>`).join(''):''}<div class="aphr" style="height:${H}px">${hrs.map((x,k)=>`<span style="top:${k*AH}px">${x}:00</span>`).join('')}</div>${cols}</div>`;
   if(e.dataset.h!==h){const x=e.scrollLeft;e.innerHTML=h;e.dataset.h=h;e.scrollLeft=x}}
 const apFmt=(t,o)=>new Date(t).toLocaleDateString('de-DE',o);
 function apSetV(v){apView=v;apShow()}
 function apShow(){const w=apView==='w',m0=apMon(apDy),t0=apMon(S.t);
   $('#apVw').setAttribute('aria-pressed',w);$('#apV1').setAttribute('aria-pressed',!w);
   $('#apL').hidden=$('#apF').hidden=w;$('#apNew').hidden=!w;if(w)$('#apQ').hidden=true;
-  apDay();apCal();
+  apDay();apCal();apDks();
   $('#apT0').textContent=w?'Diese Woche':'Heute';$('#apT1').textContent=w?'Nächste Woche':'Morgen';
   if(w){$('#apPrev').disabled=m0<=t0;$('#apT0').setAttribute('aria-pressed',m0===t0);$('#apT1').setAttribute('aria-pressed',m0===day0(t0,7));
-    const lg=apMulti();$('#apDT').textContent=apFmt(m0,{day:'numeric',month:'long'})+' bis '+apFmt(day0(m0,6),{day:'numeric',month:'long',year:'numeric'});if(lg)$('#apDT').insertAdjacentHTML('beforeend','<span class="aplg">'+Array.from({length:nDesks()},(_,k)=>`<span><i class="apdt k${k%6+1}"></i>${esc(dName(k+1))}</span>`).join('')+'<span><i class="apdt k0"></i>Egal</span></span>')}
+    const lg=apMulti();$('#apDT').textContent=apFmt(m0,{day:'numeric',month:'long'})+' bis '+apFmt(day0(m0,6),{day:'numeric',month:'long',year:'numeric'});if(lg)$('#apDT').insertAdjacentHTML('beforeend','<span class="aplg">'+uAll().map(k=>`<span><i class="apdt k${uCol(k)}"></i>${esc(uName(k))}</span>`).join('')+'<span><i class="apdt k0"></i>Egal</span></span>')}
   $('#apPrev').setAttribute('aria-label',w?'Eine Woche zurück':'Einen Tag zurück');$('#apNext').setAttribute('aria-label',w?'Eine Woche weiter':'Einen Tag weiter')}
 function apDay(){const l=apL().filter(a=>day0(a.t)===apDy).sort((a,b)=>a.t-b.t);
   $('#apDay').value=apISO(apDy);$('#apDay').min=apISO(S.t);$('#apPrev').disabled=apDy<=day0(S.t);
@@ -1725,19 +1743,19 @@ function apDay(){const l=apL().filter(a=>day0(a.t)===apDy).sort((a,b)=>a.t-b.t);
     return`<div class="apr${on?'':' old'}"><b>${hhmm(a.t)}${apFree()?'':`<small>bis ${hhmm(a.t+a.m*MIN)}</small>`}</b><span><strong>${esc(a.name||'Ohne Namen')}</strong><small>${[esc(apWb(a)),a.pn?a.pn+(a.pn===1?' Person':' Personen'):'',v?esc(v.n):'',a.nophone?'ohne Handy':'',!on?'erledigt':''].filter(Boolean).join(' · ')}</small></span>${on?`<span class="apa">${a.nophone?'':`<button type="button" data-c="${a.id}" aria-label="Code für ${esc(a.name)}">Code</button>`}<button type="button" data-e="${a.id}" aria-label="Termin von ${esc(a.name)} ändern">Ändern</button><button type="button" data-d="${a.id}" aria-label="Termin von ${esc(a.name)} löschen">Löschen</button></span>`:''}</div>`}).join(''):'<p class="stempty">Noch keine Termine an diesem Tag.</p>'}
 function apForm(a){apEd=a?a.id:0;apSv=a&&a.sv||'';apDk=a?aDk(a):0;apForce=false;
   $('#apFT').textContent=a?'Termin ändern':'Neuer Termin';$('#apOk').textContent=a?'Änderung speichern':'Termin eintragen';$('#apC').hidden=!a;
-  $('#apTi').value=a?hhmm(a.t).padStart(5,'0'):'';$('#apN').value=a?a.name:'';$('#apP').value=a&&a.pn||2;$('#apPL').hidden=!apRest();
+  $('#apTi').value=a?hhmm(a.t).padStart(5,'0'):'';{const x=a?petS(a.name):['',''];$('#apPet').value=x[0];$('#apN').value=x[1];$('#apPetL').hidden=!isPet()}$('#apP').value=a&&a.pn||2;$('#apPL').hidden=!apRest();
   $('#apNo').checked=!!(a&&a.nophone);$('#apM').value=a?a.m:apDef();$('#apMT').textContent=apRest()?'Tisch belegt (Min.)':'Dauer (Min.)';$('#apE').textContent='';apSvs();apDks();
   $('#apM').parentElement.hidden=apFree();
   $('#apI').textContent=apFree()?'Tipp: Damit Tische geblockt werden, in Plus unter „Einstellungen“ die Anzahl der Tische eintragen. Bis dahin steht die Reservierung nur mit Uhrzeit in der Schlange.':''}
 function apSvs(){const l=svs();$('#apS').hidden=!l.length;$('#apS').innerHTML=l.map(x=>`<button type="button" data-s="${x.id}" aria-pressed="${svHas(apSv,x.id)}">${esc(x.n)} · ${fmM(x.m)} Min.</button>`).join('')}
 function apDks(){const on=apMulti();$('#apK').hidden=!on;if(!on){apDk=0;return}
-  const nm=S.cfg.kind==='friseur'&&Array.from({length:nDesks()},(_,k)=>dCust(k+1)).some(Boolean);
-  $('#apK').innerHTML=`<span id="apKT">${nm?'Bei wem?':'Welcher Platz?'}</span><button type="button" data-k0="0" aria-pressed="${!apDk}">Egal</button>`+Array.from({length:nDesks()},(_,k)=>`<button type="button" data-k0="${k+1}" aria-pressed="${apDk===k+1}"><i class="apdt k${k%6+1}"></i>${esc(dName(k+1))}</button>`).join('')}
-$('#apK').addEventListener('click',e=>{const b=e.target.closest('button[data-k0]');if(!b)return;apDk=+b.dataset.k0;apForce=false;$('#apOk').textContent=apEd?'Änderung speichern':'Termin eintragen';apErr('');apDks();$('#apK').querySelector(`[data-k0="${apDk}"]`).focus()});
+  const nm=stfOn()||S.cfg.kind==='friseur'&&Array.from({length:nDesks()},(_,k)=>dCust(k+1)).some(Boolean);
+  $('#apK').innerHTML=`<span id="apKT">${nm?'Bei wem?':'Welcher Platz?'}</span><button type="button" data-k0="0" aria-pressed="${!apDk}">Egal</button>`+uAll().map(k=>{const no=stfOn()&&stOnD(stfM(k),apDy)===false;return`<button type="button" data-k0="${k}" aria-pressed="${apDk===k}"${no?' class="off"':''}><i class="apdt k${uCol(k)}"></i>${esc(uName(k))}${no?' · '+stWhy(stfM(k),apDy):''}</button>`}).join('')}
+$('#apK').addEventListener('click',e=>{const b=e.target.closest('button[data-k0]');if(!b)return;if(b.classList.contains('off')&&apDk!==+b.dataset.k0){apErr(uName(+b.dataset.k0)+(stWhy(stfM(+b.dataset.k0),apDy)==='abwesend'?' ist an diesem Tag abwesend.':' arbeitet an diesem Tag nicht.'));return}apDk=+b.dataset.k0;apForce=false;$('#apOk').textContent=apEd?'Änderung speichern':'Termin eintragen';apErr('');apDks();$('#apK').querySelector(`[data-k0="${apDk}"]`).focus()});
 function apErr(t){$('#apE').textContent=t}
 // Wie viele Termine liegen gleichzeitig? Mehr als Plätze da sind = Überschneidung
 function apFull(t,m,not){const l=apL().filter(a=>a.id!==not&&!(a.q&&find(a.id)<0)&&a.t<t+m*MIN&&a.t+a.m*MIN>t);
-  return Math.max(0,...[t,...l.map(a=>a.t).filter(x=>x>t)].map(x=>l.filter(a=>a.t<=x&&x<a.t+a.m*MIN).length))>=apSeats()}
+  return Math.max(0,...[t,...l.map(a=>a.t).filter(x=>x>t)].map(x=>l.filter(a=>a.t<=x&&x<a.t+a.m*MIN).length))>=(stfOn()?stCap(t,m):apSeats())}
 async function apCode(a){const e=$('#apQ'),k=++apTok;e.hidden=false;
   const u=BASE+'#h='+TOPIC+'&id='+a.id;
   e.innerHTML=`<svg id="apQS" role="img" aria-label="QR-Code für ${esc(a.name)}"></svg><div><strong>Code für ${esc(a.name)}</strong><p>Damit sieht man den Termin auf dem eigenen Handy und kann dort die Benachrichtigung einschalten. Am Telefon einfach durchsagen: <b>waitimo.de/code</b> und</p><p class="apcd" id="apCd">…</p><button type="button" id="apQX">Fertig</button></div>`;
@@ -1750,7 +1768,7 @@ $('#apPrev').addEventListener('click',()=>apGo(day0(apDy,apView==='w'?-7:-1)));$
 // Am Handy ist die Woche breiter als der Bildschirm: heute in den Blick rücken
 function apSeeToday(){const c=$('#apCal'),t=c.querySelector('.apc.tod');c.scrollLeft=0;if(t&&apView==='w')c.scrollLeft=t.getBoundingClientRect().left-c.getBoundingClientRect().left-53}
 $('#apVw').addEventListener('click',()=>{apForm();apSetV('w');apSeeToday()});$('#apV1').addEventListener('click',()=>apSetV('d'));
-const apNewAt=(d,v,k)=>{apView='d';apGo(d);apForm();if(k){apDk=k;apDks()}if(v)$('#apTi').value=v;$('#apF').scrollIntoView({block:'nearest'});$(v?'#apN':'#apTi').focus()};
+const apNewAt=(d,v,k)=>{apView='d';apGo(d);apForm();if(k&&!(stfOn()&&stOnD(stfM(k),apDy)===false)){apDk=k;apDks()}if(v)$('#apTi').value=v;$('#apF').scrollIntoView({block:'nearest'});$(v?'#apN':'#apTi').focus()};
 $('#apNew').addEventListener('click',()=>apNewAt(apDy));
 $('#apCal').addEventListener('click',e=>{const b=e.target.closest('button');
   if(b&&b.dataset.g){apView='d';apGo(+b.dataset.g);$('#apD').scrollTop=0;return}
@@ -1775,16 +1793,311 @@ $('#apF').addEventListener('submit',e=>{e.preventDefault();
   if(t<=S.t){apErr('Diese Uhrzeit ist schon vorbei.');return}
   if(!(mi>=1&&mi<=720)){apErr('Bitte die Dauer in Minuten eintragen.');$('#apM').focus();return}
   const cl=apDk&&!apForce&&apL().find(a=>a.id!==apEd&&aDk(a)===apDk&&!(a.q&&find(a.id)<0)&&a.t<t+mi*MIN&&a.t+a.m*MIN>t);
-  const lu=lunchOf(t),pz0=lu&&!apForce&&(apRest()?t>=lu[0]&&t<lu[1]:t<lu[1]&&t+mi*MIN>lu[0])?' In der Zeit ist Pause ('+hhmm(lu[0])+'–'+hhmm(lu[1])+' Uhr).':'',ow=apForce?'':ohWarn(t,mi),pz=(ow?' '+ow:'')+pz0;
-  if(cl){apErr(dName(apDk)+' ist da schon belegt: '+hhmm(cl.t)+'–'+hhmm(cl.t+cl.m*MIN)+' Uhr, '+cl.name+'.'+pz);apForce=true;$('#apOk').textContent='Trotzdem eintragen';return}
-  if(!apFree()&&!apForce&&apFull(t,mi,apEd)){const n=apSeats();apErr((n===1?'In dieser Zeit liegt schon ein anderer Termin.':'In dieser Zeit sind schon alle '+n+' '+DK[S.cfg.kind||'arzt'][1]+' vergeben.')+pz);apForce=true;$('#apOk').textContent='Trotzdem eintragen';return}
+  const lu=lunchOf(t),pz0=lu&&!apForce&&(apRest()?t>=lu[0]&&t<lu[1]:t<lu[1]&&t+mi*MIN>lu[0])?' In der Zeit ist Pause ('+hhmm(lu[0])+'–'+hhmm(lu[1])+' Uhr).':'',ow=apForce?'':[ohWarn(t,mi),apDk?stWarn(apDk,t,mi):''].filter(Boolean).join(' '),pz=(ow?' '+ow:'')+pz0;
+  if(cl){apErr(uName(apDk)+' ist da schon belegt: '+hhmm(cl.t)+'–'+hhmm(cl.t+cl.m*MIN)+' Uhr, '+cl.name+'.'+pz);apForce=true;$('#apOk').textContent='Trotzdem eintragen';return}
+  if(!apFree()&&!apForce&&apFull(t,mi,apEd)){const n=apSeats();apErr((stfOn()?(stCap(t,mi)?'In dieser Zeit sind schon alle vergeben, die arbeiten.':'In dieser Zeit arbeitet niemand.'):n===1?'In dieser Zeit liegt schon ein anderer Termin.':'In dieser Zeit sind schon alle '+n+' '+DK[S.cfg.kind||'arzt'][1]+' vergeben.')+pz);apForce=true;$('#apOk').textContent='Trotzdem eintragen';return}
   if(pz){apErr(pz.trim());apForce=true;$('#apOk').textContent='Trotzdem eintragen';return}
   snap();let a=apEd&&apL().find(x=>x.id===apEd);const neu=!a;if(!a){a={id:S.nextId++};apL().push(a)}
-  a.t=t;a.m=mi;a.name=$('#apN').value.trim()||'Ohne Namen';a.nophone=$('#apNo').checked;
+  const mv=!neu&&a.t!==t;a.t=t;a.m=mi;if(mv&&a.pe)setTimeout(()=>sendPush(a),2500);a.name=petN($('#apPet').value,$('#apN').value)||'Ohne Namen';a.nophone=$('#apNo').checked;
   if(apSv)a.sv=apSv;else delete a.sv;if(apDk)a.dk=apDk;else delete a.dk;if(apRest())a.pn=Math.max(1,Math.min(99,Math.round(+$('#apP').value)||1));else delete a.pn;
   const i=find(a.id);if(i>=0){if(S.list[i].pe)a.pe=S.list[i].pe;S.list.splice(i,1)}a.q=0;
   check();render();apForm();apShow();if(neu&&!a.nophone)apCode(a);else $('#apQ').hidden=true});
 
+
+// ===== Mitarbeiter und Arbeitsplan =====
+// S.cfg.stf[Art]={on,n,l:[{id,n,seat,d,x,off}]}. Der Stuhl ist nur der Ort, gerechnet wird je Mitarbeiter („unit“ im Plan).
+// d = feste Woche {Wochentag:{o,a,b}}, x = einzelne Tage {'2026-12-28':{o,a,b}}, off = abwesend [{a,b}] (bewusst ohne Grund: keine Gesundheitsdaten)
+// {o:0} = frei, {o:1} = da, solange geöffnet ist, {o:1,a,b} = von bis. Ohne Eintrag: immer da.
+// S.seat = {Stuhl: Mitarbeiter} heute, S.sx = heute von Hand geändert {id:{in|out,t}}, beides gilt nur für den Betriebstag S.sd.
+const stfKey=()=>S.cfg.kind||'arzt';
+const stfCan=()=>!PAT&&deskMode()&&!['restaurant','imbiss','fest','freizeitpark'].includes(S.cfg.kind);
+const stfC=()=>(S.cfg.stf||{})[stfKey()]||{on:false,l:[]};
+const stfL=()=>stfC().l.filter(m=>m.n);
+const stfOn=()=>stfCan()&&!!stfC().on&&stfL().length>0;
+const stfM=id=>stfL().find(m=>m.id===id);
+// Einheiten, bei denen man dran sein kann: Mitarbeiter, sonst wie bisher die Plätze selbst
+const uAll=()=>stfOn()?stfL().map(m=>m.id):Array.from({length:nDesks()},(_,k)=>k+1);
+const uName=d=>stfOn()?(stfM(d)||{}).n||'':dName(d);
+const uCol=d=>((stfOn()?Math.max(0,stfL().findIndex(m=>m.id===d)):d-1)%6)+1;
+const uAt=d=>stfOn()?(S.seat||{})[d]||0:d;                       // wer arbeitet an diesem Platz?
+const seatOf=id=>stfOn()?+(Object.keys(S.seat||{}).find(d=>S.seat[d]===id)||0):id; // wo arbeitet diese Person?
+const unitOf=c=>stfOn()?c.mk||uAt(c.desk):c.desk;
+const dLab=d=>stfOn()&&uAt(d)?uName(uAt(d)):dName(d);
+const stTd=()=>day0(bizT());
+const stR=(r,d)=>{if(!r.o)return false;if(!r.a)return null;const a=wtAt(d,r.a),b=wtAt(d,r.b);return[a,b>a?b:wtAt(d,r.b,1)]};
+// Arbeitszeit an einem Tag: false = nicht da, null = ohne feste Zeiten, sonst [von, bis]
+const stAway=(m,d)=>{const k=dKey(d);return(m.off||[]).some(o=>o.a<=k&&k<=o.b)};
+function stDay(m,d){const k=dKey(d);if(m.x&&m.x[k])return stR(m.x[k],d);if(stAway(m,d))return false;const r=(m.d||{})[new Date(d).getDay()];return r?stR(r,d):null}
+function stToday(m){const w=stDay(m,stTd()),x=S.sd===stSd()?(S.sx||{})[m.id]:null;if(!x)return w;if(x.out)return false;return w&&x.t<w[1]?[Math.min(w[0],x.t),w[1]]:null}
+const stOnD=(m,d)=>d===stTd()?stToday(m):stDay(m,d);
+const stSd=()=>dKey(bizT())+stfKey();
+const stHere=m=>{const w=stToday(m);return w!==false&&(w===null||S.t>=w[0]&&S.t<w[1])};
+const stWhy=(m,d)=>!(m.x&&m.x[dKey(d)])&&stAway(m,d)?'abwesend':'frei';
+// Wer zählt heute noch mit: wer an einem Platz ist und wer später noch kommt
+function units(){if(PAT&&S.cfg.us)return S.cfg.us;if(!stfOn()){const l=[];for(let d=1;d<=nDesks();d++)if(!isLk(d))l.push(d);return l}
+  return stfL().filter(m=>{if(seatOf(m.id))return true;const w=stToday(m);return !!w&&S.t<w[0]}).map(m=>m.id)}
+const uOk=d=>units().includes(d);
+// Zeitfenster heute für den Plan. Wer schon am Platz ist, kann sofort.
+function uWin(d){if(PAT)return(S.cfg.uw||{})[d]||null;if(!stfOn())return null;const m=stfM(d),w=m&&stToday(m);return w?[seatOf(d)?0:w[0],w[1]]:null}
+const uEnd=d=>{const w=d&&uWin(d);return w?w[1]:Infinity};
+// Wer kommt, bekommt seinen Stammplatz (oder den nächsten freien). Wer Feierabend hat, macht den Platz frei, sobald niemand mehr darauf sitzt.
+function stSync(){if(!stfOn())return;if(S.sd!==stSd()){S.sd=stSd();S.seat={};S.sx={}}
+  const D=S.desks||{},L=S.cfg.locked||{},seat=S.seat=S.seat||{};S.sx=S.sx||{};
+  for(const d of Object.keys(seat)){const m=stfM(seat[d]);if(+d>nDesks()||!m||!D[d]&&(!stHere(m)||L[d]))delete seat[d]}
+  const free=d=>d>=1&&d<=nDesks()&&!seat[d]&&!L[d],todo=()=>stfL().filter(m=>stHere(m)&&!seatOf(m.id));
+  todo().forEach(m=>{if(free(m.seat))seat[m.seat]=m.id});
+  todo().forEach(m=>{for(let d=1;d<=nDesks();d++)if(free(d)){seat[d]=m.id;break}});
+  for(const d in D)if(D[d]&&!D[d].mk&&seat[d])D[d].mk=seat[d]}
+// Jemanden an einen Platz setzen; wer dort schon war, tauscht
+function stMove(id,d){const m=stfM(id),D=S.desks||{},from=seatOf(id),o=uAt(d);if(!m||!stHere(m)||from===d||d>nDesks()||(S.cfg.locked||{})[d])return;
+  const b=D[from]?[from,id]:D[d]?[d,o]:0;if(b){const c=D[b[0]];apSay((b[1]?'Bei '+uName(b[1]):'An '+dName(b[0]))+' ist gerade noch '+c.no+(c.name&&c.name!=='Ohne Namen'?' · '+c.name:'')+'. Bitte erst fertig machen, dann tauschen.');stPick=0;render();return}
+  snap();if(from)delete S.seat[from];if(o&&from)S.seat[from]=o;S.seat[d]=id;stPick=0;apSay('');check();render()}
+let stPick=0;
+function stSet(id,v){const m=stfM(id),d=seatOf(id),c=d&&(S.desks||{})[d];if(!m)return;
+  if(v==='out'&&c){apSay('Bei '+m.n+' ist gerade noch '+c.no+(c.name&&c.name!=='Ohne Namen'?' · '+c.name:'')+'. Bitte erst fertig machen.');stPick=0;render();return}
+  snap();S.sx=S.sx||{};S.sx[id]=v==='out'?{out:1,t:S.t}:{in:1,t:S.t};if(v==='out'&&d)delete S.seat[d];stPick=0;check();render();
+  const w=v==='out'?S.list.filter(p=>p.dk===id):[];
+  if(w.length)apSay((w.length===1?w[0].no+' · '+w[0].name+' wollte':w.length+' Personen wollten')+' zu '+m.n+' und '+(w.length===1?'kommt':'kommen')+' jetzt bei der nächsten freien Person dran.');
+  else if(v!=='out'&&!seatOf(id))apSay(m.n+' ist da, aber gerade ist kein Platz frei.')}
+// Leiste über den Plätzen
+function stBar(){if(!stfOn())return'';const td=stTd();
+  const l=stfL().map(m=>{const w=stToday(m),h=stHere(m),d=seatOf(m.id),x=(S.sx||{})[m.id];
+    const t=w===false?(x&&x.out?'heute nicht da':stWhy(m,td)):h||d?(d?dName(d):'ohne Platz')+(w?' · bis '+hhmm(w[1]):''):S.t<w[0]?'ab '+hhmm(w[0]):'Feierabend';
+    return`<button type="button" class="stc${h||d?' on':''}" data-st="${m.id}" data-k="st-${m.id}" aria-expanded="${stPick===m.id}"><i class="apdt k${uCol(m.id)}"></i><span><b>${esc(m.n)}</b><small>${esc(t)}</small></span></button>`}).join('');
+  const m=stfM(stPick);let p='';
+  if(m){const h=stHere(m),cur=seatOf(m.id);p=`<p class="stp"><span>${esc(m.n)}:</span>${h?uSeats().filter(d=>d!==cur).map(d=>`<button type="button" data-sm="${d}" data-k="sm-${d}">zu ${esc(dName(d))}</button>`).join('')+`<button type="button" data-sm="out" data-k="sm-out">Heute nicht mehr da</button>`:cur?'<span>Feierabend, sobald der Platz frei ist</span>':'<button type="button" data-sm="in" data-k="sm-in">Heute trotzdem da</button>'}<button type="button" data-sm="x" data-k="sm-x">Abbrechen</button></p>`}
+  $('#desks').style.setProperty('--dn',Math.max(1,nDesks()));
+  return`<section class="stfr" aria-label="Mitarbeiter heute"><p class="stcs">${l}</p>${p}</section>`}
+const uSeats=()=>Array.from({length:nDesks()},(_,k)=>k+1).filter(d=>!(S.cfg.locked||{})[d]);
+let stDrag=0; // Zeitpunkt des letzten Ziehens, damit danach kein Klick zählt
+$('#desks').addEventListener('click',e=>{const c=e.target.closest('[data-st]'),b=e.target.closest('[data-sm]');
+  if(c){if(Date.now()-stDrag<400)return;const id=+c.dataset.st;stPick=stPick===id?0:id;render();return}
+  if(!b)return;const v=b.dataset.sm;if(v==='plan'){spOpen();return}if(v==='x'){stPick=0;render();return}
+  if(v==='in'||v==='out')stSet(stPick,v);else stMove(stPick,+v)});
+{let d=null;const zone=(x,y)=>{const e=document.elementFromPoint(x,y),z=e&&e.closest('#desks>div[data-dz]');return z&&!(S.cfg.locked||{})[z.dataset.dz]?z:null};
+  const end=()=>{if(!d)return;if(d.g){d.g.remove();stDrag=Date.now()}document.body.classList.remove('drags');document.querySelectorAll('#desks .dzo').forEach(e=>e.classList.remove('dzo'));d=null};
+  $('#desks').addEventListener('pointerdown',e=>{const c=e.target.closest('.stc.on');if(!c||e.pointerType!=='mouse'||e.button!==0)return;const m=stfM(+c.dataset.st);if(!m||!stHere(m))return;e.preventDefault();d={id:m.id,n:m.n,x:e.clientX,y:e.clientY}});
+  document.addEventListener('pointermove',e=>{if(!d)return;if(!(e.buttons&1)){end();return}
+    if(!d.g){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;d.g=document.createElement('div');d.g.id='dragG';d.g.textContent=d.n;document.body.appendChild(d.g);document.body.classList.add('drags')}
+    d.g.style.transform=`translate(${Math.min(e.clientX+14,innerWidth-d.g.offsetWidth-6)}px,${e.clientY+12}px)`;const z=zone(e.clientX,e.clientY);document.querySelectorAll('#desks .dzo').forEach(q=>{if(q!==z)q.classList.remove('dzo')});if(z)z.classList.add('dzo')});
+  document.addEventListener('pointerup',e=>{if(!d)return;const g=d.g,id=d.id,z=g?zone(e.clientX,e.clientY):null;end();if(z)stMove(id,+z.dataset.dz)});
+  document.addEventListener('pointercancel',end);addEventListener('blur',end)}
+// ---- Termine: passt die Zeit zum Arbeitsplan? Gibt sonst den Hinweis zurück ----
+function stWarn(id,t,mi){const m=stfOn()&&stfM(id);if(!m)return'';const w=stOnD(m,day0(t));if(w===null)return'';
+  if(!w)return m.n+(stWhy(m,day0(t))==='abwesend'?' ist an diesem Tag abwesend.':' arbeitet an diesem Tag nicht.');
+  return t<w[0]||t+mi*MIN>w[1]?m.n+' arbeitet an diesem Tag nur von '+hhmm(w[0])+' bis '+hhmm(w[1])+' Uhr.':''}
+const stCap=(t,mi)=>Math.min(nDesks(),stfL().filter(m=>!stWarn(m.id,t,mi)).length);
+const stBad=()=>stfOn()&&apOn()?apL().filter(a=>a.t>S.t&&!(a.q&&find(a.id)<0)&&aDk(a)&&stWarn(a.dk,a.t,a.m)).sort((a,b)=>a.t-b.t):[];
+// ---- Einstellungen ----
+function stfCfg(){const b=$('#stfBox'),on=stfCan();b.hidden=!on;if(!on)return;const c=stfC(),t=$('#stfTog');t.setAttribute('aria-checked',!!c.on);t.querySelector('em').textContent=c.on?'an':'aus';
+  $('#stfT').textContent=c.on?'Der Platz ist nur noch der Ort. Termine und Wünsche gehören zur Person, egal wo sie arbeitet. Wer frei hat, ist grau.':'Aus: Es zählen nur die '+DK[stfKey()][1]+'. An: Sie tragen Ihre Mitarbeiter ein und legen im Arbeitsplan fest, wer wann da ist.';
+  $('#stfAdd').hidden=$('#stfPl').hidden=$('#stfLi').hidden=!c.on;$('#stfPl').disabled=!stfL().length;
+  const sig=stfKey()+nDesks()+c.on+c.l.map(m=>m.id).join();if($('#stfLi').dataset.s===sig)return;$('#stfLi').dataset.s=sig;
+  $('#stfLi').innerHTML=c.l.map(m=>`<div class="stfe" data-id="${m.id}"><label>Name<input data-f="n" maxlength="30" autocomplete="off" value="${esc(m.n)}" placeholder="z. B. Sabine"></label><label>Stammplatz<select data-f="seat"><option value="0">egal</option>${Array.from({length:nDesks()},(_,k)=>`<option value="${k+1}"${m.seat===k+1?' selected':''}>${esc(dName(k+1))}</option>`).join('')}</select></label><button type="button" class="svx" aria-label="${esc(m.n||'Mitarbeiter')} löschen">×</button></div>`).join('')}
+const stfE=()=>{const k=stfKey();S.cfg.stf=S.cfg.stf||{};return S.cfg.stf[k]=S.cfg.stf[k]||{on:false,n:20,l:[]}};
+const stfNew=n=>{const c=stfE();c.n=(c.n||20)+1;const m={id:c.n,n:n||'',seat:0};c.l.push(m);return m}; // ab 21, damit alte Platznummern nie eine Person treffen
+$('#stfTog').addEventListener('click',()=>{const c=stfE(),k=stfKey();c.on=!c.on;S.cfg.dn=S.cfg.dn||{};const o=S.cfg.dn[k]=S.cfg.dn[k]||{};
+  if(c.on){if(k==='friseur')Object.keys(o).filter(d=>+d<=nDesks()&&(!c.l.some(m=>m.n)||(c.dn||{})[d]===o[d])).forEach(d=>{(c.dn=c.dn||{})[d]=o[d];if(!c.l.some(m=>m.id===+d||m.n===o[d]))c.l.push({id:+d,n:o[d],seat:+d});delete o[d]}); // Namen der Stühle werden zu Mitarbeitern
+    c.l=c.l.filter(m=>m.n);if(!c.l.length)stfNew()}
+  else Object.keys(c.dn||{}).forEach(d=>{if(!o[d])o[d]=c.dn[d]}); // zurück: Die Stühle heißen wieder wie vorher
+  S.seat={};S.sx={};stPick=0;$('#dnBox').dataset.s='';$('#stfLi').dataset.s='';check();render()});
+$('#stfAdd').addEventListener('click',()=>{const m=stfNew();render();const i=$(`#stfLi [data-id="${m.id}"] input`);if(i)i.focus()});
+$('#stfPl').addEventListener('click',()=>spOpen());
+const stfEv=e=>{const r=e.target.closest('.stfe'),f=e.target.dataset.f;if(!r||!f)return;const m=stfE().l.find(x=>x.id===+r.dataset.id);if(!m)return;if(f==='n')m.n=e.target.value.replace(/[<>\s]+/g,' ').trim();else m.seat=+e.target.value;check();render()};
+$('#stfLi').addEventListener('input',e=>{if(e.target.dataset.f==='n')stfEv(e)});$('#stfLi').addEventListener('change',e=>{if(e.target.dataset.f==='seat')stfEv(e)});
+$('#stfLi').addEventListener('click',e=>{const b=e.target.closest('.svx');if(!b)return;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich?';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='×'}},4000);return}
+  const c=stfE(),id=+b.closest('.stfe').dataset.id,d=seatOf(id);c.l=c.l.filter(m=>m.id!==id);if(d&&S.seat)delete S.seat[d];check();render();$('#stfAdd').focus()});
+// ---- Arbeitsplan: Woche mit allen Mitarbeitern, Feld antippen zum Ändern ----
+let spW=0,spC=null,spWho=0,spMo=0; // spC = {id,d,v,a,b} gerade geöffnetes Feld
+const spHm=t=>{const d=new Date(t);return d.getHours()+(d.getMinutes()?':'+String(d.getMinutes()).padStart(2,'0'):'')};
+function spOpen(){if(!stfOn())return;spW=apMon(stTd());spC=null;spMo=0;if(!stfM(spWho))spWho=stfL()[0].id;spMsg('');spShow();$('#spD').showModal();$('#spD').scrollTop=0}
+const spMsg=t=>{$('#spM').textContent=t};
+function spShow(){const td=stTd(),days=Array.from({length:7},(_,k)=>day0(spW,k)),f=(d,o)=>new Date(d).toLocaleDateString('de-DE',o);
+  $('#spP').disabled=spW<=apMon(td);$('#spN').textContent=f(spW,{day:'numeric',month:'long'})+' bis '+f(days[6],{day:'numeric',month:'long',year:'numeric'});
+  $('#spG').innerHTML='<span class="sph"></span>'+days.map(d=>`<span class="sph${d===td?' tod':''}">${f(d,{weekday:'short'})}<b>${new Date(d).getDate()}.${new Date(d).getMonth()+1}.</b></span>`).join('')+stfL().map(m=>`<span class="spn"><i class="apdt k${uCol(m.id)}"></i>${esc(m.n)}</span>`+days.map(d=>{const w=stOnD(m,d),o=wtOpen(d+12*3600e3),x=m.x&&m.x[dKey(d)],aw=w===false&&stWhy(m,d)==='abwesend',tx=w===false?(aw?'abwesend':'frei'):w?spHm(w[0])+'–'+spHm(w[1]):o===false?'zu':o?spHm(o[0])+'–'+spHm(o[1]):'da';
+    return`<button type="button" class="spc${w===false||w===null&&o===false?' no':''}${aw?' aw':''}${x?' ex':''}${spC&&spC.id===m.id&&spC.d===d?' sel':''}" data-id="${m.id}" data-d="${d}"${d<td?' disabled':''} aria-label="${esc(m.n)}, ${f(d,{weekday:'long',day:'numeric',month:'long'})}: ${tx}${x?' (nur an diesem Tag)':''}">${tx}</button>`}).join('')).join('');
+  const e=$('#spE');e.hidden=!spC;if(spC){const m=stfM(spC.id),wd=f(spC.d,{weekday:'long'}),s=(v,t)=>`<button type="button" data-v="${v}" aria-pressed="${spC.v===v}">${t}</button>`;
+    e.innerHTML=`<h3>${esc(m.n)} · ${f(spC.d,{weekday:'long',day:'numeric',month:'long'})}</h3><div class="spv" role="group" aria-label="Arbeitszeit">${s('t','von – bis')}${s('all','ganzer Tag')}${s('no','frei')}</div>${spC.v==='t'?`<div class="spt"><label>von<input type="time" id="spA" value="${spC.a}"></label><label>bis<input type="time" id="spB" value="${spC.b}"></label></div>`:''}
+    <div class="spb"><button type="button" class="ok" data-s="w">Für jeden ${wd} speichern</button><button type="button" data-s="d">Nur für den ${new Date(spC.d).getDate()}.${new Date(spC.d).getMonth()+1}.</button>${m.x&&m.x[dKey(spC.d)]?'<button type="button" data-s="r">Ausnahme löschen</button>':''}<button type="button" data-s="x">Abbrechen</button></div>`}
+  spDays();
+  const bad=stBad();$('#spX').hidden=!bad.length;$('#spX').innerHTML=bad.length?`<strong>${bad.length===1?'Ein Termin passt':bad.length+' Termine passen'} nicht mehr zum Arbeitsplan:</strong><ul>${bad.map(a=>`<li><span>${f(a.t,{weekday:'short',day:'numeric',month:'numeric'})} ${hhmm(a.t)} · ${esc(a.name)} bei ${esc(uName(a.dk))}</span><button type="button" data-a="${a.id}">Umbuchen</button></li>`).join('')}</ul>`:''}
+const spDone=()=>{check();render();spShow()};
+$('#spX_').addEventListener('click',()=>$('#spD').close());$('#spD').addEventListener('click',e=>{if(e.target.id==='spD')$('#spD').close()});
+$('#spP').addEventListener('click',()=>{spW=day0(spW,-7);spC=null;spShow()});$('#spQ').addEventListener('click',()=>{spW=day0(spW,7);spC=null;spShow()});
+$('#spG').addEventListener('click',e=>{const b=e.target.closest('.spc');if(!b)return;const m=stfM(+b.dataset.id),d=+b.dataset.d,w=stDay(m,d),o=wtOpen(d+12*3600e3),p=t=>hhmm(t).padStart(5,'0'),z=w||o||0;
+  spC={id:m.id,d,v:w===false?'no':w?'t':'all',a:z?p(z[0]):'09:00',b:z?p(z[1]):'18:00'};spMsg('');spShow();$('#spE').scrollIntoView({block:'nearest'});const n=$('#spE [aria-pressed=true]');if(n)n.focus({preventScroll:true})});
+$('#spE').addEventListener('change',e=>{if(e.target.id==='spA')spC.a=e.target.value;if(e.target.id==='spB')spC.b=e.target.value});
+$('#spE').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!spC)return;if(b.dataset.v){spC.v=b.dataset.v;spMsg('');spShow();const n=$('#spE [aria-pressed=true]');if(n)n.focus();return}
+  const m=stfM(spC.id),s=b.dataset.s,k=dKey(spC.d),wd=new Date(spC.d).getDay();if(!s||!m)return;
+  if(s==='w'||s==='d'){if(spC.v==='t'&&(!spC.a||!spC.b||spC.a===spC.b)){spMsg('Bitte zwei verschiedene Uhrzeiten eintragen.');return}
+    const r=spC.v==='no'?{o:0}:spC.v==='all'?{o:1}:{o:1,a:spC.a,b:spC.b};
+    if(s==='d')(m.x=m.x||{})[k]=r;else{(m.d=m.d||{})[wd]=r;if(m.x)delete m.x[k]}
+    if(spC.d===stTd()&&S.sx)delete S.sx[m.id]}
+  if(s==='r')delete m.x[k];
+  spC=null;spMsg(s==='x'?'':'Gespeichert.'+(s==='w'&&stAway(m,stFix(k))?' An diesem Tag gilt aber noch die eingetragene Abwesenheit.':''));spDone()});
+const stFix=k=>{const[y,mo,d]=k.split('-').map(Number);return new Date(y,mo-1,d).getTime()};
+// ---- Tage anklicken: feste Arbeitstage (Mo bis So) und einzelne Urlaubstage im Monatskalender ----
+const stWk=(m,wd)=>{const r=(m.d||{})[wd];return !r||!!r.o}; // arbeitet an diesem Wochentag?
+// Abwesenheit für einen Tag setzen oder löschen; benachbarte Tage werden zu einem Zeitraum
+function stAwSet(m,d,on){const k=dKey(d);let l=(m.off||[]).flatMap(o=>o.a<=k&&k<=o.b?[{a:o.a,b:dKey(day0(d,-1))},{a:dKey(day0(d,1)),b:o.b}].filter(x=>x.a<=x.b):[o]);
+  if(on){l.push({a:k,b:k});if(m.x)delete m.x[k]}
+  m.off=l.sort((x,y)=>x.a<y.a?-1:1).reduce((q,o)=>{const p=q[q.length-1];if(p&&o.a<=dKey(day0(stFix(p.b),1))){if(o.b>p.b)p.b=o.b}else q.push({...o});return q},[]).filter(o=>o.b>=dKey(stTd()));
+  if(d===stTd()&&S.sx)delete S.sx[m.id]}
+function spDays(){const m=stfM(spWho)||stfL()[0];if(!m)return;spWho=m.id;const td=stTd(),n0=new Date(td),m0=new Date(n0.getFullYear(),n0.getMonth()+spMo,1),y=m0.getFullYear(),mo=m0.getMonth(),f=(d,o)=>new Date(d).toLocaleDateString('de-DE',o);
+  const put=(id,h)=>{const e=$(id);if(e.dataset.h!==h){const a=document.activeElement,k=a&&e.contains(a)&&a.dataset.v;e.innerHTML=h;e.dataset.h=h;if(k){const n=e.querySelector(`[data-v="${k}"]`);if(n)n.focus({preventScroll:true})}}};
+  put('#spWho',stfL().map(x=>`<button type="button" data-v="${x.id}" aria-pressed="${x.id===m.id}"><i class="apdt k${uCol(x.id)}"></i>${esc(x.n)}</button>`).join(''));
+  $('#spDt').textContent='An welchen Tagen arbeitet '+m.n+'?';$('#spOt').textContent='Wann hat '+m.n+' Urlaub oder ist weg? Einfach die Tage anklicken.';
+  put('#spDs',[1,2,3,4,5,6,0].map(w=>{const on=stWk(m,w),nm=f(new Date(2024,0,7+w).getTime(),{weekday:'long'});return`<button type="button" data-v="w${w}" aria-pressed="${on}" aria-label="${nm}: ${on?'arbeitet':'frei'}"><b>${nm.slice(0,2)}</b><small>${on?'✓':'frei'}</small></button>`}).join(''));
+  $('#spMn').textContent=f(m0,{month:'long',year:'numeric'});$('#spMp').disabled=spMo<=0;$('#spMq').disabled=spMo>=18;
+  const L=new Date(y,mo+1,0).getDate(),lead=(m0.getDay()+6)%7;
+  put('#spCal',['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<span class="cwd" aria-hidden="true">${x}</span>`).join('')+'<span></span>'.repeat(lead)+Array.from({length:L},(_,i)=>{const d=new Date(y,mo,i+1).getTime(),k=dKey(d),aw=stAway(m,d)&&!(m.x&&m.x[k]),w=stDay(m,d),fr=!aw&&w===false,zu=!aw&&!fr&&w===null&&wtOpen(d+12*3600e3)===false,past=d<td;
+    return`<button type="button" data-v="${k}" class="${aw?'aw':fr||zu?'fr':''}${d===td?' tod':''}" aria-pressed="${aw}"${past||fr||zu?' disabled':''} aria-label="${f(d,{weekday:'long',day:'numeric',month:'long'})}: ${aw?'weg':fr?'frei':zu?'geschlossen':'da'}"><b>${i+1}</b><small>${aw?'weg':fr?'frei':zu?'zu':''}</small></button>`}).join(''));
+  // Liste: Zeiträume über freie Tage hinweg zusammenfassen
+  const dt=k=>{const[a,b,c]=k.split('-').map(Number);return c+'.'+b+'.'+(a!==n0.getFullYear()?a:'')},gap=(p,a,b)=>{let d=day0(stFix(a),1),n=0;for(;dKey(d)<b;d=day0(d,1)){if(++n>7||(stDay(p,d)!==false&&wtOpen(d+12*3600e3)!==false))return false}return true};
+  put('#spL',stfL().flatMap(p=>(p.off||[]).filter(o=>o.b>=dKey(td)).reduce((q,o)=>{const l=q[q.length-1];if(l&&gap(p,l.b,o.a))l.b=o.b;else q.push({p,a:o.a,b:o.b});return q},[])).sort((a,b)=>a.a<b.a?-1:1).map(o=>`<li><span><b>${esc(o.p.n)}</b> ist weg: ${o.a===o.b?dt(o.a):dt(o.a)+' bis '+dt(o.b)}</span><button type="button" data-v="${o.p.id}|${o.a}|${o.b}" aria-label="Abwesenheit von ${esc(o.p.n)} löschen">Löschen</button></li>`).join(''))}
+$('#spWho').addEventListener('click',e=>{const b=e.target.closest('button');if(b){spWho=+b.dataset.v;spMsg('');spDays()}});
+$('#spMp').addEventListener('click',()=>{spMo--;spDays()});$('#spMq').addEventListener('click',()=>{spMo++;spDays()});
+$('#spDs').addEventListener('click',e=>{const b=e.target.closest('button'),m=b&&stfM(spWho);if(!m)return;const w=+b.dataset.v.slice(1),r=(m.d||{})[w]||{},on=!stWk(m,w);
+  (m.d=m.d||{})[w]=r.a?{o:on?1:0,a:r.a,b:r.b}:{o:on?1:0};if(new Date(stTd()).getDay()===w&&S.sx)delete S.sx[m.id];spC=null;spMsg('');spDone()}); // Uhrzeiten merken, falls der Tag wieder angeklickt wird
+{let pt=null; // mit gedrückter Maus über mehrere Tage ziehen
+  const set=b=>{const m=stfM(spWho);if(!m||b.disabled)return;stAwSet(m,stFix(b.dataset.v),pt.on);spMsg('');spDone()};
+  $('#spCal').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||e.pointerType!=='mouse'||e.button!==0)return;pt={on:b.getAttribute('aria-pressed')!=='true',t:Date.now()};set(b)});
+  $('#spCal').addEventListener('pointerover',e=>{if(!pt||pt.key)return;if(!(e.buttons&1)){pt=null;return}const b=e.target.closest('button');if(b&&(b.getAttribute('aria-pressed')==='true')!==pt.on)set(b)});
+  let up=0;document.addEventListener('pointerup',()=>{if(pt){pt=null;up=Date.now()}});
+  $('#spCal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||Date.now()-up<300)return;pt={on:b.getAttribute('aria-pressed')!=='true',key:1};set(b);pt=null})}
+$('#spL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[id,a,z]=b.dataset.v.split('|'),m=stfM(+id);if(m)m.off=(m.off||[]).filter(o=>o.b<a||o.a>z);spMsg('Gelöscht.');spDone()});
+$('#spX').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=apL().find(x=>x.id===+b.dataset.a);if(!a)return;$('#spD').close();if(!$('#apD').open)$('#apB').click();apView='d';apGo(a.t);apForm(a);$('#apF').scrollIntoView({block:'nearest'})});
+
+
+// ===== Terminanfragen von Kunden: anfragen auf dem Handy (Link mit &b=1), der Betrieb bestätigt oder lehnt ab =====
+// S.rq = [{k,kd,t,m,nm,sv,dk,pn,at,st,aid,pe}]; st: n = neu, ok = bestätigt (aid = Termin), no = abgelehnt, x = vom Kunden abgesagt
+// k ist der Fingerabdruck (SHA-256) eines Geheimnisses, das nur das Kundenhandy kennt. Nur damit kann man absagen.
+// Der Name wird im Handy verschlüsselt (ECDH + AES-GCM). Lesen kann ihn nur der Browser des Betriebs.
+const BKD=28,BKLEAD=120; // so viele Tage im Voraus, frühestens in so vielen Minuten
+const b64e=b=>btoa(String.fromCharCode(...new Uint8Array(b))),b64d=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const bkHash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');
+const ECP={name:'ECDH',namedCurve:'P-256'};
+const bkAes=(prv,pub,use)=>crypto.subtle.deriveKey({name:'ECDH',public:pub},prv,{name:'AES-GCM',length:256},false,[use]);
+const bkPub=t=>crypto.subtle.importKey('raw',b64d(t),ECP,false,[]);
+async function bkSeal(txt,pub){const e=await crypto.subtle.generateKey(ECP,true,['deriveKey']),iv=crypto.getRandomValues(new Uint8Array(12));
+  const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},await bkAes(e.privateKey,await bkPub(pub),'encrypt'),new TextEncoder().encode(txt));
+  return[b64e(await crypto.subtle.exportKey('raw',e.publicKey)),b64e(iv),b64e(c)].join('.')}
+async function bkUnseal(x){const[p,iv,c]=String(x).split('.'),prv=await crypto.subtle.importKey('jwk',S.cfg.bkk.j,ECP,false,['deriveKey']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(iv)},await bkAes(prv,await bkPub(p),'decrypt'),b64d(c)))}
+let bkKeyB=false;
+async function bkKey(){if(S.cfg.bkk||bkKeyB||!(window.crypto&&crypto.subtle))return;bkKeyB=true;try{const k=await crypto.subtle.generateKey(ECP,true,['deriveKey']);
+  S.cfg.bkk={p:b64e(await crypto.subtle.exportKey('raw',k.publicKey)),j:await crypto.subtle.exportKey('jwk',k.privateKey)};save();render()}finally{bkKeyB=false}}
+const bkWant=()=>apOn()&&!!(S.cfg.bkq||{})[stfKey()];
+const bkOn=()=>bkWant()&&wtOn()&&!!S.cfg.bkk;
+const bkNamed=()=>stfOn()||wishL(1).length>0;
+// Freie Zeiten für die Handys: je Tag Zeiträume in Minuten ab Mitternacht. Ohne Namen, nur frei oder nicht.
+let bkC={k:'',v:null};
+function bkData(){const key=JSON.stringify([dKey(S.t),apL().map(a=>[a.id,a.t,a.m,a.dk]),S.cfg.wt,stfC(),nDesks(),S.cfg.avg,S.cfg.kind,bkNamed()]);if(bkC.k===key)return bkC.v;
+  const nm=bkNamed(),U=deskMode()?uAll():[0],D=[];
+  for(let n=0;n<BKD;n++){const d=day0(S.t,n),o=wtOpen(d+12*3600e3);if(!o)continue;const lu=lunchOf(d+12*3600e3),mi=t=>Math.round((t-d)/MIN);
+    const fr=U.map(u=>{const w=stfOn()?stDay(stfM(u),d):null;if(w===false)return[];const a=w?Math.max(o[0],w[0]):o[0],b=w?Math.min(o[1],w[1]):o[1];return b>a?[[mi(a),mi(b)]]:[]});
+    const cut=(l,a,b)=>l.flatMap(([x,y])=>b<=x||a>=y?[[x,y]]:[[x,a],[b,y]].filter(z=>z[1]>z[0]));
+    if(lu)fr.forEach((l,i)=>{fr[i]=cut(l,mi(lu[0]),mi(lu[1]))});
+    if(!apFree()){const A=apL().filter(a=>day0(a.t)===d||a.t>=o[0]&&a.t<o[1]).sort((x,y)=>(aDk(y)?1:0)-(aDk(x)?1:0)||x.t-y.t);
+      A.forEach(a=>{const s=mi(a.t),e=s+a.m;let i=aDk(a)?U.indexOf(a.dk):-1;if(i<0){let g=1e9;fr.forEach((l,k)=>l.forEach(([x,y])=>{if(x<=s&&y>=e&&y-x<g){g=y-x;i=k}}))}if(i>=0)fr[i]=cut(fr[i],s,e)})}
+    const tx=l=>l.map(z=>z.join('-')).join(',');
+    let v;if(nm)v=fr.map(tx);else{const q=[...new Map(fr.flat().map(z=>[z.join('-'),z])).values()];v=[tx(q.filter(z=>!q.some(y=>y!==z&&y[0]<=z[0]&&y[1]>=z[1])).sort((x,y)=>x[0]-y[0]))]}
+    if(v.some(Boolean))D.push([d,v])}
+  bkC={k:key,v:{m:apRest()?(S.cfg.avg>=30?S.cfg.avg:120):Math.max(5,Math.round(S.cfg.avg||15)),r:apRest()?1:undefined,u:nm?U.map(u=>[u,uName(u)]):undefined,d:D,p:S.cfg.bkk.p}};return bkC.v}
+const rqA=r=>r.aid&&((S.appts||{})[r.kd]||[]).find(a=>a.id===r.aid);
+const rqPub=()=>{const l=(S.rq||[]).slice(-60).map(r=>{const a=rqA(r);return[r.k,r.st==='ok'&&!a?'x':r.st,r.aid||0,a?a.t:r.t]});return l.length?l:undefined};
+const rqNew=()=>(S.rq||[]).filter(r=>r.kd===stfKey()&&(r.st==='n'||r.st==='x'&&r.nw)).sort((a,b)=>a.t-b.t);
+function rqClean(){if(!S.rq)return;const t0=day0(S.t);S.rq.forEach(r=>{if(r.st==='n'&&r.t<S.t)r.st='no'});S.rq=S.rq.filter(r=>r.st==='n'||r.nw||(r.st==='ok'?(rqA(r)||r).t>=t0:r.at>S.t-7*864e5))}
+// Meldungen vom Kundenhandy
+async function bkIn(o){const k=await bkHash(String(o.s||''));S.rq=S.rq||[];const r=S.rq.find(x=>x.k===k);
+  if(o.a==='push'){if(r&&typeof o.e==='string'&&/^https:\/\//.test(o.e)&&o.e.length<480){r.pe=o.e;const a=rqA(r),i=r.aid?find(r.aid):-1;if(a)a.pe=o.e;if(i>=0)S.list[i].pe=o.e;save()}return}
+  if(o.a==='apx'){if(!r||r.st==='x'||r.st==='no')return;const a=rqA(r);if(r.st==='ok'&&a){dropPin(a);const i=find(a.id);if(i>=0){S.list.splice(i,1);stAdd('x')}S.appts[r.kd]=S.appts[r.kd].filter(x=>x.id!==a.id);r.t=a.t;r.nw=1}r.st='x';save();check();render();return}
+  if(r||!bkWant()||S.rq.filter(x=>x.st==='n').length>=60||String(o.s).length<16)return;const t=Math.round(+o.t/MIN)*MIN;if(!(t>S.t&&t<S.t+(BKD+7)*864e5))return;
+  let nm='';try{nm=await bkUnseal(o.x)}catch(e){}nm=nm.replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,64);if(S.rq.some(x=>x.k===k))return;
+  const q={k,kd:stfKey(),t,nm:nm||'Name nicht lesbar',at:S.t,st:'n'},sv=svClean(o.sv);if(sv)q.sv=sv;if(bkNamed()&&uAll().includes(+o.dk))q.dk=+o.dk;if(apRest())q.pn=Math.max(1,Math.min(99,Math.round(+o.pn)||2));
+  const v=svOf(q);q.m=Math.max(5,Math.round(v?v.m:bkData0()));S.rq.push(q);save();gong('soon','Neue Terminanfrage');render()}
+const bkData0=()=>apRest()?(S.cfg.avg>=30?S.cfg.avg:120):S.cfg.avg||15;
+// Passt die Anfrage? Gibt sonst den Hinweis zurück
+function rqBad(r){const l=[ohWarn(r.t,r.m)],dk=r.dk&&uAll().includes(r.dk)?r.dk:0;if(dk)l.push(stWarn(dk,r.t,r.m));const lu=lunchOf(r.t);if(lu&&r.t<lu[1]&&r.t+(apRest()?1:r.m)*MIN>lu[0])l.push('In der Zeit ist Pause.');
+  const c=dk&&apL().find(a=>aDk(a)===dk&&!(a.q&&find(a.id)<0)&&a.t<r.t+r.m*MIN&&a.t+a.m*MIN>r.t);
+  if(c)l.push(uName(dk)+' hat da schon '+hhmm(c.t)+' '+c.name+'.');else if(!apFree()&&apFull(r.t,r.m))l.push('Um die Zeit ist schon alles belegt.');return l.filter(Boolean).join(' ')}
+const rqWhen=t=>new Date(t).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})+' '+hhmm(t)+' Uhr';
+function rqRender(){const l=rqNew(),n=l.length,b=$('#apB'),bt='📅 Termine'+(n?' ('+n+')':'');if(b.textContent!==bt)b.textContent=bt;b.classList.toggle('rqn',n>0);
+  const e=$('#rqBar'),q=l.filter(r=>r.st==='n').length,tx=n?(q?(q===1?'1 neue Terminanfrage':q+' neue Terminanfragen'):n===1?'Ein Termin wurde abgesagt':n+' Termine wurden abgesagt'):'';e.hidden=!n||!apOn();if(e.dataset.t!==tx){e.dataset.t=tx;e.innerHTML=`<span>📅 ${tx}</span><button type="button">Ansehen</button>`}
+  const x=$('#apRq'),h=l.map(r=>{const v=svOf(r),w=r.st==='n'?rqBad(r):'',u=r.dk&&uAll().includes(r.dk)?uName(r.dk):'';
+    return`<div class="rq1${r.st==='x'?' ab':''}"><span><strong>${esc(r.nm)}${r.st==='x'?' hat abgesagt':''}</strong><b>${rqWhen(r.t)}${apFree()?'':' bis '+hhmm(r.t+r.m*MIN)}</b><small>${[r.pn?r.pn+(r.pn===1?' Person':' Personen'):'',v?esc(v.n):'',u?'bei '+esc(u):bkNamed()?'egal bei wem':''].filter(Boolean).join(' · ')}</small>${w?`<em>${esc(w)}</em>`:''}</span><span class="rqa">${r.st==='x'?`<button type="button" data-q="ok" data-i="${r.k}">Gesehen</button>`:`<button type="button" class="ok" data-q="ja" data-i="${r.k}">${w?'Trotzdem bestätigen':'Bestätigen'}</button><button type="button" data-q="nein" data-i="${r.k}">Ablehnen</button>`}</span></div>`}).join('');
+  x.hidden=!h;const hh=h?`<h3>${q?'Anfragen von Kunden':'Absagen'}</h3>`+h:'';if(x.dataset.h!==hh){x.innerHTML=hh;x.dataset.h=hh}}
+$('#rqBar').addEventListener('click',e=>{if(e.target.closest('button'))$('#apB').click()});
+$('#apRq').addEventListener('click',e=>{const b=e.target.closest('button[data-q]'),r=b&&(S.rq||[]).find(x=>x.k===b.dataset.i);if(!r)return;const q=b.dataset.q;
+  if(q==='ok')delete r.nw;
+  else if(r.st!=='n')return;
+  else if(q==='nein'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich?';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='Ablehnen'}},4000);return}r.st='no';sendPush(r)}
+  else{if(r.t<=S.t)return;snap();const a={id:S.nextId++,t:r.t,m:r.m,name:r.nm,nophone:false};if(r.sv)a.sv=r.sv;if(r.dk&&uAll().includes(r.dk))a.dk=r.dk;if(r.pn)a.pn=r.pn;if(r.pe)a.pe=r.pe;apL().push(a);r.st='ok';r.aid=a.id;apDy=day0(a.t);setTimeout(()=>sendPush(a),2500)}
+  save();check();render();apShow()});
+// Einstellungen
+const bkUrl=()=>BASE+'#h='+TOPIC+'&b=1';
+function bkCfg(){const w=bkWant(),t=$('#bkTog'),on=bkOn();$('#bkBox').hidden=!apOn();t.setAttribute('aria-checked',w);t.querySelector('em').textContent=w?'an':'aus';if(w)bkKey();
+  $('#bkT').textContent=!w?'Aus: Termine trägt nur der Betrieb ein.':!wtOn()?'Bitte oben noch die Arbeitszeiten einschalten. Erst dann weiß die App, welche Zeiten sie anbieten darf.':'Kunden suchen sich über diesen Link eine freie Zeit aus. Ein Termin wird erst daraus, wenn Sie ihn bestätigen. Der Link passt auf Ihre Internetseite, zu Google oder als QR-Code ins Schaufenster.';
+  $('#bkL').hidden=!on;if(on&&$('#bkU').dataset.u!==bkUrl()){$('#bkU').value=bkUrl();if(qrSvgOf(bkUrl(),$('#bkQ')))$('#bkU').dataset.u=bkUrl()}}
+$('#bkTog').addEventListener('click',()=>{const k=stfKey();S.cfg.bkq=S.cfg.bkq||{};S.cfg.bkq[k]=!S.cfg.bkq[k];check();render()});
+$('#bkCp').addEventListener('click',async()=>{const b=$('#bkCp');try{await navigator.clipboard.writeText(bkUrl())}catch(e){$('#bkU').select();try{document.execCommand('copy')}catch(x){}}b.textContent='Kopiert ✓';setTimeout(()=>{b.textContent='Link kopieren'},2500)});
+$('#bkGo').addEventListener('click',()=>window.open(bkUrl().replace('#','?')+'#'+bkUrl().split('#')[1],'_blank'));
+// ---- Kundenansicht ----
+const bkM=()=>!!(PAT&&HP.get('b'));
+let bkMe=null;try{bkMe=bkM()?JSON.parse(localStorage.getItem('wf-rq-'+TOPIC)||'null'):null}catch(e){}
+const bkSt=()=>{const x=bkMe&&((snapS||{}).rq||[]).find(q=>q[0]===bkMe.k);return x?{st:x[1],aid:x[2],t:x[3]}:null};
+const bkAid=()=>{const x=bkSt();return x&&x.st==='ok'?x.aid:0};
+const pvId=()=>bkM()&&bkMe?'b'+bkMe.k:S.view;
+let bDk=0,bD=0,bT=0,bPn=2,bAll=false,bErr='',bBusy=false,bSure=false;
+const bkNeed=()=>{const v=pSvVal(),x=v&&v!=='-'?svOf({sv:v}):null;return x?x.m:snapS.bk.m};
+function bkSlots(D){const B=snapS.bk,n=B.r?Math.min(60,bkNeed()):bkNeed(),st=bkNeed()>=30?30:15,i=bDk&&B.u?B.u.findIndex(u=>u[0]===bDk):-1,o=new Set();
+  (i>=0?[D[1][i]]:D[1]).forEach(l=>l&&l.split(',').forEach(z=>{const[a,b]=z.split('-').map(Number);for(let s=Math.ceil(a/st)*st;s+n<=b;s+=st){const d=new Date(D[0]),t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,s).getTime();if(t>=S.t+BKLEAD*MIN)o.add(t)}}));
+  return[...o].sort((a,b)=>a-b)}
+const bkLoc=()=>LANG==='ar'?'ar-u-nu-latn':LANG;
+const bkDay=(t,o)=>new Date(t).toLocaleDateString(bkLoc(),o||{weekday:'long',day:'numeric',month:'long'});
+const bkSure=(k,t)=>`<button class="ghost" type="button" data-p="bkx" data-k="p-bkx">${bSure?T('bkY'):T(t)}</button>`;
+function bkView(){const B=snapS&&snapS.bk,x=bkSt();
+  if(bkMe&&(!x||x.st==='n'))return`<div class="tk"><small>${T('bkS')}</small><div class="ahead" style="margin:8px 0;font-size:24px">${bkDay(bkMe.t)}</div><div class="big">${hhmm(bkMe.t)}</div><small>${T('bkN')}</small></div><p class="tip">${T('bkS2')}</p>${pushBox()}${bkSure('x','bkW')}`;
+  const top=bkMe?`<div class="alert"><h3>${T(x.st==='no'?'bkNo':'bkX')}</h3><div>${bkDay(x.t)}, ${hhmm(x.t)}</div></div>`:'';
+  if(!B)return top+`<div class="tk"><small>${T('bkH')}</small><div class="ahead" style="margin:8px 0">${T('bkOff')}</div></div>`;
+  if(bkMe)return top+`<button class="pri" type="button" data-p="bknew" data-k="p-bknew">${T('bkA')}</button>`;
+  const l=svs(),v=pSvVal(),btn=(a,d,on,tx)=>`<button type="button" data-p="${a}" data-v="${d}" data-k="p-${a}-${d}" aria-pressed="${on}">${tx}</button>`;
+  let h=`<div class="tk bkh"><div class="ahead">${T('bkH')}</div><small>${T('bkN')}</small></div>`;
+  if(l.length)h+=`<fieldset class="psv psl"><legend>${T('svQ')}${svMulti()?` <span class="mul">${T('svMul')}</span>`:''}</legend>${l.map(q=>`<button type="button" data-p="sv" data-sv="${q.id}" data-k="p-sv-${q.id}" aria-pressed="${svHas(v,q.id)}"><span lang="de">${svMulti()&&svHas(v,q.id)?'✓ ':''}${esc(q.n)}</span></button>`).join('')}<button type="button" class="sno" data-p="sv" data-sv="-" data-k="p-sv--" aria-pressed="${v==='-'}">${T('svNo')}</button></fieldset>`;
+  if(l.length&&!v)return h;
+  if(B.r)h+=`<fieldset class="psv bkp"><legend>${T('bkP')}</legend><div>${btn('bkn',-1,false,'−')}<b>${bPn}</b>${btn('bkn',1,false,'+')}</div></fieldset>`;
+  if(B.u&&B.u.length>1)h+=`<fieldset class="psv pwm"><legend>${T('wmQ')}</legend>${[[0,T('wmE')],...B.u].map(([d,n])=>btn('bkw',d,bDk===d,`<span>${esc(n)}</span>`)).join('')}</fieldset>`;
+  const D=B.d.map(d=>[d[0],bkSlots(d)]).filter(d=>d[1].length);if(!D.length)return h+`<p class="tip" role="status">${T('bkE')}</p>`;
+  if(!D.some(d=>d[0]===bD)){bD=0;bT=0}
+  h+=`<fieldset class="psv bkd"><legend>${T('bkD')}</legend>${D.filter((d,i)=>bAll||i<6||d[0]===bD).map(d=>btn('bkd',d[0],bD===d[0],`<small>${bkDay(d[0],{weekday:'long'})}</small><span>${bkDay(d[0],{day:'numeric',month:'short'})}</span>`)).join('')}${!bAll&&D.length>6?`<button type="button" class="sno" data-p="bkm" data-k="p-bkm">${T('bkMo')}</button>`:''}</fieldset>`;
+  if(!bD)return h;const s=D.find(d=>d[0]===bD)[1];if(!s.includes(bT))bT=0;
+  h+=`<fieldset class="psv bkt"><legend>${T('bkT')}</legend>${s.map(t=>btn('bkt',t,bT===t,hhmm(t))).join('')}</fieldset>`;
+  if(!bT)return h;
+  return h+`<label class="pname" for="pName">${T('name')}<input id="pName" data-k="p-name" autocomplete="name" maxlength="40" placeholder="${T('namePh')}"></label>${petAsk()}<p class="pnerr" id="pnErr" hidden>${T('bkNm')}</p>${bErr?`<p class="pnerr" role="alert">${bErr}</p>`:''}
+    <button class="pri" type="button" data-p="bkgo" data-k="p-bkgo"${bBusy?' disabled':''}>${T('bkH')}<br><small>${bkDay(bT,{weekday:'short',day:'numeric',month:'numeric'})}, ${hhmm(bT)}</small></button>`}
+const bkSave=o=>{bkMe=o;bSure=false;try{o?localStorage.setItem('wf-rq-'+TOPIC,JSON.stringify(o)):localStorage.removeItem('wf-rq-'+TOPIC)}catch(e){}};
+const bkPost=o=>{o.ts=Date.now()-ckOff();return fetch(DB+TOPIC+'/a.json',{method:'POST',body:JSON.stringify(JSON.stringify(o))}).then(r=>{if(!r.ok)throw 0})};
+async function bkSend(){const nm=needName();if(!nm||bBusy)return;bBusy=true;bErr='';renderPhone();
+  try{const s=b64e(crypto.getRandomValues(new Uint8Array(15))),k=await bkHash(s),v=pSvVal(),t=bT;
+    await bkPost({a:'apq',s,t,x:await bkSeal(nm,snapS.bk.p),sv:v&&v!=='-'?v:undefined,dk:bDk||undefined,pn:snapS.bk.r?bPn:undefined});bkSave({s,k,t});bT=0;scrollTo(0,0)}
+  catch(e){bErr=T('cdNet')}bBusy=false;renderPhone()}
+// Tippen in der Kundenansicht; true = erledigt
+function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,k=b.dataset.k;
+  if(a==='bkgo'){bkSend();return true}
+  if(a==='bkx'){if(!bSure){bSure=true;renderPhone();setTimeout(()=>{if(bSure){bSure=false;renderPhone()}},5000);return true}bkPost({a:'apx',s:bkMe.s}).then(()=>{bkSave(null);S.view=0;renderPhone()}).catch(()=>{bSure=false;renderPhone()});return true}
+  if(a==='bknew')bkSave(null);if(a==='bkw')bDk=v;if(a==='bkd'){bD=v;bT=0}if(a==='bkt')bT=v;if(a==='bkm')bAll=true;if(a==='bkn')bPn=Math.max(1,Math.min(30,bPn+v));
+  renderPhone();const n=document.querySelector(`#app button[data-k="${k}"]`);if(n)n.focus({preventScroll:true});
+  if(a==='bkd'||a==='bkt'){const f=document.querySelector(a==='bkd'?'#app .bkt':'#app .pname');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return true}
+
+// ===== Tierpraxis: Name des Tieres. Gespeichert wird „Bello (Weber)“, aufgerufen wird nur mit dem Tiernamen =====
+const isPet=()=>S.cfg.kind==='tier';
+const petC=t=>String(t||'').replace(/[()<>\s]+/g,' ').trim().slice(0,20);
+const petN=(pet,own)=>{const a=petC(pet),o=String(own||'').trim();return isPet()&&a?(o?a+' ('+o+')':a):o};
+const petS=n=>{const m=isPet()&&/^([^()]{1,20}) \((.*)\)$/.exec(n||'');return m?[m[1],m[2]]:['',n==='Ohne Namen'&&isPet()?'':n||'']}; // [Tier, Halter]
+const petOf=c=>c?petS(c.name)[0]:'';
+let pPetVal='';
+const petAsk=()=>isPet()?`<label class="pname" for="pPet">${T('petQ')}<input id="pPet" data-k="p-pet" autocomplete="off" maxlength="20" placeholder="Bello"></label>`:'';
+document.addEventListener('input',e=>{if(e.target.id==='pPet')pPetVal=e.target.value});
 // Einstellungen in die Felder schreiben
 function cfgFill(){
   const c=S.cfg;wtRender();$('#cName').value=c.name;setCome();$('#cAhead').value=String(nvl(c.buf,()=>(2)));$('#cAvg').value=fmM(c.avg);$('#cSpeed').value=S.speed;$('#cPre').value=nvl(c.pre,()=>('A'));$('#cKind').value=c.kind||'arzt';$('#cDesks').value=nDesks();$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;lunchBtn()}
@@ -1856,13 +2169,13 @@ function callNext(desk,id){
   // Wer eine Fertig-Zeit hat, die noch nicht erreicht ist, wird übersprungen
   let k=S.list.findIndex(q=>!(q.ready&&q.status==='wait'&&S.t<q.ready));if(k<0)k=0;
   if(id)k=find(id);
-  else if(apAny()){k=apNext(desk);if(k<0){undo.pop();undoSt.pop();const mine=q=>apFix(q)&&(!desk||!q.dk||q.dk===desk||isLk(q.dk)),a=S.list.find(q=>mine(q)&&q.status!=='late')||S.list.find(mine);
+  else if(apAny()){k=apNext(desk);if(k<0){undo.pop();undoSt.pop();const mine=q=>apFix(q)&&(!desk||!q.dk||q.dk===uAt(desk)||!uOk(q.dk)),a=S.list.find(q=>mine(q)&&q.status!=='late')||S.list.find(mine);
     const lb=lunchNext();if(lb&&(!a||a.ready>=lb[0])){apSay('Um '+hhmm(lb[0])+' Uhr beginnt die Pause. Vorher passt gerade niemand mehr dazwischen. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}
-    if(!a){apSay('Für '+dName(desk)+' ist gerade niemand dran. Wer noch wartet, möchte zu jemand anderem. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}
+    if(!a){apSay('Für '+dLab(desk)+' ist gerade niemand dran. Wer noch wartet, möchte zu jemand anderem. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}
     apSay(a.status==='late'?'Es wartet nur noch '+a.no+' · '+a.name+' (Termin um '+hhmm(a.ready)+' Uhr, noch nicht da).':'Der nächste Termin ist um '+hhmm(a.ready)+' Uhr ('+a.name+'). Vorher passt gerade niemand mehr dazwischen. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}}
   apSay('');
   const p=S.list.splice(k,1)[0],wt=p.ap?mins(S.t-Math.min(S.t,p.ready||S.t)):mins(S.t-p.joined);sendPush(p);S.served.push(wt);stAdd('s',wt);if(p.sv&&!fest())svCnt(p.sv)
-  const c={id:p.id,no:p.no,name:p.name,t:S.t};if(p.sv)c.sv=p.sv;if(p.ap)c.ap=p.ap;if(fest()){c.cid=p.cid;c.pe=p.pe;c.nophone=p.nophone;c.dest=dest()}if(desk){c.desk=desk;c.dest=dTo(desk);(S.desks=S.desks||{})[desk]=c}
+  const c={id:p.id,no:p.no,name:p.name,t:S.t};if(p.sv)c.sv=p.sv;if(p.ap)c.ap=p.ap;if(fest()){c.cid=p.cid;c.pe=p.pe;c.nophone=p.nophone;c.dest=dest()}if(desk){c.desk=desk;c.dest=dTo(desk);if(stfOn()&&uAt(desk)){c.mk=uAt(desk);if(['friseur','tier'].includes(S.cfg.kind))c.dest+=' ('+uName(c.mk)+')'}(S.desks=S.desks||{})[desk]=c}
   if(ohne('plaetze')&&S.cur&&S.cur.desk&&S.desks)delete S.desks[S.cur.desk]; // Basis: Der Vorige ist fertig, sein Platz in Plus wird frei
   S.cur=c;(S.calls=S.calls||[]).push({no:p.no,t:S.t,desk:desk||undefined});gong(undefined,'Aufruf: '+p.no);announce(c);
 }
@@ -1877,7 +2190,7 @@ $('#next').addEventListener('click',()=>{
   callNext(0);
   check();render();
 });
-$('#undo').addEventListener('click',()=>{if(!undo.length)return;{const u=undoSt.pop();if(u&&u.v&&u.d===dKey(S.t)){const st=stLoad(),o=JSON.parse(u.v);if(o)st[u.d]=o;else delete st[u.d];stSave(st)}}const t=S.t,v=S.view,cf=S.cfg;S=JSON.parse(undo.pop()); // Einstellungen bleiben, nur die Sperren gehören zum Rückgängigmachen
+$('#undo').addEventListener('click',()=>{if(!undo.length)return;{const u=undoSt.pop();if(u&&u.v&&u.d===dKey(S.t)){const st=stLoad(),o=JSON.parse(u.v);if(o)st[u.d]=o;else delete st[u.d];stSave(st)}}const t=S.t,v=S.view,cf=S.cfg,rq0=S.rq||[];S=JSON.parse(undo.pop());{const o=S.rq=S.rq||[];rq0.forEach(r=>{const x=o.find(q=>q.k===r.k);if(!x)o.push(r.st==='ok'&&!rqA(r)?{...r,st:'n',aid:0}:r);else if(r.st==='x'||r.st==='no'){Object.assign(x,r);if(r.st==='x'&&r.aid&&S.appts){S.appts[r.kd]=(S.appts[r.kd]||[]).filter(a=>a.id!==r.aid);S.list=S.list.filter(p=>p.id!==r.aid)}}})} // Einstellungen bleiben, nur die Sperren gehören zum Rückgängigmachen
   if((S.cfg.kind||'arzt')===(cf.kind||'arzt')){if(S.cfg.locked)cf.locked=S.cfg.locked;else delete cf.locked}S.cfg=cf;S.t=t;S.view=v;check();render()});
 
 let addM=0;
@@ -1919,7 +2232,7 @@ $('#svList').addEventListener('change',e=>{const r=e.target.closest('.svr'),x=r&
 $('#svList').addEventListener('click',e=>{const b=e.target.closest('.svx');if(!b)return;svEdit().l.splice(+b.closest('.svr').dataset.i,1);svRender();check();render();$('#svAdd').focus()});
 const setAddM=m=>{addM=m;document.querySelectorAll('.addt button[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));if(S)svBar()};
 document.querySelector('.addt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAddM(+b.dataset.m)});
-$('#addF').addEventListener('submit',e=>{e.preventDefault();const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(n.value);if(addSv)p.sv=addSv;if(wOk(addDk))p.dk=addDk;addDk=0;   // ohne Namen erlaubt: dann nur Nummer
+$('#addF').addEventListener('submit',e=>{e.preventDefault();const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(petN($('#addPet').value,n.value));$('#addPet').value='';if(addSv)p.sv=addSv;if(wOk(addDk))p.dk=addDk;addDk=0;   // ohne Namen erlaubt: dann nur Nummer
   if(addM)comeIn(p,addM);
   else{ // ohne feste Zeit: vor alle, die erst später fertig sind
     S.list.pop();let at=S.list.findIndex((q,i)=>q.ready&&q.status==='wait'&&q.ready>S.t+off(i)*MIN);if(at<0)at=S.list.length;S.list.splice(at,0,p)}
@@ -1939,7 +2252,7 @@ $('#tv').addEventListener('dblclick',()=>fsToggle($('#tv')));
 const fsSync=()=>{const fe=document.fullscreenElement||document.webkitFullscreenElement;$('#fsApp').setAttribute('aria-checked',fe===document.documentElement);$('#tvFs').textContent=fe===$('#tv')?'Vollbild beenden':'Fernseher-Vollbild';$('#phFs').textContent=fe===$('.phone')?'Vollbild beenden':'Kundenansicht im Vollbild';keepAwake(!!fe)};
 document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(document.fullscreenElement||document.webkitFullscreenElement))keepAwake(true)});
-$('#addSos').addEventListener('click',()=>{const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(n.value);if(addSv)p.sv=addSv;if(wOk(addDk))p.dk=addDk;addDk=0;S.list.pop();p.sos=true;p.status='here';if(x.checked)p.nophone=true;else S.view=p.id;
+$('#addSos').addEventListener('click',()=>{const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(petN($('#addPet').value,n.value));$('#addPet').value='';if(addSv)p.sv=addSv;if(wOk(addDk))p.dk=addDk;addDk=0;S.list.pop();p.sos=true;p.status='here';if(x.checked)p.nophone=true;else S.view=p.id;
   S.list.splice(S.list.filter(q=>q.sos).length,0,p);n.value='';x.checked=false;setAddM(0);addSv='';check();render()});
 $('#view').addEventListener('change',e=>{S.view=+e.target.value;render()});
 function showPQ(p){cd.v='';cd.e='';cdSync();$('#pqH').textContent='Handy-QR für '+p.no;$('#pqT').textContent=p.name+' scannt diesen Code und sieht dann seinen Platz live auf dem eigenen Handy.';
@@ -1962,6 +2275,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#qb').hidden)$(
 $('#app').addEventListener('click',e=>{
   const lb=e.target.closest('button[data-lang]');if(lb){LANG=lb.dataset.lang;try{localStorage.setItem('waitimo-lang',LANG)}catch(x){}renderPhone();const nb=document.querySelector(`#app button[data-lang="${LANG}"]`);if(nb)nb.focus();return}
   const b=e.target.closest('button[data-p]');if(!b)return;const a=b.dataset.p;
+  if(bkTap(a,b))return;
   if(PAT&&a==='snd'){sndToggle(b.getAttribute('aria-pressed')==='true');return}
   if(PAT&&a==='push'){sndUnlock();if(pushOK())pushOn();else{if(isIOS&&!isStandalone())iosHelp=true;renderPhone()}return}
   if(a==='wm'){pDk=+b.dataset.w;renderPhone();const nb=document.querySelector(`#app button[data-w="${pDk}"]`);if(nb)nb.focus();return}
@@ -2134,12 +2448,12 @@ function patStart(){
   ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,audioUnlock,{capture:true,passive:true}));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')try{ac.resume()}catch(e){}});
   const apply=o=>{if(!o||o.v!==1)return;snapS=o;
-    S.cfg={name:o.n,kind:o.k,dest:o.d,come:o.c,buf:nvl(o.b,()=>(2)),avg:o.a,qr:o.q,ahead:1,wn:o.wn,desks:o.ds,locked:o.lk||{},svl:(o.sv||[]).map(x=>({id:x[0],n:x[1],m:x[2],e:x[3],o:x[4]})),rest:o.rest};if(o.x2){S.cfg.avg2=o.x2.a;S.r2=o.x2.t;S.l2=o.x2.l.map(x=>({id:x[0],no:x[1],paid:x[2],sv:x[3]||undefined,fo:x[4]}));S.rdy=o.x2.r.map(x=>({id:x[0],no:x[1],t:x[2],sv:x[3]||undefined,dest:AUSG}))}else{S.l2=[];S.rdy=[]}
+    S.cfg={name:o.n,kind:o.k,dest:o.d,come:o.c,buf:nvl(o.b,()=>(2)),avg:o.a,qr:o.q,ahead:1,wn:o.wn,us:o.us,uw:o.uw,desks:o.ds,locked:o.lk||{},svl:(o.sv||[]).map(x=>({id:x[0],n:x[1],m:x[2],e:x[3],o:x[4]})),rest:o.rest};if(o.x2){S.cfg.avg2=o.x2.a;S.r2=o.x2.t;S.l2=o.x2.l.map(x=>({id:x[0],no:x[1],paid:x[2],sv:x[3]||undefined,fo:x[4]}));S.rdy=o.x2.r.map(x=>({id:x[0],no:x[1],t:x[2],sv:x[3]||undefined,dest:AUSG}))}else{S.l2=[];S.rdy=[]}
     S.ov=(o.ov||[]).map(x=>({i:x[0],u:x[1],w:x[2]}));S.lp=o.lp||null;S.oh=o.oh||null;S.timedOut=o.to||[];S.tb=o.tb||[];S.speed=o.sp||1;S.pause=o.p?{until:o.p}:null;S.kp=o.kp||0;
     S.list=o.l.map(x=>({id:x.i,no:x.n,name:'',status:TS[x.s],joined:x.j,notifiedAt:x.na||undefined,tt:x.tt,extra:x.x,ready:x.r||undefined,more:!!x.m,ext:x.e||0,rk:x.k?'ext':undefined,delay:x.dl,nophone:!!x.h,cid:x.c,sos:!!x.o,away:!!x.w,ap:x.ap,dk:x.dk,wb:x.wb,du:x.du,fb:x.fb}));
     const cc=o.cur.map(x=>({id:x.i,no:x.n,name:'',dest:x.d,t:x.t||undefined,desk:x.dk||undefined,du:x.du}));S.cur=cc[0]||null;S.desks={};cc.slice(1).forEach((x,k)=>S.desks[k+1]=x);
     if(myCid){const me=S.list.find(p=>p.cid===myCid);if(me){S.view=me.id;try{localStorage.setItem('wf-id-'+TOPIC+SK,me.id)}catch(e){}}}
-    if(S.view&&!HP.get('id')){}tick()};
+    if(bkM())S.view=bkAid();tick()};
   const tick=()=>{ckTick=Date.now();if(!snapS)return;S.t=snapS.t+(Date.now()-ckOff()-snapS.sa)*(snapS.sp||1);
     const me=S.list.find(p=>p.id===S.view),stat=me?me.status:(called().some(c=>c.id===S.view)?'dran':in2(S.view)>=0?'bezahlt':'');
     if(stat!==lastStat){if(lastStat&&(stat==='notified'||stat==='dran')){pushMsg(stat==='dran'?T('pushNow'):me&&me.ap&&S.cfg.kind==='restaurant'?T('tblH'):T('pushSoon',{n:soonN(me)}));if(!sndMute){const g=S.cfg.gong;S.cfg.gong=true;gong(stat==='notified'?'soon':undefined,'Kundenansicht: '+(stat==='dran'?'ist dran':'gleich dran'));S.cfg.gong=g}try{navigator.vibrate&&navigator.vibrate([400,150,400,150,400])}catch(e){}}lastStat=stat}
@@ -2380,7 +2694,52 @@ header>div{max-width:1600px}
 .duebar.ovb{cursor:pointer}
 #desks>div.over{animation:dueP 1.6s ease-in-out infinite;border-color:#ff7a00!important}#desks>div.over .dsv{color:#b34700;color:light-dark(#b34700,#ffb27a)}
 @media (prefers-reduced-motion:reduce){#desks>div.over{animation:none}}
-#apCal .aphr span.end{bottom:4px;padding-top:0}
+#stfBox{margin:4px 0 14px;padding-top:14px;border-top:1px solid var(--line)}#stfBox[hidden],body.fpmode #stfBox{display:none}
+#stfBox .svh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#stfBox .svh strong{font-size:15px}#stfBox p{margin:2px 0 12px;color:var(--mut);font-size:14px;max-width:70ch}
+#stfBox .svtog{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font-weight:600;padding:0 4px;min-height:44px;cursor:pointer}#stfBox .svtog i{font-style:normal;display:block}
+#stfBox .trk{position:relative;width:44px;height:26px;border-radius:99px;background:#9aa5b4;transition:background .2s}#stfBox .knb{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#stfBox [aria-checked=true] .trk{background:#1e9e52}#stfBox [aria-checked=true] .knb{transform:translateX(18px)}
+#stfLi[hidden],.stfb button[hidden]{display:none}.stfe{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-bottom:10px;max-width:640px}
+.stfe label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}.stfe input,.stfe select{width:100%;box-sizing:border-box;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;font-weight:400;background:var(--card);color:var(--ink)}
+.stfe .svx{min-width:44px;min-height:44px}.stfb{display:flex;gap:10px;flex-wrap:wrap}
+.apdt.k1{background:#2a45f5}.apdt.k2{background:#0f7a52}.apdt.k3{background:#c2256b}.apdt.k4{background:#9a6200}.apdt.k5{background:#6d3bd1}.apdt.k6{background:#0b7285}
+#desks .apdt,#spD .apdt{display:inline-block;width:12px;height:12px;border-radius:4px;flex:none}
+#desks .stcs,#desks .stp{margin:0}#desks .stp{margin-top:10px}#desks .stc.on b,#desks .dpn{color:var(--ink)}
+#desks .dpn{display:flex;align-items:center;gap:7px;font-size:17px}#desks .dhd>span small{display:block;font-size:13px;font-weight:600;color:var(--mut);line-height:18px}
+#desks .stfr{grid-column:1/-1;animation:none!important}.stcs,.stp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stp{font-weight:600}
+#desks .stc{display:flex;align-items:center;gap:9px;width:auto;min-height:48px;padding:5px 14px 5px 12px;border:1px solid var(--line);border-radius:12px;background:#e6e8ee;background:light-dark(#e6e8ee,#1a1e2b);color:var(--mut);text-align:left;font-weight:500;touch-action:manipulation;user-select:none}
+#desks .stc .apdt{opacity:.4}#desks .stc.on{background:var(--card);color:var(--ink);cursor:grab}#desks .stc.on .apdt{opacity:1}#desks .stc b{display:block;font-size:15px;line-height:19px}#desks .stc small{display:block;font-size:13px;line-height:17px;color:var(--mut)}
+#desks .stc[aria-expanded=true]{outline:3px solid var(--blue)}#desks .stp button,#desks .stpl{width:auto;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:600}#desks .stpl{margin-left:auto}
+body.drags{cursor:grabbing}body.drags #desks>div{outline:3px dashed var(--blue);outline-offset:3px}body.drags #desks>div.dzo{outline:4px solid #1e9e52;box-shadow:0 0 0 8px rgba(30,158,82,.2)}
+#apD #apK .off{background:#e9ecf2;color:#5a6678;border-style:dashed}#apD #apK .off .apdt{opacity:.4}
+#spD{max-width:980px;width:calc(100% - 24px);max-height:calc(100% - 24px);overflow:auto;border:0;border-radius:20px;padding:20px 22px;background:#fff;color:#1a2233;line-height:1.4;color-scheme:light}#spD::backdrop{background:rgba(15,20,45,.55)}
+#spD .sthd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#spD h2{margin:0;font-size:24px}#spD h3{font-size:17px;margin:0 0 10px}
+#spD button{min-height:44px;border:1.5px solid #cfd5e6;border-radius:12px;background:#fff;color:#1a2233;font:inherit;font-weight:600;padding:0 14px;cursor:pointer}#spD button:disabled{opacity:.45;cursor:default}#spD button.ok,#spD [aria-pressed=true]{background:#2a45f5;border-color:#2a45f5;color:#fff}#spD button:focus-visible,#spD input:focus-visible,#spD select:focus-visible{outline:3px solid #2a45f5;outline-offset:2px}
+#spD .spnav{display:flex;align-items:center;gap:12px}#spD .spnav strong{font-size:17px;min-width:250px;text-align:center}#spD .spi{color:#5a6678;font-size:14px;margin:10px 0}
+#spD .spw{overflow-x:auto;border:1px solid #dfe3ee;border-radius:14px}#spG{display:grid;grid-template-columns:minmax(120px,1.4fr) repeat(7,minmax(88px,1fr));min-width:760px}
+#spG .sph{padding:9px 4px;text-align:center;font-size:14px;color:#5a6678;font-weight:600;background:#f5f7ff}#spG .sph b{margin-left:5px;color:#1a2233}#spG .sph.tod,#spG .sph.tod b{background:#2a45f5;color:#fff}
+#spG .spn{display:flex;align-items:center;gap:8px;padding:8px 10px;font-weight:700;border-top:1px solid #dfe3ee;position:sticky;left:0;background:#fff;overflow-wrap:anywhere}
+#spG .spc{min-height:54px;border:0;border-top:1px solid #dfe3ee;border-left:1px solid #edf0f6;border-radius:0;padding:0 4px;font-size:15px}#spG .spc:hover:enabled{background:#eef1ff}#spG .spc.no{background:#e9ecf2;color:#5a6678;font-weight:500}#spG .spc.aw{background:#ffe9d6;color:#7a3b00}#spG .spc.ex{box-shadow:inset 0 -4px #2a45f5}#spG .spc.sel{outline:3px solid #2a45f5;outline-offset:-3px}
+#spE{margin-top:14px;padding:14px 16px;border:1px solid #cfd5e6;border-radius:14px;background:#f8f9ff}#spE[hidden],#spX[hidden]{display:none}#spD .spv,#spD .spb,#spD .spt,#spD .spf{display:flex;flex-wrap:wrap;gap:10px;align-items:end}#spD .spt,#spD .spb{margin-top:12px}
+#spD label{display:grid;gap:4px;font-size:13.5px;font-weight:600;color:#46527a}#spD input,#spD select{min-height:44px;border:1.5px solid #cfd5e6;border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:#1a2233;box-sizing:border-box}
+#spM{min-height:22px;margin:10px 0;font-weight:600}#spX{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fff0cc;color:#4a2f00}#spD ul{list-style:none;margin:8px 0 0;padding:0}#spD li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}
+@media(max-width:620px){#spD{padding:16px}#spD .spnav strong{min-width:0;flex:1;font-size:15px}#spD .spf>*{flex:1 1 100%}#desks .stpl{margin-left:0}}
+#spF{margin-top:18px;padding-top:16px;border-top:1px solid #dfe3ee}#spWho{display:flex;flex-wrap:wrap;gap:8px}#spWho button{display:flex;align-items:center;gap:8px}#spWho [aria-pressed=true] .apdt{outline:2px solid #fff}#spD .spq{margin:16px 0 8px;font-weight:700}
+#spDs,#spCal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:560px}#spDs button,#spCal button{padding:4px 0;min-width:0;min-height:50px;display:grid;place-content:center;justify-items:center;line-height:1.2}#spDs b,#spCal b{font-size:16px}#spDs small,#spCal small{font-size:12.5px;min-height:15px;font-weight:600}
+#spD #spDs [aria-pressed=true]{background:#157a3f;border-color:#157a3f}#spD #spDs [aria-pressed=false]{background:#e9ecf2;color:#5a6678}
+#spCal{margin-top:10px;touch-action:manipulation;user-select:none}#spCal .cwd{text-align:center;font-size:13px;font-weight:700;color:#5a6678}#spD #spCal .aw{background:#c2410c;border-color:#c2410c;color:#fff}#spD #spCal .fr{background:#e9ecf2;color:#5a6678;opacity:1}#spD #spCal .tod{box-shadow:inset 0 0 0 2px #2a45f5}
+@media(max-width:620px){#spDs,#spCal{gap:4px}}
+#bkBox{margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}#bkBox[hidden],#bkL[hidden],#rqBar[hidden],#apRq[hidden]{display:none}
+#bkL{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;max-width:640px;margin-bottom:14px}#bkQ{width:120px;height:120px;background:#fff;border-radius:10px}#bkL div{display:flex;flex-wrap:wrap;gap:10px}#bkU{flex:1 1 100%;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);box-sizing:border-box}
+#rqBar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:10px 12px 10px 16px;border-radius:14px;background:#2a45f5;color:#fff;font-weight:700;font-size:16px}#rqBar button{min-height:44px;border:0;border-radius:11px;background:#fff;color:#1a2fb8;font:inherit;font-weight:700;padding:0 18px;cursor:pointer}
+#apB.rqn{background:#2a45f5!important;color:#fff!important}
+#apRq{margin:0 0 14px;padding:12px 14px;border:1.5px solid #2a45f5;border-radius:14px;background:#f5f7ff}#apRq h3{margin:0 0 6px!important}
+#apRq .rq1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #dfe3ee}#apRq .rq1>span:first-child{display:grid;gap:2px;flex:1 1 260px}#apRq strong{font-size:17px}#apRq b{color:#2a45f5}#apRq small{font-size:14px;color:#46527a}#apRq em{font-style:normal;font-weight:600;color:#9a3412;font-size:14px}#apRq .rqa{display:flex;gap:8px;flex-wrap:wrap}
+.bkd{grid-template-columns:repeat(3,1fr)}.bkt{grid-template-columns:repeat(4,1fr)}.bkd legend,.bkt legend{grid-column:1/-1}.bkd button,.bkt button{width:auto;margin:0;text-align:center;padding:8px 4px}.bkd button small{display:block;font-size:13.5px;font-weight:600;color:var(--mut)}.bkd button[aria-pressed=true] small{color:#fff}.bkd .sno{grid-column:1/-1}
+.bkp div{display:flex;align-items:center;gap:18px}.bkp button{width:56px;margin:0;text-align:center;font-size:24px}.bkp b{font-size:24px;min-width:34px;text-align:center}.bkh{padding-top:18px;padding-bottom:18px}#app .pri small{font-weight:600;font-size:15px;opacity:.95}
+form.add #addPet{flex:1 1 120px;min-width:0;text-overflow:ellipsis}form.add #addPet[hidden],#apD #apPetL[hidden]{display:none}
+
+#desks:has(.stfr){grid-template-columns:repeat(auto-fit,minmax(min(100%,max(238px,calc((100% - (var(--dn,1) - 1)*10px)/var(--dn,1) - 1px))),1fr))!important}
 #stD .sthd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 #stD h2{margin:0;font-size:24px}
 #stD .stx{border:0;background:#eef1f8;border-radius:50%;width:36px;height:36px;min-height:0;font-size:16px;cursor:pointer;color:#1a2233}
