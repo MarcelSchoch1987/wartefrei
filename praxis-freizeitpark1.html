@@ -1490,7 +1490,7 @@ function renderPhone(){
   }else if(!p&&!me&&(S.tb||[]).some(x=>x[0]===S.view)){
     const t=(S.tb||[]).find(x=>x[0]===S.view)[1];
     h=(bkAid()===S.view&&S.view?`<div class="okbox"><b>${T('bkB')}</b></div>`:'')+`<div class="tk"><small>${T('apH')}</small><div class="ahead" style="margin:8px 0;font-size:24px">${new Date(t).toLocaleDateString(LANG==='ar'?'ar-u-nu-latn':LANG,{weekday:'long',day:'numeric',month:'long'})}</div><div class="big">${hhmm(t)}</div>${(S.tb.find(x=>x[0]===S.view)[2])?`<div class="ahead" style="margin:0 0 8px">${wbT(S.tb.find(x=>x[0]===S.view)[2],1)}</div>`:''}<small>${T('apN')}</small></div>`+pushBox()+(bkAid()===S.view&&S.view?bkSure('x','bkC'):'');
-  }else if(!p&&!me&&bkM()){h=snapS?bkView():'';
+  }else if(!p&&!me&&bkM()){h=snapS?bkView()+bkBack():'';
   }else if(me&&!p){
     const at2=fest()&&(S.rdy||[]).some(c=>c.id===me.id);
     h=(fest()?steps(at2?2:1)+`<div class="tk"><small>${T('yourNo')}</small><div class="big">${esc(me.no)}</div>${ord(me)}</div>`:'')+`<div class="okbox" style="padding:28px 16px"><div style="font-size:26px;font-weight:800">${T('turn')}</div>${esc(T('goNow',{d:trDest(me.dest||dest())}))}</div>`;
@@ -1498,9 +1498,9 @@ function renderPhone(){
     h=zu()?zuView():pCf&&!paused()&&S.cfg.qr!==false&&(!PAT||HP.get('q'))?confirmView():paused()?`<div class="tk"><small>${T('pauseNow')}</small><div class="ahead" style="margin:6px 0">${T('numbersFrom',{t:hhmm(S.pause.until)})}</div></div>`:S.cfg.qr!==false&&PAT&&!HP.get('q')?`${HP.get('e')?`<p class="tip" role="alert" style="color:var(--coral);font-weight:700">${T('joinErr')}</p>`:''}<div class="tk"><small>${T('noNo')}</small><div class="ahead" style="margin:6px 0">${T('scanOr')}</div></div>${scanBox(false)}<p class="tip">${T('askDesk')}</p>`:S.cfg.qr!==false?`<div class="tk"><small>${T('noNo')}</small><div class="ahead" style="margin:6px 0">${T(PAT?'alm1':'scanQR')}</div><small>${T(PAT?'alm2':'findQR')}</small></div>
       ${(!PAT||HP.get('q'))?`<label class="pname" for="pName">${T('name')}<input id="pName" data-k="p-name" autocomplete="name" maxlength="40" placeholder="${T('namePh')}"></label>${petAsk()}<p class="pnerr" id="pnErr" hidden>${T('nameErr')}</p>${svAsk()}${wmAsk()}${tmAsk()}`:''}
       ${!PAT?`<button class="pri" type="button" data-p="scan" data-k="p-scan">${T('cdGo')}</button>`:HP.get('q')?`<button class="pri" type="button" data-p="scan" data-k="p-scan">${T('cdGo')}</button>`:''}
-      <p class="tip">${T('orDesk')}</p>`
+      ${bkAsk()}<p class="tip">${T('orDesk')}</p>`
       :`<div class="tk"><small>${T('noNo')}</small><div class="ahead" style="margin:6px 0">${T('atDesk')}</div><small>${T('entered')}</small></div>`;
-    if(PAT&&!HP.get('q')&&!zu()&&(paused()||S.cfg.qr===false))h+=scanBox();
+    if(PAT&&!HP.get('q')&&!zu()&&(paused()||S.cfg.qr===false))h+=scanBox();if(!(pCf&&!zu()&&!paused())&&!h.includes('p-tobk'))h+=bkAsk();
   }else{
     const an=p.dk?wAhead(i):i,dots=Array.from({length:Math.min(an,10)},()=>'<i></i>').join('')+'<i class="me"></i>';
     let tk=`<div class="tk"><small>${T('yourNo')}</small><div class="big">${esc(p.no)}</div><div class="ahead">${p.ap&&apFar(p)?T('apH'):an===0?T('next'):an===1?T('ahead1'):T('aheadN',{n:an})}</div>${apWb(p)?`<div class="ford">${wbT(apWb(p),p.ap)}</div>`:''}${p.ap&&apFar(p)?'':`<div class="dots" aria-hidden="true">${dots}</div>`}<small>${p.ap&&apFar(p)?T('apAt',{t:hhmm(p.ready)}):p.ready&&p.status==='wait'&&p.rk==='ext'?(()=>{const n=Math.max(1,(p.ready-S.t)/MIN+pauseRem());return dueTx(n)})():p.ready&&p.status==='wait'?(()=>{const n=Math.max(1,estX(i)+pauseRem());return dueTx(n)})():i===0&&!(p.status==='notified'&&p.extra)&&(p.status==='notified'||p.status==='here'&&estMin(0)<=S.cfg.come||estMin(0)<=S.cfg.come+(nvl(S.cfg.buf,()=>(2))))?T('soon'):(()=>{const n=Math.max(1,p.status==='notified'?Math.max(estX(i)+pauseRem(),(arr(p)-S.t)/MIN):estX(i)+pauseRem());return dueTx(n)})()}</small></div>`;
@@ -2054,14 +2054,22 @@ $('#apRq').addEventListener('click',e=>{const b=e.target.closest('button[data-q]
 // Einstellungen
 const bkUrl=()=>BASE+'#h='+TOPIC+'&b=1';
 function bkCfg(){const w=bkWant(),t=$('#bkTog'),on=bkOn();$('#bkBox').hidden=!apOn();t.setAttribute('aria-checked',w);t.querySelector('em').textContent=w?'an':'aus';if(w)bkKey();
-  $('#bkT').textContent=!w?'Aus: Termine trägt nur der Betrieb ein.':!wtOn()?'Bitte oben noch die Arbeitszeiten einschalten. Erst dann weiß die App, welche Zeiten sie anbieten darf.':'Kunden suchen sich über diesen Link eine freie Zeit aus. Ein Termin wird erst daraus, wenn Sie ihn bestätigen. Der Link passt auf Ihre Internetseite, zu Google oder als QR-Code ins Schaufenster.';
+  $('#bkT').textContent=!w?'Aus: Termine trägt nur der Betrieb ein.':!wtOn()?'Bitte oben noch die Arbeitszeiten einschalten. Erst dann weiß die App, welche Zeiten sie anbieten darf.':'Kunden suchen sich über diesen Link eine freie Zeit aus. Ein Termin wird erst daraus, wenn Sie ihn bestätigen. Der Link passt auf Ihre Internetseite, zu Google oder als QR-Code ins Schaufenster. Wer am Tresen den QR-Code für eine Nummer scannt, kann dort auch gleich einen Termin anfragen.';
   $('#bkL').hidden=!on;if(on&&$('#bkU').dataset.u!==bkUrl()){$('#bkU').value=bkUrl();if(qrSvgOf(bkUrl(),$('#bkQ')))$('#bkU').dataset.u=bkUrl()}}
 $('#bkTog').addEventListener('click',()=>{const k=stfKey();S.cfg.bkq=S.cfg.bkq||{};S.cfg.bkq[k]=!S.cfg.bkq[k];check();render()});
 $('#bkCp').addEventListener('click',async()=>{const b=$('#bkCp');try{await navigator.clipboard.writeText(bkUrl())}catch(e){$('#bkU').select();try{document.execCommand('copy')}catch(x){}}b.textContent='Kopiert ✓';setTimeout(()=>{b.textContent='Link kopieren'},2500)});
 $('#bkGo').addEventListener('click',()=>window.open(bkUrl().replace('#','?')+'#'+bkUrl().split('#')[1],'_blank'));
 // ---- Kundenansicht ----
 const bkM=()=>!!(PAT&&HP.get('b'));
-let bkMe=null;try{bkMe=bkM()?JSON.parse(localStorage.getItem('wf-rq-'+TOPIC)||'null'):null}catch(e){}
+let bkMe=null;try{bkMe=bkM()?JSON.parse(localStorage.getItem('wf-rq-'+TOPIC)||'null'):null;if(bkMe&&bkMe.t<Date.now()-432e5){bkMe=null;localStorage.removeItem('wf-rq-'+TOPIC)}}catch(e){}
+// Ein Code für beides: Unter „Nummer ziehen“ geht es auch zur Terminanfrage. Name und Auswahl gehen mit, und man kommt wieder zurück.
+Object.entries({de:'oder',en:'or',tr:'veya',ar:'أو',ru:'или',pl:'lub',uk:'або'}).forEach(([l,t])=>{I18N[l].bkOr=t});
+const ssG=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},ssS=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
+const bkHad=()=>{try{const o=JSON.parse(localStorage.getItem('wf-rq-'+TOPIC)||'null');return !!o&&o.t>Date.now()-432e5}catch(e){return false}};
+const bkAsk=()=>PAT&&!bkM()&&snapS&&(snapS.bk||bkHad())?`<div class="bka"><span>${T('bkOr')}</span><button class="ghost" type="button" data-p="tobk" data-k="p-tobk">📅 ${T(bkHad()?'apH':'bkH')}</button></div>`:'';
+const bkBack=()=>!bkMe&&ssG('wf-bk0')&&!zu()&&!paused()?`<div class="bka"><span>${T('bkOr')}</span><button class="ghost" type="button" data-p="bkto" data-k="p-bkto">${T('draw')}</button></div>`:'';
+function toBk(){ssS('wf-bk0',location.href);ssS('wf-bkv',JSON.stringify([pNameVal,pPetVal,pSv,pTa]));location.href=location.pathname+'?h='+TOPIC+'&b=1#h='+TOPIC+'&b=1'}
+if(bkM())setTimeout(()=>{try{const v=JSON.parse(ssG('wf-bkv')||'null');if(v){[pNameVal,pPetVal,pSv,pTa]=v.map(x=>x||'');renderPhone()}}catch(e){}},0);
 const bkSt=()=>{const x=bkMe&&((snapS||{}).rq||[]).find(q=>q[0]===bkMe.k);return x?{st:x[1],aid:x[2],t:x[3]}:null};
 const bkAid=()=>{const x=bkSt();return x&&x.st==='ok'?x.aid:0};
 const pvId=()=>bkM()&&bkMe?'b'+bkMe.k:S.view;
@@ -2100,6 +2108,7 @@ async function bkSend(){const nm=needName();if(!nm||bBusy)return;bBusy=true;bErr
   catch(e){bErr=T('cdNet')}bBusy=false;renderPhone()}
 // Tippen in der Kundenansicht; true = erledigt
 function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,k=b.dataset.k;
+  if(a==='bkto'){const u=ssG('wf-bk0');if(u&&u.startsWith(location.origin+'/'))location.href=u;return true}
   if(a==='bkgo'){bkSend();return true}
   if(a==='bkx'){if(!bSure){bSure=true;renderPhone();setTimeout(()=>{if(bSure){bSure=false;renderPhone()}},5000);return true}bkPost({a:'apx',s:bkMe.s}).then(()=>{bkSave(null);S.view=0;renderPhone()}).catch(()=>{bSure=false;renderPhone()});return true}
   if(a==='bknew')bkSave(null);if(a==='bkw')bDk=v;if(a==='bkd'){bD=v;bT=0}if(a==='bkt')bT=v;if(a==='bkm')bAll=true;if(a==='bkn')bPn=Math.max(1,Math.min(30,bPn+v));
@@ -2327,6 +2336,7 @@ $('#app').addEventListener('click',e=>{
   if(bkTap(a,b))return;
   if(PAT&&a==='snd'){sndToggle(b.getAttribute('aria-pressed')==='true');return}
   if(PAT&&a==='push'){sndUnlock();if(pushOK())pushOn();else{if(isIOS&&!isStandalone())iosHelp=true;renderPhone()}return}
+  if(a==='tobk'){toBk();return}
   if(a==='ta'){const v=b.dataset.ta;pTa=pTa===v?'':v;renderPhone();const nb=document.querySelector(`#app button[data-ta="${v}"]`);if(nb)nb.focus();return}
   if(a==='wm'){pDk=+b.dataset.w;renderPhone();const nb=document.querySelector(`#app button[data-w="${pDk}"]`);if(nb)nb.focus();return}
   if(a==='tm'){pTm=+b.dataset.tm;renderPhone();const nb=document.querySelector(`#app button[data-tm="${pTm}"]`);if(nb)nb.focus();return}
@@ -2793,6 +2803,9 @@ body.drags{cursor:grabbing}body.drags #desks>div{outline:3px dashed var(--blue);
 form.add #addPet{flex:1 1 120px;min-width:0;text-overflow:ellipsis}form.add #addPet[hidden],#apD #apPetL[hidden]{display:none}
 
 #desks:has(.stfr){grid-template-columns:repeat(auto-fit,minmax(min(100%,max(238px,calc((100% - (var(--dn,1) - 1)*10px)/var(--dn,1) - 1px))),1fr))!important}
+
+.bka{display:grid;gap:10px;text-align:center;margin-top:2px}.bka span{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px}.bka span::before,.bka span::after{content:"";flex:1;height:1px;background:var(--line)}.bka button{width:100%;margin:0}
+.bka button.ghost{min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:600}
 #taBox{margin:4px 0 14px;padding-top:14px;border-top:1px solid var(--line)}#taBox[hidden],body.fpmode #taBox,#taBar[hidden]{display:none}
 #taBox .svh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#taBox .svh strong{font-size:15px}#taBox p{margin:2px 0 12px;color:var(--mut);font-size:14px;max-width:70ch}
 #taBox .svtog{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font-weight:600;padding:0 4px;min-height:44px;cursor:pointer}#taBox .svtog i{font-style:normal;display:block}
