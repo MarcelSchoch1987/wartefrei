@@ -582,7 +582,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
   <div id="svBox"><div class="svh"><strong>Leistungen mit eigener Dauer</strong><button type="button" id="svTog" class="svtog" role="switch" aria-checked="false"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div>
     <p id="svTxt"></p><div id="svList"></div><button type="button" id="svAdd" hidden>+ Leistung hinzufügen</button></div>
   <div id="luBox"><div class="svh"><strong>Arbeitszeiten</strong><button type="button" id="luTog" class="svtog" role="switch" aria-checked="false" aria-label="Arbeitszeiten"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="luT"></p><div id="wtL"></div><button type="button" id="wtCp">Montag für alle Tage übernehmen</button></div>
-  <div id="apBox"><div class="svh"><strong>Termine</strong><button type="button" id="apTog" class="svtog" role="switch" aria-checked="true" aria-label="Termine"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">an</em></button></div><p id="apBT"></p><div id="bkBox" hidden><div class="svh"><strong>Terminanfragen von Kunden</strong><button type="button" id="bkTog" class="svtog" role="switch" aria-checked="false" aria-label="Terminanfragen von Kunden"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="bkT"></p><div id="bkL" hidden><svg id="bkQ" role="img" aria-label="QR-Code für Terminanfragen"></svg><div><input id="bkU" readonly aria-label="Link für Terminanfragen"><button type="button" id="bkCp">Link kopieren</button><button type="button" id="bkGo">Kundenansicht öffnen</button></div></div></div></div>
+  <div id="apBox"><div class="svh"><strong>Termine</strong><button type="button" id="apTog" class="svtog" role="switch" aria-checked="true" aria-label="Termine"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">an</em></button></div><p id="apBT"></p><label id="apEL">Kunden einmalig an ihren Termin erinnern<select id="apEr"></select><small>Geht an alle, die am Handy Benachrichtigungen erlaubt haben. Waitimo muss dafür geöffnet sein. Kurz vorher kommt wie gewohnt noch „Sie sind gleich dran“.</small></label><div id="bkBox" hidden><div class="svh"><strong>Terminanfragen von Kunden</strong><button type="button" id="bkTog" class="svtog" role="switch" aria-checked="false" aria-label="Terminanfragen von Kunden"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="bkT"></p><div id="bkL" hidden><svg id="bkQ" role="img" aria-label="QR-Code für Terminanfragen"></svg><div><input id="bkU" readonly aria-label="Link für Terminanfragen"><button type="button" id="bkCp">Link kopieren</button><button type="button" id="bkGo">Kundenansicht öffnen</button></div></div></div></div>
   <div id="fpCfgBox"><strong>Fahrgeschäfte</strong><div class="cfrow h"><span>Fahrgeschäft</span><span>Buchstabe</span><span>Nächste Nummer</span><span>Plätze pro Fahrt</span><span>Davon Fastlane</span><span>Fahrt dauert (Min:Sek)</span><span>Zeitfenster-Plätze je 15 Min.</span><span></span></div><div id="fpRides"></div><button type="button" id="fpAdd">+ Fahrgeschäft hinzufügen</button></div><p style="margin:16px 0 10px;padding-top:14px;border-top:1px solid #e3e8ef"><strong style="display:block;font-size:15px;margin-bottom:8px">Technik</strong><button type="button" id="netTest" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Verbindung testen</button> <button type="button" id="pinForget" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">PIN auf diesem Gerät vergessen</button> <button type="button" id="tonB" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Letzte Töne anzeigen</button></p>
   <pre id="tonOut" hidden style="white-space:pre-wrap;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f1f4f8;color:#12151c;font:14px/1.6 system-ui"></pre>
   <pre id="netOut" hidden style="white-space:pre-wrap;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f1f4f8;font:14px/1.5 system-ui"></pre>
@@ -1080,7 +1080,7 @@ const hhmm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()
 function check(){
   {const a=S.list.filter(p=>p.sos);if(a.length&&S.list.slice(0,a.length).some(p=>!p.sos))S.list=a.concat(S.list.filter(p=>!p.sos))}
   if(S.pause&&S.t>=S.pause.until){S.pause=null;if(find(S.view)>=0)pushMsg(T('pushPauseEnd'))}
-  stSync();lunchSync();apSync();kitchen();apSort();const pr=pauseRem(); // in der Pause wird rechtzeitig vor dem Ende benachrichtigt
+  stSync();lunchSync();apSync();apRem();kitchen();apSort();const pr=pauseRem(); // in der Pause wird rechtzeitig vor dem Ende benachrichtigt
   S.list.forEach((p,i)=>{
     if(apFix(p)&&p.status!=='here'&&S.t>dl(p))p.status='late';
     if(p.nophone)return;
@@ -1221,7 +1221,7 @@ const SK=/^[a-z0-9]{1,8}$/.test(HP.get('k')||'')?'-'+HP.get('k'):'';
 const qrSlot=t=>{const m=S.cfg.qrMode||'2m',d=new Date(t);return m==='fix'?7:m==='day'?d.getFullYear()*400+d.getMonth()*32+d.getDate():Math.floor(t/120000)};
 const qrCodeOf=sl=>1000+sl*7919%9000;
 const ST={wait:'w',notified:'n',here:'h',late:'l'},TS={w:'wait',n:'notified',h:'here',l:'late'};
-function compact(){const c=S.cfg;return{v:1,ta:taL().length?taL().map(x=>[x.id,x.n,x.i]):undefined,n:c.name,k:c.kind,d:c.dest,c:c.come,b:nvl(c.buf,()=>(2)),a:c.avg,q:c.qr,wn:wishL(1).length?wishL(1):undefined,us:stfOn()?units():undefined,uw:stfOn()?Object.fromEntries(units().map(d=>[d,uWin(d)]).filter(x=>x[1])):undefined,ds:ohne('plaetze')?0:c.desks,lk:stfOn()?Object.fromEntries(uAll().filter(d=>!uOk(d)).map(d=>[d,true])):c.locked||{},sp:S.speed,p:S.pause?S.pause.until:0,lp:lunchNext()||undefined,oh:ohNow()||undefined,sv:svs().length?svs().map(x=>svFood()?[x.id,x.n,x.m,x.e||0,x.o||0]:[x.id,x.n,x.m]):undefined,rest:S.list.length>40?S.list.slice(40).reduce((a,q)=>[a[0]+1,a[1]+dur(q)],[0,0]):undefined,
+function compact(){const c=S.cfg;return{v:1,rm:rmPub(),ta:taL().length?taL().map(x=>[x.id,x.n,x.i]):undefined,n:c.name,k:c.kind,d:c.dest,c:c.come,b:nvl(c.buf,()=>(2)),a:c.avg,q:c.qr,wn:wishL(1).length?wishL(1):undefined,us:stfOn()?units():undefined,uw:stfOn()?Object.fromEntries(units().map(d=>[d,uWin(d)]).filter(x=>x[1])):undefined,ds:ohne('plaetze')?0:c.desks,lk:stfOn()?Object.fromEntries(uAll().filter(d=>!uOk(d)).map(d=>[d,true])):c.locked||{},sp:S.speed,p:S.pause?S.pause.until:0,lp:lunchNext()||undefined,oh:ohNow()||undefined,sv:svs().length?svs().map(x=>svFood()?[x.id,x.n,x.m,x.e||0,x.o||0]:[x.id,x.n,x.m]):undefined,rest:S.list.length>40?S.list.slice(40).reduce((a,q)=>[a[0]+1,a[1]+dur(q)],[0,0]):undefined,
   bk:bkOn()?bkData():undefined,rq:rqPub(),to:(S.timedOut||[]).slice(-30),tb:apOn()?apL().filter(a=>!a.q).slice(0,200).map(a=>apWb(a)?[a.id,a.t,apWb(a)]:[a.id,a.t]):undefined, // kommende Termine: nur Kennung und Uhrzeit, keine Namen
   ov:svFood()&&S.ov&&S.ov.length?S.ov.map(r=>[r.i,r.u,+r.w.toFixed(4)]):undefined,
   x2:fest()?{a:S.cfg.avg2,t:S.r2||0,l:(S.l2||[]).slice(0,120).map(p=>[p.id,p.no,p.paid,svClean(p.sv),p.fo||0]),r:(S.rdy||[]).map(p=>[p.id,p.no,p.t,svClean(p.sv)])}:undefined,
@@ -1350,7 +1350,7 @@ async function pushOn(){if(pushBusy)return;pushBusy=true;pushMsgTxt='';
     if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToU8(VAPID_PUB)});
     const c=await caches.open('waitimo');await c.put(new URL('__me',location.href).href,new Response(JSON.stringify({t:TOPIC,id:S.view,rq:bkM()&&bkMe?bkMe.k:undefined,lang:LANG,url:location.href})));
     if(bkM()&&bkMe)await bkPost({a:'push',s:bkMe.s,e:sub.endpoint});else sendAct({a:'push',id:S.view,e:sub.endpoint});
-    try{localStorage.setItem('wf-push-'+TOPIC+'-'+pvId(),'1')}catch(e){}
+    try{localStorage.setItem('wf-push-'+TOPIC+'-'+pvId(),'1');localStorage.setItem('wf-pa','1')}catch(e){}
   }catch(e){pushMsgTxt=T('pushFail')}finally{pushBusy=false;renderPhone()}}
 function sendPush(p){if(!PUSH_URL||!p||!p.pe||PAT)return;
   fetch(PUSH_URL,{method:'POST',body:JSON.stringify({e:p.pe})}).then(r=>{if(r.status===410)delete p.pe}).catch(()=>{})}
@@ -1368,7 +1368,7 @@ function pushBox(){if(!PAT||!S.view&&!(bkM()&&bkMe))return'';
   if(isIOS&&!isStandalone()&&!pushOK()&&!iosHelp)return btn;
   if(!pushOK()&&!(isIOS&&!isStandalone()))return sndOn?`<p class="tip pushok">${T('sndOn')}</p>`:btn.replace(T('pushBtn'),T('pushBtn0')); // Browser ohne Push: Knopf schaltet nur den Ton ein
   if(pushOK())return`<button type="button" class="pushb" data-p="push" data-k="p-push">${T('pushBtn')}</button>${pushMsgTxt?`<p class="tip" style="color:var(--coral)">${pushMsgTxt}</p>`:''}`;
-  if(isIOS&&!isStandalone())return`<div class="pushios"><b>${T('iosT')}</b><ol><li>${T('ios1',{icon:'<svg class=\"shic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M8 7l4-4 4 4\" fill=\"none\" stroke=\"#2a7bf5\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7 10H5.5A1.5 1.5 0 0 0 4 11.5v8A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 18.5 10H17\" fill=\"none\" stroke=\"#2a7bf5\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>'})}</li><li>${T('ios2')}</li><li>${T('ios3')}</li></ol></div>`;
+  if(isIOS&&!isStandalone())return`<div class="pushios"><button type="button" class="iosz" data-p="push" data-zu="1" data-k="p-push" aria-expanded="true"><b>${T('iosT')}</b><span aria-hidden="true">▴</span></button><ol><li>${T('ios1',{icon:'<svg class=\"shic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M8 7l4-4 4 4\" fill=\"none\" stroke=\"#2a7bf5\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7 10H5.5A1.5 1.5 0 0 0 4 11.5v8A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 18.5 10H17\" fill=\"none\" stroke=\"#2a7bf5\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>'})}</li><li>${T('ios2')}</li><li>${T('ios3')}</li></ol></div>`;
   return''}
 // ===== QR-Code direkt in Waitimo scannen (wichtig fürs iPhone: man bleibt in der App vom Home-Bildschirm) =====
 function scanBox(lbl=true){return`${lbl?`<p class="tip" style="margin-bottom:-4px">${T('newNo')}</p>`:''}<div class="scanrow"><button type="button" class="pri" data-p="qrscan" data-k="p-qrscan">${T('scanBtn')}</button></div>${cdForm('cdP')}`}
@@ -1565,7 +1565,7 @@ const needName=()=>{const n=pNameVal.trim();if(n.length<2){const er=$('#pnErr');
 function render(){
   if(PAT)return renderPhone();
   const k=opt(opt(document.activeElement,v6_=>v6_.dataset),v5_=>v5_.k);
-  svBar();dnRender();stfCfg();taCfg();renderPraxis();renderQr();qbSync();renderPhone();renderTv();
+  svBar();dnRender();stfCfg();taCfg();apEcfg();renderPraxis();renderQr();qbSync();renderPhone();renderTv();
   if(k){const e=document.querySelector(`[data-k="${k}"]`);if(e)e.focus()}
   save();maybePub();
 }
@@ -2155,11 +2155,30 @@ $('#taLi').addEventListener('click',e=>{const b=e.target.closest('.svx');if(!b)r
 // „Zu wem?“ lässt sich abschalten
 const stfNw=()=>stfOn()&&!!stfC().nw;
 $('#stfWi').addEventListener('change',e=>{stfE().nw=!e.target.checked;check();render()});
+// ===== Erinnerung an den Termin: einmal, so lange vorher wie eingestellt (S.cfg.apE in Minuten, 0 = aus) =====
+const APER=[[0,'nicht erinnern'],[30,'30 Minuten vorher'],[60,'1 Stunde vorher'],[120,'2 Stunden vorher'],[180,'3 Stunden vorher'],[1440,'1 Tag vorher']];
+const RMT={de:'Erinnerung an Ihren Termin',en:'Reminder: your appointment',tr:'Randevu hatırlatması',ar:'تذكير بموعدك',ru:'Напоминание о вашей записи',pl:'Przypomnienie o terminie',uk:'Нагадування про ваш запис'};
+const apEv=()=>nvl(S.cfg.apE,()=>60),rmDone=new Map(); // rmDone: auch nach „Rückgängig“ nicht doppelt erinnern
+function apRem(){if(PAT||!apOn())return;const E=apEv()*MIN;
+  apL().forEach(a=>{if(a.t<=S.t)return;if(a.rs!==a.t){a.rs=a.t;if(!E||S.t>=a.t-E)a.rm=0-a.t} // erst jetzt eingetragen: Die Bestätigung reicht
+    if(!E||Math.abs(a.rm||0)===a.t||S.t<a.t-E)return;if(rmDone.get(a.id)===a.t){a.rm=a.t;return}
+    const p=S.list.find(q=>q.id===a.id);if(a.q&&!p||a.nophone||p&&(p.nophone||p.status!=='wait')||a.t-S.t<(S.cfg.come+5)*MIN){a.rm=0-a.t;return}
+    a.rm=a.t;rmDone.set(a.id,a.t);const o=p&&p.pe?p:a;if(o.pe)setTimeout(()=>sendPush(o),1500)})}
+const rmPub=()=>{const l=apOn()?apL().filter(a=>a.rm===a.t&&a.t>S.t).map(a=>[a.id,a.t]):[];return l.length?l:undefined};
+function apEcfg(){const e=$('#apEr');$('#apEL').hidden=!apOn();if(document.activeElement!==e)e.value=String(apEv())}
+$('#apEr').innerHTML=APER.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');
+$('#apEr').addEventListener('change',e=>{S.cfg.apE=+e.target.value;apL().forEach(a=>{if((a.rm||0)<0&&S.t<a.t-S.cfg.apE*MIN)delete a.rm});check();render()});
+// Handy: Seite ist offen, wenn die Erinnerung kommt
+let rmSeen=null;
+function rmShow(){const l=(snapS&&snapS.rm||[]).map(x=>x.join()),id=S.view;if(rmSeen){const n=(snapS.rm||[]).find(x=>x[0]===id&&!rmSeen.has(x.join()));if(n){pushMsg('⏰ '+(RMT[LANG]||RMT.de)+': '+bkDay(n[1])+', '+hhmm(n[1]));if(!sndMute){const g=S.cfg.gong;S.cfg.gong=true;gong('soon','Kundenansicht: Terminerinnerung');S.cfg.gong=g}}}else rmSeen=new Set();l.forEach(x=>rmSeen.add(x))}
+let paTry='';
+function pushAuto(){try{const id=pvId();if(!id||paTry===String(id)||pushBusy||!pushOK()||Notification.permission!=='granted'||localStorage.getItem('wf-pa')!=='1'||pushIsOn())return;
+  if(!(bkM()&&bkMe)&&find(id)<0)return;paTry=String(id);pushOn().then(()=>{if(pushMsgTxt){pushMsgTxt='';renderPhone()}})}catch(e){}}
 // Einstellungen in die Felder schreiben
 function cfgFill(){
   const c=S.cfg;wtRender();$('#cName').value=c.name;setCome();$('#cAhead').value=String(nvl(c.buf,()=>(2)));$('#cAvg').value=fmM(c.avg);$('#cSpeed').value=S.speed;$('#cPre').value=nvl(c.pre,()=>('A'));$('#cKind').value=c.kind||'arzt';$('#cDesks').value=nDesks();$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;lunchBtn()}
 // Jede Art der Einrichtung merkt sich ihre eigenen Einstellungen (Zimmernamen und Leistungen liegen ohnehin je Art in dn und sv)
-const KCFG=['ta','name','dest','desks','avg','come','buf','pre','wt','locked','avg2'];
+const KCFG=['apE','ta','name','dest','desks','avg','come','buf','pre','wt','locked','avg2'];
 function kindTo(nk){const c=S.cfg,ok=c.kind||'arzt';if(nk===c.kind)return;
   apOut();
   c.pk=c.pk||{};c.pk[ok]=Object.fromEntries(KCFG.filter(f=>c[f]!==undefined).map(f=>[f,c[f]]));
@@ -2335,6 +2354,7 @@ $('#app').addEventListener('click',e=>{
   const b=e.target.closest('button[data-p]');if(!b)return;const a=b.dataset.p;
   if(bkTap(a,b))return;
   if(PAT&&a==='snd'){sndToggle(b.getAttribute('aria-pressed')==='true');return}
+  if(PAT&&a==='push'&&b.dataset.zu){iosHelp=false;renderPhone();const nb=document.querySelector('#app [data-p=push]');if(nb)nb.focus();return}
   if(PAT&&a==='push'){sndUnlock();if(pushOK())pushOn();else{if(isIOS&&!isStandalone())iosHelp=true;renderPhone()}return}
   if(a==='tobk'){toBk();return}
   if(a==='ta'){const v=b.dataset.ta;pTa=pTa===v?'':v;renderPhone();const nb=document.querySelector(`#app button[data-ta="${v}"]`);if(nb)nb.focus();return}
@@ -2513,7 +2533,7 @@ function patStart(){
     S.list=o.l.map(x=>({id:x.i,no:x.n,name:'',status:TS[x.s],joined:x.j,notifiedAt:x.na||undefined,tt:x.tt,extra:x.x,ready:x.r||undefined,more:!!x.m,ext:x.e||0,rk:x.k?'ext':undefined,delay:x.dl,nophone:!!x.h,cid:x.c,sos:!!x.o,away:!!x.w,ap:x.ap,dk:x.dk,wb:x.wb,du:x.du,fb:x.fb}));
     const cc=o.cur.map(x=>({id:x.i,no:x.n,name:'',dest:x.d,t:x.t||undefined,desk:x.dk||undefined,du:x.du}));S.cur=cc[0]||null;S.desks={};cc.slice(1).forEach((x,k)=>S.desks[k+1]=x);
     if(myCid){const me=S.list.find(p=>p.cid===myCid);if(me){S.view=me.id;try{localStorage.setItem('wf-id-'+TOPIC+SK,me.id)}catch(e){}}}
-    if(bkM())S.view=bkAid();tick()};
+    if(bkM())S.view=bkAid();tick();rmShow();pushAuto()};
   const tick=()=>{ckTick=Date.now();if(!snapS)return;S.t=snapS.t+(Date.now()-ckOff()-snapS.sa)*(snapS.sp||1);
     const me=S.list.find(p=>p.id===S.view),stat=me?me.status:(called().some(c=>c.id===S.view)?'dran':in2(S.view)>=0?'bezahlt':'');
     if(stat!==lastStat){if(lastStat&&(stat==='notified'||stat==='dran')){pushMsg(stat==='dran'?T('pushNow'):me&&me.ap&&S.cfg.kind==='restaurant'?T('tblH'):T('pushSoon',{n:soonN(me)}));if(!sndMute){const g=S.cfg.gong;S.cfg.gong=true;gong(stat==='notified'?'soon':undefined,'Kundenansicht: '+(stat==='dran'?'ist dran':'gleich dran'));S.cfg.gong=g}try{navigator.vibrate&&navigator.vibrate([400,150,400,150,400])}catch(e){}}lastStat=stat}
@@ -2830,6 +2850,8 @@ form.add .adw{margin-top:10px}form.add .adw .svpick label{margin-bottom:2px}
 .bar:has(.duebar:not([hidden])){margin-bottom:58px}
 main:has(#desks .stw):not(:has(#liveWarn:not([hidden]),#pauseOn:not([hidden]),#pauseF:not([hidden]),#cfg[open])) .bar:has(.duebar:not([hidden])){margin-bottom:20px}main:has(#desks .stw) .bar .duebar{top:calc(100% + 22px)}
 @media(max-width:900px){.bar .duebar{position:static;transform:none;white-space:normal;order:9;flex:1 1 100%;border-radius:16px}main .bar:has(.duebar:not([hidden])){margin-bottom:20px!important}}
+#apEL{display:grid;gap:4px;max-width:420px;margin:0 0 14px;font-size:14px;font-weight:600}#apEL[hidden]{display:none}#apEL select{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:16px;font-weight:400;background:var(--card);color:var(--ink)}#apEL small{font-weight:400;font-size:13px;color:var(--mut)}
+.app .pushios .iosz{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;width:100%;min-height:0;margin:0;padding:0 0 4px;border:0;background:none;box-shadow:none;color:inherit;font:inherit;text-align:start}.app .iosz span{font-size:18px;line-height:1.2;color:var(--mut)}
 #stD .sthd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 #stD h2{margin:0;font-size:24px}
 #stD .stx{border:0;background:#eef1f8;border-radius:50%;width:36px;height:36px;min-height:0;font-size:16px;cursor:pointer;color:#1a2233}
