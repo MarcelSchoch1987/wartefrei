@@ -1866,6 +1866,7 @@ function stBar(){if(!stfOn())return'';const td=stTd();
     return`<button type="button" class="stc${h||d?' on':''}" data-st="${m.id}" data-k="st-${m.id}" aria-expanded="${stPick===m.id}"><i class="apdt k${uCol(m.id)}"></i><span><b>${esc(m.n)}</b><small>${esc(t)}</small></span></button>`}).join('');
   const m=stfM(stPick);let p='';
   if(m){const h=stHere(m),cur=seatOf(m.id);p=`<p class="stp"><span>${esc(m.n)}:</span>${h?uSeats().filter(d=>d!==cur).map(d=>`<button type="button" data-sm="${d}" data-k="sm-${d}">zu ${esc(dName(d))}</button>`).join('')+`<button type="button" data-sm="out" data-k="sm-out">Heute nicht mehr da</button>`:cur?'<span>Feierabend, sobald der Platz frei ist</span>':'<button type="button" data-sm="in" data-k="sm-in">Heute trotzdem da</button>'}<button type="button" data-sm="x" data-k="sm-x">Abbrechen</button></p>`}
+  $('#desks').style.setProperty('--dn',Math.max(1,nDesks()));
   return`<section class="stfr" aria-label="Mitarbeiter heute"><p class="stcs">${l}<button type="button" class="stpl" data-sm="plan" data-k="st-plan">Arbeitsplan</button></p>${p}</section>`}
 const uSeats=()=>Array.from({length:nDesks()},(_,k)=>k+1).filter(d=>!(S.cfg.locked||{})[d]);
 let stDrag=0; // Zeitpunkt des letzten Ziehens, damit danach kein Klick zählt
@@ -2737,6 +2738,8 @@ body.drags{cursor:grabbing}body.drags #desks>div{outline:3px dashed var(--blue);
 .bkd{grid-template-columns:repeat(3,1fr)}.bkt{grid-template-columns:repeat(4,1fr)}.bkd legend,.bkt legend{grid-column:1/-1}.bkd button,.bkt button{width:auto;margin:0;text-align:center;padding:8px 4px}.bkd button small{display:block;font-size:13.5px;font-weight:600;color:var(--mut)}.bkd button[aria-pressed=true] small{color:#fff}.bkd .sno{grid-column:1/-1}
 .bkp div{display:flex;align-items:center;gap:18px}.bkp button{width:56px;margin:0;text-align:center;font-size:24px}.bkp b{font-size:24px;min-width:34px;text-align:center}.bkh{padding-top:18px;padding-bottom:18px}#app .pri small{font-weight:600;font-size:15px;opacity:.95}
 form.add #addPet{flex:1 1 120px;min-width:0;text-overflow:ellipsis}form.add #addPet[hidden],#apD #apPetL[hidden]{display:none}
+
+#desks:has(.stfr){grid-template-columns:repeat(auto-fit,minmax(min(100%,max(238px,calc((100% - (var(--dn,1) - 1)*10px)/var(--dn,1) - 1px))),1fr))!important}
 #stD .sthd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 #stD h2{margin:0;font-size:24px}
 #stD .stx{border:0;background:#eef1f8;border-radius:50%;width:36px;height:36px;min-height:0;font-size:16px;cursor:pointer;color:#1a2233}
