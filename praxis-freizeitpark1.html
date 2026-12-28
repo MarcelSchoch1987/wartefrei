@@ -723,9 +723,9 @@ body[data-v=patient] main{display:block;padding:12px}body[data-v=patient] aside{
 <div class="stbtns"><button type="button" id="apC" hidden>Abbrechen</button><button type="submit" class="ok" id="apOk">Termin eintragen</button></div></form></dialog>
 <dialog id="spD" aria-labelledby="spH"><div class="sthd"><h2 id="spH">Arbeitsplan</h2><button type="button" class="stx" id="spX_" aria-label="Schließen">✕</button></div>
 <div class="spnav"><button type="button" id="spP" aria-label="Eine Woche zurück">‹</button><strong id="spN"></strong><button type="button" id="spQ" aria-label="Eine Woche weiter">›</button></div>
-<p class="spi">Ein Feld antippen, um Arbeitszeit oder freien Tag einzutragen. Der Strich unten im Feld heißt: gilt nur an diesem Tag.</p>
+<p class="spi">Ein Feld antippen, um Uhrzeiten einzutragen. Freie Tage und Urlaub klicken Sie unten an. Der Strich unten im Feld heißt: gilt nur an diesem Tag.</p>
 <div id="spX" role="alert" hidden></div><div class="spw"><div id="spG"></div></div><div id="spE" hidden></div><p id="spM" role="status"></p>
-<form id="spF" novalidate><h3>Urlaub oder abwesend</h3><div class="spf"><label>Wer<select id="spAw"></select></label><label>Erster Tag<input type="date" id="spAf"></label><label>Letzter Tag<input type="date" id="spAt"></label><button type="submit" class="ok">Eintragen</button></div></form><ul id="spL"></ul></dialog>
+<section id="spF"><h3>Tage anklicken</h3><div id="spWho" role="group" aria-label="Mitarbeiter auswählen"></div><p class="spq" id="spDt"></p><div id="spDs" role="group"></div><p class="spq" id="spOt"></p><div class="spnav"><button type="button" id="spMp" aria-label="Einen Monat zurück">‹</button><strong id="spMn"></strong><button type="button" id="spMq" aria-label="Einen Monat weiter">›</button></div><div id="spCal"></div></section><ul id="spL"></ul></dialog>
 <dialog id="stD" aria-labelledby="stH"><div class="sthd"><h2 id="stH">📊 Statistik</h2><button type="button" class="stx" id="stX" aria-label="Schließen">✕</button></div>
 <label class="stsel">Zeitraum <select id="stSel"></select></label>
 <div id="stBody"></div>
@@ -1900,9 +1900,9 @@ $('#stfLi').addEventListener('input',e=>{if(e.target.dataset.f==='n')stfEv(e)});
 $('#stfLi').addEventListener('click',e=>{const b=e.target.closest('.svx');if(!b)return;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich?';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='×'}},4000);return}
   const c=stfE(),id=+b.closest('.stfe').dataset.id,d=seatOf(id);c.l=c.l.filter(m=>m.id!==id);if(d&&S.seat)delete S.seat[d];check();render();$('#stfAdd').focus()});
 // ---- Arbeitsplan: Woche mit allen Mitarbeitern, Feld antippen zum Ändern ----
-let spW=0,spC=null; // spC = {id,d,v,a,b} gerade geöffnetes Feld
+let spW=0,spC=null,spWho=0,spMo=0; // spC = {id,d,v,a,b} gerade geöffnetes Feld
 const spHm=t=>{const d=new Date(t);return d.getHours()+(d.getMinutes()?':'+String(d.getMinutes()).padStart(2,'0'):'')};
-function spOpen(){if(!stfOn())return;spW=apMon(stTd());spC=null;$('#spAf').value=$('#spAt').value='';spMsg('');spShow();$('#spD').showModal();$('#spD').scrollTop=0}
+function spOpen(){if(!stfOn())return;spW=apMon(stTd());spC=null;spMo=0;if(!stfM(spWho))spWho=stfL()[0].id;spMsg('');spShow();$('#spD').showModal();$('#spD').scrollTop=0}
 const spMsg=t=>{$('#spM').textContent=t};
 function spShow(){const td=stTd(),days=Array.from({length:7},(_,k)=>day0(spW,k)),f=(d,o)=>new Date(d).toLocaleDateString('de-DE',o);
   $('#spP').disabled=spW<=apMon(td);$('#spN').textContent=f(spW,{day:'numeric',month:'long'})+' bis '+f(days[6],{day:'numeric',month:'long',year:'numeric'});
@@ -1911,9 +1911,7 @@ function spShow(){const td=stTd(),days=Array.from({length:7},(_,k)=>day0(spW,k))
   const e=$('#spE');e.hidden=!spC;if(spC){const m=stfM(spC.id),wd=f(spC.d,{weekday:'long'}),s=(v,t)=>`<button type="button" data-v="${v}" aria-pressed="${spC.v===v}">${t}</button>`;
     e.innerHTML=`<h3>${esc(m.n)} · ${f(spC.d,{weekday:'long',day:'numeric',month:'long'})}</h3><div class="spv" role="group" aria-label="Arbeitszeit">${s('t','von – bis')}${s('all','ganzer Tag')}${s('no','frei')}</div>${spC.v==='t'?`<div class="spt"><label>von<input type="time" id="spA" value="${spC.a}"></label><label>bis<input type="time" id="spB" value="${spC.b}"></label></div>`:''}
     <div class="spb"><button type="button" class="ok" data-s="w">Für jeden ${wd} speichern</button><button type="button" data-s="d">Nur für den ${new Date(spC.d).getDate()}.${new Date(spC.d).getMonth()+1}.</button>${m.x&&m.x[dKey(spC.d)]?'<button type="button" data-s="r">Ausnahme löschen</button>':''}<button type="button" data-s="x">Abbrechen</button></div>`}
-  const sel=$('#spAw'),v=sel.value;sel.innerHTML=stfL().map(m=>`<option value="${m.id}">${esc(m.n)}</option>`).join('');if(stfM(+v))sel.value=v;
-  $('#spAf').min=$('#spAt').min=dKey(td);const dt=k=>{const[y,mo,d]=k.split('-').map(Number);return d+'.'+mo+'.'+(y!==new Date(td).getFullYear()?y:'')};
-  $('#spL').innerHTML=stfL().flatMap(m=>(m.off||[]).map((o,i)=>({m,o,i}))).filter(x=>x.o.b>=dKey(td)).sort((a,b)=>a.o.a<b.o.a?-1:1).map(({m,o,i})=>`<li><span><b>${esc(m.n)}</b> ${o.a===o.b?'am '+dt(o.a):dt(o.a)+' bis '+dt(o.b)}</span><button type="button" data-id="${m.id}" data-i="${i}" aria-label="Abwesenheit von ${esc(m.n)} löschen">Löschen</button></li>`).join('');
+  spDays();
   const bad=stBad();$('#spX').hidden=!bad.length;$('#spX').innerHTML=bad.length?`<strong>${bad.length===1?'Ein Termin passt':bad.length+' Termine passen'} nicht mehr zum Arbeitsplan:</strong><ul>${bad.map(a=>`<li><span>${f(a.t,{weekday:'short',day:'numeric',month:'numeric'})} ${hhmm(a.t)} · ${esc(a.name)} bei ${esc(uName(a.dk))}</span><button type="button" data-a="${a.id}">Umbuchen</button></li>`).join('')}</ul>`:''}
 const spDone=()=>{check();render();spShow()};
 $('#spX_').addEventListener('click',()=>$('#spD').close());$('#spD').addEventListener('click',e=>{if(e.target.id==='spD')$('#spD').close()});
@@ -1930,11 +1928,36 @@ $('#spE').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
   if(s==='r')delete m.x[k];
   spC=null;spMsg(s==='x'?'':'Gespeichert.'+(s==='w'&&stAway(m,stFix(k))?' An diesem Tag gilt aber noch die eingetragene Abwesenheit.':''));spDone()});
 const stFix=k=>{const[y,mo,d]=k.split('-').map(Number);return new Date(y,mo-1,d).getTime()};
-$('#spF').addEventListener('submit',e=>{e.preventDefault();const m=stfM(+$('#spAw').value),a=$('#spAf').value,b=$('#spAt').value||a;if(!m)return;
-  if(!a||b<a){spMsg(a?'Das Ende liegt vor dem Anfang.':'Bitte einen ersten Tag auswählen.');return}if(b<dKey(stTd())){spMsg('Dieser Zeitraum ist schon vorbei.');return}
-  m.off=(m.off||[]).filter(o=>o.b>=dKey(stTd()));m.off.push({a,b});if(m.x)Object.keys(m.x).forEach(k=>{if(k>=a&&k<=b||k<dKey(stTd()))delete m.x[k]});if(a<=dKey(stTd())&&S.sx)delete S.sx[m.id];
-  $('#spAf').value=$('#spAt').value='';spW=Math.max(apMon(stTd()),apMon(stFix(a)));spC=null;spMsg(m.n+' ist als abwesend eingetragen.');spDone()});
-$('#spL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=stfM(+b.dataset.id);if(m)m.off.splice(+b.dataset.i,1);spMsg('Gelöscht.');spDone()});
+// ---- Tage anklicken: feste Arbeitstage (Mo bis So) und einzelne Urlaubstage im Monatskalender ----
+const stWk=(m,wd)=>{const r=(m.d||{})[wd];return !r||!!r.o}; // arbeitet an diesem Wochentag?
+// Abwesenheit für einen Tag setzen oder löschen; benachbarte Tage werden zu einem Zeitraum
+function stAwSet(m,d,on){const k=dKey(d);let l=(m.off||[]).flatMap(o=>o.a<=k&&k<=o.b?[{a:o.a,b:dKey(day0(d,-1))},{a:dKey(day0(d,1)),b:o.b}].filter(x=>x.a<=x.b):[o]);
+  if(on){l.push({a:k,b:k});if(m.x)delete m.x[k]}
+  m.off=l.sort((x,y)=>x.a<y.a?-1:1).reduce((q,o)=>{const p=q[q.length-1];if(p&&o.a<=dKey(day0(stFix(p.b),1))){if(o.b>p.b)p.b=o.b}else q.push({...o});return q},[]).filter(o=>o.b>=dKey(stTd()));
+  if(d===stTd()&&S.sx)delete S.sx[m.id]}
+function spDays(){const m=stfM(spWho)||stfL()[0];if(!m)return;spWho=m.id;const td=stTd(),n0=new Date(td),m0=new Date(n0.getFullYear(),n0.getMonth()+spMo,1),y=m0.getFullYear(),mo=m0.getMonth(),f=(d,o)=>new Date(d).toLocaleDateString('de-DE',o);
+  const put=(id,h)=>{const e=$(id);if(e.dataset.h!==h){const a=document.activeElement,k=a&&e.contains(a)&&a.dataset.v;e.innerHTML=h;e.dataset.h=h;if(k){const n=e.querySelector(`[data-v="${k}"]`);if(n)n.focus({preventScroll:true})}}};
+  put('#spWho',stfL().map(x=>`<button type="button" data-v="${x.id}" aria-pressed="${x.id===m.id}"><i class="apdt k${uCol(x.id)}"></i>${esc(x.n)}</button>`).join(''));
+  $('#spDt').textContent='An welchen Tagen arbeitet '+m.n+'?';$('#spOt').textContent='Wann hat '+m.n+' Urlaub oder ist weg? Einfach die Tage anklicken.';
+  put('#spDs',[1,2,3,4,5,6,0].map(w=>{const on=stWk(m,w),nm=f(new Date(2024,0,7+w).getTime(),{weekday:'long'});return`<button type="button" data-v="w${w}" aria-pressed="${on}" aria-label="${nm}: ${on?'arbeitet':'frei'}"><b>${nm.slice(0,2)}</b><small>${on?'✓':'frei'}</small></button>`}).join(''));
+  $('#spMn').textContent=f(m0,{month:'long',year:'numeric'});$('#spMp').disabled=spMo<=0;$('#spMq').disabled=spMo>=18;
+  const L=new Date(y,mo+1,0).getDate(),lead=(m0.getDay()+6)%7;
+  put('#spCal',['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<span class="cwd" aria-hidden="true">${x}</span>`).join('')+'<span></span>'.repeat(lead)+Array.from({length:L},(_,i)=>{const d=new Date(y,mo,i+1).getTime(),k=dKey(d),aw=stAway(m,d)&&!(m.x&&m.x[k]),w=stDay(m,d),fr=!aw&&w===false,zu=!aw&&!fr&&w===null&&wtOpen(d+12*3600e3)===false,past=d<td;
+    return`<button type="button" data-v="${k}" class="${aw?'aw':fr||zu?'fr':''}${d===td?' tod':''}" aria-pressed="${aw}"${past||fr||zu?' disabled':''} aria-label="${f(d,{weekday:'long',day:'numeric',month:'long'})}: ${aw?'weg':fr?'frei':zu?'geschlossen':'da'}"><b>${i+1}</b><small>${aw?'weg':fr?'frei':zu?'zu':''}</small></button>`}).join(''));
+  // Liste: Zeiträume über freie Tage hinweg zusammenfassen
+  const dt=k=>{const[a,b,c]=k.split('-').map(Number);return c+'.'+b+'.'+(a!==n0.getFullYear()?a:'')},gap=(p,a,b)=>{let d=day0(stFix(a),1),n=0;for(;dKey(d)<b;d=day0(d,1)){if(++n>7||(stDay(p,d)!==false&&wtOpen(d+12*3600e3)!==false))return false}return true};
+  put('#spL',stfL().flatMap(p=>(p.off||[]).filter(o=>o.b>=dKey(td)).reduce((q,o)=>{const l=q[q.length-1];if(l&&gap(p,l.b,o.a))l.b=o.b;else q.push({p,a:o.a,b:o.b});return q},[])).sort((a,b)=>a.a<b.a?-1:1).map(o=>`<li><span><b>${esc(o.p.n)}</b> ist weg: ${o.a===o.b?dt(o.a):dt(o.a)+' bis '+dt(o.b)}</span><button type="button" data-v="${o.p.id}|${o.a}|${o.b}" aria-label="Abwesenheit von ${esc(o.p.n)} löschen">Löschen</button></li>`).join(''))}
+$('#spWho').addEventListener('click',e=>{const b=e.target.closest('button');if(b){spWho=+b.dataset.v;spMsg('');spDays()}});
+$('#spMp').addEventListener('click',()=>{spMo--;spDays()});$('#spMq').addEventListener('click',()=>{spMo++;spDays()});
+$('#spDs').addEventListener('click',e=>{const b=e.target.closest('button'),m=b&&stfM(spWho);if(!m)return;const w=+b.dataset.v.slice(1),r=(m.d||{})[w]||{},on=!stWk(m,w);
+  (m.d=m.d||{})[w]=r.a?{o:on?1:0,a:r.a,b:r.b}:{o:on?1:0};if(new Date(stTd()).getDay()===w&&S.sx)delete S.sx[m.id];spC=null;spMsg('');spDone()}); // Uhrzeiten merken, falls der Tag wieder angeklickt wird
+{let pt=null; // mit gedrückter Maus über mehrere Tage ziehen
+  const set=b=>{const m=stfM(spWho);if(!m||b.disabled)return;stAwSet(m,stFix(b.dataset.v),pt.on);spMsg('');spDone()};
+  $('#spCal').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||e.pointerType!=='mouse'||e.button!==0)return;pt={on:b.getAttribute('aria-pressed')!=='true',t:Date.now()};set(b)});
+  $('#spCal').addEventListener('pointerover',e=>{if(!pt||pt.key)return;if(!(e.buttons&1)){pt=null;return}const b=e.target.closest('button');if(b&&(b.getAttribute('aria-pressed')==='true')!==pt.on)set(b)});
+  let up=0;document.addEventListener('pointerup',()=>{if(pt){pt=null;up=Date.now()}});
+  $('#spCal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||Date.now()-up<300)return;pt={on:b.getAttribute('aria-pressed')!=='true',key:1};set(b);pt=null})}
+$('#spL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[id,a,z]=b.dataset.v.split('|'),m=stfM(+id);if(m)m.off=(m.off||[]).filter(o=>o.b<a||o.a>z);spMsg('Gelöscht.');spDone()});
 $('#spX').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=apL().find(x=>x.id===+b.dataset.a);if(!a)return;$('#spD').close();if(!$('#apD').open)$('#apB').click();apView='d';apGo(a.t);apForm(a);$('#apF').scrollIntoView({block:'nearest'})});
 
 
@@ -2683,6 +2706,11 @@ body.drags{cursor:grabbing}body.drags #desks>div{outline:3px dashed var(--blue);
 #spD label{display:grid;gap:4px;font-size:13.5px;font-weight:600;color:#46527a}#spD input,#spD select{min-height:44px;border:1.5px solid #cfd5e6;border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:#1a2233;box-sizing:border-box}
 #spM{min-height:22px;margin:10px 0;font-weight:600}#spX{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fff0cc;color:#4a2f00}#spD ul{list-style:none;margin:8px 0 0;padding:0}#spD li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}
 @media(max-width:620px){#spD{padding:16px}#spD .spnav strong{min-width:0;flex:1;font-size:15px}#spD .spf>*{flex:1 1 100%}#desks .stpl{margin-left:0}}
+#spF{margin-top:18px;padding-top:16px;border-top:1px solid #dfe3ee}#spWho{display:flex;flex-wrap:wrap;gap:8px}#spWho button{display:flex;align-items:center;gap:8px}#spWho [aria-pressed=true] .apdt{outline:2px solid #fff}#spD .spq{margin:16px 0 8px;font-weight:700}
+#spDs,#spCal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:560px}#spDs button,#spCal button{padding:4px 0;min-width:0;min-height:50px;display:grid;place-content:center;justify-items:center;line-height:1.2}#spDs b,#spCal b{font-size:16px}#spDs small,#spCal small{font-size:12.5px;min-height:15px;font-weight:600}
+#spD #spDs [aria-pressed=true]{background:#157a3f;border-color:#157a3f}#spD #spDs [aria-pressed=false]{background:#e9ecf2;color:#5a6678}
+#spCal{margin-top:10px;touch-action:manipulation;user-select:none}#spCal .cwd{text-align:center;font-size:13px;font-weight:700;color:#5a6678}#spD #spCal .aw{background:#c2410c;border-color:#c2410c;color:#fff}#spD #spCal .fr{background:#e9ecf2;color:#5a6678;opacity:1}#spD #spCal .tod{box-shadow:inset 0 0 0 2px #2a45f5}
+@media(max-width:620px){#spDs,#spCal{gap:4px}}
 #bkBox{margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}#bkBox[hidden],#bkL[hidden],#rqBar[hidden],#apRq[hidden]{display:none}
 #bkL{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;max-width:640px;margin-bottom:14px}#bkQ{width:120px;height:120px;background:#fff;border-radius:10px}#bkL div{display:flex;flex-wrap:wrap;gap:10px}#bkU{flex:1 1 100%;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);box-sizing:border-box}
 #rqBar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:10px 12px 10px 16px;border-radius:14px;background:#2a45f5;color:#fff;font-weight:700;font-size:16px}#rqBar button{min-height:44px;border:0;border-radius:11px;background:#fff;color:#1a2fb8;font:inherit;font-weight:700;padding:0 18px;cursor:pointer}
