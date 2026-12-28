@@ -917,13 +917,13 @@ function apPlan(){
     const fr=occ.filter(c=>!c.desk);seat=units().map(d=>{const c=occ.find(x=>x.desk&&unitOf(x)===d),b=c?mk(c):[];b.d=d;b.w=uWin(d);return b});
     fr.forEach(c=>{const b=seat.find(x=>!x.length);if(b){const n=mk(c);b.push(n[0]);b.g=n.g}})}
   else{seat=occ.map(mk);seat.sort((a,b)=>a[0][1]-b[0][1]);while(seat.length<sl)seat.push([]);seat.length=sl}
-  const fit=(b,t,need)=>{for(const [x,y] of b){if(y<=t)continue;if(x>t&&x-t>=need)break;t=y}
+  const fit=(b,t,need,full)=>{for(const [x,y,zu] of b){if(y<=t)continue;if(x>t&&x-t>=(zu&&full!==undefined?full:need))break;t=y}
     const n=b.find(z=>z[0]>=t&&z[1]>t);return{t,gap:n?n[0]-t:Infinity,idle:t-b.reduce((a,z)=>z[1]<=t?Math.max(a,z[1]):a,Math.min(base,t))}};
   // Vor der festen Pause nur, was noch hineinpasst; im Restaurant reicht es, vorher anzukommen
-  const fitB=(b,t,need)=>{const f=fit(b,t,need);return br&&f.t<br[1]&&(so?f.t>=br[0]:f.t+Math.max(need,1)>br[0])?fit(b,br[1],need):f};
+  const fitB=(b,t,need,full)=>{const f=fit(b,t,need,full);return br&&f.t<br[1]&&(so?f.t>=br[0]:f.t+Math.max(need,1)>br[0])?fit(b,br[1],need,full):f};
   // Arbeitszeit einer Person: davor und danach ist sie belegt. s = Feierabend nicht beachten (wer ausdrücklich zu ihr will, wird noch drangenommen)
   const NIE=1e15,wb=(b,s)=>b.w?[...b,[0,b.w[0]],...(s?[]:[[b.w[1],NIE]])].sort((x,y)=>x[0]-y[0]):b;
-  const put=(b,t,m)=>{if(m>0){b.push([t,t+m]);b.sort((x,y)=>x[0]-y[0])}};
+  const put=(b,t,m,zu)=>{if(m>0){b.push([t,t+m,zu]);b.sort((x,y)=>x[0]-y[0])}};
   const wq={};if(openDesks()>1)S.list.forEach(p=>{if(p.dk&&!apFix(p))wq[p.dk]=1}); // auf wen wartet gerade jemand ausdrücklich?
   const out=Array(S.list.length),at=[],nd=[],fx={};
   S.list.map((p,i)=>i).filter(i=>apFix(S.list[i])).sort((a,b)=>(S.list[b].dk?1:0)-(S.list[a].dk?1:0)||S.list[a].ready-S.list[b].ready||a-b).forEach(i=>{const p=S.list[i],A=apFree()?0:p.ap*MIN,t0=Math.max(p.ready+(p.extra||0)*MIN,base);
@@ -944,8 +944,8 @@ function apPlan(){
     const own=p.dk&&seat.filter(b=>b.d===p.dk);
     let w=null;
     const me=own&&own.length,pool=me?own:seat,ok=!me&&pool.some(b=>fitB(wb(b),av,need).t<NIE),last=Math.max(...pool.map(b=>b.w?b.w[1]:NIE)); // reicht heute niemandes Arbeitszeit mehr: zu dem, der am längsten da ist
-    pool.forEach(b=>{if(!ok&&!me&&(b.w?b.w[1]:NIE)<last)return;const f=fitB(wb(b,!ok),av,need);if(f.t>=NIE)return;f.full=f.gap>=A;if(!w||f.t<w.t||f.t===w.t&&(f.full!==w.full?f.full:f.gap<w.gap))w={...f,b}});
-    put(w.b,w.t,Math.min(A,w.gap));out[i]=w.t;at[i]=w.b.d;nd[i]=need});
+    pool.forEach(b=>{if(!ok&&!me&&(b.w?b.w[1]:NIE)<last)return;const f=fitB(wb(b,!ok),av,need,Math.max(need,A-MIN));if(f.t>=NIE)return;f.full=f.gap>=A;if(!w||f.t<w.t||f.t===w.t&&(f.full!==w.full?f.full:f.gap<w.gap))w={...f,b}});
+    put(w.b,w.t,Math.min(A,w.gap),zuges(p)&&av>S.t);out[i]=w.t;at[i]=w.b.d;nd[i]=need});
   const r=out.map(t=>t-sh);r.at=at;r.nd=nd;r.fx=fx;return r}
 // Liste nach dem Plan sortieren (nur wenn heute Termine drin sind)
 function apSort(){if(!apAny())return;const t=apPlan(),o=S.list.map((p,i)=>({p,i,t:t[i]}));
@@ -999,6 +999,11 @@ function estMin(i){return Math.max(0,Math.ceil((estAt(i)-S.t)/MIN-1e-9))}
 const rMin=t=>Math.ceil(t/MIN-.05)*MIN; // immer aufrunden: lieber eine Minute mehr versprechen als zu wenig
 const estX=i=>Math.max(0,(estAt(i)-S.t)/MIN);
 // Wer schon vor Ort wartet (Zettel oder „ist da“), darf nie von später Kommenden überholt werden
+const zuges=p=>!p.ap&&(p.status==='notified'||p.status==='wait'&&!!p.ready); // hat eine Zeit zugesagt bekommen
+// p an Stelle at einfügen, aber so weit hinten, dass sich für niemanden mit zugesagter Zeit etwas verschiebt
+function setIn(p,at){if(svKit()||fest()){S.list.splice(at,0,p);return}
+  const est=()=>apAny()?apPlan():S.list.map((q,i)=>estAt(i)),v=est(),b=new Map();S.list.forEach((q,i)=>{if(i>=at&&zuges(q))b.set(q,v[i])});
+  for(;;at++){S.list.splice(at,0,p);const n=b.size?est():0;if(!b.size||at>=S.list.length-1||!S.list.some((q,i)=>i>at&&b.has(q)&&n[i]>b.get(q)+MIN*1.5))return;S.list.splice(at,1);S.list.forEach((q,i)=>{if(i>at&&!zuges(q)&&!q.ap)at=i})}} // passt nicht: hinter alle, die schon warten
 const minPos=()=>{let k=0;S.list.forEach((q,j)=>{if(q.status==='here'||(q.nophone&&!q.ready))k=j+1});return k};
 const dest=()=>S.cfg.dest||K().dest;
 // ---- Sprachen für die Handy-Ansicht (Kunden wählen per Flagge; der Betrieb bleibt auf Deutsch) ----
@@ -1568,7 +1573,7 @@ function render(){
 // Neue Person (gerade hinten angestellt) kommt erst in m Minuten: an die passende Stelle setzen
 function comeIn(p,m){p.ready=S.t+m*MIN;S.list.pop();
     const exp=(q,i)=>nvl(q.ready,()=>(S.t+off(i)*MIN));
-    let at=S.list.findIndex((q,i)=>exp(q,i)>p.ready);if(at<0)at=S.list.length;at=Math.max(at,minPos());S.list.splice(at,0,p)}
+    let at=S.list.findIndex((q,i)=>exp(q,i)>p.ready);if(at<0)at=S.list.length;at=Math.max(at,minPos());setIn(p,at)}
 // „Sofort“ gewählt und niemand davor: Wer gerade vor Ort gescannt hat, steht am Tresen und gilt als „ist da“.
 // Warten noch andere, bleibt es bei „wartend“, denn dann kann man in der Zeit etwas erledigen. Bei festen QR-Codes (täglich/nie) ist nicht sicher, dass jemand vor Ort ist.
 function nowHere(p){const i=find(p.id);if(i>=0&&!p.ready&&!paused()&&!svKit()&&JMODE()==='5m'&&estMin(i)<=1)p.status='here'}
@@ -1615,7 +1620,7 @@ function act(a,id){if(a==='print'){printTicket(id);return}
     p.ext=(p.ext||0)+1;p.more=false;S.list.splice(i,1);
     if(p.status==='notified'){p.hist[p.hist.length-1].g=add10(p);S.list.splice(Math.min(S.list.length,i+n10(i)),0,p)}
     else{if(p.ready)p.ready+=10*MIN;else{p.ready=S.t+(offP(p,i)+10)*MIN;p.rk='ext'}
-      const exp=(q,j)=>nvl(q.ready,()=>(S.t+off(j)*MIN));let at=S.list.findIndex((q,j)=>exp(q,j)>p.ready);if(at<0)at=S.list.length;at=Math.max(at,minPos());S.list.splice(at,0,p)}}
+      const exp=(q,j)=>nvl(q.ready,()=>(S.t+off(j)*MIN));let at=S.list.findIndex((q,j)=>exp(q,j)>p.ready);if(at<0)at=S.list.length;at=Math.max(at,minPos());setIn(p,at)}}
   else if(a==='less'){ // Verlängerung zurücknehmen: jederzeit, genau an den alten Platz
     if(!(p.ext>0)||!['wait','notified'].includes(p.status)||!(p.hist&&p.hist.length)){render();return}
     const o=p.hist.pop();p.ext--;
@@ -2214,7 +2219,8 @@ function callNext(desk,id){
   if(id)k=find(id);
   else if(apAny()){k=apNext(desk);if(k<0){undo.pop();undoSt.pop();const mine=q=>apFix(q)&&(!desk||!q.dk||q.dk===uAt(desk)||!uOk(q.dk)),a=S.list.find(q=>mine(q)&&q.status!=='late')||S.list.find(mine);
     const lb=lunchNext();if(lb&&(!a||a.ready>=lb[0])){apSay('Um '+hhmm(lb[0])+' Uhr beginnt die Pause. Vorher passt gerade niemand mehr dazwischen. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}
-    if(!a){apSay('Für '+dLab(desk)+' ist gerade niemand dran. Wer noch wartet, möchte zu jemand anderem. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}
+    if(!a){const z=S.list.find(q=>zuges(q)&&(!q.dk||!desk||q.dk===uAt(desk)||!uOk(q.dk)));if(z){const zt=z.status==='notified'?arr(z):z.ready;apSay((z.name&&z.name!=='Ohne Namen'?z.no+' · '+z.name:z.no)+' kommt um '+hhmm(rMin(zt))+' Uhr. Vorher passt niemand mehr dazwischen. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}
+      apSay('Für '+dLab(desk)+' ist gerade niemand dran. Wer noch wartet, möchte zu jemand anderem. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}
     apSay(a.status==='late'?'Es wartet nur noch '+a.no+' · '+a.name+' (Termin um '+hhmm(a.ready)+' Uhr, noch nicht da).':'Der nächste Termin ist um '+hhmm(a.ready)+' Uhr ('+a.name+'). Vorher passt gerade niemand mehr dazwischen. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}}
   apSay('');
   const p=S.list.splice(k,1)[0],wt=p.ap?mins(S.t-Math.min(S.t,p.ready||S.t)):mins(S.t-p.joined);sendPush(p);S.served.push(wt);stAdd('s',wt);if(p.sv&&!fest())svCnt(p.sv)
@@ -2278,7 +2284,7 @@ document.querySelector('.addt').addEventListener('click',e=>{const b=e.target.cl
 $('#addF').addEventListener('submit',e=>{e.preventDefault();const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(petN($('#addPet').value,n.value));$('#addPet').value='';taSet(p);if(addSv)p.sv=addSv;if(wOk(addDk))p.dk=addDk;addDk=0;   // ohne Namen erlaubt: dann nur Nummer
   if(addM)comeIn(p,addM);
   else{ // ohne feste Zeit: vor alle, die erst später fertig sind
-    S.list.pop();let at=S.list.findIndex((q,i)=>q.ready&&q.status==='wait'&&q.ready>S.t+off(i)*MIN);if(at<0)at=S.list.length;S.list.splice(at,0,p)}
+    S.list.pop();let at=S.list.findIndex((q,i)=>q.ready&&q.status==='wait'&&q.ready>S.t+off(i)*MIN||q.status==='notified'&&!q.ap&&arr(q)>S.t+off(i)*MIN);if(at<0)at=S.list.length;setIn(p,at)}
   if(!addM)p.status='here'; // „sofort“ = steht schon am Tresen: gilt gleich als „ist da“
   if(x.checked)p.nophone=true;else S.view=p.id;n.value='';x.checked=false;setAddM(0);addSv='';check();render()});
 // Vollbild: ganze App ohne Browserleisten, oder nur der Wartezimmer-Bildschirm. Dabei bleibt der Bildschirm wach.
