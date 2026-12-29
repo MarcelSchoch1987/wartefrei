@@ -572,7 +572,6 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
       <label>Nächste Nummer, die vergeben wird<input id="cSeq" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label>
       <div class="seg" role="group" aria-labelledby="comeL"><span id="comeL">Zeit zum Kommen nach Benachrichtigung</span><div id="cCome"><button type="button" data-m="2" aria-pressed="false">2 Min.</button><button type="button" data-m="5" aria-pressed="false">5 Min.</button><button type="button" data-m="10" aria-pressed="false">10 Min.</button><button type="button" data-m="15" aria-pressed="false">15 Min.</button><button type="button" data-m="20" aria-pressed="false">20 Min.</button><button type="button" data-m="30" aria-pressed="false">30 Min.</button></div></div>
       <label>Nachricht etwas früher schicken (Puffer)<select id="cAhead"><option value="0">kein Puffer</option><option value="2">2 Min. früher</option><option value="5">5 Min. früher</option><option value="10">10 Min. früher</option></select></label>
-      <div class="seg" role="group" aria-labelledby="miwL"><span id="miwL">Kleines Fenster: So viele Wartende unten anzeigen, zum Vorbereiten</span><div id="cMiw"><button type="button" data-m="1" aria-pressed="false">1</button><button type="button" data-m="2" aria-pressed="false">2</button><button type="button" data-m="3" aria-pressed="false">3</button></div></div>
       <label><span id="cAvgT">Durchschnittliche Dauer pro Person (Min.)</span><input id="cAvg" class="zt" maxlength="6" autocomplete="off"></label>
       <label id="cAvg2L" hidden>Zubereitung pro Bestellung an der Ausgabe (Min.)<input id="cAvg2" class="zt" maxlength="6" autocomplete="off"></label>
       <label>Uhr<select id="cSpeed"><option value="1">Echtzeit</option><option value="60">Zeitraffer: 1 Sekunde = 1 Minute</option></select></label>
@@ -591,7 +590,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
   </details>
   <div class="now"><div><span id="lNow">Jetzt im Behandlungszimmer</span><p class="nmrow"><strong id="cur">–</strong><button type="button" id="curX" class="xbtn" aria-label="Fertig: aus dem Behandlungszimmer entfernen" title="Fertig – entfernen" hidden>×</button></p><em id="curSv" hidden></em></div><button id="next" type="button">Nächster bitte</button></div>
   <div id="desks" aria-label="Schalter"></div>
-  <div id="fest" aria-label="Kasse und Ausgabe" hidden></div><ol id="miW" class="mio" aria-label="Als Nächstes"></ol>
+  <div id="fest" aria-label="Kasse und Ausgabe" hidden></div><ol id="miW" class="mio" aria-label="Als Nächstes"></ol><div id="miZ" class="mio"><button type="button" data-z="-1" aria-label="Weniger Wartende anzeigen" title="Weniger Wartende anzeigen">▴ weniger</button><button type="button" data-z="1" aria-label="Mehr Wartende anzeigen" title="Mehr Wartende anzeigen">▾ mehr</button></div>
   <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><input id="addPet" placeholder="Name des Tieres, z. B. Bello" autocomplete="off" maxlength="20" aria-label="Name des Tieres" hidden><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true" title="Person ist schon da und wartet vor Ort">sofort · ist da</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button><button type="button" data-m="60" aria-pressed="false">in 60 Min.</button></div><div class="adw"><div class="addt svpick" id="svPickBar" role="group" aria-label="Welche Leistung?" hidden></div><div class="addt svpick" id="dkBar" role="group" aria-label="Zu wem?" hidden></div><div class="addt svpick" id="taBar" role="group" aria-label="Tierart" hidden></div></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button><button type="button" id="miA" class="mio" aria-expanded="false"><span>Mehr</span> <span aria-hidden="true">▾</span></button><button type="button" id="addSos" title="Akuter Fall: kommt sofort ganz nach vorne">🚨 Notfall einreihen</button></form>
   <p id="liveWarn" role="status" hidden style="margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Live-Verbindung inaktiv.</p>
   <p id="quota" hidden style="margin:-6px 0 12px;font-size:14px;font-weight:600;color:#3d4a5c"></p>
@@ -2150,7 +2149,7 @@ function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,
   if(a==='bkd'||a==='bkt'){const f=document.querySelector(a==='bkd'?'#app .bkt':'#app .pname');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return true}
 
 // Hat der Betrieb eine andere Version als dieses Handy, lädt sich die Seite einmal frisch (sonst zeigt sie noch alte Texte aus dem Zwischenspeicher)
-const VER='a6381ec3';let vrB=false;
+const VER='709292b1';let vrB=false;
 function vrCheck(v){if(!PAT||vrB||!v||v===VER)return;const k='wf-vr';if(ssG(k)===v)return;const f=$('#pName');if(f&&f.value||pSv||bT||bBusy)return;
   ssS(k,v);if(ssG(k)!==v)return;vrB=true;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>{if(r.ok)location.reload();else vrB=false}).catch(()=>{vrB=false})}
 
@@ -2243,7 +2242,7 @@ async function printSign(){if(prBusy)return;const m=JMODE();
   document.body.classList.remove('printing');document.body.classList.add('sgn');prAt=Date.now();setTimeout(()=>doPrint('sgn'),50)}
 $('#sgBtn').addEventListener('click',printSign);
 // Einstellungen in die Felder schreiben
-function cfgFill(){setMiw();
+function cfgFill(){
   const c=S.cfg;wtRender();$('#cName').value=c.name;setCome();$('#cAhead').value=String(nvl(c.buf,()=>(2)));$('#cAvg').value=fmM(c.avg);$('#cSpeed').value=S.speed;$('#cPre').value=nvl(c.pre,()=>('A'));$('#cKind').value=c.kind||'arzt';$('#cDesks').value=nDesks();$('#cDest').value=c.dest||'';$('#cDest').placeholder=K().dest;lunchBtn()}
 // Jede Art der Einrichtung merkt sich ihre eigenen Einstellungen (Zimmernamen und Leistungen liegen ohnehin je Art in dn und sv)
 const KCFG=['apE','ta','name','dest','desks','avg','come','buf','pre','wt','locked','avg2'];
@@ -2605,8 +2604,6 @@ function endEd(saveIt,blur){
 $('#q').addEventListener('keydown',e=>{if(e.target.id!=='noIn')return;if(e.key==='Enter'){e.preventDefault();endEd(true)}else if(e.key==='Escape'){e.preventDefault();endEd(false)}});
 $('#q').addEventListener('focusout',e=>{if(e.target.id==='noIn')setTimeout(()=>{if(opt(document.activeElement,v11_=>v11_.id)!=='noIn')endEd(true,true)},0)});
 function setCome(){document.querySelectorAll('#cCome button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.cfg.come))}
-const setMiw=()=>document.querySelectorAll('#cMiw button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===miwN()));
-$('#cMiw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cfg.mw=+b.dataset.m;setMiw();render()});
 $('#cCome').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cfg.come=+b.dataset.m;setCome();check();render()});
 $('#cAhead').addEventListener('change',e=>{S.cfg.buf=+e.target.value;check();render()});
 $('#cAvg2').addEventListener('input',e=>{const v=rdM(e.target.value);if(e.target.value!==''&&v>=0&&v<=120){S.cfg.avg2=v;render()}});
@@ -2664,10 +2661,11 @@ function miSync(){if(!mini())return;const n=S.list.filter(p=>!apFar(p)).length,h
     fd=deskMode()?Array.from({length:nDesks()},(_,k)=>k+1).filter(d=>!isLk(d)).sort((a,b)=>!!(S.desks||{})[a]-!!(S.desks||{})[b])[0]:0,
     k1=!S.list.length?-1:apAny()?apNext(fd):Math.max(0,S.list.findIndex(q=>!(q.ready&&q.status==='wait'&&S.t<q.ready))),
     h2=S.list.map((p,i)=>({p,i,a:at(p,i)})).filter(o=>!apFar(o.p)).sort((a,b)=>(b.i===k1)-(a.i===k1)||a.a-b.a||a.i-b.i).slice(0,miwN()).map(({p,a})=>{const v=svs().length&&svOf(p),nm=p.name&&p.name!=='Ohne Namen'?p.name:p.no;return `<li><div>${p.sos?'🚨 ':''}${taE(p)}<b>${esc(nm)}</b>${v?` <span class="mws">${esc(v.n)}</span>`:''}</div>${p.status==='here'?'<em class="d">✓ da</em>':`<em>ca. ${hhmm(a)}</em>`}</li>`}).join('')||'<li class="mw0">Niemand wartet</li>',w=$('#miW');
-  if(w.dataset.h!==h2){w.innerHTML=h2;w.dataset.h=h2}}
+  if(w.dataset.h!==h2){w.innerHTML=h2;w.dataset.h=h2}
+  const z=document.querySelectorAll('#miZ button');z[0].disabled=miwN()<2;z[1].disabled=miwN()>2}
 // Mini-Stufe (body.mk): nur wer dran ist und „Nächster bitte“, so groß wie ein Notizzettel. Gibt es nur im eigenen kleinen Fenster
 let miK=true,miKt=0;try{miK=localStorage.getItem('wf-mk2')!=='0'}catch(e){}
-const miwN=()=>Math.min(3,Math.max(1,+(S&&S.cfg.mw)||2)),miWk=300,miWl=390,miHk=n=>n<0?390:48+Math.min(n,3)*48+(n>3?20:0)+miwN()*23;
+const miwN=()=>Math.min(3,Math.max(1,+(S&&S.cfg.mw)||2)),miWk=300,miWl=390,miHk=n=>n<0?390:62+Math.min(n,3)*48+(n>3?20:0)+miwN()*23;
 function miRows(){if(document.body.classList.contains('festmode'))return -1;return document.body.classList.contains('amt')?Math.max(1,document.querySelectorAll('#desks>div[data-dz]:not(.lk)').length):1}
 function miKlein(on,size){if(!MINI)on=false;document.body.classList.toggle('mk',on);const b=$('#miL');b.hidden=!MINI;b.setAttribute('aria-expanded',!on);b.firstChild.textContent=on?'Liste ':'Klein ';b.lastElementChild.textContent=on?'▾':'▴';b.title=on?'Ganze Warteschlange zeigen und Personen einreihen':'Nur zeigen, wer dran ist';
   if(!MINI)return;miK=on;try{localStorage.setItem('wf-mk2',on?'1':'0')}catch(e){}
@@ -2721,6 +2719,7 @@ $('#miA').addEventListener('click',()=>miOpenA(!document.body.classList.contains
 $('#miTools').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&mini()&&!['gong','sayB','liveDot','miT'].includes(b.id))miOpenM(false)});
 $('#miF').addEventListener('click',()=>{const on=document.body.classList.toggle('mq'),b=$('#miF');b.setAttribute('aria-expanded',on);b.lastElementChild.textContent=on?'▴':'▾';if(on)document.querySelector('.qr').scrollIntoView({block:'nearest'})});
 $('#miU').addEventListener('click',()=>$('#undo').click());
+$('#miZ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cfg.mw=Math.min(3,Math.max(1,miwN()+ +b.dataset.z));render();miKlein(true,true)});
 $('#miL').addEventListener('click',()=>miKlein(!document.body.classList.contains('mk'),true));$('#miN').addEventListener('click',()=>miKlein(false,true));
 // Wer das Fenster selbst größer oder kleiner zieht, bekommt von allein die passende Ansicht
 if(MINI)addEventListener('resize',()=>{if(Date.now()-miKt<900)return;const k=document.body.classList.contains('mk');if(k&&innerHeight>=440)miKlein(false);else if(!k&&innerHeight<=280)miKlein(true)});
@@ -3138,7 +3137,7 @@ main .stats span{grid-row:2;grid-column:1/-1;display:block;line-height:1.3}
 .xbtn::before,.xbtn::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;border-radius:1px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
 .xbtn::after{transform:translate(-50%,-50%) rotate(-45deg)}
 .nmrow{align-items:center!important}.nmrow .xbtn{margin:0!important}
-#cMiw{grid-template-columns:repeat(3,minmax(0,1fr))!important}#cCome{display:flex!important;flex-wrap:nowrap!important}#cCome button{flex:1 1 0;min-width:0;white-space:nowrap}
+#cCome{display:flex!important;flex-wrap:nowrap!important}#cCome button{flex:1 1 0;min-width:0;white-space:nowrap}
 @media(max-width:600px){#cCome button{padding-left:2px!important;padding-right:2px!important;font-size:12px!important}}
 #ticket{display:none}
 #q .qrmini.prmini{cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--blue);}
@@ -3413,7 +3412,7 @@ body.mini .bar:has(#miL:not([hidden])) h2{font-size:0}body.mini .bar:has(#miL:no
 body.mini .bar #miL:not([hidden]),body.mini.mk .bar #miN:not([hidden]){display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 10px;font-size:14px;border-radius:10px;white-space:nowrap}
 body.mini:not(.mk) #miN{display:none!important}#desks .mno{font-style:normal}
 /* Mini-Stufe */
-body.mini:not(.mk) #miW,body.festmode #miW{display:none!important}
+body.mini:not(.mk) #miW,body.festmode #miW,body.mini:not(.mk) #miZ,body.festmode #miZ{display:none!important}
 body.mini.mk .bar{margin:0 -8px;padding:4px 8px 3px;gap:5px;border-bottom:0}
 body.mini.mk .bar #miC{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 body.mini.mk .bar #miL:not([hidden]),body.mini.mk .bar #miN:not([hidden]),body.mini.mk .bar #miU:not(:disabled){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:28px;min-height:28px!important;padding:3px 8px 0;font-size:12.5px;line-height:1.3;border-radius:8px}
@@ -3421,7 +3420,7 @@ body.mini.mk .bar #miU:not(:disabled){font-size:15px}
 body.mini.mk .bar #miN{background:#c2410c!important;border-color:#c2410c!important;color:#fff!important;font-weight:700}
 body.mini.mk .bar #pname,body.mini.mk .bar #miM,body.mini.mk .bar #dueBar,body.mini.mk .bar #miU:disabled{display:none!important}
 body.mini.mk main>section[aria-label="Praxis-Ansicht"]{padding:0 8px 4px!important}
-body.mini.mk main>section[aria-label="Praxis-Ansicht"]>*:not(.bar):not(.now):not(#desks):not(#fest):not(#miW){display:none!important}
+body.mini.mk main>section[aria-label="Praxis-Ansicht"]>*:not(.bar):not(.now):not(#desks):not(#fest):not(#miW):not(#miZ){display:none!important}
 body.mini.mk .now{box-sizing:border-box;min-height:44px;gap:6px;background:var(--soft);border:1px solid var(--line);color:var(--ink);padding:4px 5px 4px 10px!important;margin:0!important;border-radius:10px}
 body.mini.mk .now:not(.due) span{color:var(--mut)!important;text-transform:none;letter-spacing:0;font-weight:500}body.mini.mk .now:not(.due) strong{color:var(--ink)}
 body.mini.mk .now strong{font-size:14.5px!important;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}body.mini.mk .now .xbtn,body.mini.mk #curSv{display:none!important}
@@ -3434,6 +3433,7 @@ body.mini.mk #desks .dhd{height:16px}body.mini.mk #desks .dhd>span{padding:0!imp
 body.mini.mk #desks>div[data-dz]>.nost{font-size:0;min-height:30px;padding:0 8px}body.mini.mk #desks .nost *{display:none}body.mini.mk #desks .nost::before{content:"kein Mitarbeiter";font-size:12px}
 body.mini.mk #desks>div.lk:not(:only-child){display:none}
 body.mini.mk #miW{display:block;list-style:none;margin:4px 0 0;padding:0 5px 0 10px;font-size:13px;line-height:23px}
+body.mini.mk #miZ{display:flex;justify-content:flex-end;gap:2px;margin:0 -2px 0 0}#miZ button{min-height:20px;height:20px;padding:0 6px;border:0;border-radius:6px;background:none;box-shadow:none;color:var(--mut);font-size:11.5px;font-weight:600;line-height:1}#miZ button:hover:enabled{color:var(--blue)}#miZ button:disabled{opacity:.35}
 #miW li{display:flex;gap:8px;white-space:nowrap}#miW li>div{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}#miW b{font-weight:700}
 #miW .mws{margin-left:3px;font-size:12.5px;font-weight:600;color:#5b34c9;color:light-dark(#5b34c9,#c4b1ff)}#miW em{font-style:normal;font-size:12px;color:var(--mut)}#miW em.d{font-weight:700;color:var(--ok)}#miW .mw0{color:var(--mut)}
 /* Dunkle Fassung: drei klar getrennte Stufen (Fenster, Kasten, Feld), damit man jedes Feld erkennt */
