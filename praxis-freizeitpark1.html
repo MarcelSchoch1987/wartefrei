@@ -555,10 +555,11 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 </style>
 <div class="pbrand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2a45f5"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-width="5"/><line x1="50.0" y1="27.0" x2="50.0" y2="21.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="63.0" y1="27.5" x2="64.5" y2="24.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="72.5" y1="37.0" x2="75.1" y2="35.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="73.0" y1="50.0" x2="79.0" y2="50.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="72.5" y1="63.0" x2="75.1" y2="64.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="63.0" y1="72.5" x2="64.5" y2="75.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="50.0" y1="73.0" x2="50.0" y2="79.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="37.0" y1="72.5" x2="35.5" y2="75.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="27.5" y1="63.0" x2="24.9" y2="64.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="27.0" y1="50.0" x2="21.0" y2="50.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="27.5" y1="37.0" x2="24.9" y2="35.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="37.0" y1="27.5" x2="35.5" y2="24.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M35 42L41 60L50 48L59 60L65 42" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Waitimo</span></div>
+<div id="miPass" role="status" hidden><h2>Waitimo läuft gerade im kleinen Fenster</h2><p>Dort können Sie alles bedienen. Lassen Sie diese Seite bitte offen, Sie dürfen sie aber minimieren.</p><button type="button" id="miBack">Wieder hier weitermachen</button></div>
 <main>
 <section aria-label="Praxis-Ansicht">
-  <div class="bar"><h2 id="pname">Praxis am Markt</h2><div class="plan" id="plan" role="group" aria-label="Version"><button type="button" data-v="basis" aria-pressed="false">Basis</button><button type="button" data-v="plus" aria-pressed="true">Plus</button></div><span id="dueBar" class="duebar" role="alert" hidden></span>
-    <div class="tools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="apB" type="button">📅 Termine</button><button id="pauseB" type="button">Pause</button><button id="statB" type="button">📊 Statistik</button><button id="undo" type="button">Rückgängig</button><button id="fpReset" type="button" onclick="var f=document.getElementById('fpPark');if(f&&f.contentWindow&&f.contentWindow.fpReset)f.contentWindow.fpReset()">Alles zurücksetzen</button><button type="button" id="liveDot" class="ldot" title="Live-Verbindung wird aufgebaut …" aria-label="Live-Verbindung wird aufgebaut …"></button></div></div>
+  <div class="bar"><h2 id="pname">Praxis am Markt</h2><span id="miC" class="mio" aria-live="off"></span><button type="button" id="miU" class="mio" title="Rückgängig" aria-label="Rückgängig">↶</button><button type="button" id="miM" class="mio" aria-expanded="false" aria-controls="miTools">Menü <span aria-hidden="true">▾</span></button><div class="plan" id="plan" role="group" aria-label="Version"><button type="button" data-v="basis" aria-pressed="false">Basis</button><button type="button" data-v="plus" aria-pressed="true">Plus</button></div><span id="dueBar" class="duebar" role="alert" hidden></span>
+    <div class="tools" id="miTools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="apB" type="button">📅 Termine</button><button id="pauseB" type="button">Pause</button><button id="statB" type="button">📊 Statistik</button><button id="undo" type="button">Rückgängig</button><button id="miB" type="button" title="Betriebsansicht als kleines Fenster, das neben anderen Programmen Platz hat">Kleines Fenster</button><button id="miQ" type="button" class="mio">QR-Code zeigen</button><button id="miX" type="button" class="mio">Große Ansicht</button><button id="fpReset" type="button" onclick="var f=document.getElementById('fpPark');if(f&&f.contentWindow&&f.contentWindow.fpReset)f.contentWindow.fpReset()">Alles zurücksetzen</button><button type="button" id="liveDot" class="ldot" title="Live-Verbindung wird aufgebaut …" aria-label="Live-Verbindung wird aufgebaut …"></button></div></div>
   <form id="pauseF" class="pbox" hidden><button type="button" id="pauseLunch" class="pri lunchb">Feste Pause</button><span class="lunchor">oder</span><label for="pauseUntil">Pause bis</label><input type="time" id="pauseUntil" required><button type="submit" class="pri">Pause starten</button><button type="button" id="pauseX">Abbrechen</button><span id="pauseErr"></span></form>
   <div id="pauseOn" class="pbox on" hidden><div><b id="pauseTxt">Pause</b><span>Alle Wartenden wurden informiert. Neue Nummern per QR-Code sind gesperrt.</span></div><button type="button" id="pauseEnd">Pause beenden</button></div>
   <details class="cfg" id="cfg"><summary>Einstellungen</summary><h3>Einstellungen</h3>
@@ -590,7 +591,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
   <div class="now"><div><span id="lNow">Jetzt im Behandlungszimmer</span><p class="nmrow"><strong id="cur">–</strong><button type="button" id="curX" class="xbtn" aria-label="Fertig: aus dem Behandlungszimmer entfernen" title="Fertig – entfernen" hidden>×</button></p><em id="curSv" hidden></em></div><button id="next" type="button">Nächster bitte</button></div>
   <div id="desks" aria-label="Schalter"></div>
   <div id="fest" aria-label="Kasse und Ausgabe" hidden></div>
-  <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><input id="addPet" placeholder="Name des Tieres, z. B. Bello" autocomplete="off" maxlength="20" aria-label="Name des Tieres" hidden><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true" title="Person ist schon da und wartet vor Ort">sofort · ist da</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button><button type="button" data-m="60" aria-pressed="false">in 60 Min.</button></div><div class="adw"><div class="addt svpick" id="svPickBar" role="group" aria-label="Welche Leistung?" hidden></div><div class="addt svpick" id="dkBar" role="group" aria-label="Zu wem?" hidden></div><div class="addt svpick" id="taBar" role="group" aria-label="Tierart" hidden></div></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button><button type="button" id="addSos" title="Akuter Fall: kommt sofort ganz nach vorne">🚨 Notfall einreihen</button></form>
+  <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><input id="addPet" placeholder="Name des Tieres, z. B. Bello" autocomplete="off" maxlength="20" aria-label="Name des Tieres" hidden><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true" title="Person ist schon da und wartet vor Ort">sofort · ist da</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button><button type="button" data-m="60" aria-pressed="false">in 60 Min.</button></div><div class="adw"><div class="addt svpick" id="svPickBar" role="group" aria-label="Welche Leistung?" hidden></div><div class="addt svpick" id="dkBar" role="group" aria-label="Zu wem?" hidden></div><div class="addt svpick" id="taBar" role="group" aria-label="Tierart" hidden></div></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button><button type="button" id="miA" class="mio" aria-expanded="false"><span>Zeit und mehr</span> <span aria-hidden="true">▾</span></button><button type="button" id="addSos" title="Akuter Fall: kommt sofort ganz nach vorne">🚨 Notfall einreihen</button></form>
   <p id="liveWarn" role="status" hidden style="margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Live-Verbindung inaktiv.</p>
   <p id="quota" hidden style="margin:-6px 0 12px;font-size:14px;font-weight:600;color:#3d4a5c"></p>
   <div class="stats">
@@ -598,7 +599,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
     <div><b id="sHere">0</b><span id="lHere">sitzen im Wartezimmer</span></div>
     <div><b id="sAvg">–</b><span>Ø Wartezeit heute</span></div>
   </div>
-  <div id="rqBar" role="status" hidden></div><p id="apMsg" role="status" hidden></p><ol id="q"></ol>
+  <div id="rqBar" role="status" hidden></div><p id="apMsg" role="status" hidden></p><ol id="q"></ol><button type="button" id="miF" class="mio" aria-expanded="false">QR-Code einstellen <span aria-hidden="true">▾</span></button>
   <div class="qr"><svg id="qrSvg" viewBox="0 0 25 25" aria-label="QR-Code am Tresen" role="img"></svg>
     <div><h3>QR-Code am Tresen</h3><span id="qrCode"></span><form class="cdf cdb" id="cdTf" novalidate><label for="cdT">Code hier eingeben:</label><div class="cdr"><input class="cdi" id="cdT" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123 456" dir="ltr"><button type="submit">Weiter</button></div><p class="cde" role="alert" hidden></p></form>
     <details class="qrmore"><summary>QR-Code einstellen</summary><p id="qrTxt"></p><div class="seg qseg" role="group" aria-label="Wie oft wechselt der Code"><span>Code wechselt</span><div id="qrMode"><button type="button" data-q="5m">alle 5 Min.</button><button type="button" data-q="day">täglich</button><button type="button" data-q="fix">nie</button></div></div><button type="button" id="sgBtn" title="Zwei Seiten: Deutsch und Englisch">Schild drucken</button><p id="sgMsg" role="status" hidden></p><button type="button" id="qrTog" aria-pressed="true">Nummer ziehen per QR: an</button></details></div></div>
@@ -751,6 +752,17 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MIN=60000, KEY='waitimo-v2';
 let S=null, undo=[], pushT=null, lastPush=null, editId=null;
+// ===== Kleines Fenster =====
+// „#mini“ in der Adresse = diese Seite IST das kleine Fenster. Es arbeitet immer nur ein Fenster: Solange das kleine offen ist,
+// zeigt das große nur mit (Bildschirm vor Ort läuft weiter), damit sich beide nicht gegenseitig überschreiben.
+const MINI=location.hash==='#mini',PIP=MINI&&parent!==window,WIN=Math.random().toString(36).slice(2,10),ACT='wf-act';
+let PASS=false,miHad=false,miMiss=0,miLast='',miHear=null,miEnd=null,qDown=0;
+const mini=()=>document.body.classList.contains('mini');
+const actGet=()=>{try{return localStorage.getItem(ACT)||''}catch(e){return''}};
+const actOther=()=>{const a=actGet();return !!a&&a.split('|')[0]!==WIN};
+// Kleines Fenster: Hat inzwischen das große übernommen?
+const miLost=()=>MINI&&miHad&&actGet().split('|')[0]!==WIN;
+const miClaim=()=>{try{localStorage.setItem(ACT,WIN+'|'+Date.now());miHad=true}catch(e){}};
 
 const KINDS={
   amt:{icon:'🏛️',label:'Amt oder Behörde',name:'Bürgerbüro',dest:'zu Schalter 3',now:'Jetzt am Schalter',here:'warten vor Ort',at:'im Amt',org:'Das Amt',sit:'Bitte warten Sie im Wartebereich.'},
@@ -1047,7 +1059,7 @@ function sample(t){return{ // Start: leere Liste, Einstellungen wie gewohnt
   cfg:{name:'Praxis am Markt',pre:'A',come:10,avg:8,ahead:1},
   cur:null,served:[],calls:[],list:[]}}
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){if(PASS||miLost())return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));return d&&d.list?d:null}catch(e){return null}}
 const undoSt=[]; // Stand der Statistik zu jedem Rückgängig-Schritt, damit nichts doppelt gezählt wird
 function snap(){undo.push(JSON.stringify(S));undoSt.push({d:dKey(S.t),v:JSON.stringify(stLoad()[dKey(S.t)]||null)});if(undo.length>30){undo.shift();undoSt.shift()}}
@@ -1152,7 +1164,7 @@ function row(p,i){
       if(!p.ap&&wishL().length)xtra+=b('wm','Zu wem?','Wunsch ändern: zu einer bestimmten Person oder egal');
       xtra+=b('remove','Entfernen')}}
   }
-  return `<li class="${p.status}${p.sos?' sos':''}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>${p.ap?'Termin':`seit ${mins(S.t-p.joined)} Min.`}</small></div><div class="wt"><div class="who"><button type="button" class="del" data-a="remove" data-id="${p.id}" data-k="del-${p.id}" title="Entfernen" aria-label="${esc(p.no)} ${esc(p.name)} entfernen"><svg viewBox="3 3 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>${taE(p)}<b>${esc(p.name)}</b>${taOf(p)?`<span class="tan"> · ${esc(taOf(p).n)}</span>`:''}${tag}${sv}</div>${tm}</div><div class="acts${pick?' pick2':''}">${acts}</div>${xtra?`<div class="acts xtra" role="group" aria-label="Mehr Möglichkeiten">${xtra}</div>`:''}${p.nophone?`<button type="button" class="qrmini prmini" data-a="print" data-id="${p.id}" data-k="print-${p.id}" title="Wartezettel drucken" aria-label="Wartezettel für ${esc(p.no)} drucken"><span class="pri" aria-hidden="true">🖨️</span><span class="prt">Zettel<br>drucken</span></button>`:`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
+  return `<li class="${p.status}${p.sos?' sos':''}${morePick===p.id||pick||p.id===editId?' mo':''}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>${p.ap?'Termin':`seit ${mins(S.t-p.joined)} Min.`}</small></div><div class="wt"><div class="who"><button type="button" class="del" data-a="remove" data-id="${p.id}" data-k="del-${p.id}" title="Entfernen" aria-label="${esc(p.no)} ${esc(p.name)} entfernen"><svg viewBox="3 3 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>${taE(p)}<b>${esc(p.name)}</b>${taOf(p)?`<span class="tan"> · ${esc(taOf(p).n)}</span>`:''}${tag}${sv}</div>${tm}</div>${mini()&&p.status!=='late'?`<button type="button" class="mch" data-a="mr" data-id="${p.id}" data-k="mc-${p.id}" aria-expanded="${morePick===p.id}" aria-label="Knöpfe für ${esc(p.no)}"><span aria-hidden="true">${morePick===p.id?'▴':'▾'}</span></button>`:''}<div class="acts${pick?' pick2':''}">${acts}</div>${xtra?`<div class="acts xtra" role="group" aria-label="Mehr Möglichkeiten">${xtra}</div>`:''}${p.nophone?`<button type="button" class="qrmini prmini" data-a="print" data-id="${p.id}" data-k="print-${p.id}" title="Wartezettel drucken" aria-label="Wartezettel für ${esc(p.no)} drucken"><span class="pri" aria-hidden="true">🖨️</span><span class="prt">Zettel<br>drucken</span></button>`:`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
 }
 
 // Erinnerung: Die nächste Person ist da und ihre Zeit ist erreicht, aber niemand hat „Nächster bitte“ gedrückt
@@ -1200,9 +1212,9 @@ function renderPraxis(){{const e=$('#addPet'),n=$('#addName'),x=isPet();if(e.hid
   $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';{const v=S.cur?leftTx(S.cur):'';$('#curSv').textContent=v;$('#curSv').hidden=!v}$('#curX').hidden=!S.cur;$('#curX').setAttribute('aria-label','Fertig: '+(S.cur?S.cur.no+' ':'')+'entfernen');
   $('#next').disabled=!S.list.length||paused();
   const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);$('#pauseB').textContent=pz?'Pause läuft':'Pause';if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
-  $('#undo').disabled=!undo.length;
+  $('#undo').disabled=$('#miU').disabled=!undo.length;miSync();
   if(opt(document.activeElement,v1_=>v1_.id)!=='cSeq')$('#cSeq').value=seqTxt();
-  if(!(editId!==null&&$('#noIn'))&&!(svPick&&opt(document.activeElement,v2_=>v2_.id)==='svSel'))$('#q').innerHTML=S.list.length?S.list.map(row).join(''):'<li class="empty" style="display:block">Die Schlange ist leer.</li>';
+  if(!(qDown&&Date.now()-qDown<700)&&!(editId!==null&&$('#noIn'))&&!(svPick&&opt(document.activeElement,v2_=>v2_.id)==='svSel'))$('#q').innerHTML=S.list.length?S.list.map(row).join(''):'<li class="empty" style="display:block">Die Schlange ist leer.</li>';
   const opts=S.list.filter(p=>!p.nophone).map(p=>`<option value="${p.id}">${esc(p.no)} · ${esc(p.name)}</option>`).join('')+[...new Map(called().map(c=>[c.id,c])).values()].map(c=>`<option value="${c.id}">${esc(c.no)} · ${esc(c.name)} (aufgerufen)</option>`).join('')+(fest()?(S.l2||[]).map(p=>`<option value="${p.id}">${esc(p.no)} · ${esc(p.name)} (bezahlt)</option>`).join(''):'')+'<option value="0">Jemand ohne Nummer</option>';
   const v=$('#view');if(v.dataset.o!==opts){v.innerHTML=opts;v.dataset.o=opts}
   v.value=String(S.view||0);if(v.value!==String(S.view||0)&&!(S.timedOut||[]).includes(S.view)){S.view=0;v.value='0'}
@@ -1228,7 +1240,7 @@ function compact(){const c=S.cfg;return{v:1,rm:rmPub(),ta:taL().length?taL().map
   cur:atDesk().map(x=>({i:x.id,n:x.no,d:x.dest||'',t:x.t||0,dk:x.desk&&unitOf(x)||(x.desk&&stfOn()?-1:0),du:x.ap&&!apFree()?x.ap:(svOf(x)||{}).m})),
   l:S.list.slice(0,40).map(p=>({i:p.id,n:p.no,s:ST[p.status],j:p.joined,na:p.notifiedAt||0,tt:p.tt?Math.round(p.tt):undefined,x:p.extra||0,r:p.ready||0,m:p.more?1:0,e:p.ext||0,k:p.rk==='ext'?1:0,dl:p.delay||0,h:p.nophone?1:0,c:p.cid||'',o:p.sos?1:0,w:p.away?1:0,ap:p.ap,dk:p.dk,wb:uOk(p.dk)&&apWb(p)||undefined,du:(svOf(p)||{}).m,fb:svKit()?Math.max(p.fb||0,p.fo||0):undefined})),kp:svKit()&&S.kp||undefined}}
 let lastPub='',pubT=null;
-function maybePub(){if(PAT)return;const k=JSON.stringify(compact());if(k===lastPub)return;lastPub=k;clearTimeout(pubT);pubT=setTimeout(pub,700)}
+function maybePub(){if(PAT||PASS)return;const k=JSON.stringify(compact());if(k===lastPub)return;lastPub=k;clearTimeout(pubT);pubT=setTimeout(pub,700)}
 // Liste speichern: Die Praxis schreibt die aktuelle Liste nach q/<Thema>/s, die Handys lesen dort live mit.
 let pubLast=0,limitHit=false,tickAt=0;
 const putJ=(path,val)=>fetch(DB+path+'.json',{method:'PUT',body:JSON.stringify(val)});
@@ -1243,7 +1255,7 @@ function setLive(ok,msg){const d=$('#liveDot');if(!ok)msg=msg.replace(/^Keine Li
   const changed=ok!==liveOk;liveOk=ok;
   if(!ok||changed)showLive()} // grün nur beim Wechsel (Start oder nach einer Störung), rot immer
 {const d=$('#liveDot');if(d)d.addEventListener('click',()=>{if(liveOk!==null)showLive()})}
-function pub(){const o=compact();o.sa=Date.now();o.t=S.t+Math.min(2000,Math.max(0,o.sa-(tickAt||o.sa)))*S.speed;pubLast=Date.now();
+function pub(){if(PASS)return;const o=compact();o.sa=Date.now();o.t=S.t+Math.min(2000,Math.max(0,o.sa-(tickAt||o.sa)))*S.speed;pubLast=Date.now();
   putJ(TOPIC+'/s',JSON.stringify(o)).then(r=>{
     limitHit=!r.ok;
     if(r.ok)setLive(true,'Live-Verbindung aktiv');
@@ -1283,12 +1295,15 @@ function praxisLive(){
     if(o.a==='leave'){snap();S.list.splice(i,1);stAdd('x');check();render()}
     else if(o.a==='here'||o.a==='more'||o.a==='less')act(o.a,+o.id);
   };
-  const seenA=new Set(); // jede Meldung nur einmal verarbeiten, auch wenn die Verbindung neu aufgebaut wird
-  listen(TOPIC+'/a',(path,d)=>{if(d==null)return;
+  let esA=null;const seenA=new Set(); // jede Meldung nur einmal verarbeiten, auch wenn die Verbindung neu aufgebaut wird
+  const hearA=()=>{esA=listen(TOPIC+'/a',(path,d)=>{if(d==null||PASS)return;
     if(path==='/'){if(typeof d==='object')Object.entries(d).forEach(([k,v])=>{if(seenA.has(k))return;seenA.add(k);try{onAct(JSON.parse(v))}catch(x){}fetch(DB+TOPIC+'/a/'+k+'.json',{method:'DELETE'}).catch(()=>{})});return}
     const k=path.replace(/^\//,'').split('/')[0];if(seenA.has(k))return;seenA.add(k);
     try{onAct(JSON.parse(d))}catch(x){}
-    fetch(DB+TOPIC+'/a'+path+'.json',{method:'DELETE'}).catch(()=>{})});
+    fetch(DB+TOPIC+'/a'+path+'.json',{method:'DELETE'}).catch(()=>{})})};
+  // Es hört immer nur das Fenster zu, in dem gerade gearbeitet wird. Beim Zurückwechseln kommt Liegengebliebenes von selbst nach.
+  if(!PASS)hearA();
+  miHear=on=>{if(esA)try{esA.close()}catch(e){}esA=null;if(on){hearA();pub()}};
   // Statt alle 20 Sekunden nur noch: beim Start, bei jeder Änderung und höchstens alle 30 Minuten zur Sicherheit.
   // Hat das Senden nicht geklappt, jede Minute ein neuer Versuch.
   setTimeout(pub,1500);
@@ -1564,6 +1579,7 @@ const needName=()=>{const n=pNameVal.trim();if(n.length<2){const er=$('#pnErr');
 
 function render(){
   if(PAT)return renderPhone();
+  if(PASS){renderPhone();renderTv();return}
   const k=opt(opt(document.activeElement,v6_=>v6_.dataset),v5_=>v5_.k);
   svBar();dnRender();stfCfg();taCfg();apEcfg();renderPraxis();renderQr();qbSync();renderPhone();renderTv();
   if(k){const e=document.querySelector(`[data-k="${k}"]`);if(e)e.focus()}
@@ -2221,7 +2237,7 @@ async function printSign(){if(prBusy)return;const m=JMODE();
   $('#sign').innerHTML=SG.map(pg).join('');
   let ps=$('#tkPage');if(!ps){ps=document.createElement('style');ps.id='tkPage';document.head.appendChild(ps)}
   ps.textContent='@media print{@page{size:A4 portrait;margin:0}}';
-  document.body.classList.remove('printing');document.body.classList.add('sgn');prAt=Date.now();setTimeout(()=>window.print(),50)}
+  document.body.classList.remove('printing');document.body.classList.add('sgn');prAt=Date.now();setTimeout(()=>doPrint('sgn'),50)}
 $('#sgBtn').addEventListener('click',printSign);
 // Einstellungen in die Felder schreiben
 function cfgFill(){
@@ -2246,7 +2262,7 @@ function start(d){
   cfgFill();
   svRender();check();render();
   let lastReal=Date.now();
-  setInterval(()=>{const n=Date.now();S.t+=(n-lastReal)*S.speed;lastReal=tickAt=n;if(S.speed===1&&S.t<n)S.t=n;check();render()},1000);
+  setInterval(()=>{const n=Date.now();S.t+=(n-lastReal)*S.speed;lastReal=tickAt=n;if(S.speed===1&&S.t<n)S.t=n;if(!miTick())return;check();render()},1000);
 }
 
 // Wartezettel für Leute ohne Handy (Bon-Format 80 mm)
@@ -2265,7 +2281,11 @@ async function printTicket(id){if(prBusy||find(id)<0)return;prBusy=true;let pin=
   const t=$('#ticket');t.classList.add('mess');const mm=Math.ceil(t.getBoundingClientRect().height*25.4/96)+12;t.classList.remove('mess');
   let ps=$('#tkPage');if(!ps){ps=document.createElement('style');ps.id='tkPage';document.head.appendChild(ps)}
   ps.textContent=`@media print{@page{size:80mm ${Math.max(mm,81)}mm;margin:4mm}}`;
-  document.body.classList.remove('sgn');document.body.classList.add('printing');prAt=Date.now();setTimeout(()=>window.print(),50)}
+  document.body.classList.remove('sgn');document.body.classList.add('printing');prAt=Date.now();setTimeout(()=>doPrint('printing'),50)}
+// Das kleine Fenster, das immer vorne bleibt, kann selbst nicht zuverlässig drucken: Dann kurz ein eigenes Druckfenster öffnen
+function doPrint(c){const w=PIP&&window.open('','_blank','popup,width=460,height=640');if(!w){window.print();return}
+  const d=w.document;d.open();d.write('<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Waitimo – Drucken</title>'+[...document.querySelectorAll('style')].filter(s=>s.media!=='not all').map(s=>s.outerHTML).join('')+'</head><body data-v="app" class="'+c+'">'+$(c==='sgn'?'#sign':'#ticket').outerHTML+'</body></html>');d.close();
+  w.onafterprint=()=>w.close();setTimeout(()=>{w.focus();w.print()},300);prAt=0;document.body.classList.remove('printing','sgn')}
 let prAt=0;
 const prEnd=()=>{if(prAt&&Date.now()-prAt>800){prAt=0;document.body.classList.remove('printing','sgn');const e=$('#tkPage');if(e)e.textContent=''}};
 ['pointerdown','keydown'].forEach(n=>document.addEventListener(n,prEnd,true));
@@ -2599,6 +2619,65 @@ const setPv=on=>{document.body.classList.toggle('pv',on);{const f=document.getEl
 $('#pvSw').addEventListener('click',()=>setPv(!document.body.classList.contains('pv')));
 {let v=false;try{v=localStorage.getItem('wf-pv')==='1'}catch(e){}setPv(v)}
 const h=opt(window.claude,v12_=>v12_.hot);
+// ---- Kleines Fenster: öffnen, abgeben, übernehmen ----
+function miSync(){if(!mini())return;const n=S.list.filter(p=>!apFar(p)).length,h=S.list.filter(p=>p.status==='here').length,t=n+(n===1?' wartet':' warten')+(h?' · '+h+' da':'');if($('#miC').textContent!==t)$('#miC').textContent=t}
+function miOpenM(on){document.body.classList.toggle('mm',on);const b=$('#miM');b.setAttribute('aria-expanded',on);b.querySelector('span').textContent=on?'▴':'▾'}
+function miOpenA(on){document.body.classList.toggle('ma',on);const b=$('#miA');b.setAttribute('aria-expanded',on);b.firstElementChild.textContent=on?'Weniger':'Zeit und mehr';b.lastElementChild.textContent=on?'▴':'▾'}
+const miHome=$('#gong').parentElement;
+function setMini(on){document.body.classList.toggle('mini',on);if(on)document.body.classList.remove('pv');
+  // Gong und Ansage liegen sonst beim Bildschirm vor Ort, der hier keinen Platz hat
+  if(on)$('#miX').before($('#gong'),$('#sayB'));else miHome.prepend($('#gong'),$('#sayB'));
+  {const o=$('#cKind option[value=freizeitpark]');if(o)o.disabled=on}
+  if(!on){miOpenM(false);miOpenA(false)}morePick=0;if(S&&!PASS)render();scrollTo(0,0)}
+function setPass(on){if(on===PASS)return;PASS=on;miMiss=0;$('#miPass').hidden=!on;document.body.classList.toggle('miwait',on);
+  if(on){document.querySelectorAll('dialog[open]').forEach(d=>d.close());S=load()||S;if(miHear)miHear(false);render();return}
+  // zurück im großen Fenster: mit dem letzten Stand aus dem kleinen weitermachen
+  S=load()||S;S.t=Date.now();undo=[];undoSt.length=0;editId=null;morePick=awayPick=svPick=callPick=wmPick=0;cfgFill();svRender();check();render();if(miHear)miHear(true)}
+// läuft jede Sekunde; false = dieses Fenster soll gerade nichts tun
+function miTick(){
+  if(MINI){if(miLost()){miGone();return false}miClaim();return true}
+  if(!PASS)return true;
+  // Das kleine Fenster meldet sich nicht mehr (z. B. Browser abgestürzt): von selbst übernehmen
+  const a=actGet();miMiss=a===miLast?miMiss+1:0;miLast=a;if(!a||miMiss>90||miEnd&&miEnd.closed){miTake();return false}
+  render();return false}
+function miTake(){try{localStorage.removeItem(ACT)}catch(e){}const w=miEnd;miEnd=null;if(w&&!w.closed)try{w.close()}catch(e){}setPass(false)}
+function miGone(){if(PASS)return;PASS=true;if(miHear)miHear(false);if(PIP)return;window.close();setTimeout(()=>{$('#miPass').hidden=false;document.body.classList.add('miwait');$('#miPass h2').textContent='Waitimo läuft gerade im großen Fenster';$('#miPass p').textContent='Dieses kleine Fenster können Sie schließen.';$('#miBack').hidden=true},300)}
+async function miWin(){
+  // Handy und Tablet: kein zweites Fenster, die Ansicht wird einfach hier kompakt
+  if(matchMedia('(pointer:coarse)').matches||innerWidth<700){try{localStorage.setItem('wf-mini','1')}catch(e){}setMini(true);return}
+  save();try{localStorage.setItem('wf-mk',String(Date.now()))}catch(e){} // PIN wurde hier schon eingegeben
+  const url=location.href.split('#')[0]+'#mini',W=390,H=Math.min(700,screen.availHeight-80);
+  if('documentPictureInPicture' in window){try{ // Chrome und Edge: bleibt immer über den anderen Programmen
+    const w=await documentPictureInPicture.requestWindow({width:W,height:H});miEnd=w;
+    w.document.documentElement.lang='de';w.document.title='Waitimo';w.document.body.style.cssText='margin:0;height:100vh;overflow:hidden;background:#fff';
+    const f=w.document.createElement('iframe');f.title='Waitimo';f.allow='autoplay';f.style.cssText='border:0;width:100%;height:100%;display:block';f.src=url;w.miClose=()=>{w.close();focus()};w.document.body.append(f);return}catch(e){}}
+  const w=window.open(url,'waitimoMini','popup,width='+W+',height='+H+',top=0,left='+Math.max(0,(screen.availLeft||0)+screen.availWidth-W-10));
+  if(w){miEnd=w;w.focus()}else{setMini(true)}}
+function miBig(){if(!MINI){try{localStorage.removeItem('wf-mini')}catch(e){}setMini(false);return}
+  if(PIP&&parent.miClose){parent.miClose();return}
+  try{if(opener&&!opener.closed){opener.focus();window.close();return}}catch(e){}
+  try{localStorage.removeItem('wf-mini')}catch(e){}location.replace(location.pathname)}
+$('#miB').addEventListener('click',miWin);$('#miX').addEventListener('click',miBig);$('#miBack').addEventListener('click',miTake);
+$('#miM').addEventListener('click',()=>miOpenM(!document.body.classList.contains('mm')));
+$('#miA').addEventListener('click',()=>miOpenA(!document.body.classList.contains('ma')));
+// Nach der Auswahl geht das Menü wieder zu, nur bei den Schaltern (Gong, Ansage) bleibt es offen
+$('#miTools').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&mini()&&!['gong','sayB','liveDot'].includes(b.id))miOpenM(false)});
+$('#miF').addEventListener('click',()=>{const on=document.body.classList.toggle('mq'),b=$('#miF');b.setAttribute('aria-expanded',on);b.lastElementChild.textContent=on?'▴':'▾';if(on)document.querySelector('.qr').scrollIntoView({block:'nearest'})});
+$('#miU').addEventListener('click',()=>$('#undo').click());
+$('#miQ').addEventListener('click',()=>{if(S.cfg.qr===false)apSay('„Nummer ziehen per QR“ ist ausgeschaltet.');else qbOpen()});
+// Zeile antippen klappt die Knöpfe auf; nach dem Ziehen mit der Maus zählt es nicht als Klick
+{let x=0,y=0;const q=$('#q');q.addEventListener('pointerdown',e=>{qDown=Date.now();x=e.clientX;y=e.clientY});document.addEventListener('click',()=>{qDown=0},true);['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{setTimeout(()=>{qDown=0},0)}));
+  q.addEventListener('click',e=>{if(!mini()||e.target.closest('button,input,select,label')||Math.hypot(e.clientX-x,e.clientY-y)>6)return;const li=e.target.closest('li'),b=li&&li.querySelector('.mch');if(b)act('mr',+b.dataset.id)})}
+if(!PAT){
+  addEventListener('storage',e=>{if(e.key===ACT){if(MINI){if(miLost())miGone()}else setPass(actOther())}else if(e.key===KEY&&PASS&&!MINI){S=load()||S;render()}});
+  if(MINI){miClaim();
+    addEventListener('pagehide',()=>{if(!miLost()&&!PASS){save();try{localStorage.removeItem(ACT)}catch(e){}}});
+    let ok=pinOk()||ssG('wf-ms')==='1';try{const k=+localStorage.getItem('wf-mk')||0;if(Date.now()-k<20000)ok=true;localStorage.removeItem('wf-mk')}catch(e){}
+    document.title='Waitimo – kleines Fenster';
+    if(ok){pinSession=true;ssS('wf-ms','1');show('app')}else $('#go').click()}
+  else if(actOther()&&Date.now()-(+actGet().split('|')[1]||0)<90000){PASS=true;$('#miPass').hidden=false;document.body.classList.add('miwait')}
+  else try{localStorage.removeItem(ACT)}catch(e){}
+  let v=MINI;try{v=v||localStorage.getItem('wf-mini')==='1'}catch(e){}if(v)setMini(true)}
 if(PAT)patStart();
 else{if(h&&h.ready)h.ready(d=>{start(d);praxisLive()});else{start(nvl(opt(h,v13_=>v13_.data),()=>({})));praxisLive()}}
 }
@@ -3191,6 +3270,110 @@ main>section[aria-label="Praxis-Ansicht"]>#fest{grid-area:now;display:grid;grid-
 /* Sehr große Bildschirme (Fernseher): Startseite größer, Landschaft nicht abgeschnitten */
 @media(min-width:1600px){.land{height:16.7vw}body.xmas #start{padding-bottom:17.5vw}}
 @media(min-width:2400px){#start .in{zoom:1.6}}
+</style>
+<style id="miniCss">
+/* ===== Kompakte Betriebsansicht (kleines Fenster, Handy) ===== */
+.mio,#q .mch{display:none}
+body.fpmode #miB{display:none!important}
+#miPass{max-width:620px;margin:40px auto 0;padding:30px 28px;border-radius:24px;background:var(--card);border:1px solid var(--line);text-align:center}
+#miPass h2{font-size:24px;line-height:1.25}#miPass p{margin:12px 0 20px;color:var(--mut)}#miPass button{background:var(--blue);color:#fff;border:0;min-height:50px;padding:0 22px}
+body:not(.miwait) #miPass,body:not([data-v=app]) #miPass{display:none}
+body.miwait[data-v=app] main,body.miwait .tvbtns #gong,body.miwait .tvbtns #sayB,body.miwait #pvSw{display:none!important}
+body.mini[data-v=app] header,body.mini[data-v=app] .tvband,body.mini[data-v=app] main>aside,body.mini #miB,body.mini #undo{display:none!important}
+body.mini[data-v=app]{background:var(--card)}
+body.mini[data-v=app] main{display:block;padding:0;max-width:560px}
+body.mini main>section[aria-label="Praxis-Ansicht"]{display:block!important;padding:0 10px 14px!important;border-radius:0;box-shadow:none}
+/* Kopf */
+body.mini .bar{position:sticky;top:0;z-index:20;background:var(--card);margin:0 -10px 8px;padding:7px 10px;gap:6px;border-bottom:1px solid var(--line)}
+body.mini .bar h2{flex:1 1 0;display:block;font-size:15px;line-height:1.3;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.mini .bar h2::before{content:attr(data-icon) " ";display:inline;background:none;box-shadow:none;font-size:15px}
+body.mini #miC{display:block;font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap}
+body.mini #miU,body.mini #miM{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 11px;font-size:14px;border-radius:10px;white-space:nowrap}
+body.mini #miU{font-size:19px;padding:0 10px}
+body.mini #miM[aria-expanded=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+body.mini #dueBar{order:9;flex:1 0 100%;margin:0;font-size:14px}
+body.mini .plan,body.mini .tools{display:none}
+body.mini.mm .tools{order:10;flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:calc(100vh - 60px);overflow:auto}
+body.mini.mm .tools button{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;padding:0 8px;font-size:14px;line-height:1.2;border-radius:10px;border:0}
+body.mini.mm .tools #liveDot{display:none}
+body.mini.mm .tools #miX{background:var(--blue);color:#fff;grid-column:1/-1}
+body.mini.mm:not(.festmode) .plan{order:10;display:grid;grid-template-columns:1fr 1fr;flex:1 0 100%;margin:0;border-radius:12px}
+/* Jetzt dran */
+body.mini .now{flex-wrap:nowrap!important;flex-direction:row!important;align-items:center!important;gap:10px;padding:10px 12px!important;margin:0 0 8px!important;border-radius:14px;box-shadow:none}
+body.mini.amt .now,body.mini.festmode .now{display:none!important}
+body.mini .now::after{display:none}
+body.mini .now>div{flex:1 1 0}
+body.mini .now span{font-size:11px!important;line-height:1.3}
+body.mini .now strong{font-size:18px!important;line-height:1.25;overflow-wrap:anywhere}
+body.mini #curSv{font-size:13px;margin:0;line-height:1.3}
+body.mini .now #next{flex:none!important;width:auto!important;min-height:48px!important;padding:0 16px!important;font-size:16px!important;border-radius:12px;box-shadow:none}
+/* Plätze: eine Zeile pro Schalter, Stuhl oder Zimmer */
+body.mini.amt #desks{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:6px;margin:0 0 8px!important}
+body.mini #desks>div[data-dz]{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:0 8px;padding:6px 8px 7px 12px!important;border-radius:12px}
+body.mini #desks>div[data-dz]>*{grid-column:1;margin:0;min-height:0}
+body.mini #desks .dhd{min-height:0;height:24px}
+body.mini #desks .dhd>span{font-size:12.5px}
+body.mini #desks .dhd>span *{display:inline;font-size:12.5px;margin-right:5px}
+body.mini #desks .lsw{min-height:24px;font-size:12px;gap:4px}body.mini #desks .lsw em{min-width:2.3em}
+body.mini #desks .lsw .trk{width:28px;height:16px}body.mini #desks .lsw .knb{width:12px;height:12px}body.mini #desks .lsw[aria-checked=true] .knb{transform:translateX(12px)}
+body.mini #desks .nmrow{display:flex;align-items:center;gap:6px}
+body.mini #desks strong{font-size:15.5px;line-height:1.3}
+body.mini #desks .dsv{font-size:12.5px;margin:0}
+body.mini #desks .dn>.dsv:only-child,body.mini #desks>div>.dn .dsv{display:none}
+body.mini #desks .xbtn{width:30px;height:30px;min-width:30px;min-height:30px;font-size:18px}
+body.mini #desks>div[data-dz]>button[data-d]{grid-column:2;grid-row:1/3;min-height:44px;padding:0 12px;width:auto;font-size:14px;border-radius:10px}
+body.mini #desks>div[data-dz]>.nost{grid-column:2;grid-row:1/3;max-width:110px;font-size:12px;line-height:1.25}
+body.mini #desks .stfr button{min-height:34px;font-size:13px}
+body.mini main>section[aria-label="Praxis-Ansicht"]>#fest{grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:8px}
+body.mini #fest>div{padding:12px;border-radius:14px}body.mini #fest .fc{font-size:20px;margin:6px 0;min-height:0}body.mini #fest .fbtn{min-height:46px;font-size:16px;border-radius:12px}
+/* Einreihen */
+body.mini form.add{padding:8px!important;gap:6px;border-radius:14px;margin-bottom:8px}
+body.mini form.add .addh{display:none}
+body.mini form.add #addName,body.mini form.add #addPet{flex:1 1 130px;min-height:42px;font-size:15px;border-radius:10px;order:0}
+body.mini form.add button[type=submit]{order:1;flex:none!important;width:auto!important;height:42px!important;min-height:42px!important;padding:0 14px!important;font-size:15px!important;border-radius:10px;box-shadow:none!important}
+body.mini form.add #miA{display:flex;order:2;flex:1 0 100%;justify-content:center;gap:5px;min-height:30px;padding:0;background:none;color:var(--blue);font-size:13.5px}
+body.mini:not(.ma) form.add .addt,body.mini:not(.ma) form.add .adw,body.mini:not(.ma) form.add .nph,body.mini:not(.ma) form.add #addSos{display:none!important}
+body.mini form.add .addt,body.mini form.add .adw{order:3;flex:1 0 100%;gap:5px}
+body.mini form.add .addt button{min-height:36px;padding:0 11px;font-size:13.5px}
+body.mini form.add .nph{order:4;min-height:42px;font-size:14px;border-radius:10px}
+body.mini form.add #addSos{order:5;flex:1 1 auto!important;width:auto!important;height:42px!important;min-height:42px!important;font-size:14px!important;border-radius:10px;box-shadow:none!important}
+body.mini form.add #addPet:not([hidden])~button[type=submit]{flex:1 0 100%!important}
+/* Zahlen nur bei offenem Menü, QR-Einstellungen über den Knopf unten */
+body.mini:not(.mm) .stats,body.mini:not(.mq) .qr{display:none!important}
+body.mini #miF{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:36px;margin-top:6px;border:0;background:none;color:var(--mut);font-size:13.5px}
+body.mini main>section[aria-label="Praxis-Ansicht"]>.stats div{padding:8px 4px!important}
+body.mini main>section[aria-label="Praxis-Ansicht"]>.stats b{font-size:20px}body.mini main>section[aria-label="Praxis-Ansicht"]>.stats span{font-size:12px}
+body.mini .qr{grid-template-columns:90px minmax(0,1fr);gap:12px;padding:12px;margin-top:8px}body.mini .qr svg#qrSvg{width:90px;height:90px}
+body.mini .note{display:none}
+body.mini .pbox{padding:10px;margin-bottom:8px;gap:8px;border-radius:12px}body.mini .pbox.on b{font-size:17px}body.mini .pbox.on span{font-size:13px}
+/* Warteschlange: eine schmale Zeile, Antippen klappt alle Knöpfe auf */
+body.mini ol#q{gap:5px;margin:0}
+body.mini #q li:not(.empty){grid-template-columns:minmax(58px,auto) minmax(0,1fr) 36px!important;gap:0 10px;padding:6px 4px 6px 10px!important;border-radius:12px;box-shadow:none;cursor:pointer}
+body.mini #q li.empty{padding:16px}
+body.mini #q li.sos{box-shadow:inset 4px 0 0 #d62839;animation:none}body.mini.prio #q li.sos{box-shadow:inset 4px 0 0 #ea580c}
+body.mini #q .no,body.mini #q .nob{font-size:16px!important;line-height:1.3}
+body.mini #q .no small{font-size:11.5px;line-height:1.3;white-space:nowrap}
+body.mini #q .wt{display:block}
+body.mini #q .who{line-height:1.3}body.mini #q .who b{font-size:15px;overflow-wrap:anywhere}
+body.mini #q .who .tag{font-size:11.5px;padding:1px 7px;margin:0 0 0 5px}
+body.mini #q .del{display:none}
+body.mini #q .who .svl{margin:0;padding:0;min-height:0;font-size:12.5px}
+body.mini #q li:not(.mo) .svl.none{display:none}
+body.mini #q .tm{font-size:12.5px;line-height:1.35}
+body.mini #q .tm b{display:inline;font-size:13px;margin-right:4px}
+body.mini #q .mch{display:flex;align-items:center;justify-content:center;grid-column:3;grid-row:1;width:36px;min-height:38px;padding:0;border:0;background:none;color:var(--mut);font-size:15px}
+body.mini #q li:not(.mo):not(.late) .acts,body.mini #q li:not(.mo) .qrmini{display:none!important}
+body.mini #q .acts,body.mini #q .acts.pick2{grid-column:1/-1!important;grid-row:auto!important;margin-top:7px;gap:5px}
+body.mini #q .acts:not(.xtra):not(.pick2)>*{flex:1 1 calc(33% - 5px)!important;width:auto!important;margin:0!important;order:0!important}
+body.mini #q .acts button,body.mini #q .isda{min-height:40px;font-size:13.5px;padding:0 8px!important}
+body.mini #q .acts>button[data-a=mr]{display:none}
+body.mini #q .xtra{padding:6px;border-radius:10px}
+body.mini #q .xtra button{flex:1 1 auto}
+body.mini #q .xtra button[data-a=remove]{margin-left:0}
+body.mini #q .qrmini{grid-column:1/-1!important;grid-row:auto!important;justify-self:center;margin-top:8px;width:84px!important;height:84px!important}
+/* Einstellungen und Fenster */
+body.mini details.cfg{padding:2px 12px 10px;border-radius:12px}
+body.mini dialog[open]:not(#delD):not(#pinD){width:calc(100% - 8px);max-width:none;max-height:calc(100% - 8px);padding:12px;border-radius:14px}
 </style>
 </body>
 </html>
