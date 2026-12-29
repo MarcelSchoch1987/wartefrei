@@ -591,7 +591,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
   <div class="now"><div><span id="lNow">Jetzt im Behandlungszimmer</span><p class="nmrow"><strong id="cur">–</strong><button type="button" id="curX" class="xbtn" aria-label="Fertig: aus dem Behandlungszimmer entfernen" title="Fertig – entfernen" hidden>×</button></p><em id="curSv" hidden></em></div><button id="next" type="button">Nächster bitte</button></div>
   <div id="desks" aria-label="Schalter"></div>
   <div id="fest" aria-label="Kasse und Ausgabe" hidden></div>
-  <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><input id="addPet" placeholder="Name des Tieres, z. B. Bello" autocomplete="off" maxlength="20" aria-label="Name des Tieres" hidden><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true" title="Person ist schon da und wartet vor Ort">sofort · ist da</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button><button type="button" data-m="60" aria-pressed="false">in 60 Min.</button></div><div class="adw"><div class="addt svpick" id="svPickBar" role="group" aria-label="Welche Leistung?" hidden></div><div class="addt svpick" id="dkBar" role="group" aria-label="Zu wem?" hidden></div><div class="addt svpick" id="taBar" role="group" aria-label="Tierart" hidden></div></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button><button type="button" id="miA" class="mio" aria-expanded="false"><span>Zeit und mehr</span> <span aria-hidden="true">▾</span></button><button type="button" id="addSos" title="Akuter Fall: kommt sofort ganz nach vorne">🚨 Notfall einreihen</button></form>
+  <form class="add" id="addF"><h3 class="addh">Neue Person einreihen</h3><input id="addName" placeholder="Name (freiwillig), z. B. A. Meier" autocomplete="off" aria-label="Name der Person"><input id="addPet" placeholder="Name des Tieres, z. B. Bello" autocomplete="off" maxlength="20" aria-label="Name des Tieres" hidden><div class="addt" role="group" aria-label="Wann ist die Person dran?"><button type="button" data-m="0" aria-pressed="true" title="Person ist schon da und wartet vor Ort">sofort · ist da</button><button type="button" data-m="10" aria-pressed="false">in 10 Min.</button><button type="button" data-m="20" aria-pressed="false">in 20 Min.</button><button type="button" data-m="30" aria-pressed="false">in 30 Min.</button><button type="button" data-m="60" aria-pressed="false">in 60 Min.</button></div><div class="adw"><div class="addt svpick" id="svPickBar" role="group" aria-label="Welche Leistung?" hidden></div><div class="addt svpick" id="dkBar" role="group" aria-label="Zu wem?" hidden></div><div class="addt svpick" id="taBar" role="group" aria-label="Tierart" hidden></div></div><label class="nph"><input type="checkbox" id="addNo"> ohne Handy</label><button type="submit">Einreihen</button><button type="button" id="miA" class="mio" aria-expanded="false"><span>Mehr</span> <span aria-hidden="true">▾</span></button><button type="button" id="addSos" title="Akuter Fall: kommt sofort ganz nach vorne">🚨 Notfall einreihen</button></form>
   <p id="liveWarn" role="status" hidden style="margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff3cd;color:#664d03;font-size:14px;font-weight:600">Live-Verbindung inaktiv.</p>
   <p id="quota" hidden style="margin:-6px 0 12px;font-size:14px;font-weight:600;color:#3d4a5c"></p>
   <div class="stats">
@@ -2622,7 +2622,7 @@ const h=opt(window.claude,v12_=>v12_.hot);
 // ---- Kleines Fenster: öffnen, abgeben, übernehmen ----
 function miSync(){if(!mini())return;const n=S.list.filter(p=>!apFar(p)).length,h=S.list.filter(p=>p.status==='here').length,t=n+(n===1?' wartet':' warten')+(h?' · '+h+' da':'');if($('#miC').textContent!==t)$('#miC').textContent=t}
 function miOpenM(on){document.body.classList.toggle('mm',on);const b=$('#miM');b.setAttribute('aria-expanded',on);b.querySelector('span').textContent=on?'▴':'▾'}
-function miOpenA(on){document.body.classList.toggle('ma',on);const b=$('#miA');b.setAttribute('aria-expanded',on);b.firstElementChild.textContent=on?'Weniger':'Zeit und mehr';b.lastElementChild.textContent=on?'▴':'▾'}
+function miOpenA(on){document.body.classList.toggle('ma',on);const b=$('#miA');b.setAttribute('aria-expanded',on);b.firstElementChild.textContent=on?'Weniger':'Mehr';b.lastElementChild.textContent=on?'▴':'▾'}
 const miHome=$('#gong').parentElement;
 function setMini(on){document.body.classList.toggle('mini',on);if(on)document.body.classList.remove('pv');
   // Gong und Ansage liegen sonst beim Bildschirm vor Ort, der hier keinen Platz hat
@@ -3331,12 +3331,18 @@ body.mini form.add{padding:8px!important;gap:6px;border-radius:14px;margin-botto
 body.mini form.add .addh{display:none}
 body.mini form.add #addName,body.mini form.add #addPet{flex:1 1 130px;min-height:42px;font-size:15px;border-radius:10px;order:0}
 body.mini form.add button[type=submit]{order:1;flex:none!important;width:auto!important;height:42px!important;min-height:42px!important;padding:0 14px!important;font-size:15px!important;border-radius:10px;box-shadow:none!important}
-body.mini form.add #miA{display:flex;order:2;flex:1 0 100%;justify-content:center;gap:5px;min-height:30px;padding:0;background:none;color:var(--blue);font-size:13.5px}
-body.mini:not(.ma) form.add .addt,body.mini:not(.ma) form.add .adw,body.mini:not(.ma) form.add .nph,body.mini:not(.ma) form.add #addSos{display:none!important}
-body.mini form.add .addt,body.mini form.add .adw{order:3;flex:1 0 100%;gap:5px}
+body.mini form.add .addt,body.mini form.add .adw{order:2;flex:1 0 100%;gap:5px}
 body.mini form.add .addt button{min-height:36px;padding:0 11px;font-size:13.5px}
-body.mini form.add .nph{order:4;min-height:42px;font-size:14px;border-radius:10px}
-body.mini form.add #addSos{order:5;flex:1 1 auto!important;width:auto!important;height:42px!important;min-height:42px!important;font-size:14px!important;border-radius:10px;box-shadow:none!important}
+body.mini form.add>.addt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+body.mini form.add>.addt button{padding:0;font-size:0}
+body.mini form.add>.addt button::before{content:attr(data-m) " Min.";font-size:13px}body.mini form.add>.addt button[data-m="0"]::before{content:"sofort"}
+body.mini form.add .adw:not(:has(>div:not([hidden]))){display:none}
+body.mini:not(.ma) form.add #dkBar,body.mini:not(.ma) form.add #taBar,body.mini.prio:not(.ma) form.add #addSos{display:none!important}
+body.mini:not(.ma) form.add .adw:not(:has(>#svPickBar:not([hidden]))){display:none}
+body.mini form.add .nph{order:4;flex:1 1 auto;justify-content:center;min-height:38px;padding:0 10px;font-size:13.5px;border-radius:10px}
+body.mini form.add #addSos{order:5;flex:1 1 auto!important;width:auto!important;height:38px!important;min-height:38px!important;padding:0 10px!important;font-size:13.5px!important;border-radius:10px;box-shadow:none!important}
+body.mini form.add #miA{display:flex;align-items:center;order:6;gap:5px;min-height:38px;padding:0 10px;background:none;color:var(--blue);font-size:13.5px}
+body.mini:not(.prio) form.add:not(:has(#dkBar:not([hidden]),#taBar:not([hidden]))) #miA{display:none}
 body.mini form.add #addPet:not([hidden])~button[type=submit]{flex:1 0 100%!important}
 /* Zahlen nur bei offenem Menü, QR-Einstellungen über den Knopf unten */
 body.mini:not(.mm) .stats,body.mini:not(.mq) .qr{display:none!important}
@@ -3371,6 +3377,20 @@ body.mini #q .xtra{padding:6px;border-radius:10px}
 body.mini #q .xtra button{flex:1 1 auto}
 body.mini #q .xtra button[data-a=remove]{margin-left:0}
 body.mini #q .qrmini{grid-column:1/-1!important;grid-row:auto!important;justify-self:center;margin-top:8px;width:84px!important;height:84px!important}
+/* „Aufrufen“ und „Ist da“ stehen immer an derselben Stelle in der Zeile, auch aufgeklappt */
+body.mini #q li:not(.empty):not(.late){grid-template-columns:58px minmax(0,1fr) 70px 50px 24px!important;gap:0 6px}
+body.mini #q .nob{white-space:nowrap;font-size:15px!important}body.mini #q .tm b{font-size:12.5px;margin:0}
+body.mini #q li:not(.late) .mch{grid-column:5;width:24px}
+body.mini #q li:not(.late) .acts:not(.xtra):not(.pick2){display:contents!important}
+body.mini #q li:not(.late) .acts:not(.xtra):not(.pick2)>*{grid-row:2;margin:6px 0 0!important}
+body.mini #q li:not(.late) .acts:not(.xtra):not(.pick2)>[data-a=call]{grid-area:1/3;margin:0!important;min-height:36px;padding:0!important;font-size:13px}
+body.mini #q li:not(.late) .acts:not(.xtra):not(.pick2)>[data-a=here],body.mini #q li:not(.late) .acts:not(.xtra)>.isda{grid-area:1/4;margin:0!important;min-height:36px;padding:0!important;font-size:13px}
+body.mini #q .isda{font-size:0!important}body.mini #q .isda::before{content:"✓ da";font-size:13px}
+body.mini #q .acts:not(.pick2)>[data-a=notify]{grid-column:1/3}body.mini #q .acts:not(.xtra):not(.pick2)>[data-a=sos]{grid-column:3/-1}
+body.mini.prio #q .acts:not(.pick2)>[data-a=notify]{grid-column:1/-1}
+body.mini #q .acts:not(.xtra):not(.pick2)>[data-a=plus]{grid-row:3!important;grid-column:1/-1}
+body.mini #q li:not(.mo):not(.late) .acts>[data-a=notify],body.mini #q li:not(.mo):not(.late) .acts>[data-a=sos],body.mini #q li:not(.mo):not(.late) .acts>[data-a=plus]{display:none}
+body.mini #q .st.here,body.mini #q .st.wait{display:none}
 /* Einstellungen und Fenster */
 body.mini details.cfg{padding:2px 12px 10px;border-radius:12px}
 body.mini dialog[open]:not(#delD):not(#pinD){width:calc(100% - 8px);max-width:none;max-height:calc(100% - 8px);padding:12px;border-radius:14px}
