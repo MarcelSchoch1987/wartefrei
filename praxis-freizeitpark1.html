@@ -2149,7 +2149,7 @@ function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,
   if(a==='bkd'||a==='bkt'){const f=document.querySelector(a==='bkd'?'#app .bkt':'#app .pname');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return true}
 
 // Hat der Betrieb eine andere Version als dieses Handy, lädt sich die Seite einmal frisch (sonst zeigt sie noch alte Texte aus dem Zwischenspeicher)
-const VER='709292b1';let vrB=false;
+const VER='fbdbc971';let vrB=false;
 function vrCheck(v){if(!PAT||vrB||!v||v===VER)return;const k='wf-vr';if(ssG(k)===v)return;const f=$('#pName');if(f&&f.value||pSv||bT||bBusy)return;
   ssS(k,v);if(ssG(k)!==v)return;vrB=true;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>{if(r.ok)location.reload();else vrB=false}).catch(()=>{vrB=false})}
 
@@ -2665,7 +2665,7 @@ function miSync(){if(!mini())return;const n=S.list.filter(p=>!apFar(p)).length,h
   const z=document.querySelectorAll('#miZ button');z[0].disabled=miwN()<2;z[1].disabled=miwN()>2}
 // Mini-Stufe (body.mk): nur wer dran ist und „Nächster bitte“, so groß wie ein Notizzettel. Gibt es nur im eigenen kleinen Fenster
 let miK=true,miKt=0;try{miK=localStorage.getItem('wf-mk2')!=='0'}catch(e){}
-const miwN=()=>Math.min(3,Math.max(1,+(S&&S.cfg.mw)||2)),miWk=300,miWl=390,miHk=n=>n<0?390:62+Math.min(n,3)*48+(n>3?20:0)+miwN()*23;
+const miwN=()=>Math.min(3,Math.max(1,+(S&&S.cfg.mw)||2)),miWk=312,miWl=390,miHk=n=>n<0?400:62+Math.min(n,3)*56+(n>3?20:0)+miwN()*23;
 function miRows(){if(document.body.classList.contains('festmode'))return -1;return document.body.classList.contains('amt')?Math.max(1,document.querySelectorAll('#desks>div[data-dz]:not(.lk)').length):1}
 function miKlein(on,size){if(!MINI)on=false;document.body.classList.toggle('mk',on);const b=$('#miL');b.hidden=!MINI;b.setAttribute('aria-expanded',!on);b.firstChild.textContent=on?'Liste ':'Klein ';b.lastElementChild.textContent=on?'▾':'▴';b.title=on?'Ganze Warteschlange zeigen und Personen einreihen':'Nur zeigen, wer dran ist';
   if(!MINI)return;miK=on;try{localStorage.setItem('wf-mk2',on?'1':'0')}catch(e){}
@@ -3421,13 +3421,13 @@ body.mini.mk .bar #miN{background:#c2410c!important;border-color:#c2410c!importa
 body.mini.mk .bar #pname,body.mini.mk .bar #miM,body.mini.mk .bar #dueBar,body.mini.mk .bar #miU:disabled{display:none!important}
 body.mini.mk main>section[aria-label="Praxis-Ansicht"]{padding:0 8px 4px!important}
 body.mini.mk main>section[aria-label="Praxis-Ansicht"]>*:not(.bar):not(.now):not(#desks):not(#fest):not(#miW):not(#miZ){display:none!important}
-body.mini.mk .now{box-sizing:border-box;min-height:44px;gap:6px;background:var(--soft);border:1px solid var(--line);color:var(--ink);padding:4px 5px 4px 10px!important;margin:0!important;border-radius:10px}
+body.mini.mk .now{box-sizing:border-box;min-height:52px;gap:6px;background:var(--soft);border:1px solid var(--line);color:var(--ink);padding:4px 5px 4px 10px!important;margin:0!important;border-radius:10px}
 body.mini.mk .now:not(.due) span{color:var(--mut)!important;text-transform:none;letter-spacing:0;font-weight:500}body.mini.mk .now:not(.due) strong{color:var(--ink)}
 body.mini.mk .now strong{font-size:14.5px!important;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}body.mini.mk .now .xbtn,body.mini.mk #curSv{display:none!important}
 body.mini.mk .now:not(.due) #next{background:#2a45f5!important;color:#fff!important}
-body.mini.mk .now #next,body.mini.mk #desks>div[data-dz]>button[data-d]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:34px;min-height:34px!important;padding:3px 10px 0!important;font-size:12.5px!important;line-height:1.3;border-radius:8px}
-body.mini.mk.amt #desks{margin:0!important;gap:4px;max-height:162px;overflow-y:auto}
-body.mini.mk #desks>div[data-dz]{box-sizing:border-box;min-height:44px;padding:3px 5px 3px 10px!important;border-radius:10px}
+body.mini.mk .now #next,body.mini.mk #desks>div[data-dz]>button[data-d]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:42px;min-height:42px!important;padding:2px 12px 0!important;font-size:14px!important;font-weight:700;line-height:1.3;border-radius:8px}
+body.mini.mk.amt #desks{margin:0!important;gap:4px;max-height:186px;overflow-y:auto}
+body.mini.mk #desks>div[data-dz]{box-sizing:border-box;min-height:52px;padding:4px 5px 4px 10px!important;border-radius:10px}
 body.mini.mk #desks .lsw,body.mini.mk #desks .xbtn,body.mini.mk #desks .dsv,body.mini.mk #desks .stfr,body.mini.mk #desks .stcs,body.mini.mk #desks .stp,body.mini.mk #desks .stw,body.mini.mk #desks .mno,body.mini.mk #desks>:not([data-dz]){display:none!important}
 body.mini.mk #desks .dhd{height:16px}body.mini.mk #desks .dhd>span{padding:0!important;height:16px;line-height:16px;font-size:11.5px}body.mini.mk #desks strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px;line-height:19px}
 body.mini.mk #desks>div[data-dz]>.nost{font-size:0;min-height:30px;padding:0 8px}body.mini.mk #desks .nost *{display:none}body.mini.mk #desks .nost::before{content:"kein Mitarbeiter";font-size:12px}
