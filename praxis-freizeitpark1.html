@@ -1210,9 +1210,9 @@ function renderPraxis(){{const e=$('#addPet'),n=$('#addName'),x=isPet();if(e.hid
   {const dy=new Date(bizT()).toDateString();if(!S.day||Date.parse(dy)>Date.parse(S.day)){if(S.day){if(S.list.length)stAdd('x',S.list.length,Date.parse(S.day)+12*3600e3);S.list.forEach(p=>{if(p.pin)try{fetch(DB+'wartefrei-p'+p.pin+'.json',{method:'DELETE'}).catch(()=>{})}catch(e){}});S.list=[];S.cur=null;S.desks={};S.l2=[];S.rdy=[];S.r2=0;S.ov=[];S.os='';S.calls=[];S.served=[];S.seq=0;S.pause=null}S.day=dy;save()}} // neuer Tag (0 Uhr, bei Betrieb über Mitternacht erst zum Feierabend): Liste leeren, Ø-Wartezeit von vorne, Nummern wieder ab 1
   $('#sAvg').textContent=S.served.length?Math.round(S.served.reduce((a,b)=>a+b,0)/S.served.length)+' Min.':'–';
   document.body.classList.toggle('amt',deskMode());$('#cAvgT').textContent=fest()?'Dauer pro Person an der Kasse (Min.)':S.cfg.kind==='restaurant'?'Dauer pro Gast, z. B. fürs Platzieren (Min., 0 = keine)':'Durchschnittliche Dauer pro Person (Min.)';$('#cDestL').hidden=deskMode();$('#cDesksL').hidden=!isAmt()||ohne('plaetze');$('#svBox').hidden=ohne('leistungen');document.querySelectorAll('#plan button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===planV()));$('#cDesksT').textContent='Anzahl der '+(DK[S.cfg.kind]||DK.amt)[1]+' (0 = '+(isDoc()?'ohne Zimmernummer':'ohne '+(DK[S.cfg.kind]||DK.amt)[1])+')';if(document.activeElement!==$('#cDesks'))$('#cDesks').value=nDesks();
-  if(deskMode()){const D=S.desks||{},sf=stfOn();const h=stBar()+Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d),ls=!!(S.cfg.locked||{})[d],u=sf&&uAt(d);return `<div class="${ls?'lk':''}${c&&!paused()&&isOver(c)?' over':''}" data-dz="${d}"><p class="dhd"><span title="${esc(dName(d))}">${u?`<b class="dpn" data-st="${u}" title="Ziehen: anderer Platz oder herausnehmen">${esc(uName(u))}</b><small>${esc(dName(d))}</small>`:esc(dName(d))}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!ls}" aria-label="${esc(dName(d))} ${ls?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${ls?'zu':'offen'}</em></button></p>${c?`<p class="nmrow"><span class="dn"><strong>${c.name&&c.name!=='Ohne Namen'?`<i class="mno">${esc(c.no)} · </i>`:esc(c.no)+' · '}${taE(c)}${esc(c.name)}</strong>${leftH(c)}</span><button type="button" class="xbtn" data-x="${d}" aria-label="${esc(dName(d))} freigeben" title="Fertig – ${esc(dName(d))} freigeben">×</button></p>`:`<div class="dn"><strong>${ls?'gesperrt':'frei'}</strong>${dsv(null)}</div>`}${ls?'':lk?'<p class="nost">'+(c?'Ohne Mitarbeiter':'Ohne Mitarbeiter – Person hierher ziehen')+'</p>':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
+  if(deskMode()){const D=S.desks||{},sf=stfOn();const h=stBar()+Array.from({length:nDesks()},(_,k)=>{const d=k+1,c=D[d],lk=isLk(d),ls=!!(S.cfg.locked||{})[d],u=sf&&uAt(d);return `<div class="${ls?'lk':''}${c&&!paused()&&isOver(c)?' over':''}" data-dz="${d}"><p class="dhd"><span title="${esc(dName(d))}">${u?`<b class="dpn" data-st="${u}" title="Ziehen: anderer Platz oder herausnehmen">${esc(uName(u))}</b><small>${esc(dName(d))}</small>`:esc(dName(d))}</span><button type="button" class="lsw" role="switch" data-lk="${d}" data-k="lk-${d}" aria-checked="${!ls}" aria-label="${esc(dName(d))} ${ls?'gesperrt – zum Öffnen tippen':'offen – zum Sperren tippen'}"><i class="trk"><i class="knb"></i></i><em>${ls?'zu':'offen'}</em></button></p>${c?`<p class="nmrow"><span class="dn"><strong>${c.name&&c.name!=='Ohne Namen'?`<i class="mno">${esc(c.no)} · </i>`:esc(c.no)+' · '}${taE(c)}${esc(c.name)}</strong>${leftH(c)}</span><button type="button" class="xbtn" data-x="${d}" aria-label="${esc(dName(d))} freigeben" title="Fertig – ${esc(dName(d))} freigeben">×</button></p>`:`<div class="dn"><strong>${ls?'gesperrt':'frei'}</strong>${dsv(null)}</div>`}${ls?'':c&&miFrei()?`<button type="button" data-d="${d}" data-x="${d}" data-k="desk-${d}" title="${esc(dName(d))} freimachen">Fertig</button>`:lk?'<p class="nost">'+(c?'Ohne Mitarbeiter':'Ohne Mitarbeiter – Person hierher ziehen')+'</p>':`<button type="button" data-d="${d}" data-k="desk-${d}" ${S.list.length&&!paused()?'':'disabled'}>Nächster bitte</button>`}</div>`}).join('');if($('#desks').dataset.h!==h){$('#desks').innerHTML=h;$('#desks').dataset.h=h}}
   $('#cur').textContent=S.cur?S.cur.no+' · '+S.cur.name:'niemand';{const v=S.cur?leftTx(S.cur):'';$('#curSv').textContent=v;$('#curSv').hidden=!v}$('#curX').hidden=!S.cur;$('#curX').setAttribute('aria-label','Fertig: '+(S.cur?S.cur.no+' ':'')+'entfernen');
-  $('#next').disabled=!S.list.length||paused();
+  {const n=$('#next'),fr=!!S.cur&&miFrei(),x=fr?'Fertig':'Nächster bitte';n.disabled=!fr&&(!S.list.length||paused());if(n.textContent!==x)n.textContent=x}
   const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);{const x=pz?'⏸️ Pause läuft':'⏸️ Pause',b=$('#pauseB');if(b.textContent!==x)b.textContent=x}if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
   $('#undo').disabled=$('#miU').disabled=!undo.length;miSync();
   if(opt(document.activeElement,v1_=>v1_.id)!=='cSeq')$('#cSeq').value=seqTxt();
@@ -2149,7 +2149,7 @@ function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,
   if(a==='bkd'||a==='bkt'){const f=document.querySelector(a==='bkd'?'#app .bkt':'#app .pname');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return true}
 
 // Hat der Betrieb eine andere Version als dieses Handy, lädt sich die Seite einmal frisch (sonst zeigt sie noch alte Texte aus dem Zwischenspeicher)
-const VER='687aa330';let vrB=false;
+const VER='9a4d6768';let vrB=false;
 function vrCheck(v){if(!PAT||vrB||!v||v===VER)return;const k='wf-vr';if(ssG(k)===v)return;const f=$('#pName');if(f&&f.value||pSv||bT||bBusy)return;
   ssS(k,v);if(ssG(k)!==v)return;vrB=true;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>{if(r.ok)location.reload();else vrB=false}).catch(()=>{vrB=false})}
 
@@ -2362,9 +2362,10 @@ function callNext(desk,id){
 $('#curX').addEventListener('click',()=>{if(!S.cur)return;snap();const c=S.cur;if(c.desk&&S.desks&&S.desks[c.desk]&&S.desks[c.desk].id===c.id)delete S.desks[c.desk];S.cur=null;render();$('#next').focus()});
 $('#desks').addEventListener('click',e=>{const x=e.target.closest('button[data-x]');if(x){const d=+x.dataset.x,c=(S.desks||{})[d];if(!c)return;snap();delete S.desks[d];if(S.cur&&S.cur.id===c.id){const r=Object.values(S.desks);S.cur=r.length?r[r.length-1]:null}render();const n=document.querySelector(`[data-k="desk-${d}"]`);if(n)n.focus();return}});
 $('#desks').addEventListener('click',e=>{const l=e.target.closest('button[data-lk]');if(!l)return;const d=+l.dataset.lk;snap();S.cfg.locked=S.cfg.locked||{};if(S.cfg.locked[d])delete S.cfg.locked[d];else S.cfg.locked[d]=true;check();render()});
-$('#desks').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b||!S.list.length||paused()||isLk(+b.dataset.d))return;snap();callNext(+b.dataset.d);check();render()});
+$('#desks').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b||b.dataset.x||!S.list.length||paused()||isLk(+b.dataset.d))return;snap();callNext(+b.dataset.d);check();render()});
 $('#cDesks').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(e.target.value!==''&&v>=0&&v<=20){S.cfg.desks=v;if(v===0)S.desks={};render()}else e.target.value=nDesks()});
 $('#next').addEventListener('click',()=>{
+  if(S.cur&&miFrei()){$('#curX').click();return}
   if(!S.list.length||paused())return;snap();
   callNext(0);
   check();render();
@@ -2665,9 +2666,12 @@ function miSync(){if(!mini())return;const n=S.list.filter(p=>!apFar(p)).length,h
   const z=document.querySelectorAll('#miZ button');z[0].disabled=miwN()<2;z[1].disabled=miwN()>2}
 // Mini-Stufe (body.mk): nur wer dran ist und „Nächster bitte“, so groß wie ein Notizzettel. Gibt es nur im eigenen kleinen Fenster
 let miK=true,miKt=0;try{miK=localStorage.getItem('wf-mk2')!=='0'}catch(e){}
+// Mini-Stufe: Wartet gerade niemand (oder ist Pause), macht der Knopf den Platz frei, statt gesperrt zu sein
+const miFrei=()=>document.body.classList.contains('mk')&&(!!paused()||!S.list.some(p=>!apFar(p)));
 const miwN=()=>Math.min(3,Math.max(1,+(S&&S.cfg.mw)||2)),miWk=300,miWl=390,miHk=n=>n<0?390:62+Math.min(n,3)*48+(n>3?20:0)+miwN()*23;
 function miRows(){if(document.body.classList.contains('festmode'))return -1;return document.body.classList.contains('amt')?Math.max(1,document.querySelectorAll('#desks>div[data-dz]:not(.lk)').length):1}
 function miKlein(on,size){if(!MINI)on=false;document.body.classList.toggle('mk',on);const b=$('#miL');b.hidden=!MINI;b.setAttribute('aria-expanded',!on);b.firstChild.textContent=on?'Liste ':'Klein ';b.lastElementChild.textContent=on?'▾':'▴';b.title=on?'Ganze Warteschlange zeigen und Personen einreihen':'Nur zeigen, wer dran ist';
+  if(S&&!PASS)render();
   if(!MINI)return;miK=on;try{localStorage.setItem('wf-mk2',on?'1':'0')}catch(e){}
   if(on){miOpenM(false);if(!$('#cfg').hidden&&$('#gear').getAttribute('aria-expanded')==='true')$('#gear').click()}
   if(size){miKt=Date.now();try{const w=PIP?parent:window;const d=w.outerWidth-w.innerWidth+(on?miWk:miWl),o=w.outerWidth;w.resizeTo(d,(on?miHk(miRows()):Math.min(700,screen.availHeight-80))+w.outerHeight-w.innerHeight);if(!PIP)w.moveBy(o-d,0)}catch(e){}}
@@ -3411,6 +3415,8 @@ body.mini #desks .dhd{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;m
 body.mini .bar:has(#miL:not([hidden])) h2{font-size:0}body.mini .bar:has(#miL:not([hidden])) h2::before{font-size:19px}
 body.mini .bar #miL:not([hidden]),body.mini.mk .bar #miN:not([hidden]){display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 10px;font-size:14px;border-radius:10px;white-space:nowrap}
 body.mini:not(.mk) #miN{display:none!important}#desks .mno{font-style:normal}
+/* Kein Extra-Abstand unter der Leiste, wenn „Zeit um“ gemeldet wird: Der Hinweis braucht hier keine eigene Zeile */
+body.mini[data-v=app] main .bar:has(.duebar:not([hidden])){margin-bottom:8px!important}body.mini.mk[data-v=app] main .bar:has(.duebar:not([hidden])){margin-bottom:0!important}
 /* Mini-Stufe */
 body.mini:not(.mk) #miW,body.festmode #miW,body.mini:not(.mk) #miZ,body.festmode #miZ{display:none!important}
 body.mini.mk .bar{margin:0 -8px;padding:4px 8px 3px;gap:5px;border-bottom:0}
@@ -3420,7 +3426,8 @@ body.mini.mk .bar #miU:not(:disabled){font-size:15px}
 body.mini.mk .bar #miN{background:#c2410c!important;border-color:#c2410c!important;color:#fff!important;font-weight:700}
 body.mini.mk .bar #pname,body.mini.mk .bar #miM,body.mini.mk .bar #dueBar,body.mini.mk .bar #miU:disabled{display:none!important}
 body.mini.mk main>section[aria-label="Praxis-Ansicht"]{padding:0 8px 4px!important}
-body.mini.mk main>section[aria-label="Praxis-Ansicht"]>*:not(.bar):not(.now):not(#desks):not(#fest):not(#miW):not(#miZ){display:none!important}
+body.mini.mk main>section[aria-label="Praxis-Ansicht"]>*:not(.bar):not(.now):not(#desks):not(#fest):not(#miW):not(#miZ):not(#apMsg){display:none!important}
+body.mini.mk #apMsg:not([hidden]){position:fixed;left:6px;right:6px;bottom:5px;z-index:30;margin:0;padding:7px 10px;max-height:60vh;overflow:auto;font-size:12px;line-height:1.35;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,30,.3)}
 body.mini.mk .now{box-sizing:border-box;min-height:44px;gap:6px;background:var(--soft);border:1px solid var(--line);color:var(--ink);padding:4px 5px 4px 10px!important;margin:0!important;border-radius:10px}
 body.mini.mk .now:not(.due) span{color:var(--mut)!important;text-transform:none;letter-spacing:0;font-weight:500}body.mini.mk .now:not(.due) strong{color:var(--ink)}
 body.mini.mk .now strong{font-size:14.5px!important;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}body.mini.mk .now .xbtn,body.mini.mk #curSv{display:none!important}
