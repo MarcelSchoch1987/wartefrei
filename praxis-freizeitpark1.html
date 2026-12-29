@@ -582,7 +582,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
   <div id="svBox"><div class="svh"><strong>Leistungen mit eigener Dauer</strong><button type="button" id="svTog" class="svtog" role="switch" aria-checked="false"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div>
     <p id="svTxt"></p><div id="svList"></div><button type="button" id="svAdd" hidden>+ Leistung hinzufügen</button></div>
   <div id="luBox"><div class="svh"><strong>Arbeitszeiten</strong><button type="button" id="luTog" class="svtog" role="switch" aria-checked="false" aria-label="Arbeitszeiten"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="luT"></p><div id="wtL"></div><button type="button" id="wtCp">Montag für alle Tage übernehmen</button></div>
-  <div id="apBox"><div class="svh"><strong>Termine</strong><button type="button" id="apTog" class="svtog" role="switch" aria-checked="true" aria-label="Termine"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">an</em></button></div><p id="apBT"></p><label id="apEL">Kunden einmalig an ihren Termin erinnern<select id="apEr"></select><small>Geht an alle, die am Handy Benachrichtigungen erlaubt haben. Waitimo muss dafür geöffnet sein. Kurz vorher kommt wie gewohnt noch „Sie sind gleich dran“.</small></label><div id="bkBox" hidden><div class="svh"><strong>Terminanfragen von Kunden</strong><button type="button" id="bkTog" class="svtog" role="switch" aria-checked="false" aria-label="Terminanfragen von Kunden"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="bkT"></p><div id="bkL" hidden><svg id="bkQ" role="img" aria-label="QR-Code für Terminanfragen"></svg><div><input id="bkU" readonly aria-label="Link für Terminanfragen"><button type="button" id="bkCp">Link kopieren</button><button type="button" id="bkGo">Kundenansicht öffnen</button></div></div></div></div>
+  <div id="apBox"><div class="svh"><strong>Termine</strong><button type="button" id="apTog" class="svtog" role="switch" aria-checked="true" aria-label="Termine"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">an</em></button></div><p id="apBT"></p><label id="apEL">Kunden einmalig an ihren Termin erinnern<select id="apEr"></select><small>Geht an alle, die am Handy Benachrichtigungen erlaubt haben. Waitimo muss dafür geöffnet sein. Kurz vorher kommt wie gewohnt noch „Sie sind gleich dran“.</small></label><div id="bkBox" hidden><div class="svh"><strong>Terminanfragen von Kunden</strong><button type="button" id="bkTog" class="svtog" role="switch" aria-checked="false" aria-label="Terminanfragen von Kunden"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="bkT"></p><div id="bkDb" hidden><div class="svh"><strong>Kunden buchen direkt</strong><button type="button" id="bkDr" class="svtog" role="switch" aria-checked="false" aria-label="Kunden buchen direkt"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="bkDt"></p></div><div id="bkL" hidden><svg id="bkQ" role="img" aria-label="QR-Code für Terminanfragen"></svg><div><input id="bkU" readonly aria-label="Link für Terminanfragen"><button type="button" id="bkCp">Link kopieren</button><button type="button" id="bkGo">Kundenansicht öffnen</button></div></div></div></div>
   <div id="fpCfgBox"><strong>Fahrgeschäfte</strong><div class="cfrow h"><span>Fahrgeschäft</span><span>Buchstabe</span><span>Nächste Nummer</span><span>Plätze pro Fahrt</span><span>Davon Fastlane</span><span>Fahrt dauert (Min:Sek)</span><span>Zeitfenster-Plätze je 15 Min.</span><span></span></div><div id="fpRides"></div><button type="button" id="fpAdd">+ Fahrgeschäft hinzufügen</button></div><p style="margin:16px 0 10px;padding-top:14px;border-top:1px solid #e3e8ef"><strong style="display:block;font-size:15px;margin-bottom:8px">Technik</strong><button type="button" id="netTest" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Verbindung testen</button> <button type="button" id="pinForget" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">PIN auf diesem Gerät vergessen</button> <button type="button" id="tonB" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #c5cdd8;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Letzte Töne anzeigen</button></p>
   <pre id="tonOut" hidden style="white-space:pre-wrap;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f1f4f8;color:#12151c;font:14px/1.6 system-ui"></pre>
   <pre id="netOut" hidden style="white-space:pre-wrap;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f1f4f8;font:14px/1.5 system-ui"></pre>
@@ -2006,10 +2006,12 @@ async function bkKey(){if(S.cfg.bkk||bkKeyB||!(window.crypto&&crypto.subtle))ret
   S.cfg.bkk={p:b64e(await crypto.subtle.exportKey('raw',k.publicKey)),j:await crypto.subtle.exportKey('jwk',k.privateKey)};save();render()}finally{bkKeyB=false}}
 const bkWant=()=>apOn()&&!!(S.cfg.bkq||{})[stfKey()];
 const bkOn=()=>bkWant()&&wtOn()&&!!S.cfg.bkk;
+// Direkt buchen: passt die Zeit, wird aus der Anfrage ohne Rückfrage ein Termin
+const bkDir=()=>bkWant()&&!!(S.cfg.bkd||{})[stfKey()];
 const bkNamed=()=>!stfNw()&&(stfOn()||wishL(1).length>0);
 // Freie Zeiten für die Handys: je Tag Zeiträume in Minuten ab Mitternacht. Ohne Namen, nur frei oder nicht.
 let bkC={k:'',v:null};
-function bkData(){const key=JSON.stringify([dKey(S.t),apL().map(a=>[a.id,a.t,a.m,a.dk]),S.cfg.wt,stfC(),nDesks(),S.cfg.avg,S.cfg.kind,bkNamed()]);if(bkC.k===key)return bkC.v;
+function bkData(){const key=JSON.stringify([dKey(S.t),apL().map(a=>[a.id,a.t,a.m,a.dk]),S.cfg.wt,stfC(),nDesks(),S.cfg.avg,S.cfg.kind,bkNamed(),bkDir()]);if(bkC.k===key)return bkC.v;
   const nm=bkNamed(),U=deskMode()?uAll():[0],D=[];
   for(let n=0;n<BKD;n++){const d=day0(S.t,n),o=wtOpen(d+12*3600e3);if(!o)continue;const lu=lunchOf(d+12*3600e3),mi=t=>Math.round((t-d)/MIN);
     const fr=U.map(u=>{const w=stfOn()?stDay(stfM(u),d):null;if(w===false)return[];const a=w?Math.max(o[0],w[0]):o[0],b=w?Math.min(o[1],w[1]):o[1];return b>a?[[mi(a),mi(b)]]:[]});
@@ -2020,11 +2022,11 @@ function bkData(){const key=JSON.stringify([dKey(S.t),apL().map(a=>[a.id,a.t,a.m
     const tx=l=>l.map(z=>z.join('-')).join(',');
     let v;if(nm)v=fr.map(tx);else{const q=[...new Map(fr.flat().map(z=>[z.join('-'),z])).values()];v=[tx(q.filter(z=>!q.some(y=>y!==z&&y[0]<=z[0]&&y[1]>=z[1])).sort((x,y)=>x[0]-y[0]))]}
     if(v.some(Boolean))D.push([d,v])}
-  bkC={k:key,v:{m:apRest()?(S.cfg.avg>=30?S.cfg.avg:120):Math.max(5,Math.round(S.cfg.avg||15)),r:apRest()?1:undefined,u:nm?U.map(u=>[u,uName(u)]):undefined,d:D,p:S.cfg.bkk.p}};return bkC.v}
+  bkC={k:key,v:{m:apRest()?(S.cfg.avg>=30?S.cfg.avg:120):Math.max(5,Math.round(S.cfg.avg||15)),r:apRest()?1:undefined,q:bkDir()?1:undefined,u:nm?U.map(u=>[u,uName(u)]):undefined,d:D,p:S.cfg.bkk.p}};return bkC.v}
 const rqA=r=>r.aid&&((S.appts||{})[r.kd]||[]).find(a=>a.id===r.aid);
 const rqPub=()=>{const l=(S.rq||[]).slice(-60).map(r=>{const a=rqA(r);return[r.k,r.st==='ok'&&!a?'x':r.st,r.aid||0,a?a.t:r.t]});return l.length?l:undefined};
-const rqNew=()=>(S.rq||[]).filter(r=>r.kd===stfKey()&&(r.st==='n'||r.st==='x'&&r.nw)).sort((a,b)=>a.t-b.t);
-function rqClean(){if(!S.rq)return;const t0=day0(S.t);S.rq.forEach(r=>{if(r.st==='n'&&r.t<S.t)r.st='no'});S.rq=S.rq.filter(r=>r.st==='n'||r.nw||(r.st==='ok'?(rqA(r)||r).t>=t0:r.at>S.t-7*864e5))}
+const rqNew=()=>(S.rq||[]).filter(r=>r.kd===stfKey()&&(r.st==='n'||(r.st==='x'||r.st==='ok')&&r.nw)).sort((a,b)=>(b.st==='n')-(a.st==='n')||a.t-b.t);
+function rqClean(){if(!S.rq)return;const t0=day0(S.t);S.rq.forEach(r=>{if(r.st==='n'&&r.t<S.t)r.st='no';if(r.st==='ok'&&r.nw&&(!rqA(r)||rqA(r).t<S.t))delete r.nw});S.rq=S.rq.filter(r=>r.st==='n'||r.nw||(r.st==='ok'?(rqA(r)||r).t>=t0:r.at>S.t-7*864e5))}
 // Meldungen vom Kundenhandy
 async function bkIn(o){const k=await bkHash(String(o.s||''));S.rq=S.rq||[];const r=S.rq.find(x=>x.k===k);
   if(o.a==='push'){if(r&&typeof o.e==='string'&&/^https:\/\//.test(o.e)&&o.e.length<480){r.pe=o.e;const a=rqA(r),i=r.aid?find(r.aid):-1;if(a)a.pe=o.e;if(i>=0)S.list[i].pe=o.e;save()}return}
@@ -2032,7 +2034,17 @@ async function bkIn(o){const k=await bkHash(String(o.s||''));S.rq=S.rq||[];const
   if(r||!bkWant()||S.rq.filter(x=>x.st==='n').length>=60||String(o.s).length<16)return;const t=Math.round(+o.t/MIN)*MIN;if(!(t>S.t&&t<S.t+(BKD+7)*864e5))return;
   let nm='';try{nm=await bkUnseal(o.x)}catch(e){}nm=nm.replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,64);if(S.rq.some(x=>x.k===k))return;
   const q={k,kd:stfKey(),t,nm:nm||'Name nicht lesbar',at:S.t,st:'n'},sv=svClean(o.sv);if(sv)q.sv=sv;if(taOk(o.pa))q.pa=o.pa;if(bkNamed()&&uAll().includes(+o.dk))q.dk=+o.dk;if(apRest())q.pn=Math.max(1,Math.min(99,Math.round(+o.pn)||2));
-  const v=svOf(q);q.m=Math.max(5,Math.round(v?v.m:bkData0()));S.rq.push(q);save();gong('soon','Neue Terminanfrage');render()}
+  const v=svOf(q);q.m=Math.max(5,Math.round(v?v.m:bkData0()));S.rq.push(q);
+  const w=bkDir()&&bkOn()?rqAuto(q,o):'';if(w==='ok'){rqTake(q);q.nw=1}else if(w==='no')q.st='no';
+  save();if(w==='ok')check();if(w!=='no')gong('soon',w==='ok'?'Neuer Termin gebucht':'Neue Terminanfrage');render()}
+// Ist die Zeit noch frei, so wie sie dem Handy angeboten wird?
+function rqFree(r){const B=bkData(),n=B.r?Math.min(60,r.m):r.m;return[0,-1].some(k=>{const d=day0(r.t,k),D=B.d.find(x=>x[0]===d);if(!D)return false;const a=Math.round((r.t-d)/MIN),i=r.dk&&B.u?B.u.findIndex(u=>u[0]===r.dk):-1;
+  return(i>=0?[D[1][i]]:D[1]).some(l=>l&&l.split(',').some(z=>{const[x,y]=z.split('-').map(Number);return a>=x&&a+n<=y}))})}
+// ok = gleich eintragen, no = inzwischen vergeben, '' = der Betrieb entscheidet (zu knapp, passt nicht ganz oder auffällig viele auf einmal)
+function rqAuto(r,o){const at=Math.min(S.t,+o.ts||S.t);r.ab=at;if(!rqFree(r))return S.t-at<3*MIN?'no':'';
+  if(r.t<S.t+60*MIN||new Date(r.t).getMinutes()%15||rqBad(r))return'';
+  return S.rq.filter(x=>x!==r&&x.au&&Math.abs(x.ab-at)<10*MIN).length>=6?'':'ok'}
+function rqTake(r){const a={id:S.nextId++,t:r.t,m:r.m,name:r.nm,nophone:false};if(r.sv)a.sv=r.sv;if(r.pa)a.pa=r.pa;if(r.dk&&uAll().includes(r.dk))a.dk=r.dk;if(r.pn)a.pn=r.pn;if(r.pe)a.pe=r.pe;apL().push(a);if(bkDir())r.au=1;r.st='ok';r.aid=a.id;setTimeout(()=>sendPush(a),2500);return a}
 const bkData0=()=>apRest()?(S.cfg.avg>=30?S.cfg.avg:120):S.cfg.avg||15;
 // Passt die Anfrage? Gibt sonst den Hinweis zurück
 function rqBad(r){const l=[ohWarn(r.t,r.m)],dk=r.dk&&uAll().includes(r.dk)?r.dk:0;if(dk)l.push(stWarn(dk,r.t,r.m));const lu=lunchOf(r.t);if(lu&&r.t<lu[1]&&r.t+(apRest()?1:r.m)*MIN>lu[0])l.push('In der Zeit ist Pause.');
@@ -2040,33 +2052,37 @@ function rqBad(r){const l=[ohWarn(r.t,r.m)],dk=r.dk&&uAll().includes(r.dk)?r.dk:
   if(c)l.push(uName(dk)+' hat da schon '+hhmm(c.t)+' '+c.name+'.');else if(!apFree()&&apFull(r.t,r.m))l.push('Um die Zeit ist schon alles belegt.');return l.filter(Boolean).join(' ')}
 const rqWhen=t=>new Date(t).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})+' '+hhmm(t)+' Uhr';
 function rqRender(){const l=rqNew(),n=l.length,b=$('#apB'),bt='📅 Termine'+(n?' ('+n+')':'');if(b.textContent!==bt)b.textContent=bt;b.classList.toggle('rqn',n>0);
-  const e=$('#rqBar'),q=l.filter(r=>r.st==='n').length,tx=n?(q?(q===1?'1 neue Terminanfrage':q+' neue Terminanfragen'):n===1?'Ein Termin wurde abgesagt':n+' Termine wurden abgesagt'):'';e.hidden=!n||!apOn();if(e.dataset.t!==tx){e.dataset.t=tx;e.innerHTML=`<span>📅 ${tx}</span><button type="button">Ansehen</button>`}
-  const x=$('#apRq'),h=l.map(r=>{const v=svOf(r),w=r.st==='n'?rqBad(r):'',u=r.dk&&uAll().includes(r.dk)?uName(r.dk):'';
-    return`<div class="rq1${r.st==='x'?' ab':''}"><span><strong>${taE(r)}${esc(r.nm)}${r.st==='x'?' hat abgesagt':''}</strong><b>${rqWhen(r.t)}${apFree()?'':' bis '+hhmm(r.t+r.m*MIN)}</b><small>${[r.pn?r.pn+(r.pn===1?' Person':' Personen'):'',v?esc(v.n):'',u?'bei '+esc(u):bkNamed()?'egal bei wem':''].filter(Boolean).join(' · ')}</small>${w?`<em>${esc(w)}</em>`:''}</span><span class="rqa">${r.st==='x'?`<button type="button" data-q="ok" data-i="${r.k}">Gesehen</button>`:`<button type="button" class="ok" data-q="ja" data-i="${r.k}">${w?'Trotzdem bestätigen':'Bestätigen'}</button><button type="button" data-q="nein" data-i="${r.k}">Ablehnen</button>`}</span></div>`}).join('');
-  x.hidden=!h;const hh=h?`<h3>${q?'Anfragen von Kunden':'Absagen'}</h3>`+h:'';if(x.dataset.h!==hh){x.innerHTML=hh;x.dataset.h=hh}}
+  const e=$('#rqBar'),q=l.filter(r=>r.st==='n').length,g=l.filter(r=>r.st==='ok').length,ab=n-q-g,tx=[q?(q===1?'1 neue Terminanfrage':q+' neue Terminanfragen'):'',g?(g===1?'1 neuer Termin gebucht':g+' neue Termine gebucht'):'',ab?(ab===1?'Ein Termin wurde abgesagt':ab+' Termine wurden abgesagt'):''].filter(Boolean).join(' · ');e.hidden=!n||!apOn();if(e.dataset.t!==tx){e.dataset.t=tx;e.innerHTML=`<span>📅 ${tx}</span><button type="button">Ansehen</button>`}
+  const x=$('#apRq'),h=l.map(r=>{const v=svOf(r),w=r.st==='n'?rqBad(r):'',ok=r.st==='ok',ra=ok&&rqA(r)||r,u=r.dk&&uAll().includes(r.dk)?uName(r.dk):'';
+    return`<div class="rq1${r.st==='x'?' ab':''}"><span><strong>${taE(r)}${esc(r.nm)}${r.st==='x'?' hat abgesagt':ok?' hat gebucht':''}</strong><b>${rqWhen(ra.t)}${apFree()?'':' bis '+hhmm(ra.t+ra.m*MIN)}</b><small>${[r.pn?r.pn+(r.pn===1?' Person':' Personen'):'',v?esc(v.n):'',u?'bei '+esc(u):bkNamed()?'egal bei wem':''].filter(Boolean).join(' · ')}</small>${w?`<em>${esc(w)}</em>`:''}</span><span class="rqa">${r.st!=='n'?`<button type="button" data-q="ok" data-i="${r.k}">Gesehen</button>`:`<button type="button" class="ok" data-q="ja" data-i="${r.k}">${w?'Trotzdem bestätigen':'Bestätigen'}</button><button type="button" data-q="nein" data-i="${r.k}">Ablehnen</button>`}</span></div>`}).join('');
+  x.hidden=!h;const hh=h?`<h3>${q?'Anfragen von Kunden':g&&ab?'Neu gebucht und abgesagt':g?'Neu gebucht':'Absagen'}</h3>`+(g+ab>1?'<button type="button" class="rqall" data-q="all">Alle gesehen</button>':'')+h:'';if(x.dataset.h!==hh){x.innerHTML=hh;x.dataset.h=hh}}
 $('#rqBar').addEventListener('click',e=>{if(e.target.closest('button'))$('#apB').click()});
-$('#apRq').addEventListener('click',e=>{const b=e.target.closest('button[data-q]'),r=b&&(S.rq||[]).find(x=>x.k===b.dataset.i);if(!r)return;const q=b.dataset.q;
+$('#apRq').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(b&&b.dataset.q==='all'){(S.rq||[]).forEach(x=>{if(x.kd===stfKey()&&x.st!=='n')delete x.nw});save();render();apShow();return}const r=b&&(S.rq||[]).find(x=>x.k===b.dataset.i);if(!r)return;const q=b.dataset.q;
   if(q==='ok')delete r.nw;
   else if(r.st!=='n')return;
   else if(q==='nein'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Wirklich?';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='Ablehnen'}},4000);return}r.st='no';sendPush(r)}
-  else{if(r.t<=S.t)return;snap();const a={id:S.nextId++,t:r.t,m:r.m,name:r.nm,nophone:false};if(r.sv)a.sv=r.sv;if(r.pa)a.pa=r.pa;if(r.dk&&uAll().includes(r.dk))a.dk=r.dk;if(r.pn)a.pn=r.pn;if(r.pe)a.pe=r.pe;apL().push(a);r.st='ok';r.aid=a.id;apDy=day0(a.t);setTimeout(()=>sendPush(a),2500)}
+  else{if(r.t<=S.t)return;snap();const a=rqTake(r);delete r.au;apDy=day0(a.t)}
   save();check();render();apShow()});
 // Einstellungen
 const bkUrl=()=>BASE+'#h='+TOPIC+'&b=1';
 function bkCfg(){const w=bkWant(),t=$('#bkTog'),on=bkOn();$('#bkBox').hidden=!apOn();t.setAttribute('aria-checked',w);t.querySelector('em').textContent=w?'an':'aus';if(w)bkKey();
-  $('#bkT').textContent=!w?'Aus: Termine trägt nur der Betrieb ein.':!wtOn()?'Bitte oben noch die Arbeitszeiten einschalten. Erst dann weiß die App, welche Zeiten sie anbieten darf.':'Kunden suchen sich über diesen Link eine freie Zeit aus. Ein Termin wird erst daraus, wenn Sie ihn bestätigen. Der Link passt auf Ihre Internetseite, zu Google oder als QR-Code ins Schaufenster. Wer am Tresen den QR-Code für eine Nummer scannt, kann dort auch gleich einen Termin anfragen.';
+  const dr=bkDir(),dt=$('#bkDr');$('#bkDb').hidden=!w;dt.setAttribute('aria-checked',dr);dt.querySelector('em').textContent=dr?'an':'aus';$('#bkDt').textContent=dr?'An: Eine freie Zeit ist sofort gebucht, Sie sehen nur einen Hinweis. Der Termin wird bestätigt, sobald Waitimo hier offen ist.':'Aus: Sie bestätigen jede Anfrage selbst.';
+  $('#bkT').textContent=!w?'Aus: Termine trägt nur der Betrieb ein.':!wtOn()?'Bitte oben noch die Arbeitszeiten einschalten. Erst dann weiß die App, welche Zeiten sie anbieten darf.':'Kunden suchen sich über diesen Link eine freie Zeit aus.'+(dr?'':' Ein Termin wird erst daraus, wenn Sie ihn bestätigen.')+' Der Link passt auf Ihre Internetseite, zu Google oder als QR-Code ins Schaufenster. Wer am Tresen den QR-Code für eine Nummer scannt, kann dort auch gleich einen Termin '+(dr?'buchen.':'anfragen.');
   $('#bkL').hidden=!on;if(on&&$('#bkU').dataset.u!==bkUrl()){$('#bkU').value=bkUrl();if(qrSvgOf(bkUrl(),$('#bkQ')))$('#bkU').dataset.u=bkUrl()}}
 $('#bkTog').addEventListener('click',()=>{const k=stfKey();S.cfg.bkq=S.cfg.bkq||{};S.cfg.bkq[k]=!S.cfg.bkq[k];check();render()});
+$('#bkDr').addEventListener('click',()=>{const k=stfKey();S.cfg.bkd=S.cfg.bkd||{};S.cfg.bkd[k]=!S.cfg.bkd[k];save();check();render()});
 $('#bkCp').addEventListener('click',async()=>{const b=$('#bkCp');try{await navigator.clipboard.writeText(bkUrl())}catch(e){$('#bkU').select();try{document.execCommand('copy')}catch(x){}}b.textContent='Kopiert ✓';setTimeout(()=>{b.textContent='Link kopieren'},2500)});
 $('#bkGo').addEventListener('click',()=>window.open(bkUrl().replace('#','?')+'#'+bkUrl().split('#')[1],'_blank'));
 // ---- Kundenansicht ----
 const bkM=()=>!!(PAT&&HP.get('b'));
 let bkMe=null;try{bkMe=bkM()?JSON.parse(localStorage.getItem('wf-rq-'+TOPIC)||'null'):null;if(bkMe&&bkMe.t<Date.now()-432e5){bkMe=null;localStorage.removeItem('wf-rq-'+TOPIC)}}catch(e){}
+Object.entries({"de": ["Termin buchen", "Freie Zeit aussuchen und direkt buchen.", "Ihre Buchung wird bestätigt …"], "en": ["Book an appointment", "Choose a free time and book it directly.", "Your booking is being confirmed …"], "tr": ["Randevu al", "Boş bir saat seçin ve doğrudan randevu alın.", "Randevunuz onaylanıyor …"], "ar": ["حجز موعد", "اختر وقتًا متاحًا واحجزه مباشرةً.", "جارٍ تأكيد حجزك …"], "ru": ["Записаться", "Выберите свободное время и запишитесь сразу.", "Ваша запись подтверждается …"], "pl": ["Zarezerwuj termin", "Proszę wybrać wolny termin i zarezerwować go od razu.", "Rezerwacja jest potwierdzana …"], "uk": ["Записатися", "Виберіть вільний час і запишіться одразу.", "Ваш запис підтверджується …"]}).forEach(([l,a])=>{I18N[l].bkHd=a[0];I18N[l].bkNd=a[1];I18N[l].bkSd=a[2]});
+const bkQ=()=>!!(snapS&&snapS.bk&&snapS.bk.q),bkTt=k=>T(bkQ()?k+'d':k);
 // Ein Code für beides: Unter „Nummer ziehen“ geht es auch zur Terminanfrage. Name und Auswahl gehen mit, und man kommt wieder zurück.
 Object.entries({de:'oder',en:'or',tr:'veya',ar:'أو',ru:'или',pl:'lub',uk:'або'}).forEach(([l,t])=>{I18N[l].bkOr=t});
 const ssG=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},ssS=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
 const bkHad=()=>{try{const o=JSON.parse(localStorage.getItem('wf-rq-'+TOPIC)||'null');return !!o&&o.t>Date.now()-432e5}catch(e){return false}};
-const bkAsk=()=>PAT&&!bkM()&&snapS&&(snapS.bk||bkHad())?`<div class="bka"><span>${T('bkOr')}</span><button class="ghost" type="button" data-p="tobk" data-k="p-tobk">📅 ${T(bkHad()?'apH':'bkH')}</button></div>`:'';
+const bkAsk=()=>PAT&&!bkM()&&snapS&&(snapS.bk||bkHad())?`<div class="bka"><span>${T('bkOr')}</span><button class="ghost" type="button" data-p="tobk" data-k="p-tobk">📅 ${bkHad()?T('apH'):bkTt('bkH')}</button></div>`:'';
 const bkBack=()=>!bkMe&&ssG('wf-bk0')&&!zu()&&!paused()?`<div class="bka"><span>${T('bkOr')}</span><button class="ghost" type="button" data-p="bkto" data-k="p-bkto">${T('draw')}</button></div>`:'';
 function toBk(){ssS('wf-bk0',location.href);ssS('wf-bkv',JSON.stringify([pNameVal,pPetVal,pSv,pTa]));location.href=location.pathname+'?h='+TOPIC+'&b=1#h='+TOPIC+'&b=1'}
 if(bkM())setTimeout(()=>{try{const v=JSON.parse(ssG('wf-bkv')||'null');if(v){[pNameVal,pPetVal,pSv,pTa]=v.map(x=>x||'');renderPhone()}}catch(e){}},0);
@@ -2082,12 +2098,12 @@ const bkLoc=()=>LANG==='ar'?'ar-u-nu-latn':LANG;
 const bkDay=(t,o)=>new Date(t).toLocaleDateString(bkLoc(),o||{weekday:'long',day:'numeric',month:'long'});
 const bkSure=(k,t)=>`<button class="ghost" type="button" data-p="bkx" data-k="p-bkx">${bSure?T('bkY'):T(t)}</button>`;
 function bkView(){const B=snapS&&snapS.bk,x=bkSt();
-  if(bkMe&&(!x||x.st==='n'))return`<div class="tk"><small>${T('bkS')}</small><div class="ahead" style="margin:8px 0;font-size:24px">${bkDay(bkMe.t)}</div><div class="big">${hhmm(bkMe.t)}</div><small>${T('bkN')}</small></div><p class="tip">${T('bkS2')}</p>${pushBox()}${bkSure('x','bkW')}`;
+  if(bkMe&&(!x||x.st==='n'))return`<div class="tk"><small>${bkTt('bkS')}</small><div class="ahead" style="margin:8px 0;font-size:24px">${bkDay(bkMe.t)}</div><div class="big">${hhmm(bkMe.t)}</div><small>${T('bkN')}</small></div><p class="tip">${T('bkS2')}</p>${pushBox()}${bkSure('x','bkW')}`;
   const top=bkMe?`<div class="alert"><h3>${T(x.st==='no'?'bkNo':'bkX')}</h3><div>${bkDay(x.t)}, ${hhmm(x.t)}</div></div>`:'';
   if(!B)return top+`<div class="tk"><small>${T('bkH')}</small><div class="ahead" style="margin:8px 0">${T('bkOff')}</div></div>`;
   if(bkMe)return top+`<button class="pri" type="button" data-p="bknew" data-k="p-bknew">${T('bkA')}</button>`;
   const l=svs(),v=pSvVal(),btn=(a,d,on,tx)=>`<button type="button" data-p="${a}" data-v="${d}" data-k="p-${a}-${d}" aria-pressed="${on}">${tx}</button>`;
-  let h=`<div class="tk bkh"><div class="ahead">${T('bkH')}</div><small>${T('bkN')}</small></div>`;
+  let h=`<div class="tk bkh"><div class="ahead">${bkTt('bkH')}</div><small>${bkTt('bkN')}</small></div>`;
   if(l.length)h+=`<fieldset class="psv psl"><legend>${T('svQ')}${svMulti()?` <span class="mul">${T('svMul')}</span>`:''}</legend>${l.map(q=>`<button type="button" data-p="sv" data-sv="${q.id}" data-k="p-sv-${q.id}" aria-pressed="${svHas(v,q.id)}"><span lang="de">${svMulti()&&svHas(v,q.id)?'✓ ':''}${esc(q.n)}</span></button>`).join('')}<button type="button" class="sno" data-p="sv" data-sv="-" data-k="p-sv--" aria-pressed="${v==='-'}">${T('svNo')}</button></fieldset>`;
   if(l.length&&!v)return h;
   if(B.r)h+=`<fieldset class="psv bkp"><legend>${T('bkP')}</legend><div>${btn('bkn',-1,false,'−')}<b>${bPn}</b>${btn('bkn',1,false,'+')}</div></fieldset>`;
@@ -2099,7 +2115,7 @@ function bkView(){const B=snapS&&snapS.bk,x=bkSt();
   h+=`<fieldset class="psv bkt"><legend>${T('bkT')}</legend>${s.map(t=>btn('bkt',t,bT===t,hhmm(t))).join('')}</fieldset>`;
   if(!bT)return h;
   return h+`<label class="pname" for="pName">${T('name')}<input id="pName" data-k="p-name" autocomplete="name" maxlength="40" placeholder="${T('namePh')}"></label>${petAsk()}<p class="pnerr" id="pnErr" hidden>${T('bkNm')}</p>${bErr?`<p class="pnerr" role="alert">${bErr}</p>`:''}
-    <button class="pri" type="button" data-p="bkgo" data-k="p-bkgo"${bBusy?' disabled':''}>${T('bkH')}<br><small>${bkDay(bT,{weekday:'short',day:'numeric',month:'numeric'})}, ${hhmm(bT)}</small></button>`}
+    <button class="pri" type="button" data-p="bkgo" data-k="p-bkgo"${bBusy?' disabled':''}>${bkTt('bkH')}<br><small>${bkDay(bT,{weekday:'short',day:'numeric',month:'numeric'})}, ${hhmm(bT)}</small></button>`}
 const bkSave=o=>{bkMe=o;bSure=false;try{o?localStorage.setItem('wf-rq-'+TOPIC,JSON.stringify(o)):localStorage.removeItem('wf-rq-'+TOPIC)}catch(e){}};
 const bkPost=o=>{o.ts=Date.now()-ckOff();return fetch(DB+TOPIC+'/a.json',{method:'POST',body:JSON.stringify(JSON.stringify(o))}).then(r=>{if(!r.ok)throw 0})};
 async function bkSend(){const nm=needName();if(!nm||bBusy)return;bBusy=true;bErr='';renderPhone();
@@ -2875,6 +2891,7 @@ form.add #addPet{flex:1 1 120px;min-width:0;text-overflow:ellipsis}form.add #add
 
 .bka{display:grid;gap:10px;text-align:center;margin-top:2px}.bka span{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px}.bka span::before,.bka span::after{content:"";flex:1;height:1px;background:var(--line)}.bka button{width:100%;margin:0}
 .bka button.ghost{min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:600}
+#bkDb{margin:4px 0 14px}#bkDb[hidden]{display:none}#apRq .rqall{margin:0 0 8px}
 #taBox{margin:4px 0 14px;padding-top:14px;border-top:1px solid var(--line)}#taBox[hidden],body.fpmode #taBox,#taBar[hidden]{display:none}
 #taBox .svh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#taBox .svh strong{font-size:15px}#taBox p{margin:2px 0 12px;color:var(--mut);font-size:14px;max-width:70ch}
 #taBox .svtog{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font-weight:600;padding:0 4px;min-height:44px;cursor:pointer}#taBox .svtog i{font-style:normal;display:block}
