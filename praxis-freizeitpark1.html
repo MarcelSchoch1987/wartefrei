@@ -599,8 +599,9 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
     <div><b id="sWait">0</b><span id="lWait">in der Schlange</span></div>
     <div><b id="sHere">0</b><span id="lHere">sitzen im Wartezimmer</span></div>
     <div><b id="sAvg">–</b><span>Ø Wartezeit heute</span></div>
+    <p id="smT" role="group" aria-label="Ansicht der Warteschlange" hidden><button type="button" data-smv="0" aria-pressed="true">Alle zusammen</button><button type="button" data-smv="1" aria-pressed="false">Nach Mitarbeitern</button></p>
   </div>
-  <div id="rqBar" role="status" hidden></div><p id="apMsg" role="status" hidden></p><ol id="q"></ol><button type="button" id="miF" class="mio" aria-expanded="false">QR-Code einstellen <span aria-hidden="true">▾</span></button>
+  <div id="rqBar" role="status" hidden></div><p id="apMsg" role="status" hidden></p><ol id="q"></ol><div id="sm" hidden></div><button type="button" id="miF" class="mio" aria-expanded="false">QR-Code einstellen <span aria-hidden="true">▾</span></button>
   <div class="qr"><svg id="qrSvg" viewBox="0 0 25 25" aria-label="QR-Code am Tresen" role="img"></svg>
     <div><h3>QR-Code am Tresen</h3><span id="qrCode"></span><form class="cdf cdb" id="cdTf" novalidate><label for="cdT">Code hier eingeben:</label><div class="cdr"><input class="cdi" id="cdT" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123 456" dir="ltr"><button type="submit">Weiter</button></div><p class="cde" role="alert" hidden></p></form>
     <details class="qrmore"><summary>QR-Code einstellen</summary><p id="qrTxt"></p><div class="seg qseg" role="group" aria-label="Wie oft wechselt der Code"><span>Code wechselt</span><div id="qrMode"><button type="button" data-q="5m">alle 5 Min.</button><button type="button" data-q="day">täglich</button><button type="button" data-q="fix">nie</button></div></div><button type="button" id="sgBtn" title="Zwei Seiten: Deutsch und Englisch">Schild drucken</button><p id="sgMsg" role="status" hidden></p><button type="button" id="qrTog" aria-pressed="true">Nummer ziehen per QR: an</button></details></div></div>
@@ -1122,7 +1123,7 @@ function qrMarkup(text){if(qrCache[text])return qrCache[text];if(!window.qrcode)
   const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let d='';
   for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))d+=`M${k} ${r}h1v1h-1z`;
   return qrCache[text]=`<svg viewBox="-1 -1 ${n+2} ${n+2}" aria-hidden="true"><path d="${d}" fill="#111"/></svg>`}
-function row(p,i){
+function row(p,i,k){
   const n=S.list.length;
   // Links Name und Leistung, dahinter Uhrzeit und Status
   let at='',tag='',sv='';
@@ -1161,12 +1162,14 @@ function row(p,i){
     if(op){
       if(wide&&!p.more)xtra+=b('plus','+10 Min.');
       if(p.status==='here'&&!p.nophone)xtra+=b('away','Kurz weg','Geht kurz weg – reiht sich nach der gewählten Zeit wieder ein');
-      if(i>0)xtra+=b('up','↑ Hoch','Einen Platz hoch');
-      if(i<n-1)xtra+=b('down','↓ Runter','Einen Platz runter');
+      if(i>0&&!k)xtra+=b('up','↑ Hoch','Einen Platz hoch');
+      if(i<n-1&&!k)xtra+=b('down','↓ Runter','Einen Platz runter');
       if(!isDoc()||isPet())xtra+=sosB;
       if(!p.ap&&wishL().length)xtra+=b('wm','Zu wem?','Wunsch ändern: zu einer bestimmten Person oder egal');
       xtra+=b('remove','Entfernen')}}
   }
+  if(k){const op=morePick===p.id||pick; // Karte in der Ansicht „Nach Mitarbeitern“: zugeklappt nur das Nötigste, Antippen zeigt die Knöpfe
+    return `<li class="smk ${p.status}${p.sos?' sos':''}${p.ap?' ap':''}${op?' auf':''}" data-id="${p.id}"><div class="smk1"><b class="n">${esc(p.no)}</b><b class="z" title="dran ca.">ca. ${hhmm(est)}</b></div><button type="button" class="smk2" data-a="mr" data-id="${p.id}" data-k="mr-${p.id}" aria-expanded="${op}" aria-label="Knöpfe für ${esc(p.no)} ${esc(p.name)}">${taE(p)}${esc(p.name)} <span aria-hidden="true">${op?'▴':'▾'}</span></button>${svOf(p)?`<small>${esc(svOf(p).n)}</small>`:''}<div class="smk3"><span class="st ${gone?'away':p.status}">${st}</span>${p.ap?`<span class="t">📅 Termin${p.ready?' '+hhmm(p.ready):''}</span>`:''}${p.sos?`<span class="s">${isDoc()?'🚨 Notfall':'vorgezogen'}</span>`:''}${!p.ap&&p.dk&&!uOk(p.dk)&&uName(p.dk)?`<span class="t">zu ${esc(uName(p.dk))} (nicht am Platz)</span>`:''}${p.nophone?'<span>ohne Handy</span>':''}${p.more&&p.status!=='here'?'<span class="s">bittet um mehr Zeit</span>':''}</div>${op||p.status==='late'?`<div class="smka">${acts.replace(/<button type="button" data-a="mr".*?<\/button>/,'')}${pick?'':xtra+(svs().length?b('sv','Leistung'):'')+(p.nophone?b('print','Zettel drucken'):b('qr','QR-Code'))}</div>`:''}</li>`}
   return `<li class="${p.status}${p.sos?' sos':''}${morePick===p.id||pick||p.id===editId?' mo':''}"><div class="no">${p.id===editId?`<input class="noin" id="noIn" value="${esc(p.no)}" maxlength="12" aria-label="Neue Nummer für ${esc(p.name)}"><small class="noerr" id="noErr"></small>`:`<button type="button" class="nob" data-a="edit" data-id="${p.id}" data-k="edit-${p.id}" title="Zum Ändern anklicken" aria-label="Nummer ${esc(p.no)} ändern">${esc(p.no)}</button>`}<small>${p.ap?'Termin':`seit ${mins(S.t-p.joined)} Min.`}</small></div><div class="wt"><div class="who"><button type="button" class="del" data-a="remove" data-id="${p.id}" data-k="del-${p.id}" title="Entfernen" aria-label="${esc(p.no)} ${esc(p.name)} entfernen"><svg viewBox="3 3 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>${taE(p)}<b>${esc(p.name)}</b>${taOf(p)?`<span class="tan"> · ${esc(taOf(p).n)}</span>`:''}${tag}${sv}</div>${tm}</div>${mini()&&p.status!=='late'?`<button type="button" class="mch" data-a="mr" data-id="${p.id}" data-k="mc-${p.id}" aria-expanded="${morePick===p.id}" aria-label="Knöpfe für ${esc(p.no)}"><span aria-hidden="true">${morePick===p.id?'▴':'▾'}</span></button>`:''}<div class="acts${pick?' pick2':''}">${acts}</div>${xtra?`<div class="acts xtra" role="group" aria-label="Mehr Möglichkeiten">${xtra}</div>`:''}${p.nophone?`<button type="button" class="qrmini prmini" data-a="print" data-id="${p.id}" data-k="print-${p.id}" title="Wartezettel drucken" aria-label="Wartezettel für ${esc(p.no)} drucken"><span class="pri" aria-hidden="true">🖨️</span><span class="prt">Zettel<br>drucken</span></button>`:`<button type="button" class="qrmini" data-a="qr" data-id="${p.id}" data-k="qr-${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`}</li>`;
 }
 
@@ -1217,7 +1220,8 @@ function renderPraxis(){{const e=$('#addPet'),n=$('#addName'),x=isPet();if(e.hid
   const pz=paused();$('#pauseOn').hidden=!pz;$('#pauseB').setAttribute('aria-pressed',!!pz);{const x=pz?'⏸️ Pause läuft':'⏸️ Pause',b=$('#pauseB');if(b.textContent!==x)b.textContent=x}if(pz){$('#pauseTxt').textContent='Pause bis '+hhmm(S.pause.until)+' Uhr · noch '+pauseRem()+' Min.';$('#pauseF').hidden=true}
   $('#undo').disabled=$('#miU').disabled=!undo.length;miSync();
   if(opt(document.activeElement,v1_=>v1_.id)!=='cSeq')$('#cSeq').value=seqTxt();
-  if(!(qDown&&Date.now()-qDown<700)&&!(editId!==null&&$('#noIn'))&&!(svPick&&opt(document.activeElement,v2_=>v2_.id)==='svSel'))$('#q').innerHTML=S.list.length?S.list.map(row).join(''):'<li class="empty" style="display:block">Die Schlange ist leer.</li>';
+  if(!(qDown&&Date.now()-qDown<700)&&!(editId!==null&&$('#noIn'))&&!(svPick&&opt(document.activeElement,v2_=>v2_.id)==='svSel'))$('#q').innerHTML=smOn()?'':S.list.length?S.list.map((p,i)=>row(p,i)).join(''):'<li class="empty" style="display:block">Die Schlange ist leer.</li>';
+  smRender();
   const opts=S.list.filter(p=>!p.nophone).map(p=>`<option value="${p.id}">${esc(p.no)} · ${esc(p.name)}</option>`).join('')+[...new Map(called().map(c=>[c.id,c])).values()].map(c=>`<option value="${c.id}">${esc(c.no)} · ${esc(c.name)} (aufgerufen)</option>`).join('')+(fest()?(S.l2||[]).map(p=>`<option value="${p.id}">${esc(p.no)} · ${esc(p.name)} (bezahlt)</option>`).join(''):'')+'<option value="0">Jemand ohne Nummer</option>';
   const v=$('#view');if(v.dataset.o!==opts){v.innerHTML=opts;v.dataset.o=opts}
   v.value=String(S.view||0);if(v.value!==String(S.view||0)&&!(S.timedOut||[]).includes(S.view)){S.view=0;v.value='0'}
@@ -1937,23 +1941,24 @@ function stSet(id,v){const m=stfM(id),d=seatOf(id),c=d&&(S.desks||{})[d];if(!m)r
   if(v==='out')stWish(id);else if(!seatOf(id))apSay(m.n+' ist da. Bitte noch auf einen Platz ziehen oder antippen und auswählen.')}
 // Leiste über den Plätzen
 let stOpen=false;try{stOpen=localStorage.getItem('wf-stw')==='1'}catch(e){}
+function stPan(m){const h=stHere(m),cur=seatOf(m.id);return`<p class="stp"><span>${esc(m.n)}:</span>${h?uSeats().filter(d=>d!==cur).map(d=>`<button type="button" data-sm="${d}" data-k="sm-${d}">zu ${esc(dName(d))}</button>`).join('')+(cur?`<button type="button" data-sm="off" data-k="sm-off">vom Platz nehmen</button>`:'')+`<button type="button" data-sm="out" data-k="sm-out">Heute nicht mehr da</button>`:cur?'<span>Feierabend, sobald der Platz frei ist</span>':'<button type="button" data-sm="in" data-k="sm-in">Heute trotzdem da</button>'}<button type="button" data-sm="x" data-k="sm-x">Abbrechen</button></p>`}
 function stBar(){if(!stfOn())return'';const td=stTd();
   // Wer an einem Platz ist, steht schon in der Box. Die anderen liegen hinter einem kleinen Knopf, damit es oben ruhig bleibt.
   const we=stfL().filter(m=>!seatOf(m.id)).sort((a,b)=>stHere(b)-stHere(a));
   const l=!stOpen?'':we.map(m=>{const w=stToday(m),h=stHere(m),d=seatOf(m.id),x=(S.sx||{})[m.id];
     const t=w===false?(x&&x.out?'heute nicht da':stWhy(m,td)):h||d?(d?dName(d):'ohne Platz')+(w?' · bis '+hhmm(w[1]):''):S.t<w[0]?'ab '+hhmm(w[0]):'Feierabend';
     return`<button type="button" class="stc${h||d?' on':''}" data-st="${m.id}" data-k="st-${m.id}" aria-expanded="${stPick===m.id}"><span><b>${esc(m.n)}</b><small>${esc(t)}</small></span></button>`}).join('');
-  const m=stfM(stPick);let p='';
-  if(m){const h=stHere(m),cur=seatOf(m.id);p=`<p class="stp"><span>${esc(m.n)}:</span>${h?uSeats().filter(d=>d!==cur).map(d=>`<button type="button" data-sm="${d}" data-k="sm-${d}">zu ${esc(dName(d))}</button>`).join('')+(cur?`<button type="button" data-sm="off" data-k="sm-off">vom Platz nehmen</button>`:'')+`<button type="button" data-sm="out" data-k="sm-out">Heute nicht mehr da</button>`:cur?'<span>Feierabend, sobald der Platz frei ist</span>':'<button type="button" data-sm="in" data-k="sm-in">Heute trotzdem da</button>'}<button type="button" data-sm="x" data-k="sm-x">Abbrechen</button></p>`}
+  const m=stfM(stPick),p=m?stPan(m):'';
   $('#desks').style.setProperty('--dn',Math.max(1,nDesks()));
   if(!we.length&&!p)return'';
   return`<section class="stfr" aria-label="Mitarbeiter heute">${we.length?`<button type="button" class="stw" data-stw data-k="st-w" aria-expanded="${stOpen}">Weitere Mitarbeiter (${we.length}) <span aria-hidden="true">${stOpen?'▴':'▾'}</span></button>`:''}${l?`<p class="stcs">${l}</p>`:''}${p}</section>`}
 const uSeats=()=>Array.from({length:nDesks()},(_,k)=>k+1).filter(d=>!(S.cfg.locked||{})[d]);
 let stDrag=0; // Zeitpunkt des letzten Ziehens, damit danach kein Klick zählt
-$('#desks').addEventListener('click',e=>{if(e.target.closest('[data-stw]')){stOpen=!stOpen;try{localStorage.setItem('wf-stw',stOpen?'1':'0')}catch(x){}render();return}const c=e.target.closest('[data-st]'),b=e.target.closest('[data-sm]');
+const stClk=e=>{if(e.target.closest('[data-stw]')){stOpen=!stOpen;try{localStorage.setItem('wf-stw',stOpen?'1':'0')}catch(x){}render();return}const c=e.target.closest('[data-st]'),b=e.target.closest('[data-sm]');
   if(c){if(Date.now()-stDrag<400)return;const id=+c.dataset.st;stPick=stPick===id?0:id;render();return}
   if(!b)return;const v=b.dataset.sm;if(v==='plan'){spOpen();return}if(v==='x'){stPick=0;render();return}
-  if(v==='in'||v==='out')stSet(stPick,v);else if(v==='off')stOff(stPick);else stMove(stPick,+v)});
+  if(v==='in'||v==='out')stSet(stPick,v);else if(v==='off')stOff(stPick);else stMove(stPick,+v)};
+$('#desks').addEventListener('click',stClk);
 {let d=null;const zone=(x,y)=>{const e=document.elementFromPoint(x,y),z=e&&e.closest('#desks>div[data-dz]');return z&&!(S.cfg.locked||{})[z.dataset.dz]?z:null};
   const end=()=>{if(!d)return;if(d.g){d.g.remove();stDrag=Date.now()}document.body.classList.remove('drags');document.querySelectorAll('#desks .dzo').forEach(e=>e.classList.remove('dzo'));d=null};
   $('#desks').addEventListener('pointerdown',e=>{const c=e.target.closest('.stc.on,.dpn');if(!c||e.pointerType!=='mouse'||e.button!==0)return;const m=stfM(+c.dataset.st);if(!m||!stHere(m))return;e.preventDefault();d={id:m.id,n:m.n,o:c.classList.contains('dpn'),x:e.clientX,y:e.clientY}});
@@ -1962,6 +1967,40 @@ $('#desks').addEventListener('click',e=>{if(e.target.closest('[data-stw]')){stOp
     d.g.style.transform=`translate(${Math.min(e.clientX+14,innerWidth-d.g.offsetWidth-6)}px,${e.clientY+12}px)`;const z=zone(e.clientX,e.clientY);document.querySelectorAll('#desks .dzo').forEach(q=>{if(q!==z)q.classList.remove('dzo')});if(z)z.classList.add('dzo');{const q=document.querySelector('#desks .stfr');if(q&&d.o&&!z)q.classList.add('dzo')}});
   document.addEventListener('pointerup',e=>{if(!d)return;const g=d.g,id=d.id,o=d.o,z=g?zone(e.clientX,e.clientY):null;end();if(z)stMove(id,+z.dataset.dz);else if(g&&o)stOff(id)}); // aus der Box herausgezogen
   document.addEventListener('pointercancel',end);addEventListener('blur',end)}
+// ===== Ansicht „Nach Mitarbeitern“: eine Spalte je Person statt der gemeinsamen Liste =====
+// Nur eine andere Darstellung. Aufrufen, Freigeben usw. laufen über dieselben Knöpfe wie in der normalen Ansicht (die Plätze-Kacheln sind dann nur ausgeblendet).
+let smWant=false;try{smWant=localStorage.getItem('wf-sm')==='1'}catch(e){}
+const smCan=()=>stfOn()&&stfL().length>1&&!mini()&&innerWidth>=700,smOn=()=>smWant&&smCan();
+const smHold=()=>qDown&&Date.now()-qDown<700||svPick&&opt(document.activeElement,x=>x.id)==='svSel';
+function smRender(){const can=smCan(),on=smOn(),box=$('#sm');document.body.classList.toggle('smcan',can);document.body.classList.toggle('smode',on);$('#smT').hidden=!can;box.hidden=!on;
+  $('#smT').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.smv==='1')===on));
+  if(!on){if(box.dataset.h){box.innerHTML='';box.dataset.h=''}return}
+  if(smHold())return;
+  const D=S.desks||{},L=S.cfg.locked||{},pz=paused(),all=stfL(),inn=m=>{const w=stToday(m);return !!seatOf(m.id)||stHere(m)||!!w&&S.t<w[0]},cols=all.filter(inn),weg=all.filter(m=>!inn(m)),ids=cols.map(m=>m.id);
+  const card=(p,i)=>row(p,i,1),of=u=>S.list.map((p,i)=>[p,i]).filter(([p])=>(aDk(p)||(p.dk&&ids.includes(p.dk)?p.dk:0))===u);
+  const egal=S.list.map((p,i)=>[p,i]).filter(([p])=>!ids.includes(aDk(p)||p.dk));
+  const cur=(c,d)=>`<div class="smn${!pz&&isOver(c)?' over':''}"><button type="button" class="xbtn" data-fx="${d}" data-k="smx-${d}" title="Fertig – Platz freigeben" aria-label="${esc(dName(d))} freigeben">×</button><small>Jetzt dran</small><b>${taE(c)}${esc(c.name&&c.name!=='Ohne Namen'?c.name:c.no)}</b><em>${c.name&&c.name!=='Ohne Namen'?esc(c.no)+(leftTx(c)?' · ':''):''}${esc(leftTx(c))}</em></div>`;
+  const kz=t=>t.replace(/Behandlungszimmer (?=\d)/g,'Zimmer '),pan=m=>stPick===m.id?kz(stPan(m)):'';
+  const col=m=>{const u=m.id,d=seatOf(u),c=d&&D[d],w=stToday(m),h=stHere(m),l=of(u),ini=m.n.replace(/^(Dr\.|Prof\.|Frau|Herr)\s*/gi,'').split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase();
+    const st=d?L[d]?'gesperrt':pz?'Pause':'frei':h?'noch ohne Platz':w&&S.t<w[0]?'kommt um '+hhmm(w[0])+' Uhr':'Feierabend';
+    return`<section class="smc${d&&!L[d]?'':' aus'}" aria-label="${esc(m.n)}"><header><span class="sma" aria-hidden="true">${esc(ini)}</span><button type="button" class="smh" data-st="${u}" data-k="smst-${u}" aria-expanded="${stPick===u}" title="Platz ändern"><b>${esc(m.n)}</b><small>${d?kz(esc(dName(d))):'kein Platz'}${w&&(d||h)?' · bis '+hhmm(w[1]):''} ▾</small></button><span class="smz" title="${l.length} in dieser Schlange">${l.length}</span></header>${pan(m)}${c?cur(c,d):`<div class="smn leer"><b>${st}</b></div>`}${d?L[d]?'':`<button type="button" class="smb" data-fd="${d}" data-k="smd-${d}" ${S.list.length&&!pz?'':'disabled'}>Nächster bitte</button>`:h&&stPick!==u?`<button type="button" class="smb two" data-st="${u}" data-k="smp-${u}">Platz wählen</button>`:''}<ol>${l.map(x=>card(...x)).join('')||'<li class="smq0">Niemand wartet</li>'}</ol></section>`};
+  // Sitzt noch jemand an einem Platz ohne Mitarbeiter, darf er hier nicht verschwinden
+  const allein=Object.keys(D).filter(d=>D[d]&&!uAt(+d)).map(d=>`<section class="smc aus"><header><span class="sma" aria-hidden="true">?</span><span class="smh"><b>Ohne Mitarbeiter</b><small>${esc(dName(+d))}</small></span></header>${cur(D[d],+d)}</section>`);
+  const n=cols.length+allein.length,pw=box.clientWidth||900,fit=Math.max(1,Math.floor((pw+12)/222)),k=n<=fit?n:Math.ceil(n/Math.ceil(n/fit));
+  const h=(egal.length?`<section class="sme" aria-label="Egal, zu wem"><p><b>${wishL(1).length?'Egal, zu wem':'Ohne feste Zuordnung'}</b><small>${egal.length} · wer zuerst frei ist, übernimmt</small></p><ol>${egal.map(x=>card(...x)).join('')}</ol></section>`:'')
+    +`<div class="sms" style="--k:${Math.max(1,k)}">${cols.map(col).join('')}${allein.join('')}</div>`
+    +(weg.length?`<div class="smw"><span>Heute nicht da:</span>${weg.map(m=>`<button type="button" data-st="${m.id}" data-k="smst-${m.id}" aria-expanded="${stPick===m.id}">${esc(m.n)}</button>`).join('')}${weg.map(pan).join('')}</div>`:'');
+  if(box.dataset.h!==h){const o=box.querySelector('.sme ol'),sl=o?o.scrollLeft:0;box.innerHTML=h;box.dataset.h=h;const o2=box.querySelector('.sme ol');if(o2&&sl)o2.scrollLeft=sl}}
+$('#smT').addEventListener('click',e=>{const b=e.target.closest('button[data-smv]');if(!b)return;smWant=b.dataset.smv==='1';try{localStorage.setItem('wf-sm',smWant?'1':'0')}catch(x){}stPick=0;morePick=callPick=wmPick=svPick=awayPick=0;render()});
+$('#sm').addEventListener('pointerdown',()=>{qDown=Date.now()});
+$('#sm').addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+  if(b=q('[data-fd]')){const x=document.querySelector(`#desks button[data-d="${b.dataset.fd}"]`);if(x)x.click();return}
+  if(b=q('[data-fx]')){const x=document.querySelector(`#desks button.xbtn[data-x="${b.dataset.fx}"]`);if(x)x.click();return}
+  if(b=q('button[data-a]')){act(b.dataset.a,+b.dataset.id);return}
+  if(q('[data-st],[data-sm]')){stClk(e);return}
+  if(!q('select,label')&&(b=q('li[data-id]')))act('mr',+b.dataset.id)});
+$('#sm').addEventListener('change',e=>{if(e.target.id!=='svSel')return;const v=e.target.value,id=+e.target.dataset.id;e.target.blur();act('svs'+v,id)});
+$('#sm').addEventListener('focusout',e=>{if(e.target.id==='svSel')setTimeout(()=>{if(svPick&&opt(document.activeElement,x=>x.id)!=='svSel'){svPick=0;render()}},250)});
 // ---- Termine: passt die Zeit zum Arbeitsplan? Gibt sonst den Hinweis zurück ----
 function stWarn(id,t,mi){const m=stfOn()&&stfM(id);if(!m)return'';const w=stOnD(m,day0(t));if(w===null)return'';
   if(!w)return m.n+(stWhy(m,day0(t))==='abwesend'?' ist an diesem Tag abwesend.':' arbeitet an diesem Tag nicht.');
@@ -2194,7 +2233,7 @@ function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,
   if(a==='bkd'||a==='bkt'){const f=document.querySelector(a==='bkd'?'#app .bkt':'#app .pname');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return true}
 
 // Hat der Betrieb eine andere Version als dieses Handy, lädt sich die Seite einmal frisch (sonst zeigt sie noch alte Texte aus dem Zwischenspeicher)
-const VER='4c71e0b2';let vrB=false;
+const VER='7d20b9ae';let vrB=false;
 function vrCheck(v){if(!PAT||vrB||!v||v===VER)return;const k='wf-vr';if(ssG(k)===v)return;const f=$('#pName');if(f&&f.value||pSv||bT||bBusy)return;
   ssS(k,v);if(ssG(k)!==v)return;vrB=true;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>{if(r.ok)location.reload();else vrB=false}).catch(()=>{vrB=false})}
 
@@ -3572,6 +3611,32 @@ body.mini #q .st.here,body.mini #q .st.wait{display:none}
 /* Einstellungen und Fenster */
 body.mini details.cfg{padding:2px 12px 10px;border-radius:12px}
 body.mini dialog[open]:not(#delD):not(#pinD){width:calc(100% - 8px);max-width:none;max-height:calc(100% - 8px);padding:12px;border-radius:14px}
+/* ===== Ansicht „Nach Mitarbeitern“ ===== */
+#smT[hidden],#sm[hidden],body.smode[data-v=app] main #desks,body.smode main #q{display:none!important}
+body.smcan[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+#smT{display:flex;align-items:center;gap:4px;margin:0;padding:5px;border-radius:16px;background:#eceff8;background:#eceff8;background:light-dark(#eceff8,#1b2140)}
+#smT button{min-height:44px;height:100%;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--mut);font-weight:700;font-size:15px;white-space:nowrap}#smT button[aria-pressed=true]{background:var(--blue);color:#fff}
+@media(max-width:1179px){body.smcan[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats{grid-template-columns:repeat(3,minmax(0,1fr))}#smT{grid-column:1/-1;justify-content:center}#smT button{flex:1}}
+body.pv.smcan[data-v=app] main>section[aria-label="Praxis-Ansicht"]>.stats{grid-template-columns:repeat(3,minmax(0,1fr))}body.pv #smT{grid-column:1/-1}body.pv #smT button{flex:1}
+main>section[aria-label="Praxis-Ansicht"]>#sm{grid-area:q;min-width:0;margin-bottom:18px}
+#sm ol{list-style:none;margin:0;padding:0}#sm small{color:var(--mut);font-size:13px;font-weight:500}
+#sm .sme{border:1.5px dashed #b9c4ff;border-color:#b9c4ff;border-color:light-dark(#b9c4ff,#3a4680);border-radius:18px;padding:12px;margin-bottom:12px;background:#f4f6ff;background:light-dark(#f4f6ff,#171c36)}#sm .sme p{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}#sm .sme ol{display:flex;gap:10px;overflow-x:auto;align-items:flex-start;padding-bottom:4px}#sm .sme li{flex:0 0 212px}
+#sm .sms{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:12px;align-items:start}
+#sm .smc{min-width:0;border:1px solid #e1e6ff;border:1px solid light-dark(#e1e6ff,#2a3154);border-radius:18px;padding:11px;background:#f6f7fc;background:light-dark(#f6f7fc,#141930)}#sm .smc.aus{background:#f2f2f5;background:light-dark(#f2f2f5,#12141d);border-color:var(--line)}
+#sm header{display:flex;align-items:center;gap:9px;margin:0 0 9px;padding:0;background:none;color:inherit;min-height:0}#sm .sma{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:800;font-size:13px}#sm .aus .sma{background:#8a91a3}
+#sm .smh{flex:1;min-width:0;min-height:40px;padding:0;border:0;background:none;text-align:left;color:var(--ink);display:block;white-space:normal;line-height:1.25;border-radius:8px}#sm .smh b{display:block;font-size:15.5px;overflow-wrap:anywhere}#sm .smh small{display:block}
+#sm .smz{flex:none;min-width:28px;height:28px;padding:0 6px;border-radius:99px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:14px}
+#sm .smn{position:relative;min-height:74px;box-sizing:border-box;padding:9px 40px 9px 11px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;background:#def4e7;background:light-dark(#def4e7,#123326);color:#0f5132;color:light-dark(#0f5132,#a7e8c3);line-height:1.3}#sm .smn small{color:inherit;font-size:12.5px}#sm .smn b{font-size:17px;overflow-wrap:anywhere}#sm .smn em{font-style:normal;font-size:13.5px}#sm .smn.leer{background:var(--card);border:1px solid var(--line);color:var(--mut);padding-right:11px}#sm .smn.leer b{font-size:16px}
+#sm .smn.over{background:#ffe6d3;background:light-dark(#ffe6d3,#4a2a10);color:#8a3200;color:light-dark(#8a3200,#ffc79a);box-shadow:0 0 0 2px #ff7a00}
+#sm .smn .xbtn{position:absolute;top:5px;right:5px;margin:0}
+#sm .smb{width:100%;min-height:44px;margin:9px 0 0;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:15px}#sm .smb:disabled{background:#c9cdd8;background:light-dark(#c9cdd8,#343a52);opacity:1}#sm .smb.two{background:var(--card);color:var(--blue);border:1.5px solid var(--blue)}
+#sm .smc ol{display:grid;gap:8px;margin-top:10px}#sm .smq0{padding:12px 4px;text-align:center;color:var(--mut);font-size:14px}
+#sm .smk{box-sizing:border-box;min-width:0;padding:9px 11px;border:1px solid var(--line);border-left:4px solid #b4bbcc;border-radius:12px;background:var(--card);cursor:pointer;line-height:1.35}#sm .smk.here{border-left-color:#1e9e52}#sm .smk.ap{border-left-color:#f0a020}#sm .smk.notified,#sm .smk.late{border-left-color:var(--coral)}#sm .smk.sos{border-left-color:#e02424;background:#fff1f1;background:light-dark(#fff1f1,#3a1416)}
+#sm .smk1{display:flex;justify-content:space-between;gap:6px;font-size:14.5px;white-space:nowrap}#sm .smk1 .n{color:var(--blue)}#sm .smk2{display:block;width:100%;min-height:0;margin:0;padding:3px 0;border:0;background:none;text-align:left;color:var(--ink);font-weight:700;font-size:16px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}#sm .smk2 span[aria-hidden]{color:var(--mut);font-size:12px}#sm .smk small{display:block}
+#sm .smk3{display:flex;flex-wrap:wrap;gap:0 10px;font-size:13px;font-weight:600;color:var(--mut)}#sm .smk3 .here{color:var(--ok)}#sm .smk3 .notified,#sm .smk3 .late{color:#c93a1d;color:light-dark(#c93a1d,#ff8a70)}#sm .smk3 .t{color:#8a5000;color:light-dark(#8a5000,#fdba74)}#sm .smk3 .s{color:#c01818;color:light-dark(#c01818,#ff9a9a)}
+#sm .smka{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);cursor:default}#sm .smka button,#sm .smka select{flex:1 1 auto;min-height:40px;padding:0 10px;margin:0;font-size:14px;border-radius:10px}#sm .smka select{width:100%;min-width:0}#sm .smka .awq{flex:1 0 100%;font-size:13px;font-weight:700}#sm .smka button[data-a=call]{background:var(--blue);border-color:var(--blue);color:#fff}#sm .smka button[data-a=notify]{background:#15803d;border-color:#15803d;color:#fff}#sm .smka button[data-a=remove]{color:#c01818;color:light-dark(#c01818,#ff9a9a)}#sm .smka .isda{display:none}
+#sm .stp{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px;padding:9px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px}#sm .stp>span{flex:1 0 100%;font-weight:700}#sm .stp button{flex:1 1 auto;min-height:40px;padding:0 10px;margin:0;font-size:14px}
+#sm .smw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--mut)}#sm .smw>button{min-height:38px;padding:0 12px;font-size:14px;border-radius:99px}#sm .smw .stp{flex:1 0 100%}
 </style>
 </body>
 </html>
