@@ -1773,7 +1773,7 @@ function apSync(){if(apCan()&&!apOn()){apOut();return}if(PAT||!S.appts||!apOn()|
     const p={id:a.id,no:a.no,name:a.name||'Ohne Namen',joined:S.t,status:'wait',ready:a.t,ap:a.m};
     if(a.pn)p.pn=a.pn;if(aDk(a))p.dk=a.dk;if(a.sv)p.sv=a.sv;if(a.pa)p.pa=a.pa;if(a.nophone)p.nophone=true;if(a.pe)p.pe=a.pe;if(a.pin){p.pin=a.pin;p.pinx=a.pinx}S.list.push(p)})}
 let apMT=null;
-function apSay(t){const e=$('#apMsg');clearTimeout(apMT);e.textContent=t;e.hidden=!t;if(t)apMT=setTimeout(()=>{e.hidden=true},12000)}
+function apSay(t,ms){const e=$('#apMsg');clearTimeout(apMT);e.textContent=t;e.hidden=!t;if(t)apMT=setTimeout(()=>{e.hidden=true},ms||12000)}
 let apDy=0,apEd=0,apSv='',apDk=0,apForce=false,apTok=0;
 const apISO=t=>dKey(t),apSeats=()=>deskMode()?nDesks():1,apRest=()=>S.cfg.kind==='restaurant';
 const apDef=()=>{const v=apSv&&svOf({sv:apSv});return Math.max(1,Math.round(v?v.m:apRest()?(S.cfg.avg>=30?S.cfg.avg:120):S.cfg.avg||15))};
@@ -2237,7 +2237,7 @@ function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,
   if(a==='bkd'||a==='bkt'){const f=document.querySelector(a==='bkd'?'#app .bkt':'#app .pname');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return true}
 
 // Hat der Betrieb eine andere Version als dieses Handy, lädt sich die Seite einmal frisch (sonst zeigt sie noch alte Texte aus dem Zwischenspeicher)
-const VER='8f7b7a25';let vrB=false;
+const VER='dbf84d78';let vrB=false;
 function vrCheck(v){if(!PAT||vrB||!v||v===VER)return;const k='wf-vr';if(ssG(k)===v)return;const f=$('#pName');if(f&&f.value||pSv||bT||bBusy)return;
   ssS(k,v);if(ssG(k)!==v)return;vrB=true;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>{if(r.ok)location.reload();else vrB=false}).catch(()=>{vrB=false})}
 
@@ -2820,7 +2820,7 @@ $('#miU').addEventListener('click',()=>$('#undo').click());
 // Ticket-Knopf in der Mini-Stufe: ein Klick zieht die nächste Nummer, ohne Namen und ohne Auswahl. Ein Doppelklick zählt nur einmal
 {let last=0;const b=$('#miT1');b.addEventListener('keydown',e=>{if(e.repeat)e.preventDefault()});
   b.addEventListener('click',()=>{if(Date.now()-last<450)return;last=Date.now();snap();const p=addPerson('');addNow(p);S.view=p.id;check();render();
-    apSay('Neue Nummer: '+p.no);$('#apMsg').insertAdjacentHTML('beforeend',mqrB(p))})}
+    apSay('Neu in der Warteschlange: '+p.no,3000);$('#apMsg').insertAdjacentHTML('beforeend',mqrB(p))})}
 // Persönlicher QR-Code aus der Mini-Stufe: Das Fenster wird so lange höher, bis der Code wieder zu ist
 {let h0=0;const rs=h=>{miKt=Date.now();try{const w=PIP?parent:window;w.resizeTo(w.outerWidth,h)}catch(e){}};
   ['#miW','#apMsg'].forEach(q=>$(q).addEventListener('click',e=>{const b=e.target.closest('.mqr'),p=b&&S.list.find(q=>q.id===+b.dataset.id);if(!p)return;
@@ -3535,7 +3535,7 @@ body.mini.mk .bar #miL:not([hidden]),body.mini.mk .bar #miN:not([hidden]),body.m
 body.mini.mk .bar #miU:not(:disabled){font-size:15px}
 #miT1{display:none}body.mini.mk:not(.festmode) .bar #miT1{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:28px;min-height:28px!important;padding:0;border:0;border-radius:8px;background:#2a45f5!important;color:#fff!important}
 body.mini.mk .bar:has(#miN:not([hidden])){gap:4px}body.mini.mk .bar:has(#miN:not([hidden])) #miC{font-size:12px;letter-spacing:-.01em}body.mini.mk .bar:has(#miN:not([hidden])) #miU:not(:disabled){padding:3px 6px 0}
-body.mini.mk #apMsg:has(.mqr):not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:700}#apMsg .mqr{flex:none;width:34px;height:34px;min-height:0;padding:2px;border:0;border-radius:6px;background:#fff;cursor:zoom-in;line-height:0}#apMsg .mqr svg{display:block;width:100%;height:100%}body.mini:not(.mk) #apMsg .mqr{margin-left:10px;vertical-align:middle}
+body.mini.mk #apMsg:has(.mqr):not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}#apMsg .mqr{flex:none;width:34px;height:34px;min-height:0;padding:2px;border:0;border-radius:6px;background:#fff;cursor:zoom-in;line-height:0}#apMsg .mqr svg{display:block;width:100%;height:100%}body.mini:not(.mk) #apMsg .mqr{margin-left:10px;vertical-align:middle}
 body.mini.mk .bar #miN{background:#c2410c!important;border-color:#c2410c!important;color:#fff!important;font-weight:700}
 body.mini.mk .bar #pname,body.mini.mk .bar #miM,body.mini.mk .bar #dueBar,body.mini.mk .bar #miU:disabled{display:none!important}
 body.mini.mk main>section[aria-label="Praxis-Ansicht"]{padding:0 8px 4px!important}
