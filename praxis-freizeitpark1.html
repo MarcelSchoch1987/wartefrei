@@ -577,6 +577,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
       <label>Uhr<select id="cSpeed"><option value="1">Echtzeit</option><option value="60">Zeitraffer: 1 Sekunde = 1 Minute</option></select></label>
     </div>
   <p class="note">Personen, die zu spät kommen: Mit Handy verfällt die Nummer nach Ablauf der Zeit automatisch; Leute mit Zettel kann die Praxis mit den Pfeilen verschieben, verlängern oder entfernen.</p>
+  <div id="lgBox"><strong>Eigenes Logo</strong><p>Freiwillig: Ihr Logo steht hier vor dem Namen und am Handy Ihrer Kunden. Ohne Logo bleibt das Symbol.</p><div class="lgr"><img id="lgImg" alt="Ihr Logo" hidden><button type="button" id="lgBtn"><span id="lgBtnT">Logo auswählen</span></button><button type="button" id="lgDel" hidden>Logo entfernen</button><input type="file" id="lgF" accept="image/*" hidden></div><label><input type="checkbox" id="lgR"> Ich darf dieses Logo verwenden.</label><p id="lgErr" role="alert" hidden></p></div>
   <div id="dnBox" hidden><strong id="dnT"></strong><p>Freiwillig: Wer nichts einträgt, behält den vorgeschlagenen Namen. Der Name steht auch auf der Anzeige und auf dem Kundenhandy.</p><div id="dnList"></div></div>
   <div id="stfBox" hidden><div class="svh"><strong>Mitarbeiter und Arbeitsplan</strong><button type="button" id="stfTog" class="svtog" role="switch" aria-checked="false" aria-label="Mitarbeiter und Arbeitsplan"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="stfT"></p><div id="stfLi"></div><label id="stfWl"><input type="checkbox" id="stfWi"> Kunden dürfen auswählen, zu wem sie möchten</label><div class="stfb"><button type="button" id="stfAdd">+ Mitarbeiter</button><button type="button" id="stfPl">Arbeitsplan öffnen</button></div></div>
   <div id="taBox" hidden><div class="svh"><strong>Tierart</strong><button type="button" id="taTog" class="svtog" role="switch" aria-checked="false" aria-label="Tierart"><i class="trk"><i class="knb"></i></i><em style="font-style:normal">aus</em></button></div><p id="taT"></p><div id="taLi"></div><button type="button" id="taAdd" hidden>+ Tierart hinzufügen</button></div>
@@ -1203,7 +1204,7 @@ const seqTxt=()=>String(S.seq+1).padStart(3,'0');
 const svTxt=c=>{const v=svOf(c);return v?v.n+' · '+fmM(v.m)+' Min.':''};
 const dsv=c=>svs().length?`<em class="dsv">${esc(svTxt(c))||'&nbsp;'}</em>`:'';
 function renderPraxis(){{const e=$('#addPet'),n=$('#addName'),x=isPet();if(e.hidden===x){e.hidden=!x;n.placeholder=x?'Name des Halters, z. B. A. Meier':'Name (freiwillig), z. B. A. Meier'}}document.body.classList.toggle('prio',!isDoc());{const b=$('#addSos'),t=isDoc()?'🚨 Notfall einreihen':'Vorne einreihen';if(b.textContent!==t){b.textContent=t;b.title=(isDoc()?'Akuter Fall: ':'')+'Kommt sofort ganz nach vorne'}}fpMode();
-  $('#pname').textContent=S.cfg.name;$('#pname').dataset.icon=K().icon||'';$('#lHere').textContent=K().here;$('#lNow').textContent=K().now;
+  lgLoad();$('#pname').textContent=S.cfg.name;$('#pname').dataset.icon=K().icon||'';$('#lHere').textContent=K().here;$('#lNow').textContent=K().now;
   $('#sWait').textContent=S.list.filter(p=>!apFar(p)).length;$('#apB').hidden=!apOn();apCfg();luCfg();rqClean();rqRender();bkCfg();renderFest();
   dueCheck();
   $('#sHere').textContent=S.list.filter(p=>p.status==='here').length;
@@ -1235,14 +1236,58 @@ const SK=/^[a-z0-9]{1,8}$/.test(HP.get('k')||'')?'-'+HP.get('k'):'';
 const qrSlot=t=>{const m=S.cfg.qrMode||'2m',d=new Date(t);return m==='fix'?7:m==='day'?d.getFullYear()*400+d.getMonth()*32+d.getDate():Math.floor(t/120000)};
 const qrCodeOf=sl=>1000+sl*7919%9000;
 const ST={wait:'w',notified:'n',here:'h',late:'l'},TS={w:'wait',n:'notified',h:'here',l:'late'};
-function compact(){const c=S.cfg;return{v:1,rm:rmPub(),ta:taL().length?taL().map(x=>[x.id,x.n,x.i]):undefined,n:c.name,k:c.kind,d:c.dest,c:c.come,b:nvl(c.buf,()=>(2)),a:c.avg,q:c.qr,wn:wishL(1).length?wishL(1):undefined,us:stfOn()?units():undefined,uw:stfOn()?Object.fromEntries(units().map(d=>[d,uWin(d)]).filter(x=>x[1])):undefined,ds:ohne('plaetze')?0:c.desks,lk:stfOn()?Object.fromEntries(uAll().filter(d=>!uOk(d)).map(d=>[d,true])):c.locked||{},sp:S.speed,p:S.pause?S.pause.until:0,lp:lunchNext()||undefined,oh:ohNow()||undefined,sv:svs().length?svs().map(x=>svFood()?[x.id,x.n,x.m,x.e||0,x.o||0]:[x.id,x.n,x.m]):undefined,rest:S.list.length>40?S.list.slice(40).reduce((a,q)=>[a[0]+1,a[1]+dur(q)],[0,0]):undefined,
+function compact(){const c=S.cfg;return{v:1,lg:c.kind==='freizeitpark'?undefined:lgPub(),rm:rmPub(),ta:taL().length?taL().map(x=>[x.id,x.n,x.i]):undefined,n:c.name,k:c.kind,d:c.dest,c:c.come,b:nvl(c.buf,()=>(2)),a:c.avg,q:c.qr,wn:wishL(1).length?wishL(1):undefined,us:stfOn()?units():undefined,uw:stfOn()?Object.fromEntries(units().map(d=>[d,uWin(d)]).filter(x=>x[1])):undefined,ds:ohne('plaetze')?0:c.desks,lk:stfOn()?Object.fromEntries(uAll().filter(d=>!uOk(d)).map(d=>[d,true])):c.locked||{},sp:S.speed,p:S.pause?S.pause.until:0,lp:lunchNext()||undefined,oh:ohNow()||undefined,sv:svs().length?svs().map(x=>svFood()?[x.id,x.n,x.m,x.e||0,x.o||0]:[x.id,x.n,x.m]):undefined,rest:S.list.length>40?S.list.slice(40).reduce((a,q)=>[a[0]+1,a[1]+dur(q)],[0,0]):undefined,
   vr:VER,bk:bkOn()?bkData():undefined,rq:rqPub(),to:(S.timedOut||[]).slice(-30),tb:apOn()?apL().filter(a=>!a.q).slice(0,200).map(a=>apWb(a)?[a.id,a.t,apWb(a)]:[a.id,a.t]):undefined, // kommende Termine: nur Kennung und Uhrzeit, keine Namen
   ov:svFood()&&S.ov&&S.ov.length?S.ov.map(r=>[r.i,r.u,+r.w.toFixed(4)]):undefined,
   x2:fest()?{a:S.cfg.avg2,t:S.r2||0,l:(S.l2||[]).slice(0,120).map(p=>[p.id,p.no,p.paid,svClean(p.sv),p.fo||0]),r:(S.rdy||[]).map(p=>[p.id,p.no,p.t,svClean(p.sv)])}:undefined,
   cur:atDesk().map(x=>({i:x.id,n:x.no,d:x.dest||'',t:x.t||0,dk:x.desk&&unitOf(x)||(x.desk&&stfOn()?-1:0),du:x.ap&&!apFree()?x.ap:(svOf(x)||{}).m})),
   l:S.list.slice(0,40).map(p=>({i:p.id,n:p.no,s:ST[p.status],j:p.joined,na:p.notifiedAt||0,tt:p.tt?Math.round(p.tt):undefined,x:p.extra||0,r:p.ready||0,m:p.more?1:0,e:p.ext||0,k:p.rk==='ext'?1:0,dl:p.delay||0,h:p.nophone?1:0,c:p.cid||'',o:p.sos?1:0,w:p.away?1:0,ap:p.ap,dk:p.dk,wb:uOk(p.dk)&&apWb(p)||undefined,du:(svOf(p)||{}).m,fb:svKit()?Math.max(p.fb||0,p.fo||0):undefined})),kp:svKit()&&S.kp||undefined}}
+// ---- Eigenes Logo des Betriebs: ersetzt das Symbol vor dem Namen und steht am Kundenhandy klein neben dem Namen.
+// Es wird hier im Browser verkleinert und auf eine helle (bei weißen Logos dunkle) Fläche gelegt. Jede Art der Einrichtung hat ihr eigenes.
+// Übertragen wird es einmal unter einem eigenen Thema, in der laufenden Liste steht nur die Kennung.
+const LGRE=/^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/,LGMAX=30000;
+let lgD='',lgK=null,lgVia='',lgBusy=false,lgTry=0,lgH='',lgWant='';
+const lgOk=d=>typeof d==='string'&&d.length<=LGMAX&&LGRE.test(d);
+const lgKey=()=>'wf-logo-'+(S.cfg.kind||'arzt');
+const lgTopic=()=>/^wartefrei-/.test(TOPIC)?TOPIC.replace(/^wartefrei-/,'wartefrei-l'):TOPIC+'-l';
+const lgHash=d=>{let h=5381;for(let i=0;i<d.length;i++)h=(h*33^d.charCodeAt(i))>>>0;return h.toString(36)};
+const lgPub=()=>!lgD?undefined:lgVia==='l'?{h:lgHash(lgD)}:lgVia==='s'?{d:lgD}:undefined;
+function lgLoad(){const k=lgKey();if(k===lgK)return;lgK=k;let d='';try{d=localStorage.getItem(k)||''}catch(e){}lgSet(lgOk(d)?d:'')}
+function lgSet(d){lgD=d;lgVia='';lgTry=0;const n=$('#pname');n.classList.toggle('haslg',!!d);if(d)n.style.setProperty('--lg','url("'+d+'")');else n.style.removeProperty('--lg');
+  $('#lgImg').hidden=!d;if(d)$('#lgImg').src=d;else $('#lgImg').removeAttribute('src');$('#lgDel').hidden=!d;$('#lgBtnT').textContent=d?'Anderes Logo wählen':'Logo auswählen'}
+function lgSend(){if(!lgD||lgVia||lgBusy||Date.now()<lgTry)return;const d=lgD;lgBusy=true;
+  putJ(lgTopic()+'/s',JSON.stringify({v:1,h:lgHash(d),d})).then(r=>{lgBusy=false;if(d!==lgD){lgSend();return}lgVia=r.ok?'l':'s';maybePub()})
+  .catch(()=>{lgBusy=false;lgTry=d===lgD?Date.now()+60000:0})}
+// Handy: Kennung neu? Dann das Bild einmal holen
+function lgIn(g){if(!g){lgD=lgH=lgWant='';return}if(g.d){lgD=lgOk(g.d)?g.d:'';lgH=lgWant='';return}
+  if(!g.h||g.h===lgH||g.h===lgWant||Date.now()<lgTry)return;const w=lgWant=g.h;
+  fetch(DB+lgTopic()+'/s.json').then(r=>r.json()).then(j=>{if(lgWant!==w)return;lgWant='';const o=JSON.parse(j);if(o&&o.h===w&&lgOk(o.d)){lgD=o.d;lgH=w;renderPhone()}else lgTry=Date.now()+15000})
+  .catch(()=>{if(lgWant===w)lgWant='';lgTry=Date.now()+15000})}
+const lgOrg=()=>lgD&&S.cfg.kind!=='freizeitpark'?`<img class="olg" src="${lgD}" alt="">`:'';
+// Rand abschneiden, verkleinern, Hintergrund füllen
+function lgMake(img){const w0=img.naturalWidth||300,h0=img.naturalHeight||300,k=Math.min(1,600/Math.max(w0,h0)),w=Math.max(1,Math.round(w0*k)),h=Math.max(1,Math.round(h0*k));
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);const p=x.getImageData(0,0,w,h).data;
+  let op=0,lt=0;for(let i=0;i<p.length;i+=4)if(p[i+3]>128){op++;if(Math.min(p[i],p[i+1],p[i+2])>225)lt++}
+  if(!op)return'';const dark=op<w*h*.97&&lt>op*.9;
+  let l=w,r=-1,t=h,b=-1;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const q=(j*w+i)*4;if(p[q+3]>20&&(dark||Math.min(p[q],p[q+1],p[q+2])<244)){if(i<l)l=i;if(i>r)r=i;if(j<t)t=j;if(j>b)b=j}}
+  if(r<0){l=t=0;r=w-1;b=h-1}
+  const cw=r-l+1,ch=b-t+1,out=m=>{const s=Math.min(m*2/cw,m/ch),iw=Math.max(1,Math.round(cw*s)),ih=Math.max(1,Math.round(ch*s)),pad=Math.round(m*.1),W=Math.max(iw,Math.min(ih,m))+pad*2,H=Math.max(ih,Math.round(W/2.2)-pad*2)+pad*2,o=document.createElement('canvas');
+    o.width=W;o.height=H;const y=o.getContext('2d');y.fillStyle=dark?'#1f2a44':'#fff';y.fillRect(0,0,W,H);y.imageSmoothingQuality='high';y.drawImage(c,l,t,cw,ch,Math.round((W-iw)/2),Math.round((H-ih)/2),iw,ih);
+    const a=o.toDataURL('image/png');if(a.length<14000)return a;const j=o.toDataURL('image/jpeg',.86);return j.length<a.length?j:a};
+  for(const m of[132,100,72,48]){const d=out(m);if(lgOk(d))return d}return''}
+const lgMsg=t=>{$('#lgErr').textContent=t;$('#lgErr').hidden=!t};
+$('#lgImg').addEventListener('load',e=>$('#pname').style.setProperty('--lr',(e.target.naturalWidth/e.target.naturalHeight||1).toFixed(3)));
+$('#lgBtn').addEventListener('click',()=>{lgMsg('');if(!$('#lgR').checked){lgMsg('Bitte zuerst bestätigen, dass Sie das Logo verwenden dürfen.');$('#lgR').focus();return}$('#lgF').click()});
+$('#lgR').addEventListener('change',()=>lgMsg(''));
+$('#lgF').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const bad=()=>lgMsg('Dieses Bild konnte nicht gelesen werden. Bitte ein Bild als PNG oder JPG wählen.');
+  if(f.size>15e6){lgMsg('Das Bild ist zu groß (höchstens 15 MB).');return}
+  const u=URL.createObjectURL(f),im=new Image(),k=lgKey();im.onload=()=>{let d='';try{d=lgMake(im)}catch(x){}URL.revokeObjectURL(u);if(!d){bad();return}if(k!==lgKey())return;
+    try{localStorage.setItem(k,d)}catch(x){lgMsg('Der Speicher im Browser ist voll. Das Logo bleibt nur, bis die Seite neu geladen wird.')}lgSet(d);render()};
+  im.onerror=()=>{URL.revokeObjectURL(u);bad()};im.src=u});
+$('#lgDel').addEventListener('click',()=>{try{localStorage.removeItem(lgKey())}catch(x){}lgMsg('');lgSet('');putJ(lgTopic()+'/s',null).catch(()=>{});render()});
+addEventListener('storage',e=>{if(!PAT&&e.key===lgKey()){lgK=null;render()}});
 let lastPub='',pubT=null;
-function maybePub(){if(PAT||PASS)return;const k=JSON.stringify(compact());if(k===lastPub)return;lastPub=k;clearTimeout(pubT);pubT=setTimeout(pub,700)}
+function maybePub(){if(PAT||PASS)return;lgSend();const k=JSON.stringify(compact());if(k===lastPub)return;lastPub=k;clearTimeout(pubT);pubT=setTimeout(pub,700)}
 // Liste speichern: Die Praxis schreibt die aktuelle Liste nach q/<Thema>/s, die Handys lesen dort live mit.
 let pubLast=0,limitHit=false,tickAt=0;
 const putJ=(path,val)=>fetch(DB+path+'.json',{method:'PUT',body:JSON.stringify(val)});
@@ -1259,7 +1304,7 @@ function setLive(ok,msg){const d=$('#liveDot');if(!ok)msg=msg.replace(/^Keine Li
 {const d=$('#liveDot');if(d)d.addEventListener('click',()=>{if(liveOk!==null)showLive()})}
 function pub(){if(PASS)return;const o=compact();o.sa=Date.now();o.t=S.t+Math.min(2000,Math.max(0,o.sa-(tickAt||o.sa)))*S.speed;pubLast=Date.now();
   putJ(TOPIC+'/s',JSON.stringify(o)).then(r=>{
-    limitHit=!r.ok;
+    limitHit=!r.ok;if(!r.ok&&r.status<500&&o.lg&&o.lg.d){lgVia='x';maybePub();return} // Liste geht vor: notfalls ohne Logo
     if(r.ok)setLive(true,'Live-Verbindung aktiv');
     else setLive(false,'Keine Live-Verbindung (Fehler '+r.status+'). Neuer Versuch in einer Minute.')})
   .catch(()=>{limitHit=true;setLive(false,'Keine Live-Verbindung: kein Internet. Neuer Versuch in einer Minute.')})}
@@ -1486,7 +1531,7 @@ const moreBtn=p=>((p.ext||0)<3?`<button type="button" data-p="more" data-k="p-mo
   +(p.ext>0?`<button type="button" data-p="less" data-k="p-less">${T('less')}</button>`:'');
 function renderPhone(){
   $('#clock').textContent=hhmm(S.t);
-  const org=langBar()+`<div class="org"><span>${esc(S.cfg.name)}</span>${PAT?sndBtn():''}</div>`;
+  const org=langBar()+`<div class="org"><span${lgOrg()?' class="wlg"':''}>${lgOrg()}<bdi>${esc(S.cfg.name)}</bdi></span>${PAT?sndBtn():''}</div>`;
   $('#app').dir=LANG==='ar'?'rtl':'ltr';$('#app').lang=LANG;
   // Nummer über den Tresen-QR gezogen und jetzt erledigt (dran gewesen, fertig oder verfallen): zurück zur Startseite
   if(PAT&&HP.get('q')&&snapS){const act=S.view&&(find(S.view)>=0||in2(S.view)>=0||called().some(c=>c.id===S.view));
@@ -2149,7 +2194,7 @@ function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,
   if(a==='bkd'||a==='bkt'){const f=document.querySelector(a==='bkd'?'#app .bkt':'#app .pname');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return true}
 
 // Hat der Betrieb eine andere Version als dieses Handy, lädt sich die Seite einmal frisch (sonst zeigt sie noch alte Texte aus dem Zwischenspeicher)
-const VER='9a4d6768';let vrB=false;
+const VER='4c71e0b2';let vrB=false;
 function vrCheck(v){if(!PAT||vrB||!v||v===VER)return;const k='wf-vr';if(ssG(k)===v)return;const f=$('#pName');if(f&&f.value||pSv||bT||bBusy)return;
   ssS(k,v);if(ssG(k)!==v)return;vrB=true;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>{if(r.ok)location.reload();else vrB=false}).catch(()=>{vrB=false})}
 
@@ -2225,8 +2270,8 @@ function fixTick(){if(S.cfg.qr!==false&&JMODE()==='fix'&&S.cfg.jc&&fxOk!==S.cfg.
 let sgT=0;
 function sgSay(t){const e=$('#sgMsg');e.textContent=t;e.hidden=!t;clearTimeout(sgT);if(t)sgT=setTimeout(()=>{e.hidden=true},12000)}
 // Vorderseite Deutsch, Rückseite Englisch
-const SG=[{l:'de',t:'Keine Lust zu warten?',a:'Hier mit dem Handy in die Warteschlange einreihen.',b:'Ihr Handy zeigt Ihnen, wann Sie dran sind.',f:['Kostenlos','Keine App','Keine Registrierung','Keine Handynummer'],k:'Handykamera auf dieses Bild halten',i:'und dann auf den Link tippen, der erscheint',o:'oder ohne Kamera',s1:'Im Internet öffnen',s2:'Diese Zahl eingeben',h:'Kein Handy?',v:'Fragen Sie uns vor Ort.',d:'Gilt nur am',m:'Scan mich!'},
- {l:'en',t:'Tired of waiting?',a:'Join the queue here with your phone.',b:'Your phone will show you when it is your turn.',f:['Free','No app','No registration','No phone number'],k:'Point your phone camera at this code',i:'then tap the link that appears',o:'or without a camera',s1:'Open in your browser',s2:'Enter this number',h:'No phone?',v:'Just ask us here.',d:'Valid only on',m:'Scan me!'}];
+const SG=[{l:'de',t:'Keine Lust zu warten?',a:'Hier mit dem Handy in die Warteschlange einreihen.',b:'Ihr Handy zeigt Ihnen, wann Sie dran sind.',f:['Kostenlos','Keine App','Keine Registrierung','Keine Handynummer'],k:'Handykamera auf dieses Bild halten',i:'und dann auf den Link tippen, der erscheint',o:'oder ohne Kamera',s1:'Im Internet öffnen',s2:'Diese Zahl eingeben',h:'Kein Handy dabei?',v:'Kein Problem, fragen Sie vor Ort.',d:'Gilt nur am',m:'Scan mich!'},
+ {l:'en',t:'Tired of waiting?',a:'Join the queue here with your phone.',b:'Your phone will show you when it is your turn.',f:['Free','No app','No registration','No phone number'],k:'Point your phone camera at this code',i:'then tap the link that appears',o:'or without a camera',s1:'Open in your browser',s2:'Enter this number',h:'No phone with you?',v:'No problem, just ask our staff.',d:'Valid only on',m:'Scan me!'}];
 async function printSign(){if(prBusy)return;const m=JMODE();
   if(S.cfg.qr===false){sgSay('Bitte zuerst „Wartenummer ziehen per QR“ einschalten.');return}
   if(m==='5m'){sgSay('Der Code wechselt gerade alle 5 Minuten, ein Schild wäre sofort veraltet. Bitte oben erst „nie“ oder „täglich“ wählen.');return}
@@ -2630,7 +2675,7 @@ function patStart(){
     const bf=ac.createBuffer(1,1,22050),sr=ac.createBufferSource();sr.buffer=bf;sr.connect(ac.destination);sr.start(0)}catch(e){}};
   ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,audioUnlock,{capture:true,passive:true}));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')try{ac.resume()}catch(e){}});
-  const apply=o=>{if(!o||o.v!==1)return;snapS=o;setTimeout(()=>vrCheck(o.vr),0);
+  const apply=o=>{if(!o||o.v!==1)return;snapS=o;setTimeout(()=>vrCheck(o.vr),0);lgIn(o.lg);
     S.cfg={tal:(o.ta||[]).map(x=>({id:x[0],n:x[1],i:x[2]})),name:o.n,kind:o.k,dest:o.d,come:o.c,buf:nvl(o.b,()=>(2)),avg:o.a,qr:o.q,ahead:1,wn:o.wn,us:o.us,uw:o.uw,desks:o.ds,locked:o.lk||{},svl:(o.sv||[]).map(x=>({id:x[0],n:x[1],m:x[2],e:x[3],o:x[4]})),rest:o.rest};if(o.x2){S.cfg.avg2=o.x2.a;S.r2=o.x2.t;S.l2=o.x2.l.map(x=>({id:x[0],no:x[1],paid:x[2],sv:x[3]||undefined,fo:x[4]}));S.rdy=o.x2.r.map(x=>({id:x[0],no:x[1],t:x[2],sv:x[3]||undefined,dest:AUSG}))}else{S.l2=[];S.rdy=[]}
     S.ov=(o.ov||[]).map(x=>({i:x[0],u:x[1],w:x[2]}));S.lp=o.lp||null;S.oh=o.oh||null;S.timedOut=o.to||[];S.tb=o.tb||[];S.speed=o.sp||1;S.pause=o.p?{until:o.p}:null;S.kp=o.kp||0;
     S.list=o.l.map(x=>({id:x.i,no:x.n,name:'',status:TS[x.s],joined:x.j,notifiedAt:x.na||undefined,tt:x.tt,extra:x.x,ready:x.r||undefined,more:!!x.m,ext:x.e||0,rk:x.k?'ext':undefined,delay:x.dl,nophone:!!x.h,cid:x.c,sos:!!x.o,away:!!x.w,ap:x.ap,dk:x.dk,wb:x.wb,du:x.du,fb:x.fb}));
@@ -2747,6 +2792,9 @@ else{if(h&&h.ready)h.ready(d=>{start(d);praxisLive()});else{start(nvl(opt(h,v13_
 }
 </script>
 <style id="praxisDesign2">
+#lgBox{margin:4px 0 14px;padding-top:14px;border-top:1px solid var(--line)}body.fpmode #lgBox{display:none}#lgBox p{margin:4px 0 10px;font-size:14px;color:var(--mut)}#lgBox .lgr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#lgBox label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px}#lgBox label input{width:20px;height:20px;min-height:0;margin:0;flex:none}#lgBox #lgErr{color:var(--bad,#d02f3a);font-weight:600;margin:0}#lgBox [hidden]{display:none!important}
+#lgImg{height:52px;width:auto;max-width:120px;border-radius:14px;box-shadow:0 0 0 1px #d0d8ff}
+.app .org .wlg{display:flex;align-items:center}.app .org .wlg bdi{min-width:0;line-height:1.15}.app .org .olg{flex:none;height:36px;width:auto;max-width:84px;border-radius:10px;box-shadow:0 0 0 1px #dfe4f5;margin:0 10px 0 1px}[dir=rtl] .org .olg{margin:0 1px 0 10px}
 /* ===== Testversion: schönere Praxis-Ansicht ===== */
 main{background:transparent}
 body:not([data-v=patient]) main{position:relative}
@@ -2757,6 +2805,7 @@ main>section[aria-label="Praxis-Ansicht"]{background:var(--card);border-radius:2
 .bar h2::before{content:attr(data-icon);width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#e8ecff,#d6ddff);display:grid;place-items:center;font-size:28px;flex:none;box-shadow:inset 0 0 0 1px #d0d8ff}
 .tools button{border-radius:999px;background:#f3f5fb;background:light-dark(#f3f5fb,#1b2140);border-color:transparent;font-size:15px}
 .tools button:hover{background:#e6eaff;background:light-dark(#e6eaff,#232a52)}
+body:not(.fpmode) .bar h2.haslg::before{content:"";width:calc(48px*var(--lr,1));height:48px;background:var(--lg) center/cover no-repeat;box-shadow:inset 0 0 0 1px #d0d8ff}
 /* Einreihen */
 form.add{background:light-dark(linear-gradient(135deg,#f4f6ff,#eef2ff),#1b2140);border:1px solid #e1e6ff;border:1px solid light-dark(#e1e6ff,#262c3e);border-radius:22px;padding:18px 20px;position:relative}
 form.add .addh{font-size:20px}
@@ -2987,7 +3036,7 @@ header>div{max-width:1600px}
 .sg-o{display:flex;align-items:center;font-size:18pt;font-weight:700;margin:0 4mm 4mm}.sg-o i{flex:1;height:.4mm;background:#2a45f5;opacity:.35}.sg-o i:first-child{margin-right:6mm}.sg-o i:last-child{margin-left:6mm}
 .sg-b{display:flex;justify-content:space-around}
 .sg-b span{display:block;font-size:15pt;font-weight:500;margin-bottom:.5mm}.sg-b b{font-size:29pt;font-weight:800;color:#2a45f5;white-space:nowrap;letter-spacing:-.01em}.sg-b b.z{letter-spacing:.05em}
-.sg-f{font-size:19pt;font-weight:500}.sg-l{align-self:stretch;margin:0 4mm;padding-top:6mm;border-top:.4mm solid #b9c2f8}
+.sg-f{font-size:18pt;font-weight:500;white-space:nowrap}.sg-l{align-self:stretch;margin:0 4mm;padding-top:6mm;border-top:.4mm solid #b9c2f8}
 .sg-w{display:flex;align-items:center;justify-content:center;font-size:23pt;font-weight:800;color:#2a45f5}.sg-w svg{width:12mm;height:12mm;margin-right:3mm}.sg-d{font-size:11pt;margin-top:1mm}
 @media print{body.sgn>*:not(#sign){display:none!important}body.sgn{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important;overflow:visible;max-width:none!important}body.sgn #sign{display:block}}
 #stfBox{margin:4px 0 14px;padding-top:14px;border-top:1px solid var(--line)}#stfBox[hidden],body.fpmode #stfBox{display:none}
@@ -3371,6 +3420,7 @@ body.mini main>section[aria-label="Praxis-Ansicht"]{display:block!important;padd
 body.mini .bar{position:sticky;top:0;z-index:20;background:var(--card);margin:0 -10px 8px;padding:7px 10px;gap:6px;border-bottom:1px solid var(--line)}
 body.mini .bar h2{flex:1 1 0;display:block;font-size:15px;line-height:1.3;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.mini .bar h2::before{content:attr(data-icon) " ";display:inline;background:none;box-shadow:none;font-size:15px}
+body.mini:not(.fpmode) .bar h2.haslg::before{content:"";display:inline-block;width:calc(20px*var(--lr,1));height:20px;border-radius:5px;margin-right:6px;vertical-align:-4px;background:var(--lg) center/cover no-repeat}
 body.mini #miC{display:block;font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap}
 body.mini #miU,body.mini #miM{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 11px;font-size:14px;border-radius:10px;white-space:nowrap}
 body.mini #miU{font-size:19px;padding:0 10px}
