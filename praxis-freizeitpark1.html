@@ -982,7 +982,6 @@ function apNext(desk){const sc=S.cur,sd=S.desks,u=desk?uAt(desk):0;let t;
   let k=desk?L.findIndex((p,i)=>ok[i]&&p.dk===u&&t[i]<=S.t+MIN):-1; // zuerst, wer genau hierher will
   if(k<0)k=L.findIndex((p,i)=>ok[i]&&t[i]<=S.t+MIN);
   if(k<0)k=L.findIndex((p,i)=>ok[i]&&p.ap&&p.status==='here');
-  if(k<0)k=L.findIndex((p,i)=>ok[i]&&!p.ap&&p.status==='wait'&&p.ready&&t[i]<=p.ready+MIN);
   return k}
 const dur=p=>p&&p.ap&&!apFree()?p.ap:fest()?S.cfg.avg:nvl(PAT?p&&p.du:(svOf(p)||{}).m,()=>(S.cfg.avg));          // Dauer dieser Person in Minuten
 const off=j=>{let m=0;for(let k=0;k<j;k++)m+=k<S.list.length?dur(S.list[k]):S.cfg.avg;return m}; // Minuten aller Leute vor Platz j
@@ -1141,10 +1140,10 @@ function row(p,i,k){
   if(p.more&&p.status!=='here')tag+='<span class="tag more">bittet um mehr Zeit</span>';
   if(svs().length){const v=svOf(p);sv=`<button type="button" class="svl${v?'':' none'}" data-a="sv" data-id="${p.id}" data-k="sv-${p.id}" title="Leistung ändern">${v?esc(v.n)+' · '+fmM(v.m)+' Min.':(fest()?'+ Bestellung':svKit()?'+ Gericht wählen':'+ Leistung wählen')}</button>`}
   const b=(a,t,l)=>`<button type="button" data-a="${a}" data-id="${p.id}" data-k="${a}-${p.id}"${l?` title="${l}" aria-label="${l}"`:''}>${t}</button>`;
-  let acts='',xtra='';const pick=(wmPick===p.id&&wishL().length)||(callPick===p.id&&deskMode()&&!paused())||(svPick===p.id&&svs().length)||(awayPick===p.id&&p.status!=='late');
+  let acts='',xtra='';const pick=(wmPick===p.id&&wishB().length)||(callPick===p.id&&deskMode()&&!paused())||(svPick===p.id&&svs().length)||(awayPick===p.id&&p.status!=='late');
   if(callPick===p.id&&deskMode()&&!paused())acts='<span class="awq">Wohin?</span>'+Array.from({length:nDesks()},(_,k)=>k+1).filter(d=>!(S.cfg.locked||{})[d]).map(d=>b('cd'+d,(p.dk&&p.dk===uAt(d)?'★ ':'')+esc(dLab(d))+((S.desks||{})[d]?' (besetzt)':''))).join('')+b('cdx','Abbrechen');
   else if(svPick===p.id&&svs().length)acts=`<label class="awq" for="svSel">${svFood()?'Gericht dazu oder weg:':svMulti()?'Leistung dazu oder weg:':'Welche Leistung?'}</label><select id="svSel" data-id="${p.id}">${svMulti()?'<option value="" selected disabled>Bitte wählen</option><option value="-">Alle entfernen</option>':'<option value="">Keine Auswahl</option>'}${svs().map(x=>`<option value="${x.id}"${!svMulti()&&p.sv===x.id?' selected':''}>${svFood()?'+ ':svMulti()&&svHas(p.sv,x.id)?'✓ ':''}${esc(x.n)} · ${fmM(x.m)} Min.</option>`).join('')}${svFood()?svs().filter(x=>svHas(p.sv,x.id)).map(x=>`<option value="-${x.id}">− ${esc(x.n)} (eins weniger)</option>`).join(''):''}</select>`+b('svx','Abbrechen');
-  else if(wmPick===p.id&&wishL().length)acts='<span class="awq">Zu wem?</span>'+b('wk0','Egal')+wishL().map(([d,n])=>b('wk'+d,esc(n))).join('')+b('wmx','Abbrechen');
+  else if(wmPick===p.id&&wishB().length)acts='<span class="awq">Zu wem?</span>'+b('wk0','Egal')+wishB().map(([d,n])=>b('wk'+d,esc(n))).join('')+b('wmx','Abbrechen');
   else if(p.status==='late')acts=(p.ap?b('here','Ist da'):'')+b('plus','+10 Min.')+b('remove','Entfernen');
   else{
     if(awayPick===p.id){acts='<span class="awq">Wie lange weg?</span>'+[5,10,20,30,60].map(m=>b('aw'+m,m+' Min.')).join('')+b('awx','Abbrechen');}else{
@@ -1165,7 +1164,7 @@ function row(p,i,k){
       if(i>0&&!k)xtra+=b('up','↑ Hoch','Einen Platz hoch');
       if(i<n-1&&!k)xtra+=b('down','↓ Runter','Einen Platz runter');
       if(!isDoc()||isPet())xtra+=sosB;
-      if(!p.ap&&wishL().length)xtra+=b('wm','Zu wem?','Wunsch ändern: zu einer bestimmten Person oder egal');
+      if((!p.ap||stfOn())&&wishB().length)xtra+=b('wm','Zu wem?','Wunsch ändern: zu einer bestimmten Person oder egal');
       xtra+=b('remove','Entfernen')}}
   }
   if(k){const op=morePick===p.id||pick; // Karte in der Ansicht „Nach Mitarbeitern“: zugeklappt nur das Nötigste, Antippen zeigt die Knöpfe
@@ -1712,6 +1711,8 @@ const apWb=p=>PAT?p.wb||'':aDk(p)?uName(p.dk):'';
 // ---- Wunsch ohne Termin („zu Steffi“): nur beim Friseur in Pro, sobald die Stühle eigene Namen haben. ----
 // Liste [Nummer, Name]; alle=1 auch gesperrte (die Handys kennen die Sperren selbst)
 function wishL(alle){const l=!PAT&&stfNw()?[]:PAT?S.cfg.wn||[]:(['friseur','kosmetik'].includes(S.cfg.kind)||S.cfg.kind==='tier'&&stfOn())&&apMulti()?uAll().map(d=>[d,stfOn()?uName(d):dCust(d)]).filter(x=>x[1]):[];return alle?l:l.filter(x=>uOk(x[0]))}
+// Im Betrieb darf man immer zuordnen, sobald Mitarbeiter eingetragen sind: bei jeder Art, auch Termine und auch, wenn Kunden selbst nicht wählen dürfen
+const wishB=()=>!PAT&&stfOn()?stfL().filter(m=>uOk(m.id)).map(m=>[m.id,m.n]):wishL();
 const wOk=d=>d&&wishL().some(x=>x[0]===d)?d:0;
 const wName=d=>(wishL(1).find(x=>x[0]===d)||[0,''])[1];
 // Wie viele sind auf demselben Stuhl vorher dran?
@@ -1979,21 +1980,24 @@ function smRender(){const can=smCan(),on=smOn(),box=$('#sm');document.body.class
   const D=S.desks||{},L=S.cfg.locked||{},pz=paused(),all=stfL(),inn=m=>{const w=stToday(m);return !!seatOf(m.id)||stHere(m)||!!w&&S.t<w[0]},cols=all.filter(inn),weg=all.filter(m=>!inn(m)),ids=cols.map(m=>m.id);
   const card=(p,i)=>row(p,i,1),of=u=>S.list.map((p,i)=>[p,i]).filter(([p])=>(aDk(p)||(p.dk&&ids.includes(p.dk)?p.dk:0))===u);
   const egal=S.list.map((p,i)=>[p,i]).filter(([p])=>!ids.includes(aDk(p)||p.dk));
-  const cur=(c,d)=>`<div class="smn${!pz&&isOver(c)?' over':''}"><button type="button" class="xbtn" data-fx="${d}" data-k="smx-${d}" title="Fertig – Platz freigeben" aria-label="${esc(dName(d))} freigeben">×</button><small>Jetzt dran</small><b>${taE(c)}${esc(c.name&&c.name!=='Ohne Namen'?c.name:c.no)}</b><em>${c.name&&c.name!=='Ohne Namen'?esc(c.no)+(leftTx(c)?' · ':''):''}${esc(leftTx(c))}</em></div>`;
+  const cur=(c,d)=>`<div class="smn${!pz&&isOver(c)?' over':''}"${L[d]||!uAt(+d)?'':` data-dz="${d}"`}><button type="button" class="xbtn" data-fx="${d}" data-k="smx-${d}" title="Fertig – Platz freigeben" aria-label="${esc(dName(d))} freigeben">×</button><small>Jetzt dran</small><b>${taE(c)}${esc(c.name&&c.name!=='Ohne Namen'?c.name:c.no)}</b><em>${c.name&&c.name!=='Ohne Namen'?esc(c.no)+(leftTx(c)?' · ':''):''}${esc(leftTx(c))}</em></div>`;
   const kz=t=>t.replace(/Behandlungszimmer (?=\d)/g,'Zimmer '),pan=m=>stPick===m.id?kz(stPan(m)):'';
   const col=m=>{const u=m.id,d=seatOf(u),c=d&&D[d],w=stToday(m),h=stHere(m),l=of(u),ini=m.n.replace(/^(Dr\.|Prof\.|Frau|Herr)\s*/gi,'').split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase();
     const st=d?L[d]?'gesperrt':pz?'Pause':'frei':h?'noch ohne Platz':w&&S.t<w[0]?'kommt um '+hhmm(w[0])+' Uhr':'Feierabend';
-    return`<section class="smc${d&&!L[d]?'':' aus'}" aria-label="${esc(m.n)}"><header><span class="sma" aria-hidden="true">${esc(ini)}</span><button type="button" class="smh" data-st="${u}" data-k="smst-${u}" aria-expanded="${stPick===u}" title="Platz ändern"><b>${esc(m.n)}</b><small>${d?kz(esc(dName(d))):'kein Platz'}${w&&(d||h)?' · bis '+hhmm(w[1]):''} ▾</small></button><span class="smz" title="${l.length} in dieser Schlange">${l.length}</span></header>${pan(m)}${c?cur(c,d):`<div class="smn leer"><b>${st}</b></div>`}${d?L[d]?'':`<button type="button" class="smb" data-fd="${d}" data-k="smd-${d}" ${S.list.length&&!pz?'':'disabled'}>Nächster bitte</button>`:h&&stPick!==u?`<button type="button" class="smb two" data-st="${u}" data-k="smp-${u}">Platz wählen</button>`:''}<ol>${l.map(x=>card(...x)).join('')||'<li class="smq0">Niemand wartet</li>'}</ol></section>`};
+    return`<section data-wu="${u}" class="smc${d&&!L[d]?'':' aus'}" aria-label="${esc(m.n)}"><header><span class="sma" aria-hidden="true">${esc(ini)}</span><button type="button" class="smh" data-st="${u}" data-k="smst-${u}" aria-expanded="${stPick===u}" title="Platz ändern"><b>${esc(m.n)}</b><small>${d?kz(esc(dName(d))):'kein Platz'}${w&&(d||h)?' · bis '+hhmm(w[1]):''} ▾</small></button><span class="smz" title="${l.length} in dieser Schlange">${l.length}</span></header>${pan(m)}${c?cur(c,d):`<div class="smn leer"${d&&!L[d]?` data-dz="${d}"`:''}><b>${st}</b></div>`}${d?L[d]?'':`<button type="button" class="smb" data-fd="${d}" data-k="smd-${d}" ${S.list.length&&!pz?'':'disabled'}>Nächster bitte</button>`:h&&stPick!==u?`<button type="button" class="smb two" data-st="${u}" data-k="smp-${u}">Platz wählen</button>`:''}<ol>${l.map(x=>card(...x)).join('')||'<li class="smq0">Niemand wartet</li>'}</ol></section>`};
   // Sitzt noch jemand an einem Platz ohne Mitarbeiter, darf er hier nicht verschwinden
   const allein=Object.keys(D).filter(d=>D[d]&&!uAt(+d)).map(d=>`<section class="smc aus"><header><span class="sma" aria-hidden="true">?</span><span class="smh"><b>Ohne Mitarbeiter</b><small>${esc(dName(+d))}</small></span></header>${cur(D[d],+d)}</section>`);
   const n=cols.length+allein.length,pw=box.clientWidth||900,fit=Math.max(1,Math.floor((pw+12)/222)),k=n<=fit?n:Math.ceil(n/Math.ceil(n/fit));
-  const h=(egal.length?`<section class="sme" aria-label="Egal, zu wem"><p><b>${wishL(1).length?'Egal, zu wem':'Ohne feste Zuordnung'}</b><small>${egal.length} · wer zuerst frei ist, übernimmt</small></p><ol>${egal.map(x=>card(...x)).join('')}</ol></section>`:'')
+  const h=(egal.length?`<section data-wu="0" class="sme" aria-label="Egal, zu wem"><p><b>Egal, zu wem</b><small>${egal.length} · wer zuerst frei ist, übernimmt. Zum Zuordnen in eine Spalte ziehen oder antippen.</small></p><ol>${egal.map(x=>card(...x)).join('')}</ol></section>`:'')
     +`<div class="sms" style="--k:${Math.max(1,k)}">${cols.map(col).join('')}${allein.join('')}</div>`
     +(weg.length?`<div class="smw"><span>Heute nicht da:</span>${weg.map(m=>`<button type="button" data-st="${m.id}" data-k="smst-${m.id}" aria-expanded="${stPick===m.id}">${esc(m.n)}</button>`).join('')}${weg.map(pan).join('')}</div>`:'');
   if(box.dataset.h!==h){const o=box.querySelector('.sme ol'),sl=o?o.scrollLeft:0;box.innerHTML=h;box.dataset.h=h;const o2=box.querySelector('.sme ol');if(o2&&sl)o2.scrollLeft=sl}}
+// Mit der Maus ziehen: auf „Jetzt dran“ = aufrufen, in eine andere Spalte oder die Leiste „Egal“ = Wunsch ändern
+let smDrag=0;
+function smZone(e,id){const p=S.list[find(id)],a=e.closest('#sm .smn[data-dz]');if(!p)return null;if(a)return a;const c=e.closest('#sm [data-wu]');if(!c)return null;const u=+c.dataset.wu;return u===(p.dk||0)||u&&!wishB().some(x=>x[0]===u)?null:c}
 $('#smT').addEventListener('click',e=>{const b=e.target.closest('button[data-smv]');if(!b)return;smWant=b.dataset.smv==='1';try{localStorage.setItem('wf-sm',smWant?'1':'0')}catch(x){}stPick=0;morePick=callPick=wmPick=svPick=awayPick=0;render()});
 $('#sm').addEventListener('pointerdown',()=>{qDown=Date.now()});
-$('#sm').addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+$('#sm').addEventListener('click',e=>{if(Date.now()-smDrag<400)return;const q=s=>e.target.closest(s);let b;
   if(b=q('[data-fd]')){const x=document.querySelector(`#desks button[data-d="${b.dataset.fd}"]`);if(x)x.click();return}
   if(b=q('[data-fx]')){const x=document.querySelector(`#desks button.xbtn[data-x="${b.dataset.fx}"]`);if(x)x.click();return}
   if(b=q('button[data-a]')){act(b.dataset.a,+b.dataset.id);return}
@@ -2233,7 +2237,7 @@ function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,
   if(a==='bkd'||a==='bkt'){const f=document.querySelector(a==='bkd'?'#app .bkt':'#app .pname');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return true}
 
 // Hat der Betrieb eine andere Version als dieses Handy, lädt sich die Seite einmal frisch (sonst zeigt sie noch alte Texte aus dem Zwischenspeicher)
-const VER='7d20b9ae';let vrB=false;
+const VER='1b96d0f7';let vrB=false;
 function vrCheck(v){if(!PAT||vrB||!v||v===VER)return;const k='wf-vr';if(ssG(k)===v)return;const f=$('#pName');if(f&&f.value||pSv||bT||bBusy)return;
   ssS(k,v);if(ssG(k)!==v)return;vrB=true;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>{if(r.ok)location.reload();else vrB=false}).catch(()=>{vrB=false})}
 
@@ -2412,11 +2416,12 @@ $('#q').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');
 // Eine bestimmte Person direkt aufrufen (Knopf „Aufrufen“ oder mit der Maus gezogen)
 function callTo(desk,id){if(paused()||find(id)<0||(desk&&(!deskMode()||desk>nDesks()||(S.cfg.locked||{})[desk])))return;callPick=0;snap();callNext(desk,id);check();render()}
 {let d=null; // laufendes Ziehen
-  const zone=(x,y)=>{const e=document.elementFromPoint(x,y),z=e&&e.closest('#desks>div[data-dz],.now,#festK');return z&&!z.classList.contains('lk')?z:null};
+  const zone=(x,y)=>{const e=document.elementFromPoint(x,y),z=e&&e.closest('#desks>div[data-dz],.now,#festK');if(!z&&e&&d&&d.s)return smZone(e,d.id);return z&&!z.classList.contains('lk')?z:null};
   const mark=z=>document.querySelectorAll('.dzo').forEach(e=>{if(e!==z)e.classList.remove('dzo')});
-  const end=()=>{if(!d)return;clearInterval(d.iv);if(d.g)d.g.remove();document.body.classList.remove('dragq');mark(null);document.querySelectorAll('#q li.drg').forEach(e=>e.classList.remove('drg'));d=null};
+  const end=()=>{if(!d)return;clearInterval(d.iv);if(d.g)d.g.remove();document.body.classList.remove('dragq');mark(null);document.querySelectorAll('#q li.drg,#sm li.drg').forEach(e=>e.classList.remove('drg'));d=null};
   const paint=()=>{if(!d||!d.g)return;d.g.style.transform=`translate(${Math.min(d.x+14,innerWidth-d.g.offsetWidth-6)}px,${d.y+12}px)`;const z=zone(d.x,d.y);mark(z);if(z)z.classList.add('dzo');
-    const r=document.querySelector(`#q [data-k="edit-${d.id}"]`);if(r)r.closest('li').classList.add('drg')};
+    const r=document.querySelector(`#q [data-k="edit-${d.id}"]`)||document.querySelector(`#sm li[data-id="${d.id}"]`);if(r)r.closest('li').classList.add('drg')};
+  $('#sm').addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||paused()||e.target.closest('button:not(.smk2),input,select,label'))return;const n=e.target.closest('li[data-id]');if(n)d={id:+n.dataset.id,s:1,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY}});
   $('#q').addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||paused()||e.target.closest('button,input,select,label'))return;
     const n=opt(e.target.closest('li'),v10_=>v10_.querySelector('button.nob'));if(!n)return;d={id:+n.dataset.id,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY}});
   document.addEventListener('pointermove',e=>{if(!d)return;if(!(e.buttons&1)){end();return}d.x=e.clientX;d.y=e.clientY;
@@ -2424,16 +2429,20 @@ function callTo(desk,id){if(paused()||find(id)<0||(desk&&(!deskMode()||desk>nDes
       d.g=document.createElement('div');d.g.id='dragG';d.g.textContent=p.no+' · '+p.name;document.body.appendChild(d.g);document.body.classList.add('dragq');
       d.iv=setInterval(()=>{const v=d.y<70?-14:d.y>innerHeight-70?14:0;if(v)scrollBy(0,v);paint()},30)} // am Rand mitscrollen
     paint()});
-  document.addEventListener('pointerup',e=>{if(!d)return;const g=d.g,id=d.id,z=g?zone(e.clientX,e.clientY):null;end();if(z)callTo(+(z.dataset.dz||0),id)});
+  document.addEventListener('pointerup',e=>{if(!d)return;const g=d.g,id=d.id,z=g?zone(e.clientX,e.clientY):null;if(g&&d.s){smDrag=Date.now();qDown=0}end();if(z&&z.dataset.wu!==undefined)act('wk'+z.dataset.wu,id);else if(z)callTo(+(z.dataset.dz||0),id)});
   document.addEventListener('pointercancel',end);addEventListener('blur',end);document.addEventListener('keydown',e=>{if(e.key==='Escape')end()})}
+// Kommt der Nächste erst später (zugesagte Zeit), fragt „Nächster bitte“ einmal nach. Zweiter Druck innerhalb von 20 Sekunden ruft ihn schon jetzt auf.
+let nzQ=null;
+function nzOf(desk){const u=desk?uAt(desk):0,at=q=>q.status==='notified'?arr(q):q.ready,l=S.list.filter(q=>zuges(q)&&(!q.dk||!desk||q.dk===u||!uOk(q.dk)));
+  return l.sort((a,b)=>(u&&b.dk===u?1:0)-(u&&a.dk===u?1:0)||at(a)-at(b))[0]}
 function callNext(desk,id){
   if(fest())payCur(); // Wer noch an der Kasse stand, hat bezahlt und wartet jetzt auf die Ausgabe
   // Wer eine Fertig-Zeit hat, die noch nicht erreicht ist, wird übersprungen
   let k=S.list.findIndex(q=>!(q.ready&&q.status==='wait'&&S.t<q.ready));if(k<0)k=0;
   if(id)k=find(id);
-  else if(apAny()){k=apNext(desk);if(k<0){undo.pop();undoSt.pop();const mine=q=>apFix(q)&&(!desk||!q.dk||q.dk===uAt(desk)||!uOk(q.dk)),a=S.list.find(q=>mine(q)&&q.status!=='late')||S.list.find(mine);
-    const lb=lunchNext();if(lb&&(!a||a.ready>=lb[0])){apSay('Um '+hhmm(lb[0])+' Uhr beginnt die Pause. Vorher passt gerade niemand mehr dazwischen. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}
-    if(!a){const z=S.list.find(q=>zuges(q)&&(!q.dk||!desk||q.dk===uAt(desk)||!uOk(q.dk)));if(z){const zt=z.status==='notified'?arr(z):z.ready;apSay((z.name&&z.name!=='Ohne Namen'?z.no+' · '+z.name:z.no)+' kommt um '+hhmm(rMin(zt))+' Uhr. Vorher passt niemand mehr dazwischen. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}
+  else if(apAny()){k=apNext(desk);if(k<0&&nzQ&&nzQ.d===(desk||0)&&Date.now()-nzQ.t<20000){const z=nzOf(desk);if(z&&z.id===nzQ.id)k=find(z.id)}nzQ=null;if(k<0){undo.pop();undoSt.pop();const mine=q=>apFix(q)&&(!desk||!q.dk||q.dk===uAt(desk)||!uOk(q.dk)),a=S.list.find(q=>mine(q)&&q.status!=='late')||S.list.find(mine);
+    const lb=lunchNext();if(lb&&(!a||a.ready>=lb[0])&&S.list.some(q=>!q.ap&&!zuges(q)&&(!q.dk||!desk||q.dk===uAt(desk)||!uOk(q.dk))&&S.t+Math.max(dur(q)||0,1)*MIN>lb[0])){apSay('Um '+hhmm(lb[0])+' Uhr beginnt die Pause. Vorher passt gerade niemand mehr dazwischen. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}
+    if(!a){const z=nzOf(desk);if(z){nzQ={d:desk||0,id:z.id,t:Date.now()};const zt=z.status==='notified'?arr(z):z.ready;apSay((z.name&&z.name!=='Ohne Namen'?z.no+' · '+z.name:z.no)+(zt>S.t+30000?' kommt erst um '+hhmm(rMin(zt))+' Uhr.':' müsste jeden Moment da sein.')+' Schon da? Dann noch einmal auf „Nächster bitte“ drücken.');return}
       apSay('Für '+dLab(desk)+' ist gerade niemand dran. Wer noch wartet, möchte zu jemand anderem. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}
     apSay(a.status==='late'?'Es wartet nur noch '+a.no+' · '+a.name+' (Termin um '+hhmm(a.ready)+' Uhr, noch nicht da).':'Der nächste Termin ist um '+hhmm(a.ready)+' Uhr ('+a.name+'). Vorher passt gerade niemand mehr dazwischen. Mit „Aufrufen“ in der Zeile geht es trotzdem.');return}}
   apSay('');
@@ -3637,6 +3646,8 @@ main>section[aria-label="Praxis-Ansicht"]>#sm{grid-area:q;min-width:0;margin-bot
 #sm .smka{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);cursor:default}#sm .smka button,#sm .smka select{flex:1 1 auto;min-height:40px;padding:0 10px;margin:0;font-size:14px;border-radius:10px}#sm .smka select{width:100%;min-width:0}#sm .smka .awq{flex:1 0 100%;font-size:13px;font-weight:700}#sm .smka button[data-a=call]{background:var(--blue);border-color:var(--blue);color:#fff}#sm .smka button[data-a=notify]{background:#15803d;border-color:#15803d;color:#fff}#sm .smka button[data-a=remove]{color:#c01818;color:light-dark(#c01818,#ff9a9a)}#sm .smka .isda{display:none}
 #sm .stp{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px;padding:9px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px}#sm .stp>span{flex:1 0 100%;font-weight:700}#sm .stp button{flex:1 1 auto;min-height:40px;padding:0 10px;margin:0;font-size:14px}
 #sm .smw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--mut)}#sm .smw>button{min-height:38px;padding:0 12px;font-size:14px;border-radius:99px}#sm .smw .stp{flex:1 0 100%}
+@media(hover:hover) and (pointer:fine){#sm .smk{cursor:grab;user-select:none;-webkit-user-select:none}#sm .smk2{cursor:inherit}}#sm li.drg{opacity:.4}
+body.dragq #sm .smn[data-dz]{outline:3px dashed var(--blue);outline-offset:1px}#sm .smc.dzo,#sm .sme.dzo{box-shadow:0 0 0 3px #1e9e52}body.dragq #sm .smn.dzo{outline:4px solid #1e9e52;box-shadow:0 0 0 7px rgba(30,158,82,.2)}
 </style>
 </body>
 </html>
