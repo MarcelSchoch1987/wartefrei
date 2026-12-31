@@ -558,7 +558,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
 <div id="miPass" role="status" hidden><h2>Waitimo läuft gerade im kleinen Fenster</h2><p>Dort können Sie alles bedienen. Lassen Sie diese Seite bitte offen, Sie dürfen sie aber minimieren.</p><button type="button" id="miBack">Wieder hier weitermachen</button></div>
 <main>
 <section aria-label="Praxis-Ansicht">
-  <div class="bar"><h2 id="pname">Praxis am Markt</h2><span id="miC" class="mio" aria-live="off"></span><button type="button" id="miN" class="mio" hidden></button><button type="button" id="miU" class="mio" title="Rückgängig" aria-label="Rückgängig">↶</button><button type="button" id="miM" class="mio" aria-expanded="false" aria-controls="miTools">Menü <span aria-hidden="true">▾</span></button><button type="button" id="miL" class="mio" aria-expanded="true" hidden>Klein <span aria-hidden="true">▴</span></button><div class="plan" id="plan" role="group" aria-label="Version"><button type="button" data-v="basis" aria-pressed="false">Basis</button><button type="button" data-v="mid" aria-pressed="false">Plus</button><button type="button" data-v="plus" aria-pressed="true">Pro</button></div><span id="dueBar" class="duebar" role="alert" hidden></span>
+  <div class="bar"><h2 id="pname">Praxis am Markt</h2><button type="button" id="miT1" class="mio" title="Neue Nummer ziehen" aria-label="Neue Nummer ziehen"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14.5 6.5v1.6M14.5 11.2v1.6M14.5 15.9v1.6"/></svg></button><span id="miC" class="mio" aria-live="off"></span><button type="button" id="miN" class="mio" hidden></button><button type="button" id="miU" class="mio" title="Rückgängig" aria-label="Rückgängig">↶</button><button type="button" id="miM" class="mio" aria-expanded="false" aria-controls="miTools">Menü <span aria-hidden="true">▾</span></button><button type="button" id="miL" class="mio" aria-expanded="true" hidden>Klein <span aria-hidden="true">▴</span></button><div class="plan" id="plan" role="group" aria-label="Version"><button type="button" data-v="basis" aria-pressed="false">Basis</button><button type="button" data-v="mid" aria-pressed="false">Plus</button><button type="button" data-v="plus" aria-pressed="true">Pro</button></div><span id="dueBar" class="duebar" role="alert" hidden></span>
     <div class="tools" id="miTools"><button id="gear" type="button" aria-expanded="false" aria-controls="cfg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Einstellungen</button><button id="apB" type="button">📅 Termine</button><button id="pauseB" type="button">⏸️ Pause</button><button id="statB" type="button">📊 Statistik</button><button id="undo" type="button">Rückgängig</button><button id="miQ" type="button" class="mio">QR-Code zeigen</button><button id="miT" type="button" class="mio" title="Farbe des kleinen Fensters umschalten">Farbe: hell</button><button id="miX" type="button" class="mio">Große Ansicht</button><button id="fpReset" type="button" onclick="var f=document.getElementById('fpPark');if(f&&f.contentWindow&&f.contentWindow.fpReset)f.contentWindow.fpReset()">Alles zurücksetzen</button><button type="button" id="liveDot" class="ldot" title="Live-Verbindung wird aufgebaut …" aria-label="Live-Verbindung wird aufgebaut …"></button></div></div>
   <form id="pauseF" class="pbox" hidden><button type="button" id="pauseLunch" class="pri lunchb">Feste Pause</button><span class="lunchor">oder</span><label for="pauseUntil">Pause bis</label><input type="time" id="pauseUntil" required><button type="submit" class="pri">Pause starten</button><button type="button" id="pauseX">Abbrechen</button><span id="pauseErr"></span></form>
   <div id="pauseOn" class="pbox on" hidden><div><b id="pauseTxt">Pause</b><span>Alle Wartenden wurden informiert. Neue Nummern per QR-Code sind gesperrt.</span></div><button type="button" id="pauseEnd">Pause beenden</button></div>
@@ -2237,7 +2237,7 @@ function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,
   if(a==='bkd'||a==='bkt'){const f=document.querySelector(a==='bkd'?'#app .bkt':'#app .pname');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return true}
 
 // Hat der Betrieb eine andere Version als dieses Handy, lädt sich die Seite einmal frisch (sonst zeigt sie noch alte Texte aus dem Zwischenspeicher)
-const VER='2de59705';let vrB=false;
+const VER='8f7b7a25';let vrB=false;
 function vrCheck(v){if(!PAT||vrB||!v||v===VER)return;const k='wf-vr';if(ssG(k)===v)return;const f=$('#pName');if(f&&f.value||pSv||bT||bBusy)return;
   ssS(k,v);if(ssG(k)!==v)return;vrB=true;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>{if(r.ok)location.reload();else vrB=false}).catch(()=>{vrB=false})}
 
@@ -2505,11 +2505,11 @@ $('#svList').addEventListener('change',e=>{const r=e.target.closest('.svr'),x=r&
 $('#svList').addEventListener('click',e=>{const b=e.target.closest('.svx');if(!b)return;svEdit().l.splice(+b.closest('.svr').dataset.i,1);svRender();check();render();$('#svAdd').focus()});
 const setAddM=m=>{addM=m;document.querySelectorAll('.addt button[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));if(S)svBar()};
 document.querySelector('.addt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAddM(+b.dataset.m)});
+// „Sofort“, ohne feste Zeit: vor alle, die erst später fertig sind. Wer am Tresen steht, gilt gleich als „ist da“
+function addNow(p){S.list.pop();let at=S.list.findIndex((q,i)=>q.ready&&q.status==='wait'&&q.ready>S.t+off(i)*MIN||q.status==='notified'&&!q.ap&&arr(q)>S.t+off(i)*MIN);if(at<0)at=S.list.length;setIn(p,at);p.status='here'}
 $('#addF').addEventListener('submit',e=>{e.preventDefault();const n=$('#addName'),x=$('#addNo');snap();const p=addPerson(petN($('#addPet').value,n.value));$('#addPet').value='';taSet(p);if(addSv)p.sv=addSv;if(wOk(addDk))p.dk=addDk;addDk=0;   // ohne Namen erlaubt: dann nur Nummer
   if(addM)comeIn(p,addM);
-  else{ // ohne feste Zeit: vor alle, die erst später fertig sind
-    S.list.pop();let at=S.list.findIndex((q,i)=>q.ready&&q.status==='wait'&&q.ready>S.t+off(i)*MIN||q.status==='notified'&&!q.ap&&arr(q)>S.t+off(i)*MIN);if(at<0)at=S.list.length;setIn(p,at)}
-  if(!addM)p.status='here'; // „sofort“ = steht schon am Tresen: gilt gleich als „ist da“
+  else addNow(p);
   if(x.checked)p.nophone=true;else S.view=p.id;n.value='';x.checked=false;setAddM(0);addSv='';check();render()});
 // Vollbild: ganze App ohne Browserleisten, oder nur der Wartezimmer-Bildschirm. Dabei bleibt der Bildschirm wach.
 let wakeL=null;
@@ -2747,14 +2747,15 @@ $('#pvSw').addEventListener('click',()=>setPv(!document.body.classList.contains(
 {let v=false;try{v=localStorage.getItem('wf-pv')==='1'}catch(e){}setPv(v)}
 const h=opt(window.claude,v12_=>v12_.hot);
 // ---- Kleines Fenster: öffnen, abgeben, übernehmen ----
-function miSync(){if(!mini())return;const n=S.list.filter(p=>!apFar(p)).length,h=S.list.filter(p=>p.status==='here').length,t=n+(n===1?' wartet':' warten')+(h?' · '+h+' da':'');if($('#miC').textContent!==t)$('#miC').textContent=t;
+const mqrB=p=>p.nophone?'':`<button type="button" class="mqr" data-id="${p.id}" title="QR-Code groß anzeigen" aria-label="QR-Code für ${esc(p.no)} groß anzeigen">${qrMarkup(BASE+'#h='+TOPIC+'&id='+p.id)}</button>`;
+function miSync(){if(!mini())return;{const b=$('#apMsg .mqr');if(b&&!$('#apMsg').hidden&&!S.list.some(p=>p.id===+b.dataset.id))apSay('')}const n=S.list.filter(p=>!apFar(p)).length,h=S.list.filter(p=>p.status==='here').length,t=n+(n===1?' wartet':' warten')+(h?' · '+h+' da':'');if($('#miC').textContent!==t)$('#miC').textContent=t;
   // Mini-Stufe: Hinweise, die sonst eine eigene Zeile haben, stehen kurz oben. Antippen zeigt alles
-  const v=q=>!$(q).hidden,x=v('#dueBar')?($('#dueBar').classList.contains('ovb')?'⏰ Zeit um':'⏰ Aufrufen'):v('#rqBar')?'📅 Termin':v('#pauseOn')?'Pause':v('#liveWarn')||v('#quota')?'⚠ Offline':'',e=$('#miN');e.hidden=!x;if(e.textContent!==x)e.textContent=x;
+  const v=q=>!$(q).hidden,x=v('#dueBar')?($('#dueBar').classList.contains('ovb')?'⏰ Zeit um':'⏰ Aufrufen'):v('#rqBar')?'📅 Termin':v('#pauseOn')?'Pause':v('#liveWarn')||v('#quota')?'⚠ Offline':'',e=$('#miN');if(x&&document.body.classList.contains('mk')&&$('#miC').textContent.includes(' · '))$('#miC').textContent=$('#miC').textContent.split(' · ')[0];e.hidden=!x;if(e.textContent!==x)e.textContent=x;
   // Die Nächsten mit Tier und Leistung, zum Vorbereiten. Ganz oben steht, wen „Nächster bitte“ jetzt aufruft, danach nach „dran ca.“
   const at=(p,i)=>rMin(p.status==='notified'||p.status==='late'?Math.max(arr(p),estAt(i)):Math.max(estAt(i)+pauseRem()*MIN,p.ready&&p.status==='wait'?p.ready:0)),
     fd=deskMode()?Array.from({length:nDesks()},(_,k)=>k+1).filter(d=>!isLk(d)).sort((a,b)=>!!(S.desks||{})[a]-!!(S.desks||{})[b])[0]:0,
     k1=!S.list.length?-1:apAny()?apNext(fd):Math.max(0,S.list.findIndex(q=>!(q.ready&&q.status==='wait'&&S.t<q.ready))),
-    h2=S.list.map((p,i)=>({p,i,a:at(p,i)})).filter(o=>!apFar(o.p)).sort((a,b)=>(b.i===k1)-(a.i===k1)||a.a-b.a||a.i-b.i).slice(0,miwN()).map(({p,a})=>{const v=svs().length&&svOf(p),nm=p.name&&p.name!=='Ohne Namen'?p.name:p.no;return `<li><div>${p.sos?'🚨 ':''}${taE(p)}<b>${esc(nm)}</b>${v?` <span class="mws">${esc(v.n)}</span>`:''}</div>${p.status==='here'?'<em class="d">✓ da</em>':`<em>ca. ${hhmm(a)}</em>`}</li>`}).join('')||'<li class="mw0">Niemand wartet</li>',w=$('#miW');
+    h2=S.list.map((p,i)=>({p,i,a:at(p,i)})).filter(o=>!apFar(o.p)).sort((a,b)=>(b.i===k1)-(a.i===k1)||a.a-b.a||a.i-b.i).slice(0,miwN()).map(({p,a})=>{const v=svs().length&&svOf(p),nm=p.name&&p.name!=='Ohne Namen'?p.name:p.no;return `<li><div>${p.sos?'🚨 ':''}${taE(p)}<b>${esc(nm)}</b>${v?` <span class="mws">${esc(v.n)}</span>`:''}</div>${p.status==='here'?'<em class="d">✓ da</em>':`<em>ca. ${hhmm(a)}</em>`}${mqrB(p)}</li>`}).join('')||'<li class="mw0">Niemand wartet</li>',w=$('#miW');
   if(w.dataset.h!==h2){w.innerHTML=h2;w.dataset.h=h2}
   const z=document.querySelectorAll('#miZ button');z[0].disabled=miwN()<2;z[1].disabled=miwN()>2}
 // Mini-Stufe (body.mk): nur wer dran ist und „Nächster bitte“, so groß wie ein Notizzettel. Gibt es nur im eigenen kleinen Fenster
@@ -2763,7 +2764,7 @@ let miK=true,miKt=0;try{miK=localStorage.getItem('wf-mk2')!=='0'}catch(e){}
 const miFrei=()=>document.body.classList.contains('mk')&&(!!paused()||!S.list.some(p=>!apFar(p)));
 const miwN=()=>Math.min(3,Math.max(1,+(S&&S.cfg.mw)||2)),miWk=300,miWl=390,miHk=n=>n<0?390:62+Math.min(n,3)*48+(n>3?20:0)+miwN()*23;
 function miRows(){if(document.body.classList.contains('festmode'))return -1;return document.body.classList.contains('amt')?Math.max(1,document.querySelectorAll('#desks>div[data-dz]:not(.lk)').length):1}
-function miKlein(on,size){if(!MINI)on=false;document.body.classList.toggle('mk',on);const b=$('#miL');b.hidden=!MINI;b.setAttribute('aria-expanded',!on);b.firstChild.textContent=on?'Liste ':'Klein ';b.lastElementChild.textContent=on?'▾':'▴';b.title=on?'Ganze Warteschlange zeigen und Personen einreihen':'Nur zeigen, wer dran ist';
+function miKlein(on,size){if(!MINI)on=false;document.body.classList.toggle('mk',on);const b=$('#miL');b.hidden=!MINI;b.setAttribute('aria-expanded',!on);b.firstChild.textContent=on?'Groß ':'Klein ';b.lastElementChild.textContent=on?'▾':'▴';b.title=on?'Ganze Warteschlange zeigen und Personen einreihen':'Nur zeigen, wer dran ist';
   if(S&&!PASS)render();
   if(!MINI)return;miK=on;try{localStorage.setItem('wf-mk2',on?'1':'0')}catch(e){}
   if(on){miOpenM(false);if(!$('#cfg').hidden&&$('#gear').getAttribute('aria-expanded')==='true')$('#gear').click()}
@@ -2816,6 +2817,15 @@ $('#miA').addEventListener('click',()=>miOpenA(!document.body.classList.contains
 $('#miTools').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&mini()&&!['gong','sayB','liveDot','miT'].includes(b.id))miOpenM(false)});
 $('#miF').addEventListener('click',()=>{const on=document.body.classList.toggle('mq'),b=$('#miF');b.setAttribute('aria-expanded',on);b.lastElementChild.textContent=on?'▴':'▾';if(on)document.querySelector('.qr').scrollIntoView({block:'nearest'})});
 $('#miU').addEventListener('click',()=>$('#undo').click());
+// Ticket-Knopf in der Mini-Stufe: ein Klick zieht die nächste Nummer, ohne Namen und ohne Auswahl. Ein Doppelklick zählt nur einmal
+{let last=0;const b=$('#miT1');b.addEventListener('keydown',e=>{if(e.repeat)e.preventDefault()});
+  b.addEventListener('click',()=>{if(Date.now()-last<450)return;last=Date.now();snap();const p=addPerson('');addNow(p);S.view=p.id;check();render();
+    apSay('Neue Nummer: '+p.no);$('#apMsg').insertAdjacentHTML('beforeend',mqrB(p))})}
+// Persönlicher QR-Code aus der Mini-Stufe: Das Fenster wird so lange höher, bis der Code wieder zu ist
+{let h0=0;const rs=h=>{miKt=Date.now();try{const w=PIP?parent:window;w.resizeTo(w.outerWidth,h)}catch(e){}};
+  ['#miW','#apMsg'].forEach(q=>$(q).addEventListener('click',e=>{const b=e.target.closest('.mqr'),p=b&&S.list.find(q=>q.id===+b.dataset.id);if(!p)return;
+    if(MINI&&innerHeight<390){const w=PIP?parent:window;h0=w.outerHeight;rs(h0-innerHeight+390)}showPQ(p);if(p.name&&p.name!=='Ohne Namen')$('#pqH').textContent='Handy-QR für '+p.name}));
+  new MutationObserver(()=>{if(h0&&$('#pq').hidden){const h=h0;h0=0;if(document.body.classList.contains('mk'))rs(h)}}).observe($('#pq'),{attributes:true,attributeFilter:['hidden']})}
 $('#miZ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cfg.mw=Math.min(3,Math.max(1,miwN()+ +b.dataset.z));render();miKlein(true,true)});
 $('#miL').addEventListener('click',()=>miKlein(!document.body.classList.contains('mk'),true));$('#miN').addEventListener('click',()=>miKlein(false,true));
 // Wer das Fenster selbst größer oder kleiner zieht, bekommt von allein die passende Ansicht
@@ -3523,6 +3533,9 @@ body.mini.mk .bar{margin:0 -8px;padding:4px 8px 3px;gap:5px;border-bottom:0}
 body.mini.mk .bar #miC{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 body.mini.mk .bar #miL:not([hidden]),body.mini.mk .bar #miN:not([hidden]),body.mini.mk .bar #miU:not(:disabled){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:28px;min-height:28px!important;padding:3px 8px 0;font-size:12.5px;line-height:1.3;border-radius:8px}
 body.mini.mk .bar #miU:not(:disabled){font-size:15px}
+#miT1{display:none}body.mini.mk:not(.festmode) .bar #miT1{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:28px;min-height:28px!important;padding:0;border:0;border-radius:8px;background:#2a45f5!important;color:#fff!important}
+body.mini.mk .bar:has(#miN:not([hidden])){gap:4px}body.mini.mk .bar:has(#miN:not([hidden])) #miC{font-size:12px;letter-spacing:-.01em}body.mini.mk .bar:has(#miN:not([hidden])) #miU:not(:disabled){padding:3px 6px 0}
+body.mini.mk #apMsg:has(.mqr):not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:700}#apMsg .mqr{flex:none;width:34px;height:34px;min-height:0;padding:2px;border:0;border-radius:6px;background:#fff;cursor:zoom-in;line-height:0}#apMsg .mqr svg{display:block;width:100%;height:100%}body.mini:not(.mk) #apMsg .mqr{margin-left:10px;vertical-align:middle}
 body.mini.mk .bar #miN{background:#c2410c!important;border-color:#c2410c!important;color:#fff!important;font-weight:700}
 body.mini.mk .bar #pname,body.mini.mk .bar #miM,body.mini.mk .bar #dueBar,body.mini.mk .bar #miU:disabled{display:none!important}
 body.mini.mk main>section[aria-label="Praxis-Ansicht"]{padding:0 8px 4px!important}
@@ -3619,8 +3632,19 @@ body.mini.prio #q .acts:not(.pick2)>[data-a=notify]{grid-column:1/-1}
 body.mini #q .acts:not(.xtra):not(.pick2)>[data-a=plus]{grid-row:3!important;grid-column:1/-1}
 body.mini #q li:not(.mo):not(.late) .acts>[data-a=notify],body.mini #q li:not(.mo):not(.late) .acts>[data-a=sos],body.mini #q li:not(.mo):not(.late) .acts>[data-a=plus]{display:none}
 body.mini #q .st.here,body.mini #q .st.wait{display:none}
+#q li.sos .qrmini:not(.prmini){background:#fff}
+/* Persönlicher QR-Code: klein in der Zeile über dem Pfeil, Antippen macht ihn groß. Die Zeile bleibt so hoch wie ohne */
+body.mini #q li:not(.mo):not(.empty)>.qrmini:not(.prmini){display:block!important;grid-area:1/5!important;align-self:center;justify-self:end;width:28px!important;height:28px!important;margin:-3px 0 11px;padding:2px!important;border-radius:6px}
+body.mini #q li.late:not(.mo)>.qrmini:not(.prmini){grid-area:1/3!important;margin:0}
+body.mini #q li:not(.mo):not(.late):has(>.qrmini:not(.prmini)) .mch{align-self:center;justify-self:end;width:28px;height:12px;min-height:0;margin:27px 0 -3px;font-size:12px;line-height:1}
+body.mini #q li:not(.mo):not(.empty):not(.late):has(>.qrmini:not(.prmini)){grid-template-columns:58px minmax(0,1fr) 70px 50px 28px!important;gap:0 5px}
+#miW .mqr{flex:none;align-self:center;width:21px;height:21px;min-height:0;margin:0 -2px 0 0;padding:1px;border:0;border-radius:4px;background:#fff;box-shadow:none;cursor:zoom-in;line-height:0}#miW .mqr svg{display:block;width:100%;height:100%}
+body.mini.mk .pq{padding:6px}body.mini.mk .pqin{box-sizing:border-box;max-width:none;max-height:none;padding:10px;gap:6px;border-radius:12px}body.mini.mk .pqin h3{font-size:16px}
+body.mini.mk .pqin #pqT,body.mini.mk .pqcode span,body.mini.mk .pqcode form{display:none}body.mini.mk .pqin #pqS{width:min(100%,100vh - 140px);max-width:none;border-radius:6px}
+body.mini.mk .pqcode{padding:2px;border-radius:8px}body.mini.mk .pqcode strong{font-size:20px;line-height:1.3}body.mini.mk #pqX{min-height:36px;font-size:14px}
+@media(max-height:330px){body.mini.mk .pqin{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:6px}body.mini.mk .pqin #pqS{grid-column:1;grid-row:1/4;width:min(180px,100vh - 26px)}body.mini.mk .pqin h3{font-size:13px}body.mini.mk .pqcode strong{font-size:15px;letter-spacing:0}body.mini.mk #pqX{min-height:32px;padding:0 4px;font-size:13px}}
 /* sehr schmales Fenster: Name über die ganze Breite, Knöpfe darunter */
-@media(max-width:370px){body.mini #q li:not(.empty):not(.late)>.wt{grid-area:1/2/2/5}body.mini #q li:not(.empty):not(.late)>.no{grid-area:1/1/3/2}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>*{grid-row:3}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>[data-a=call]{grid-area:2/3;margin:5px 0 0!important}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>[data-a=here],body.mini #q li:not(.empty):not(.late) .acts:not(.xtra)>.isda{grid-area:2/4;margin:5px 0 0!important}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>[data-a=plus]{grid-row:4!important}}
+@media(max-width:370px){body.mini #q li:not(.empty):not(.late)>.wt{grid-area:1/2/2/5}body.mini #q li:not(.empty):not(.late)>.no{grid-area:1/1/3/2}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>*{grid-row:3}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>[data-a=call]{grid-area:2/3;margin:5px 0 0!important}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>[data-a=here],body.mini #q li:not(.empty):not(.late) .acts:not(.xtra)>.isda{grid-area:2/4;margin:5px 0 0!important}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>[data-a=plus]{grid-row:4!important}body.mini #q li:not(.mo):not(.empty):not(.late)>.qrmini:not(.prmini),body.mini #q li:not(.mo):not(.empty):not(.late):has(>.qrmini:not(.prmini)) .mch{grid-row:1/3!important}}
 /* Einstellungen und Fenster */
 body.mini details.cfg{padding:2px 12px 10px;border-radius:12px}
 body.mini dialog[open]:not(#delD):not(#pinD){width:calc(100% - 8px);max-width:none;max-height:calc(100% - 8px);padding:12px;border-radius:14px}
