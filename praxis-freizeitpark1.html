@@ -655,7 +655,7 @@ aside{position:sticky;top:16px}
 </style>
 <div id="qb" class="qb" hidden><div class="qbin" role="dialog" aria-modal="true" aria-labelledby="qbH"><h3 id="qbH">Wartenummer holen</h3><p>QR-Code mit dem Handy scannen</p><svg id="qbS" viewBox="0 0 25 25" role="img" aria-label="QR-Code"></svg><div class="qbc" id="qbC"></div><form class="cdf cdb" id="cdGf" novalidate><label for="cdG">Code hier eingeben:</label><div class="cdr"><input class="cdi" id="cdG" inputmode="numeric" autocomplete="off" maxlength="7" dir="ltr"><button type="submit">Weiter</button></div><p class="cde" role="alert" hidden></p></form><button type="button" id="qbX">Schließen</button></div></div>
 <dialog id="delD" aria-labelledby="delH" aria-describedby="delT"><form method="dialog"><h2 id="delH">Entfernen?</h2><p id="delT"></p><div><button value="" autofocus>Abbrechen</button><button value="ja" class="ja">Entfernen</button></div></form></dialog>
-<div id="pq" class="pq" hidden><div class="pqin" role="dialog" aria-modal="true" aria-labelledby="pqH"><h3 id="pqH">Handy-QR</h3><p id="pqT"></p><svg id="pqS" viewBox="0 0 10 10" aria-label="QR-Code"></svg><div class="pqcode" id="pqC" hidden><span>Ohne Scanner: diesen Code unten eingeben</span><strong id="pqCode"></strong><form class="cdf cdb" id="cdKf" novalidate><label for="cdK">Code hier eingeben:</label><div class="cdr"><input class="cdi" id="cdK" inputmode="numeric" autocomplete="off" maxlength="7" dir="ltr"><button type="submit">Weiter</button></div><p class="cde" role="alert" hidden></p></form></div><button type="button" id="pqX">Schließen</button></div></div>
+<div id="pq" class="pq" hidden><div class="pqin" role="dialog" aria-modal="true" aria-labelledby="pqH"><h3 id="pqH">Handy-QR</h3><p id="pqT"></p><svg id="pqS" viewBox="0 0 10 10" aria-label="QR-Code"></svg><div class="pqcode" id="pqC" hidden><span>Ohne Scanner: diesen Code unten eingeben</span><p class="mkc">Ohne Scanner: diesen Code auf <b>waitimo.de/code</b> eingeben</p><strong id="pqCode"></strong><form class="cdf cdb" id="cdKf" novalidate><label for="cdK">Code hier eingeben:</label><div class="cdr"><input class="cdi" id="cdK" inputmode="numeric" autocomplete="off" maxlength="7" dir="ltr"><button type="submit">Weiter</button></div><p class="cde" role="alert" hidden></p></form></div><button type="button" id="pqX">Schließen</button></div></div>
 <style>.qb{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(10,14,30,.7);display:flex;align-items:center;justify-content:center;z-index:85;padding:14px}.qb[hidden]{display:none}
 .qbin{background:#fff;color:#12151c;border-radius:24px;padding:22px 22px 18px;width:680px;width:min(94vw,82vh,680px);display:grid;gap:8px;text-align:center}
 .qbin h3{font-size:40px;font-size:clamp(24px,4vw,40px);font-weight:800;margin:0}.qbin p{margin:0;color:#5a6070;font-size:22px;font-size:clamp(15px,2.2vw,22px)}
@@ -1228,13 +1228,15 @@ function renderPraxis(){{const e=$('#addPet'),n=$('#addName'),x=isPet();if(e.hid
 
 // ===== Live-Verbindung über Firebase Realtime Database =====
 const DB='https://waitimo-2466d-default-rtdb.europe-west1.firebasedatabase.app/q/';
+// Das kleine Fenster wird mit „?v=Version“ geöffnet, damit der Browser dort nie eine alte Fassung zeigt. Für alles Weitere zählt die Adresse ohne diesen Zusatz
+if(/^\?v=\w+$/.test(location.search)){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
 const HP=new URLSearchParams(location.hash.startsWith('#h=')?location.hash.slice(1):location.search.includes('h=')?location.search.slice(1):'');
 // iPhone in Safari: Ticket zusätzlich in die Adresse schreiben, damit „Zum Home-Bildschirm“ genau dieses Ticket öffnet
 if(HP.get('h')&&!location.search.includes('h=')){try{history.replaceState(null,'',location.pathname+'?'+HP.toString()+location.hash)}catch(e){}}
 const PAT=HP.get('h');                       // Thema, wenn diese Seite als Handy-Ansicht geöffnet wurde
 let TOPIC=PAT;
 if(!PAT){try{TOPIC=localStorage.getItem('wartefrei-topic')}catch(e){}if(!TOPIC){TOPIC='wartefrei-'+Math.random().toString(36).slice(2,12);try{localStorage.setItem('wartefrei-topic',TOPIC)}catch(e){}}}
-const BASE=location.href.split('#')[0];
+const BASE=location.href.split('#')[0].replace(/\?v=\w+$/,'');
 const SK=/^[a-z0-9]{1,8}$/.test(HP.get('k')||'')?'-'+HP.get('k'):'';
 const qrSlot=t=>{const m=S.cfg.qrMode||'2m',d=new Date(t);return m==='fix'?7:m==='day'?d.getFullYear()*400+d.getMonth()*32+d.getDate():Math.floor(t/120000)};
 const qrCodeOf=sl=>1000+sl*7919%9000;
@@ -2237,7 +2239,7 @@ function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,
   if(a==='bkd'||a==='bkt'){const f=document.querySelector(a==='bkd'?'#app .bkt':'#app .pname');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return true}
 
 // Hat der Betrieb eine andere Version als dieses Handy, lädt sich die Seite einmal frisch (sonst zeigt sie noch alte Texte aus dem Zwischenspeicher)
-const VER='dbf84d78';let vrB=false;
+const VER='0db273d4';let vrB=false;
 function vrCheck(v){if(!PAT||vrB||!v||v===VER)return;const k='wf-vr';if(ssG(k)===v)return;const f=$('#pName');if(f&&f.value||pSv||bT||bBusy)return;
   ssS(k,v);if(ssG(k)!==v)return;vrB=true;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>{if(r.ok)location.reload();else vrB=false}).catch(()=>{vrB=false})}
 
@@ -2799,7 +2801,7 @@ async function miWin(){
   // Handy und Tablet: kein zweites Fenster, die Ansicht wird einfach hier kompakt
   if(matchMedia('(pointer:coarse)').matches||innerWidth<700){try{localStorage.setItem('wf-mini','1')}catch(e){}setMini(true);return}
   save();try{localStorage.setItem('wf-mk',String(Date.now()))}catch(e){} // PIN wurde hier schon eingegeben
-  const url=location.href.split('#')[0]+'#mini',W=miK?miWk:miWl,H=miK?miHk(miRows()):Math.min(700,screen.availHeight-80);
+  const url=BASE+(BASE.includes('?')?'&':'?')+'v='+VER+'#mini',W=miK?miWk:miWl,H=miK?miHk(miRows()):Math.min(700,screen.availHeight-80);
   if('documentPictureInPicture' in window){try{ // Chrome und Edge: bleibt immer über den anderen Programmen
     const w=await documentPictureInPicture.requestWindow({width:W,height:H});miEnd=w;
     w.document.documentElement.lang='de';w.document.title='Waitimo';w.document.body.style.cssText='margin:0;height:100vh;overflow:hidden;background:#fff';
@@ -3640,9 +3642,9 @@ body.mini #q li:not(.mo):not(.late):has(>.qrmini:not(.prmini)) .mch{align-self:c
 body.mini #q li:not(.mo):not(.empty):not(.late):has(>.qrmini:not(.prmini)){grid-template-columns:58px minmax(0,1fr) 70px 50px 28px!important;gap:0 5px}
 #miW .mqr{flex:none;align-self:center;width:21px;height:21px;min-height:0;margin:0 -2px 0 0;padding:1px;border:0;border-radius:4px;background:#fff;box-shadow:none;cursor:zoom-in;line-height:0}#miW .mqr svg{display:block;width:100%;height:100%}
 body.mini.mk .pq{padding:6px}body.mini.mk .pqin{box-sizing:border-box;max-width:none;max-height:none;padding:10px;gap:6px;border-radius:12px}body.mini.mk .pqin h3{font-size:16px}
-body.mini.mk .pqin #pqT,body.mini.mk .pqcode span,body.mini.mk .pqcode form{display:none}body.mini.mk .pqin #pqS{width:min(100%,100vh - 140px);max-width:none;border-radius:6px}
-body.mini.mk .pqcode{padding:2px;border-radius:8px}body.mini.mk .pqcode strong{font-size:20px;line-height:1.3}body.mini.mk #pqX{min-height:36px;font-size:14px}
-@media(max-height:330px){body.mini.mk .pqin{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:6px}body.mini.mk .pqin #pqS{grid-column:1;grid-row:1/4;width:min(180px,100vh - 26px)}body.mini.mk .pqin h3{font-size:13px}body.mini.mk .pqcode strong{font-size:15px;letter-spacing:0}body.mini.mk #pqX{min-height:32px;padding:0 4px;font-size:13px}}
+body.mini.mk .pqin #pqT,body.mini.mk .pqcode span,body.mini.mk .pqcode form{display:none}body.mini.mk .pqin #pqS{width:min(100%,100vh - 170px);max-width:none;border-radius:6px}
+.pqcode .mkc{display:none}body.mini.mk .pqcode .mkc{display:block;font-size:13px;line-height:1.35;color:var(--ink)}.mkc b{white-space:nowrap;color:var(--blue)}body.mini.mk .pqcode{padding:6px 6px 2px;gap:1px;border-radius:8px}body.mini.mk .pqcode strong{font-size:20px;line-height:1.3}body.mini.mk #pqX{min-height:36px;font-size:14px}
+@media(max-height:330px){body.mini.mk .pqin{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:6px}body.mini.mk .pqin #pqS{grid-column:1;grid-row:1/4;width:min(160px,100vh - 26px)}body.mini.mk .pqin h3{font-size:13px}body.mini.mk .pqcode strong{font-size:16px;letter-spacing:0}body.mini.mk .pqcode .mkc{font-size:11px;line-height:1.25}body.mini.mk .pqcode{padding:3px}body.mini.mk #pqX{min-height:32px;padding:0 4px;font-size:13px}}@media(max-height:200px){body.mini.mk .pqin h3{display:none}body.mini.mk .pqin #pqS{grid-row:1/3}}
 /* sehr schmales Fenster: Name über die ganze Breite, Knöpfe darunter */
 @media(max-width:370px){body.mini #q li:not(.empty):not(.late)>.wt{grid-area:1/2/2/5}body.mini #q li:not(.empty):not(.late)>.no{grid-area:1/1/3/2}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>*{grid-row:3}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>[data-a=call]{grid-area:2/3;margin:5px 0 0!important}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>[data-a=here],body.mini #q li:not(.empty):not(.late) .acts:not(.xtra)>.isda{grid-area:2/4;margin:5px 0 0!important}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>[data-a=plus]{grid-row:4!important}body.mini #q li:not(.mo):not(.empty):not(.late)>.qrmini:not(.prmini),body.mini #q li:not(.mo):not(.empty):not(.late):has(>.qrmini:not(.prmini)) .mch{grid-row:1/3!important}}
 /* Einstellungen und Fenster */
