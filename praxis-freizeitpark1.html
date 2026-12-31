@@ -196,14 +196,8 @@ form.add .svpick .svm{font-weight:700}
 .cdf button[type=submit]:disabled{opacity:.6}
 .cde{margin:0;color:#c01818;color:light-dark(#c01818,#ff9d9d);font-weight:700;font-size:14px}
 .cde[hidden]{display:none}
-#cdTf[hidden]{display:none}
-#cdTf{margin:10px 0 14px;max-width:340px}
 .qb .qbin{max-height:96vh;overflow:auto;width:680px;width:min(94vw,680px)}
 .qb #qbS{width:560px;width:min(100%,calc(96vh - 420px),560px);min-width:180px;justify-self:center}
-#cdTf .cdi{min-height:46px;font-size:19px}#cdTf .cdr button[type=submit]{min-height:46px;font-size:16px;padding:0 16px}
-#cdGf{justify-self:center;width:380px;width:min(100%,380px);margin:4px 0}
-#cdGf label{text-align:center;font-size:19px;font-size:clamp(15px,2vw,19px)}
-#cdGf .cde{color:#c01818}
 #scanO .cdf{position:relative;width:340px;width:min(86vw,340px);margin:0 0 16px}
 #scanO .cdf label{text-align:center;color:#fff}
 #scanO .cdf .cdr button[type=submit]{background:var(--blue);color:#fff;padding:0 18px}
@@ -602,7 +596,7 @@ details.cfg summary{display:none!important;cursor:pointer;min-height:44px;displa
   </div>
   <div id="rqBar" role="status" hidden></div><p id="apMsg" role="status" hidden></p><p id="hyC"></p><ol id="q"></ol><div id="sm" hidden></div><button type="button" id="miF" class="mio" aria-expanded="false">QR-Code einstellen <span aria-hidden="true">▾</span></button>
   <div class="qr"><svg id="qrSvg" viewBox="0 0 25 25" aria-label="QR-Code am Tresen" role="img"></svg>
-    <div><h3>QR-Code am Tresen</h3><span id="qrCode"></span><form class="cdf cdb" id="cdTf" novalidate><label for="cdT">Code hier eingeben:</label><div class="cdr"><input class="cdi" id="cdT" inputmode="numeric" autocomplete="off" maxlength="7" dir="ltr"><button type="submit">Weiter</button></div><p class="cde" role="alert" hidden></p></form>
+    <div><h3>QR-Code am Tresen</h3><span id="qrCode"></span>
     <details class="qrmore"><summary>QR-Code einstellen</summary><p id="qrTxt"></p><div class="seg qseg" role="group" aria-label="Wie oft wechselt der Code"><span>Code wechselt</span><div id="qrMode"><button type="button" data-q="5m">alle 5 Min.</button><button type="button" data-q="day">täglich</button><button type="button" data-q="fix">nie</button></div></div><button type="button" id="sgBtn" title="Zwei Seiten: Deutsch und Englisch">Schild drucken</button><p id="sgMsg" role="status" hidden></p><button type="button" id="qrTog" aria-pressed="true">Nummer ziehen per QR: an</button></details></div></div>
 </section>
 
@@ -653,9 +647,9 @@ aside{position:sticky;top:16px}
 .app input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);width:100%}
 .tip{font-size:14px;color:var(--mut);text-align:center}
 </style>
-<div id="qb" class="qb" hidden><div class="qbin" role="dialog" aria-modal="true" aria-labelledby="qbH"><h3 id="qbH">Wartenummer holen</h3><p>QR-Code mit dem Handy scannen</p><svg id="qbS" viewBox="0 0 25 25" role="img" aria-label="QR-Code"></svg><div class="qbc" id="qbC"></div><form class="cdf cdb" id="cdGf" novalidate><label for="cdG">Code hier eingeben:</label><div class="cdr"><input class="cdi" id="cdG" inputmode="numeric" autocomplete="off" maxlength="7" dir="ltr"><button type="submit">Weiter</button></div><p class="cde" role="alert" hidden></p></form><button type="button" id="qbX">Schließen</button></div></div>
+<div id="qb" class="qb" hidden><div class="qbin" role="dialog" aria-modal="true" aria-labelledby="qbH"><h3 id="qbH">Wartenummer holen</h3><p>QR-Code mit dem Handy scannen</p><svg id="qbS" viewBox="0 0 25 25" role="img" aria-label="QR-Code"></svg><div class="qbc" id="qbC"></div><button type="button" id="qbX">Schließen</button></div></div>
 <dialog id="delD" aria-labelledby="delH" aria-describedby="delT"><form method="dialog"><h2 id="delH">Entfernen?</h2><p id="delT"></p><div><button value="" autofocus>Abbrechen</button><button value="ja" class="ja">Entfernen</button></div></form></dialog>
-<div id="pq" class="pq" hidden><div class="pqin" role="dialog" aria-modal="true" aria-labelledby="pqH"><h3 id="pqH">Handy-QR</h3><p id="pqT"></p><svg id="pqS" viewBox="0 0 10 10" aria-label="QR-Code"></svg><div class="pqcode" id="pqC" hidden><span class="pqu">Ohne Scanner: diesen Code unten eingeben</span><p class="mkc">Ohne Scanner: diesen Code auf <b>waitimo.de/code</b> eingeben</p><strong id="pqCode"></strong><form class="cdf cdb" id="cdKf" novalidate><label for="cdK">Code hier eingeben:</label><div class="cdr"><input class="cdi" id="cdK" inputmode="numeric" autocomplete="off" maxlength="7" dir="ltr"><button type="submit">Weiter</button></div><p class="cde" role="alert" hidden></p></form></div><button type="button" id="pqX">Schließen</button></div></div>
+<div id="pq" class="pq" hidden><div class="pqin" role="dialog" aria-modal="true" aria-labelledby="pqH"><h3 id="pqH">Handy-QR</h3><p id="pqT"></p><svg id="pqS" viewBox="0 0 10 10" aria-label="QR-Code"></svg><div class="pqcode" id="pqC" hidden><p class="mkc">Ohne Scanner: diesen Code auf <b>waitimo.de/code</b> eingeben</p><strong id="pqCode"></strong></div><button type="button" id="pqX">Schließen</button></div></div>
 <style>.qb{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(10,14,30,.7);display:flex;align-items:center;justify-content:center;z-index:85;padding:14px}.qb[hidden]{display:none}
 .qbin{background:#fff;color:#12151c;border-radius:24px;padding:22px 22px 18px;width:680px;width:min(94vw,82vh,680px);display:grid;gap:8px;text-align:center}
 .qbin h3{font-size:40px;font-size:clamp(24px,4vw,40px);font-weight:800;margin:0}.qbin p{margin:0;color:#5a6070;font-size:22px;font-size:clamp(15px,2.2vw,22px)}
@@ -691,18 +685,18 @@ body[data-v=patient] main{display:block;padding:12px}body[data-v=patient] aside{
 .tv::after{content:"";position:absolute;left:50%;bottom:-26px;width:160px;height:26px;transform:translateX(-50%);background:linear-gradient(#1a1d28,#0b0d14);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
 #tv:fullscreen{border-radius:0;width:100vw;height:100vh;aspect-ratio:auto;font-size:2.1vw}
 #tv:fullscreen .num{font-size:16vw}
-#tv:fullscreen .side ul{font-size:2em}
+#tv:fullscreen .side ul{font-size:1.8em}
 #tv{background:#0e1c66;color:#fff;border-radius:10px;aspect-ratio:16/9;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);overflow:hidden;font-size:18px;font-size:clamp(12px,1.6vw,18px)}
 #tv .main{padding:5% 6%;display:flex;flex-direction:column;justify-content:center;gap:2%;transition:background .4s}
 #tv.flash .main{background:var(--coral)}
 #tv .lab{font-size:1.2em;opacity:.85}
 #tv .num{font-size:150px;font-size:clamp(48px,11vw,150px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 #tv .room{font-size:1.5em;font-weight:600}
-#tv .side{background:#0a1550;padding:6% 7%;display:flex;flex-direction:column;gap:6%}
+#tv .side{background:#0a1550;padding:5% 7%;display:flex;flex-direction:column;gap:4%}
 #tv .side h4{margin:0 0 .4em;font-size:1em;opacity:.7;font-weight:600}
-#tv .side ul{list-style:none;margin:0;padding:0;font-size:1.7em;font-weight:800;line-height:1.35}
-#tv .side .old{opacity:.55;font-size:1.3em}
-#tv .clk{margin-top:auto;opacity:.7}
+#tv .side ul{list-style:none;margin:0;padding:0;font-size:1.6em;font-weight:800;line-height:1.25}
+#tv .side .old{opacity:.55;font-size:.85em}
+#tv .uhr{align-self:flex-end;font-size:3.6em;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 @keyframes blink{50%{opacity:.35}}
 #tv.flash .num{animation:blink .8s 3}
 </style>
@@ -1382,7 +1376,7 @@ async function newJ(why){if(jBusy)return;jBusy=true;const m=JMODE(),old=S.cfg.jc
 function qbSync(){const o=$('#qb');if(!o||o.hidden)return;const s=$('#qrSvg'),b=$('#qbS'),code=S.cfg.jc||'';
   if(S.cfg.qr===false){o.hidden=true;return}
   b.setAttribute('viewBox',s.getAttribute('viewBox')||'0 0 25 25');b.innerHTML=s.innerHTML;
-  $('#qbC').innerHTML=code?'Ohne Scanner: diesen Code unten eingeben<strong>'+code.slice(0,3)+' '+code.slice(3)+'</strong>':''}
+  $('#qbC').innerHTML=code?'<span>Ohne Scanner: diesen Code auf <b>waitimo.de/code</b> eingeben</span><strong>'+code.slice(0,3)+' '+code.slice(3)+'</strong>':''}
 function qbOpen(){if(S.cfg.qr===false)return;$('#qb').hidden=false;qbSync();$('#qbX').focus()}
 function renderQr(){
   const on=S.cfg.qr!==false,mode=JMODE();
@@ -1390,9 +1384,9 @@ function renderQr(){
   const code=S.cfg.jc||'',slot=+code||7;
   document.querySelectorAll('#qrMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===mode));
   $('#qrTxt').textContent={'5m':'Wer ihn vor Ort scannt, bekommt eine Wartenummer. Er wechselt alle 5 Minuten und nach jeder gezogenen Wartenummer, damit niemand von zu Hause aus eine Wartenummer zieht. Dafür braucht es einen Bildschirm am Tresen.','day':'Jeden Morgen gibt es einen neuen Code zum Ausdrucken. Wer ihn fotografiert, kann sich höchstens am selben Tag von unterwegs eine Wartenummer holen.','fix':'Der Code bleibt immer gleich: einmal ausdrucken, laminieren, aufhängen. Wer ein Foto davon hat, kann sich allerdings jederzeit von überall eine Wartenummer holen.'}[mode];
-  $('.qr').classList.toggle('off',!on);$('#cdTf').hidden=!on;
+  $('.qr').classList.toggle('off',!on);
   $('#qrTog').textContent='Wartenummer ziehen per QR: '+(on?'an':'aus');$('#qrTog').setAttribute('aria-pressed',on);
-  $('#qrCode').innerHTML=on?(code?'Ohne Scanner: Code <b class="jc">'+code.slice(0,3)+' '+code.slice(3)+'</b> unten eingeben':'Code wird erstellt …')+'<br>'+(mode==='5m'?'Neuer Code in '+mmss(Math.max(0,(S.cfg.jx||S.t)-S.t))+' oder nach jeder Wartenummer':mode==='day'?'Gilt heute bis Mitternacht':'Fester Code'):'Ausgeschaltet: Wartenummern gibt es nur am Tresen.';
+  $('#qrCode').innerHTML=on?(code?'Ohne Scanner: Code <b class="jc">'+code.slice(0,3)+' '+code.slice(3)+'</b> auf <b class="jw">waitimo.de/code</b> eingeben':'Code wird erstellt …')+'<br>'+(mode==='5m'?'Neuer Code in '+mmss(Math.max(0,(S.cfg.jx||S.t)-S.t))+' oder nach jeder Wartenummer':mode==='day'?'Gilt heute bis Mitternacht':'Fester Code'):'Ausgeschaltet: Wartenummern gibt es nur am Tresen.';
   if(!code||qrKey===code)return;qrKey=code;
   if(qrSvgOf(BASE+'#h='+TOPIC+'&q='+code,$('#qrSvg')))return;
   let x=slot*2654435761%4294967296||1;const r=()=>(x=x*1103515245+12345&2147483647)/2147483647;
@@ -1511,10 +1505,15 @@ function announce(c){if(S.cfg.say===false||!c||!window.speechSynthesis)return;
     const v=speechSynthesis.getVoices().find(x=>/^de/i.test(x.lang));if(v)u.voice=v;
     if(!fest())speechSynthesis.cancel(); // beim Fest rufen Kasse und Ausgabe: nacheinander ansagen, nicht abschneiden
     setTimeout(()=>{speechSynthesis.speak(u);setTimeout(()=>{const w=new SpeechSynthesisUtterance(u.text);w.lang=u.lang;w.rate=u.rate;if(v)w.voice=v;speechSynthesis.speak(w)},400)},S.cfg.gong===false?0:1500)}catch(e){}}
+// Wechselt der Code alle 5 Minuten, steht er auch auf dem Bildschirm vor Ort. Nur wenn man sich gerade wirklich einreihen kann.
+let tvQk='',tvQs='';
+function tvQr(){const c=S.cfg.jc||'';if(S.cfg.qr===false||JMODE()!=='5m'||S.cfg.jm!=='5m'||!c||paused()||zu())return '';
+  const k=TOPIC+c;if(tvQk!==k||!tvQs){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');tvQs=qrSvgOf(BASE+'#h='+TOPIC+'&q='+c,e)?`<svg viewBox="${e.getAttribute('viewBox')}" role="img" aria-label="QR-Code">${e.innerHTML}</svg>`:'';tvQk=k}
+  return `<div class="tvq">${tvQs}<div><b class="tvqh">Selbst in die Warteschlange einreihen</b><span>${tvQs?'QR-Code scannen oder diesen Code auf':'Diesen Code auf'} <b>waitimo.de/code</b> eingeben:</span><strong>${c.slice(0,3)} ${c.slice(3)}</strong></div></div>`}
 function renderTv(){if(fest())tvFest();else tvStd();}
 function tvFest(){const rd=S.rdy||[],c=S.cur,li=(l,x)=>l.slice(0,x).map(p=>`<li>${esc(p.no)}</li>`).join('')||'<li class="old">–</li>';
-  $('#tv').innerHTML=`<div class="main tvf"><div class="lab">Abholbereit an der Ausgabe</div>${rd.length?`<div class="tvr${rd.length>4?' m':''}">${rd.slice(-12).reverse().map(p=>`<b>${esc(p.no)}</b>`).join('')}</div>`:'<div class="room">Gleich geht es weiter</div>'}</div>
-    <div class="side"><div class="tvk"><h4>${paused()?'Kasse: Pause bis '+hhmm(S.pause.until):'Bitte zur Kasse'}</h4><ul><li class="now1">${c?esc(c.no):'–'}</li></ul></div><div><h4>Als Nächstes zur Kasse</h4><ul>${li(S.list,2)}</ul></div><div><h4>In Arbeit</h4><ul class="tvi">${li(S.l2||[],6)}</ul></div><div class="clk">${esc(S.cfg.name)} · ${hhmm(S.t)}</div></div>`;
+  $('#tv').innerHTML=`<div class="main tvf"><div class="lab">Abholbereit an der Ausgabe</div>${rd.length?`<div class="tvr${rd.length>4?' m':''}">${rd.slice(-12).reverse().map(p=>`<b>${esc(p.no)}</b>`).join('')}</div>`:'<div class="room">Gleich geht es weiter</div>'}${tvQr()}</div>
+    <div class="side"><div class="uhr">${hhmm(S.t)}</div><div class="tvk"><h4>${paused()?'Kasse: Pause bis '+hhmm(S.pause.until):'Bitte zur Kasse'}</h4><ul><li class="now1">${c?esc(c.no):'–'}</li></ul></div><div><h4>Als Nächstes zur Kasse</h4><ul>${li(S.list,2)}</ul></div><div><h4>In Arbeit</h4><ul class="tvi">${li(S.l2||[],6)}</ul></div></div>`;
   const k=rd.length?rd[rd.length-1]:null,key='f'+(k?k.id+'-'+k.t:'');
   if(lastCall!==null&&key!==lastCall&&k&&S.t-k.t<5000){$('#tv').classList.add('flash');clearTimeout(flashT);flashT=setTimeout(()=>$('#tv').classList.remove('flash'),3500)}
   lastCall=key;tvBtns()}
@@ -1522,8 +1521,8 @@ function tvStd(){
   const calls=S.calls||[],cur=S.cur;
   const next=S.list.filter(p=>!apFar(p)).slice(0,3).map(p=>`<li${p.sos&&isDoc()?' class="sos"':''}>${p.sos&&isDoc()?'🚨 ':''}${esc(p.no)}</li>`).join('')||'<li class="old">–</li>';
   const old=calls.slice(0,-1).slice(-3).reverse().map(c=>`<li class="old">${esc(c.no)}${c.desk?`<small class="tvd">${esc(dName(c.desk))}</small>`:''}</li>`).join('')||'<li class="old">–</li>';
-  $('#tv').innerHTML=`<div class="main">${paused()?`<div class="lab">Kurze Pause</div><div class="num" style="font-size:clamp(40px,8vw,110px)">bis ${hhmm(S.pause.until)}</div><div class="room">Ihre Nummer bleibt reserviert</div>`:cur?`<div class="lab">Bitte jetzt</div><div class="num">${esc(cur.no)}</div>${petOf(cur)?`<div class="room">${esc(petOf(cur))}</div>`:''}<div class="room">${esc(cur.dest||dest())}</div>`:'<div class="lab">Willkommen</div><div class="room">Sie werden gleich aufgerufen</div>'}</div>
-    <div class="side"><div><h4>Als Nächstes</h4><ul>${next}</ul></div><div><h4>Zuvor aufgerufen</h4><ul>${old}</ul></div><div class="clk">${esc(S.cfg.name)} · ${hhmm(S.t)}</div></div>`;
+  $('#tv').innerHTML=`<div class="main">${paused()?`<div class="lab">Kurze Pause</div><div class="num" style="font-size:clamp(40px,8vw,110px)">bis ${hhmm(S.pause.until)}</div><div class="room">Ihre Nummer bleibt reserviert</div>`:cur?`<div class="lab">Bitte jetzt</div><div class="num">${esc(cur.no)}</div>${petOf(cur)?`<div class="room">${esc(petOf(cur))}</div>`:''}<div class="room">${esc(cur.dest||dest())}</div>`:'<div class="lab">Willkommen</div><div class="room">Sie werden gleich aufgerufen</div>'}${tvQr()}</div>
+    <div class="side"><div class="uhr">${hhmm(S.t)}</div><div><h4>Als Nächstes</h4><ul>${next}</ul></div><div><h4>Zuvor aufgerufen</h4><ul>${old}</ul></div></div>`;
   const key=cur?cur.id+cur.no:null;
   if(lastCall!==null&&key!==lastCall&&cur){$('#tv').classList.add('flash');clearTimeout(flashT);flashT=setTimeout(()=>$('#tv').classList.remove('flash'),3500)}
   lastCall=key;
@@ -2244,7 +2243,7 @@ function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,
   if(a==='bkd'||a==='bkt'){const f=document.querySelector(a==='bkd'?'#app .bkt':'#app .pname');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return true}
 
 // Hat der Betrieb eine andere Version als dieses Handy, lädt sich die Seite einmal frisch (sonst zeigt sie noch alte Texte aus dem Zwischenspeicher)
-const VER='2f8664ae';let vrB=false;
+const VER='decf5d04';let vrB=false;
 function vrCheck(v){if(!PAT||vrB||!v||v===VER)return;const k='wf-vr';if(ssG(k)===v)return;const f=$('#pName');if(f&&f.value||pSv||bT||bBusy)return;
   ssS(k,v);if(ssG(k)!==v)return;vrB=true;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>{if(r.ok)location.reload();else vrB=false}).catch(()=>{vrB=false})}
 
@@ -3304,7 +3303,6 @@ main .stats span{grid-row:2;grid-column:1/-1;display:block;line-height:1.3}
 </style>
 <style>
 /* praxis-freizeitpark1: aufgeräumte Betriebsansicht */
-#cdKf{justify-self:center;width:380px;width:min(100%,380px);margin:4px 0}#cdKf label{text-align:center}#cdKf .cde{color:#c01818}
 .pqin svg{max-width:380px;max-width:min(380px,42vh)}
 #desks{grid-template-columns:repeat(auto-fit,minmax(238px,1fr))!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr))!important}
 /* Kennzahlen: drei gut lesbare Felder nebeneinander */
@@ -3446,9 +3444,16 @@ main>section[aria-label="Praxis-Ansicht"]>#fest{grid-area:now;display:grid;grid-
 #tv .tvr{display:flex;flex-wrap:wrap;gap:.1em .5em;font-size:86px;font-size:clamp(34px,6.4vw,86px);line-height:1.15;font-variant-numeric:tabular-nums}
 #tv .tvr.m{font-size:50px;font-size:clamp(22px,3.8vw,50px)}
 #tv .tvf{justify-content:flex-start}
+#tv .tvq{display:flex;align-items:center;gap:1em;margin-top:auto;background:#fff;color:#12151c;border-radius:.8em;padding:.7em}
+#tv .main:has(.tvq){padding:4% 5%}#tv .main:not(.tvf):has(.tvq)>:first-child{margin-top:auto}
+#tv .tvq svg{flex:none;width:8em;height:8em}#tv .tvq>div{min-width:0;display:grid;gap:.25em;line-height:1.3}
+#tv .tvq .tvqh{font-size:1.2em;line-height:1.2}#tv .tvq span{font-size:.9em}#tv .tvq span b{color:#2a45f5;white-space:nowrap}
+#tv .tvq strong{font-size:2em;line-height:1.1;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#2a45f5;white-space:nowrap}
+#tv:not(:fullscreen) .main:has(.tvq) .num{font-size:clamp(40px,9vw,120px)}#tv:fullscreen .main:has(.tvq) .num{font-size:14vw}
+@media(max-width:700px){#tv:not(:fullscreen){aspect-ratio:auto}#tv:not(:fullscreen) .uhr{font-size:2.6em}#tv:not(:fullscreen) .side{gap:12px;padding:14px 12px}#tv:not(:fullscreen) .main:has(.tvq){gap:6px;padding:14px 12px}#tv:not(:fullscreen) .tvq{flex-direction:column;text-align:center;margin-top:14px}}
 #tv .now1{font-size:1.5em;color:#ffd34d}
 #tv .tvi li{display:inline-block;margin-right:.7em;font-size:.7em}
-#tv:fullscreen .tvr{font-size:9vw}#tv:fullscreen .tvr.m{font-size:5.4vw}
+#tv:fullscreen .tvr{font-size:9vw}#tv:fullscreen .tvr.m{font-size:5.4vw}#tv .tvr:has(~.tvq){font-size:clamp(26px,4.6vw,60px)}#tv .tvr.m:has(~.tvq){font-size:clamp(17px,3vw,40px)}#tv:fullscreen .tvr:has(~.tvq){font-size:6.4vw}#tv:fullscreen .tvr.m:has(~.tvq){font-size:4.3vw}
 </style>
 <style>
 #fest .fsv{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
@@ -3668,7 +3673,7 @@ body.mini #q li:not(.mo):not(.empty):not(.late):has(>.qrmini:not(.prmini)){grid-
 #miW .mqr{flex:none;align-self:center;width:21px;height:21px;min-height:0;margin:0 -2px 0 0;padding:1px;border:0;border-radius:4px;background:#fff;box-shadow:none;cursor:zoom-in;line-height:0}#miW .mqr svg{display:block;width:100%;height:100%}
 body.mini.mk .pq{padding:6px}body.mini.mk .pqin{box-sizing:border-box;max-width:none;max-height:none;padding:10px;gap:6px;border-radius:12px}body.mini.mk .pqin h3{font-size:16px}
 body.mini.mk .pqin #pqT,body.mini.mk .pqcode span,body.mini.mk .pqcode form{display:none}body.mini.mk .pqin #pqS{width:min(100%,100vh - 170px);max-width:none;border-radius:6px}
-.pqcode .mkc{display:none}body.mini.mk .pqcode .mkc{display:block;font-size:13px;line-height:1.35;color:var(--ink)}.mkc b{white-space:nowrap;color:var(--blue)}body.mini.mk .pqcode{padding:6px 6px 2px;gap:1px;border-radius:8px}body.mini.mk .pqcode strong{font-size:20px;line-height:1.3}body.mini.mk #pqX{min-height:36px;font-size:14px}
+.pqcode .mkc{margin:0}.qbc b,#qrCode .jw{color:var(--blue);white-space:nowrap}body.mini.mk .pqcode .mkc{font-size:13px;line-height:1.35;color:var(--ink)}.mkc b{white-space:nowrap;color:var(--blue)}body.mini.mk .pqcode{padding:6px 6px 2px;gap:1px;border-radius:8px}body.mini.mk .pqcode strong{font-size:20px;line-height:1.3}body.mini.mk #pqX{min-height:36px;font-size:14px}
 @media(max-height:330px){body.mini.mk .pqin{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:6px}body.mini.mk .pqin #pqS{grid-column:1;grid-row:1/4;width:min(160px,100vh - 26px)}body.mini.mk .pqin h3{font-size:13px}body.mini.mk .pqcode strong{font-size:16px;letter-spacing:0}body.mini.mk .pqcode .mkc{font-size:11px;line-height:1.25}body.mini.mk .pqcode{padding:3px}body.mini.mk #pqX{min-height:32px;padding:0 4px;font-size:13px}}@media(max-height:200px){body.mini.mk .pqin h3{display:none}body.mini.mk .pqin #pqS{grid-row:1/3}}
 /* sehr schmales Fenster: Name über die ganze Breite, Knöpfe darunter */
 @media(max-width:370px){body.mini #q li:not(.empty):not(.late)>.wt{grid-area:1/2/2/5}body.mini #q li:not(.empty):not(.late)>.no{grid-area:1/1/3/2}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>*{grid-row:3}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>[data-a=call]{grid-area:2/3;margin:5px 0 0!important}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>[data-a=here],body.mini #q li:not(.empty):not(.late) .acts:not(.xtra)>.isda{grid-area:2/4;margin:5px 0 0!important}body.mini #q li:not(.empty):not(.late) .acts:not(.xtra):not(.pick2)>[data-a=plus]{grid-row:4!important}body.mini #q li:not(.mo):not(.empty):not(.late)>.qrmini:not(.prmini),body.mini #q li:not(.mo):not(.empty):not(.late):has(>.qrmini:not(.prmini)) .mch{grid-row:1/3!important}}
