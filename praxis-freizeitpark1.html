@@ -2237,7 +2237,7 @@ function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,
   if(a==='bkd'||a==='bkt'){const f=document.querySelector(a==='bkd'?'#app .bkt':'#app .pname');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return true}
 
 // Hat der Betrieb eine andere Version als dieses Handy, lädt sich die Seite einmal frisch (sonst zeigt sie noch alte Texte aus dem Zwischenspeicher)
-const VER='2ae7915c';let vrB=false;
+const VER='64d1f3be';let vrB=false;
 function vrCheck(v){if(!PAT||vrB||!v||v===VER)return;const k='wf-vr';if(ssG(k)===v)return;const f=$('#pName');if(f&&f.value||pSv||bT||bBusy)return;
   ssS(k,v);if(ssG(k)!==v)return;vrB=true;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>{if(r.ok)location.reload();else vrB=false}).catch(()=>{vrB=false})}
 
@@ -2313,7 +2313,7 @@ function fixTick(){if(S.cfg.qr!==false&&JMODE()==='fix'&&S.cfg.jc&&fxOk!==S.cfg.
 let sgT=0;
 function sgSay(t){const e=$('#sgMsg');e.textContent=t;e.hidden=!t;clearTimeout(sgT);if(t)sgT=setTimeout(()=>{e.hidden=true},12000)}
 // Vorderseite Deutsch, Rückseite Englisch
-const SG=[{l:'de',t:'Keine Lust zu warten?',a:'Hier mit dem Handy in die Warteschlange einreihen.',b:'Ihr Handy zeigt Ihnen, wann Sie dran sind.',f:['Kostenlos','Keine App','Keine Registrierung','Keine Handynummer'],k:'Handykamera auf dieses Bild halten',i:'und dann auf den Link tippen, der erscheint',o:'oder ohne Kamera',s1:'Im Internet öffnen',s2:'Diese Zahl eingeben',h:'Kein Handy dabei?',v:'Kein Problem, fragen Sie vor Ort.',d:'Gilt nur am',m:'Scan mich!'},
+const SG=[{l:'de',t:'Keine Lust zu warten?',a:'Hier mit dem Handy in die Warteschlange einreihen.',b:'Ihr Handy zeigt Ihnen, wann Sie dran sind.',f:['Kostenlos','Keine App','Keine Registrierung','Keine Handynummer'],k:'Handykamera auf dieses Bild halten',i:'und dann auf den Link tippen, der erscheint',o:'oder ohne Kamera',s1:'Im Internet öffnen',s2:'Diese Zahl eingeben',h:'Kein Handy dabei?',v:'Kein Problem, fragen Sie uns vor Ort.',d:'Gilt nur am',m:'Scan mich!'},
  {l:'en',t:'Tired of waiting?',a:'Join the queue here with your phone.',b:'Your phone will show you when it is your turn.',f:['Free','No app','No registration','No phone number'],k:'Point your phone camera at this code',i:'then tap the link that appears',o:'or without a camera',s1:'Open in your browser',s2:'Enter this number',h:'No phone with you?',v:'No problem, just ask our staff.',d:'Valid only on',m:'Scan me!'}];
 async function printSign(){if(prBusy)return;const m=JMODE();
   if(S.cfg.qr===false){sgSay('Bitte zuerst „Wartenummer ziehen per QR“ einschalten.');return}
