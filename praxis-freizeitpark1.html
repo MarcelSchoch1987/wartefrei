@@ -2239,7 +2239,7 @@ function bkTap(a,b){if(!bkM()||!/^bk/.test(a))return false;const v=+b.dataset.v,
   if(a==='bkd'||a==='bkt'){const f=document.querySelector(a==='bkd'?'#app .bkt':'#app .pname');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}return true}
 
 // Hat der Betrieb eine andere Version als dieses Handy, lädt sich die Seite einmal frisch (sonst zeigt sie noch alte Texte aus dem Zwischenspeicher)
-const VER='0db273d4';let vrB=false;
+const VER='930b97c9';let vrB=false;
 function vrCheck(v){if(!PAT||vrB||!v||v===VER)return;const k='wf-vr';if(ssG(k)===v)return;const f=$('#pName');if(f&&f.value||pSv||bT||bBusy)return;
   ssS(k,v);if(ssG(k)!==v)return;vrB=true;fetch(location.href.split('#')[0],{cache:'reload'}).then(r=>{if(r.ok)location.reload();else vrB=false}).catch(()=>{vrB=false})}
 
@@ -2356,7 +2356,7 @@ function lkCfg(){const k=S.cfg.kind||'arzt',pl=DK[k],
       if(i==='tb'){e.type='button';e.setAttribute('aria-disabled','true')}
       else e.innerHTML='<div class="svh"><strong></strong><button type="button" class="svtog" role="switch" aria-checked="false" aria-disabled="true"><i class="trk"><i class="knb"></i></i><em>aus</em></button></div><p></p>'}
     e.hidden=!on;if(!on)continue;
-    const tip='Dafür brauchen Sie das Paket '+(AB[f]>1?'Pro':'Plus')+'.',sig=t+x+tip;if(e.dataset.s===sig)continue;e.dataset.s=sig;e.dataset.tip=tip;
+    const tip='Verfügbar ab '+(AB[f]>1?'Pro':'Plus'),sig=t+x+tip;if(e.dataset.s===sig)continue;e.dataset.s=sig;e.dataset.tip=tip;
     if(i==='tb'){e.textContent=t;e.setAttribute('aria-label','Termine. '+tip)}
     else{e.querySelector('strong').textContent=t;e.querySelector('p').textContent=x;e.querySelector('button').setAttribute('aria-label',t+'. '+tip)}}
   if(lkFor&&(lkFor.hidden||!lkFor.getClientRects().length))lkTip()}
